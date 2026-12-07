@@ -702,12 +702,12 @@
   "threeRing": {
     "meta": {
       "title": "Sistemas de 3 argolas",
-      "description": "Como funciona o sistema de 3 argolas que prende o velame principal ao arnês: as peças, por que ele é tão importante, como as argolas reduzem a força até o cabo de desconexão e como ele é montado."
+      "description": "Como funciona o sistema de 3 argolas que prende o velame principal ao harness: as peças, por que ele é tão importante, como as argolas reduzem a força até o cabo de desconexão e como ele é montado."
     },
     "heading": "Sistemas de 3 argolas",
-    "intro": "Três argolas, um loop de travamento e um cabo. É isso que prende o velame principal no seu arnês, e é isso que te solta dele com um único puxão quando o principal dá problema.",
+    "intro": "Três argolas, um loop de travamento e um cabo. É isso que prende o velame principal no seu harness(arnês), e é isso que te solta dele com um único puxão quando o principal dá problema.",
     "summary": {
-      "1": "Cada **tirante** do velame principal fica preso ao **arnês** por um sistema de 3 argolas.",
+      "1": "Cada **tirante** do velame principal fica preso ao **harness** por um sistema de 3 argolas.",
       "2": "As argolas média e pequena funcionam, cada uma, como uma **alavanca de 10 para 1**, e o loop de travamento como uma **polia de 2 para 1**: juntos, **200 para 1** em cada tirante.",
       "3": "Por isso um cabo fininho segura o velame aberto, e **um puxão no punho de desconexão solta os dois tirantes de uma vez**.",
       "4": "Só funciona se estiver **montado certo**: confira antes de cada salto.",
@@ -723,13 +723,13 @@
       "sources": "Fontes"
     },
     "what": {
-      "1": "O sistema de 3 argolas (em inglês, *3-ring release*) é a peça que liga cada **tirante** do velame principal ao **arnês**. Ele segura toda a força da abertura e do voo e, mesmo assim, se solta com um puxão leve no **punho de desconexão**, o punho vermelho do lado direito do arnês.",
+      "1": "O sistema de 3 argolas (em inglês, *3-ring release*) é a peça que liga cada **tirante** do velame principal ao **harness**. Ele segura toda a força da abertura e do voo e, mesmo assim, se solta com um puxão leve no **punho de desconexão**, o punho vermelho do lado direito do harness.",
       "2": "Ele foi inventado por **Bill Booth** e lançado em **1976**. Antes dele, os velames eram presos por fechos metálicos (os *Capewells*), um em cada ombro, que precisavam ser abertos um de cada vez. Com as 3 argolas, um único movimento solta os dois lados. Hoje é o sistema de desconexão mais usado no paraquedismo, civil e militar.",
       "3": "O desenho original usava **argolas grandes**. Nos anos 1980 surgiram as **mini-argolas**, para tirantes mais finos, que hoje estão na maioria dos equipamentos esportivos.",
       "title": "1. O que é"
     },
     "animation": {
-      "alt": "Animação de um sistema de 3 argolas se soltando: o cabo amarelo sai do loop, as argolas se soltam uma a uma e o tirante azul sobe, deixando só a argola grande presa ao arnês.",
+      "alt": "Animação de um sistema de 3 argolas se soltando: o cabo amarelo sai do loop, as argolas se soltam uma a uma e o tirante azul sobe, deixando só a argola grande presa ao harness.",
       "caption": "A desconexão em câmera lenta: o cabo amarelo sai do loop, a argola pequena se solta da média, a média escapa da grande e o tirante sobe livre.",
       "credit": "Animação: [Acodered, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:3Ring_release_animation.gif), licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br)."
     },
@@ -739,7 +739,7 @@
       "intro": "Olhando o tirante de frente, de baixo para cima:",
       "large": {
         "name": "Argola grande",
-        "text": "Costurada no arnês. É o ponto fixo, onde tudo se apoia."
+        "text": "Costurada no harness. É o ponto fixo, onde tudo se apoia."
       },
       "middle": {
         "name": "Argola média",
@@ -759,7 +759,7 @@
       },
       "handle": {
         "name": "Punho de desconexão",
-        "text": "O punho vermelho no arnês. Puxou, os cabos dos dois lados saem dos loops e os dois tirantes se soltam."
+        "text": "O punho vermelho no harness. Puxou, os cabos dos dois lados saem dos loops e os dois tirantes se soltam."
       },
       "diagram": {
         "alt": "Desenho de um sistema de 3 argolas montado, visto de frente: o tirante desce por trás da argola grande, a argola média passa por ela e dobra para cima, a argola pequena faz o mesmo na média, e o loop de travamento sai de baixo de um reforço costurado, passa por cima da argola pequena e entra no ilhós.",
@@ -771,7 +771,7 @@
         "small": "Argola pequena",
         "middle": "Argola média",
         "large": "Argola grande",
-        "harness": "Arnês",
+        "harness": "Harness",
         "front": "De frente",
         "rear": "De trás",
         "rearAlt": "O mesmo sistema visto de trás: a ponta do loop sai pelo ilhós e pelo terminal do conduíte, o cabo amarelo atravessa o loop e sobe para o canal do tirante, e o conduíte desce até o punho de desconexão, de onde sai outro cabo para o outro tirante. As argolas, do outro lado, aparecem tracejadas.",
