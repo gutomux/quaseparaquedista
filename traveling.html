@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-11-05.1"></script>
+  <script src="js/page-lang.js?v=2026-12-07.1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="" data-i18n-attr="content: travel.meta.description">
   <title>Viajar de avião com seu paraquedas</title>
@@ -10,24 +10,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-11-05.1">
-  <link rel="stylesheet" href="css/travel.css?v=2026-11-05.1">
-  <script type="module" src="js/page.js?v=2026-11-05.1"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-07.1">
+  <link rel="stylesheet" href="css/guide.css?v=2026-12-07.1">
+  <script type="module" src="js/page.js?v=2026-12-07.1"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body data-title-key="travel.meta.title">
   <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes).
        data-i18n-rich texts may have **bold**, *emphasis* and [links](https://…) (js/view.js). -->
-  <main class="travel-main">
+  <main class="guide-main">
     <header class="page-top">
       <h1 class="page-title" data-i18n="travel.heading"></h1>
       <nav class="site-nav" data-site-nav></nav>
     </header>
     <p class="intro" data-i18n="travel.intro"></p>
 
-    <div class="travel-box travel-summary">
-      <p class="travel-box-title" data-i18n="travel.summary.title"></p>
+    <div class="guide-box guide-summary">
+      <p class="guide-box-title" data-i18n="travel.summary.title"></p>
       <ul>
         <li data-i18n-rich="travel.summary.1"></li>
         <li data-i18n-rich="travel.summary.2"></li>
@@ -37,8 +37,8 @@
       </ul>
     </div>
 
-    <nav class="travel-box travel-toc" data-i18n-attr="aria-label: travel.toc.title">
-      <p class="travel-box-title" data-i18n="travel.toc.title" aria-hidden="true"></p>
+    <nav class="guide-box guide-toc" data-i18n-attr="aria-label: travel.toc.title">
+      <p class="guide-box-title" data-i18n="travel.toc.title" aria-hidden="true"></p>
       <ol>
         <li><a href="#pode" data-i18n="travel.toc.can"></a></li>
         <li><a href="#mao-ou-despachado" data-i18n="travel.toc.bags"></a></li>
@@ -65,7 +65,7 @@
       </ul>
       <h3 data-i18n="travel.can.usa.title"></h3>
       <p data-i18n-rich="travel.can.usa.text"></p>
-      <div class="travel-box travel-warn">
+      <div class="guide-box guide-warn">
         <p data-i18n-rich="travel.can.airline"></p>
       </div>
     </section>
@@ -73,8 +73,8 @@
     <section id="mao-ou-despachado" aria-labelledby="mao-ou-despachado-title">
       <h2 id="mao-ou-despachado-title" data-i18n="travel.bags.title"></h2>
       <p data-i18n-rich="travel.bags.text"></p>
-      <div class="travel-compare">
-        <div class="travel-box travel-ok">
+      <div class="guide-compare">
+        <div class="guide-box guide-ok">
           <h3 data-i18n="travel.bags.cabin.title"></h3>
           <ul>
             <li data-i18n-rich="travel.bags.cabin.1"></li>
@@ -83,7 +83,7 @@
             <li data-i18n-rich="travel.bags.cabin.4"></li>
           </ul>
         </div>
-        <div class="travel-box">
+        <div class="guide-box">
           <h3 data-i18n="travel.bags.checked.title"></h3>
           <ul>
             <li data-i18n-rich="travel.bags.checked.1"></li>
@@ -102,7 +102,7 @@
       <h2 id="daa-title" data-i18n="travel.aad.title"></h2>
       <p data-i18n="travel.aad.text"></p>
       <!-- The device names are the same in every language. -->
-      <div class="travel-table" tabindex="0" role="region" aria-labelledby="daa-title">
+      <div class="guide-table" tabindex="0" role="region" aria-labelledby="daa-title">
         <table>
           <thead>
             <tr><td></td><th scope="col">CYPRES</th><th scope="col">Vigil</th><th scope="col">MarS M2</th></tr>
@@ -135,8 +135,8 @@
           </tbody>
         </table>
       </div>
-      <p class="travel-note" data-i18n="travel.aad.note"></p>
-      <div class="travel-box travel-warn">
+      <p class="guide-note" data-i18n="travel.aad.note"></p>
+      <div class="guide-box guide-warn">
         <p data-i18n-rich="travel.aad.sameDay"></p>
       </div>
       <p data-i18n-rich="travel.aad.m2"></p>
@@ -146,9 +146,9 @@
       <h2 id="documentos-title" data-i18n="travel.docs.title"></h2>
       <p data-i18n="travel.docs.text"></p>
       <!-- Boxes to tick, remembered on the device (js/checklist.js). -->
-      <ul class="travel-check" data-checklist="docs">
+      <ul class="guide-check" data-checklist="docs">
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-docs-1"><span data-i18n-rich="travel.docs.1"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-docs-1"><span data-i18n-rich="travel.docs.1"></span></label>
           <ul>
             <li data-i18n-rich="travel.docs.xray.cypres"></li>
             <li data-i18n-rich="travel.docs.xray.vigil"></li>
@@ -156,7 +156,7 @@
           </ul>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-docs-2"><span data-i18n-rich="travel.docs.2"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-docs-2"><span data-i18n-rich="travel.docs.2"></span></label>
           <ul>
             <li data-i18n-rich="travel.docs.statements.cypres"></li>
             <li data-i18n-rich="travel.docs.statements.vigil"></li>
@@ -164,16 +164,16 @@
           </ul>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-docs-3"><span data-i18n-rich="travel.docs.3"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-docs-3"><span data-i18n-rich="travel.docs.3"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-docs-4"><span data-i18n-rich="travel.docs.4"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-docs-4"><span data-i18n-rich="travel.docs.4"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-docs-5"><span data-i18n-rich="travel.docs.5"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-docs-5"><span data-i18n-rich="travel.docs.5"></span></label>
         </li>
       </ul>
-      <button type="button" class="travel-reset" data-checklist-reset="docs" data-i18n="travel.checks.reset"></button>
+      <button type="button" class="guide-reset" data-checklist-reset="docs" data-i18n="travel.checks.reset"></button>
     </section>
 
     <section id="seguranca" aria-labelledby="seguranca-title">
@@ -192,12 +192,12 @@
         <li data-i18n-rich="travel.security.inspection.4"></li>
         <li data-i18n-rich="travel.security.inspection.5"></li>
       </ul>
-      <blockquote class="travel-quote">
+      <blockquote class="guide-quote">
         <p data-i18n="travel.security.say"></p>
       </blockquote>
       <h3 data-i18n="travel.security.usa.title"></h3>
       <p data-i18n-rich="travel.security.usa.text"></p>
-      <div class="travel-box travel-warn">
+      <div class="guide-box guide-warn">
         <p data-i18n-rich="travel.security.residue"></p>
       </div>
       <h3 data-i18n="travel.security.time.title"></h3>
@@ -216,41 +216,41 @@
 
     <section id="checklist" aria-labelledby="checklist-title">
       <h2 id="checklist-title" data-i18n="travel.checklist.title"></h2>
-      <ul class="travel-check" data-checklist="trip">
+      <ul class="guide-check" data-checklist="trip">
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-1"><span data-i18n="travel.checklist.1"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-1"><span data-i18n="travel.checklist.1"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-2"><span data-i18n="travel.checklist.2"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-2"><span data-i18n="travel.checklist.2"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-3"><span data-i18n="travel.checklist.3"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-3"><span data-i18n="travel.checklist.3"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-4"><span data-i18n="travel.checklist.4"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-4"><span data-i18n="travel.checklist.4"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-5"><span data-i18n="travel.checklist.5"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-5"><span data-i18n="travel.checklist.5"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-6"><span data-i18n="travel.checklist.6"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-6"><span data-i18n="travel.checklist.6"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-7"><span data-i18n="travel.checklist.7"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-7"><span data-i18n="travel.checklist.7"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-8"><span data-i18n="travel.checklist.8"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-8"><span data-i18n="travel.checklist.8"></span></label>
         </li>
         <li>
-          <label class="travel-tick"><input type="checkbox" id="check-trip-9"><span data-i18n="travel.checklist.9"></span></label>
+          <label class="guide-tick"><input type="checkbox" id="check-trip-9"><span data-i18n="travel.checklist.9"></span></label>
         </li>
       </ul>
-      <button type="button" class="travel-reset" data-checklist-reset="trip" data-i18n="travel.checks.reset"></button>
+      <button type="button" class="guide-reset" data-checklist-reset="trip" data-i18n="travel.checks.reset"></button>
     </section>
 
     <section id="fontes" aria-labelledby="fontes-title">
       <h2 id="fontes-title" data-i18n="travel.sources.title"></h2>
-      <ul class="travel-sources">
+      <ul class="guide-sources">
         <li data-i18n-rich="travel.sources.1"></li>
         <li data-i18n-rich="travel.sources.2"></li>
         <li data-i18n-rich="travel.sources.3"></li>

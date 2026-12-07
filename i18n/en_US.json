@@ -211,6 +211,9 @@
       "travel": {
         "name": "Traveling with your rig"
       },
+      "threeRing": {
+        "name": "3-ring release system"
+      },
       "about": {
         "name": "About us"
       },
@@ -695,5 +698,211 @@
     "checks": {
       "reset": "Untick all"
     }
+  },
+  "threeRing": {
+    "meta": {
+      "title": "3-ring release system",
+      "description": "How the 3-ring release that holds the main canopy to the harness works: its parts, why it matters so much, how the rings cut the force down to the cutaway cable and how it is assembled."
+    },
+    "heading": "The 3-ring release system",
+    "intro": "Three rings, a locking loop and a cable. That is what holds your main canopy to your harness, and what lets you get rid of it with a single pull when the main has a problem.",
+    "summary": {
+      "1": "Each main canopy **riser** is attached to the **harness** by a 3-ring release.",
+      "2": "The middle and small rings each work as a **10-to-1 lever**, and the locking loop as a **2-to-1 pulley**: together, **200 to 1** on each riser.",
+      "3": "That is why a thin cable holds an open canopy, and **one pull on the cutaway handle releases both risers at once**.",
+      "4": "It only works when **assembled correctly**: check it before every jump.",
+      "title": "Quick summary"
+    },
+    "toc": {
+      "title": "On this page",
+      "what": "What it is",
+      "parts": "The parts",
+      "why": "Why it matters so much",
+      "how": "How the force drops, ring by ring",
+      "assembly": "How it is assembled",
+      "sources": "Sources"
+    },
+    "what": {
+      "1": "The 3-ring release is the part that connects each main canopy **riser** to the **harness**. It holds all the force of the opening and the flight and still lets go with a light pull on the **cutaway handle**, the red handle on the right side of the harness.",
+      "2": "It was invented by **Bill Booth** and introduced in **1976**. Before it, canopies were attached by metal releases (*Capewells*), one on each shoulder, which had to be opened one at a time. With 3 rings, a single motion releases both sides. Today it is the most widely used canopy release in skydiving, civilian and military.",
+      "3": "The original design used **large rings**. In the 1980s **mini rings** appeared, for thinner risers, and they are now on most sport rigs.",
+      "title": "1. What it is"
+    },
+    "animation": {
+      "alt": "Animation of a 3-ring release letting go: the yellow cable leaves the loop, the rings release one by one and the blue riser goes up, leaving only the large ring on the harness.",
+      "caption": "A cutaway in slow motion: the yellow cable leaves the loop, the small ring lets go of the middle ring, the middle ring slips out of the large ring and the riser goes up free.",
+      "credit": "Animation: [Acodered, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:3Ring_release_animation.gif), license [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en)."
+    },
+    "parts": {
+      "title": "2. The parts",
+      "held": "**Note:** the rings are not held to each other by their metal. What goes through each ring is webbing: the end of the riser goes through the large ring, and the small ring's tab goes through the middle ring. Each ring only lies folded over the other one, and what holds everything in place is the loop with the cable. That is why everything lets go when the cable comes out.",
+      "intro": "Looking at the riser from the front, from the bottom up:",
+      "large": {
+        "name": "Large ring",
+        "text": "Sewn to the harness. It is the fixed point everything rests on."
+      },
+      "middle": {
+        "name": "Middle ring",
+        "text": "Attached to the end of the riser. During assembly it goes through the large ring and folds up, resting on top of it."
+      },
+      "small": {
+        "name": "Small ring",
+        "text": "Attached to the riser by a tab, a little higher. During assembly it goes through the middle ring and folds up, resting on top of it."
+      },
+      "loop": {
+        "name": "Locking loop",
+        "text": "A loop of white cord that comes out of the riser, goes **over the small ring only** and back through the riser grommet."
+      },
+      "cable": {
+        "name": "Cable and housing",
+        "text": "The yellow (or orange) cable runs inside a flexible housing and goes through the loop behind the riser, locking everything."
+      },
+      "handle": {
+        "name": "Cutaway handle",
+        "text": "The red handle on the harness. Pull it and the cables on both sides leave the loops, releasing both risers."
+      },
+      "diagram": {
+        "alt": "Drawing of an assembled 3-ring release, front view: the riser goes down behind the large ring, the middle ring goes through it and folds up, the small ring does the same on the middle ring, and the locking loop comes out from under a stitched panel, goes over the small ring and into the grommet.",
+        "caption": "Schematic drawings, proportions simplified. Dashed: what is hidden on the other side.",
+        "riser": "Riser",
+        "cable": "Cable",
+        "grommet": "Grommet",
+        "loop": "Locking loop",
+        "small": "Small ring",
+        "middle": "Middle ring",
+        "large": "Large ring",
+        "harness": "Harness",
+        "front": "Front view",
+        "rear": "Rear view",
+        "rearAlt": "The same release from behind: the end of the loop comes out through the grommet and the housing terminal, the yellow cable goes through the loop and up into the riser channel, and the housing runs down to the cutaway handle, which has a second cable for the other riser. The rings, on the other side, are dashed.",
+        "channel": "Cable channel",
+        "loopEnd": "End of the loop",
+        "terminal": "Housing terminal",
+        "ringsFront": "Rings (front side)",
+        "housing": "Housing",
+        "otherRiser": "To the other riser",
+        "handle": "Cutaway handle"
+      }
+    },
+    "why": {
+      "title": "3. Why it matters so much",
+      "hand": {
+        "title": "One hand, one motion",
+        "text": "In a main canopy malfunction, spinning and with your adrenaline through the roof, you need something simple. One pull on the cutaway handle releases both risers at the same time."
+      },
+      "force": {
+        "title": "Little force, even under heavy load",
+        "text": "Without the mechanical advantage, holding the canopy would take a huge lock and an impossible pull. With it, a thin cable does the job, and so does your hand."
+      },
+      "emergency": {
+        "title": "It is where the emergency procedure starts",
+        "text": "For most main malfunctions, the procedure starts with the cutaway and goes on to the reserve. Review yours in the [AFF course emergency review](revisao-emergencias-aff) and with your instructor."
+      },
+      "assembled": {
+        "title": "It only works when assembled correctly",
+        "text": "The mechanical advantage depends on every part being in place. Assembled wrong, the system may **not release** when you need it, or **release by itself** on opening."
+      }
+    },
+    "how": {
+      "1": "The secret is the **lever**. A lever trades force for distance: pushing far from the pivot, you hold a much bigger load that sits close to it. It is the same idea as a crowbar.",
+      "2": "In a 3-ring release, the middle and small rings are levers, each resting on the ring below it. The load comes in **very close to the pivot**, and whatever holds it sits **on the opposite side**, far from it. According to Bill Booth himself, each of them is a **10-to-1 lever**: it holds a force ten times bigger than the one it passes on.",
+      "3": "An example from Booth himself: a 200 lb (90 kg) jumper hanging under the canopy puts about 100 lb (45 kg) on each riser, and the cable holds each loop with only **about half a pound (230 g)**. Even if both risers together took 2,000 lb (900 kg), as in opening an unreefed canopy at terminal velocity, the cable would feel only **about 5 lb (2.3 kg)** at each loop.",
+      "4": "And why do the rings get smaller? Because each one holds much less force than the one before, so it can be smaller and lighter.",
+      "title": "4. How the force drops, ring by ring",
+      "stage1": {
+        "title": "1st lever: the middle ring",
+        "text": "The middle ring rests on the large ring and takes the whole force of the riser at its bottom, very close to the pivot. The small ring holds it at the top, on the other side. It passes on **1/10 of the force**."
+      },
+      "stage2": {
+        "title": "2nd lever: the small ring",
+        "text": "The small ring rests on the middle ring and repeats the trick with what is left: its tab pulls at the bottom, very close to the pivot, and the locking loop holds it at the top. It passes on **1/10 of 1/10, that is, 1/100 of the force**."
+      },
+      "stage3": {
+        "title": "3rd stage: the loop, a pulley",
+        "text": "The loop goes over the small ring and back through the grommet, like a rope over a pulley: one end is fixed to the riser and the other is held by the cable, and each holds half. So the cable holds only **1/200 of the force** on the riser."
+      },
+      "calc": {
+        "title": "Try it: how much reaches the cable?",
+        "label": "Force on one riser",
+        "presets": "Examples",
+        "flying": "Flying",
+        "opening": "Opening",
+        "hard": "Hard opening",
+        "riser": "On the riser",
+        "middle": "The small ring holds",
+        "small": "The loop holds",
+        "cable": "The cable holds",
+        "model": "Bill Booth's model for the original large rings: 10 × 10 × 2 = 200 to 1. Flying, each riser carries about half your weight; on opening, much more."
+      },
+      "reality": {
+        "title": "And in real life?",
+        "text": "The numbers above are the ideal design. In practice there is friction, and mini rings have shorter lever arms. In [Aerodyne's tests](https://www.flyaerodyne.com/e_files/content/pdf/Miniforce-System.pdf) with standard mini rings, 1,000 N (about 102 kgf) on one riser took an average of **1.91 lb (about 0.87 kgf) on the cable**, about **117 to 1**. At 3,000 N (about 306 kgf), the cable needed 7.82 lb (about 3.5 kgf), about **86 to 1**. That is still a huge reduction, and it is why dirt, a dry cable or webbing that has taken a set make a difference: each of them raises the pull you need."
+      },
+      "video": {
+        "title": "See it in slow motion",
+        "text": "A cutaway at normal speed and then 20 times slower. Watch the rings let go one after the other.",
+        "frame": "Video: a 3-ring release letting go, in slow motion (Armadillo Aerospace)"
+      },
+      "diagram": {
+        "legend": "The drawings show the release from the side, front to the right: each ring becomes a short bar, and the middle and small rings rest on the ring below, like seesaws standing on end. The numbers are for a 90 kg (200 lb) jumper in flight, with 45 kgf on each riser. In blue, the force coming in; in red, what holds it.",
+        "pivot": "pivot",
+        "riser": "riser",
+        "large": "large ring",
+        "middle": "middle ring",
+        "small": "small ring",
+        "tab": "tab",
+        "loop": "loop",
+        "cable": "cable",
+        "anchor": "fixed to the riser",
+        "f45": "45 kgf",
+        "f4": "4.5 kgf",
+        "f045": "0.45 kgf",
+        "f023": "0.23 kgf"
+      }
+    },
+    "assembly": {
+      "1": {
+        "title": "1. Middle through large",
+        "text": "The middle ring goes through the large ring and folds up."
+      },
+      "2": {
+        "title": "2. Small through middle",
+        "text": "The small ring goes through the middle ring and folds up."
+      },
+      "3": {
+        "title": "3. Loop over the small ring",
+        "text": "The locking loop goes over the small ring only and into the riser grommet."
+      },
+      "4": {
+        "title": "4. Cable through the loop (rear)",
+        "text": "Behind the riser, the loop goes through the housing terminal and the cable goes through the loop. The end of the cable is stowed on the riser."
+      },
+      "side": {
+        "title": "Side view",
+        "text": "The loop goes through the riser at the grommet and comes out on the other side. Back there, the **cable goes through the loop**.",
+        "front": "front",
+        "back": "back"
+      },
+      "title": "5. How it is assembled",
+      "intro": "Assembly is a sequence of folds. The golden rule: **each ring goes through only one other ring**, and the loop goes **over the small ring only**.",
+      "legend": "In each step, the red arrow shows the movement, and the dashed outline shows where the part comes from.",
+      "animation": {
+        "alt": "The four assembly steps, one after the other: the end of the riser, with the middle ring, comes down behind the large ring, and the middle ring folds up over it; the small ring does the same over the middle ring; the loop goes over the small ring and into the grommet; from the side, the loop goes through the riser and comes out behind, the housing terminal goes onto it and the cable goes through the loop and up into the channel; finally, the release from behind and, finished, from the front.",
+        "caption": "The four steps, one after the other. The number in the corner shows the step; the eye, the side view."
+      },
+      "photos": "Want real photos of each step? The [FAA Parachute Rigger Handbook](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/prh_change1.pdf) shows the whole assembly in figures 4-40 to 4-47 (pages 4-11 and 4-12).",
+      "warn": "**Note:** always assemble and disassemble following your rig manufacturer's manual. If you are just starting out, do it with an instructor or rigger."
+    },
+    "sources": {
+      "1": "Bill Booth / 3-Ring, Inc.: [The Booth 3-Ring Release, information for skydivers and riggers (1982)](https://paraorg.dfv.aero/uploads/allgemein_3-ring.pdf)",
+      "2": "FAA: [Parachute Rigger Handbook, figures 4-40 to 4-49](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/prh_change1.pdf)",
+      "3": "Aerodyne: [Re-designing the three-ring release system, cable force tests](https://www.flyaerodyne.com/e_files/content/pdf/Miniforce-System.pdf)",
+      "4": "USPA: [Keep an Eye Out: 3-Ring Flip-Through](https://www.uspa.org/about-uspa/uspa-news/keep-an-eye-out-3-ring-flip-through)",
+      "5": "Wikipedia: [3-ring release system](https://en.wikipedia.org/wiki/3-ring_release_system)",
+      "6": "Animation: [Acodered, Wikimedia Commons, license CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:3Ring_release_animation.gif)",
+      "7": "Video: [Armadillo Aerospace](https://www.youtube.com/watch?v=AItz8GcYx60)",
+      "title": "Sources"
+    },
+    "disclaimer": "This guide is educational and does not replace your rig manufacturer's manual, your instructor or a certified rigger."
   }
 }

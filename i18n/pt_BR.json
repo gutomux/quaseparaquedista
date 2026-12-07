@@ -211,6 +211,9 @@
       "travel": {
         "name": "Viajar com paraquedas"
       },
+      "threeRing": {
+        "name": "Sistemas de 3 argolas"
+      },
       "about": {
         "name": "Sobre nós"
       },
@@ -695,5 +698,211 @@
     "checks": {
       "reset": "Desmarcar tudo"
     }
+  },
+  "threeRing": {
+    "meta": {
+      "title": "Sistemas de 3 argolas",
+      "description": "Como funciona o sistema de 3 argolas que prende o velame principal ao arnês: as peças, por que ele é tão importante, como as argolas reduzem a força até o cabo de desconexão e como ele é montado."
+    },
+    "heading": "Sistemas de 3 argolas",
+    "intro": "Três argolas, um loop de travamento e um cabo. É isso que prende o velame principal no seu arnês, e é isso que te solta dele com um único puxão quando o principal dá problema.",
+    "summary": {
+      "1": "Cada **tirante** do velame principal fica preso ao **arnês** por um sistema de 3 argolas.",
+      "2": "As argolas média e pequena funcionam, cada uma, como uma **alavanca de 10 para 1**, e o loop de travamento como uma **polia de 2 para 1**: juntos, **200 para 1** em cada tirante.",
+      "3": "Por isso um cabo fininho segura o velame aberto, e **um puxão no punho de desconexão solta os dois tirantes de uma vez**.",
+      "4": "Só funciona se estiver **montado certo**: confira antes de cada salto.",
+      "title": "Resumo rápido"
+    },
+    "toc": {
+      "title": "Nesta página",
+      "what": "O que é",
+      "parts": "As peças",
+      "why": "Por que é tão importante",
+      "how": "Como a força diminui, argola por argola",
+      "assembly": "Como é montado",
+      "sources": "Fontes"
+    },
+    "what": {
+      "1": "O sistema de 3 argolas (em inglês, *3-ring release*) é a peça que liga cada **tirante** do velame principal ao **arnês**. Ele segura toda a força da abertura e do voo e, mesmo assim, se solta com um puxão leve no **punho de desconexão**, o punho vermelho do lado direito do arnês.",
+      "2": "Ele foi inventado por **Bill Booth** e lançado em **1976**. Antes dele, os velames eram presos por fechos metálicos (os *Capewells*), um em cada ombro, que precisavam ser abertos um de cada vez. Com as 3 argolas, um único movimento solta os dois lados. Hoje é o sistema de desconexão mais usado no paraquedismo, civil e militar.",
+      "3": "O desenho original usava **argolas grandes**. Nos anos 1980 surgiram as **mini-argolas**, para tirantes mais finos, que hoje estão na maioria dos equipamentos esportivos.",
+      "title": "1. O que é"
+    },
+    "animation": {
+      "alt": "Animação de um sistema de 3 argolas se soltando: o cabo amarelo sai do loop, as argolas se soltam uma a uma e o tirante azul sobe, deixando só a argola grande presa ao arnês.",
+      "caption": "A desconexão em câmera lenta: o cabo amarelo sai do loop, a argola pequena se solta da média, a média escapa da grande e o tirante sobe livre.",
+      "credit": "Animação: [Acodered, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:3Ring_release_animation.gif), licença [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.pt-br)."
+    },
+    "parts": {
+      "title": "2. As peças",
+      "held": "**Repare:** as argolas não ficam presas umas nas outras pelo metal. O que passa por dentro de cada argola é fita: a ponta do tirante passa pela argola grande, e a fita da argola pequena passa pela média. Cada argola só fica dobrada por cima da outra, e quem segura tudo no lugar é o loop com o cabo. Por isso, quando o cabo sai, tudo se solta.",
+      "intro": "Olhando o tirante de frente, de baixo para cima:",
+      "large": {
+        "name": "Argola grande",
+        "text": "Costurada no arnês. É o ponto fixo, onde tudo se apoia."
+      },
+      "middle": {
+        "name": "Argola média",
+        "text": "Presa na ponta do tirante. Na montagem, ela passa por dentro da argola grande e dobra para cima, ficando apoiada por cima dela."
+      },
+      "small": {
+        "name": "Argola pequena",
+        "text": "Presa ao tirante por uma fita, um pouco acima. Na montagem, ela passa por dentro da argola média e dobra para cima, ficando apoiada por cima dela."
+      },
+      "loop": {
+        "name": "Loop de travamento",
+        "text": "Um laço de cordão branco que sai do tirante, passa **só pela argola pequena** e volta pelo ilhós do tirante."
+      },
+      "cable": {
+        "name": "Cabo e conduíte",
+        "text": "O cabo amarelo (ou laranja) corre dentro de um conduíte flexível e atravessa o loop atrás do tirante, travando tudo."
+      },
+      "handle": {
+        "name": "Punho de desconexão",
+        "text": "O punho vermelho no arnês. Puxou, os cabos dos dois lados saem dos loops e os dois tirantes se soltam."
+      },
+      "diagram": {
+        "alt": "Desenho de um sistema de 3 argolas montado, visto de frente: o tirante desce por trás da argola grande, a argola média passa por ela e dobra para cima, a argola pequena faz o mesmo na média, e o loop de travamento sai de baixo de um reforço costurado, passa por cima da argola pequena e entra no ilhós.",
+        "caption": "Desenhos esquemáticos, com proporções simplificadas. Tracejado: o que está escondido do outro lado.",
+        "riser": "Tirante",
+        "cable": "Cabo",
+        "grommet": "Ilhós",
+        "loop": "Loop de travamento",
+        "small": "Argola pequena",
+        "middle": "Argola média",
+        "large": "Argola grande",
+        "harness": "Arnês",
+        "front": "De frente",
+        "rear": "De trás",
+        "rearAlt": "O mesmo sistema visto de trás: a ponta do loop sai pelo ilhós e pelo terminal do conduíte, o cabo amarelo atravessa o loop e sobe para o canal do tirante, e o conduíte desce até o punho de desconexão, de onde sai outro cabo para o outro tirante. As argolas, do outro lado, aparecem tracejadas.",
+        "channel": "Canal do cabo",
+        "loopEnd": "Ponta do loop",
+        "terminal": "Terminal do conduíte",
+        "ringsFront": "Argolas (na frente)",
+        "housing": "Conduíte",
+        "otherRiser": "Para o outro tirante",
+        "handle": "Punho de desconexão"
+      }
+    },
+    "why": {
+      "title": "3. Por que é tão importante",
+      "hand": {
+        "title": "Uma mão, um movimento",
+        "text": "Numa pane do velame principal, girando e com a adrenalina lá em cima, você precisa de algo simples. Um puxão no punho de desconexão solta os dois tirantes ao mesmo tempo."
+      },
+      "force": {
+        "title": "Pouca força, mesmo com muita carga",
+        "text": "Sem a vantagem mecânica, segurar o velame exigiria uma trava enorme e um puxão impossível. Com ela, um cabo fininho dá conta, e a sua mão também."
+      },
+      "emergency": {
+        "title": "É o começo do procedimento de emergência",
+        "text": "Na maioria das panes do principal, o procedimento começa pela desconexão e segue para o reserva. Revise o seu na [revisão de emergências do curso AFF](revisao-emergencias-aff) e com o seu instrutor."
+      },
+      "assembled": {
+        "title": "Só funciona montado certo",
+        "text": "A vantagem mecânica depende de cada peça no lugar. Montado errado, o sistema pode **não soltar** quando você precisa, ou **soltar sozinho** na abertura."
+      }
+    },
+    "how": {
+      "1": "O segredo está na **alavanca**. Uma alavanca troca força por distância: empurrando longe do ponto de apoio, você segura uma carga bem maior que está perto dele. É o mesmo princípio de um pé de cabra.",
+      "2": "No sistema de 3 argolas, as argolas média e pequena são alavancas, cada uma apoiada na argola de baixo. A carga entra **bem pertinho do apoio**, e quem segura fica **do lado oposto**, longe dele. Segundo o próprio Bill Booth, cada uma delas é uma **alavanca de 10 para 1**: segura uma força dez vezes maior do que a que passa adiante.",
+      "3": "Um exemplo do próprio Booth: um paraquedista de 90 kg pendurado no velame coloca uns 45 kg em cada tirante, e o cabo segura cada loop com só **uns 230 g**. Mesmo se os dois tirantes recebessem juntos uns 900 kg, como numa abertura sem slider na velocidade terminal, o cabo sentiria só **uns 2,3 kg** em cada loop.",
+      "4": "E por que as argolas vão diminuindo? Porque cada uma segura bem menos força que a anterior, então pode ser menor e mais leve.",
+      "title": "4. Como a força diminui, argola por argola",
+      "stage1": {
+        "title": "1ª alavanca: a argola média",
+        "text": "A argola média se apoia na argola grande e recebe toda a força do tirante embaixo, pertinho do apoio. Quem segura a argola média é a argola pequena, lá em cima, do outro lado. Passa adiante **1/10 da força**."
+      },
+      "stage2": {
+        "title": "2ª alavanca: a argola pequena",
+        "text": "A argola pequena se apoia na argola média e repete o truque com o que sobrou: a fita dela puxa embaixo, pertinho do apoio, e quem segura em cima é o loop de travamento. Passa adiante **1/10 de 1/10, ou seja, 1/100 da força**."
+      },
+      "stage3": {
+        "title": "3º estágio: o loop, uma polia",
+        "text": "O loop passa por cima da argola pequena e volta pelo ilhós, como uma corda numa polia: uma ponta fica presa no tirante e a outra é segurada pelo cabo, e cada uma segura metade. Assim, o cabo segura só **1/200 da força** do tirante."
+      },
+      "calc": {
+        "title": "Experimente: quanto chega ao cabo?",
+        "label": "Força em um tirante",
+        "presets": "Exemplos",
+        "flying": "Voando",
+        "opening": "Abertura",
+        "hard": "Abertura dura",
+        "riser": "No tirante",
+        "middle": "A argola pequena segura",
+        "small": "O loop segura",
+        "cable": "O cabo segura",
+        "model": "Modelo do Bill Booth para as argolas grandes originais: 10 × 10 × 2 = 200 para 1. Voando, cada tirante carrega mais ou menos metade do seu peso; na abertura, bem mais."
+      },
+      "reality": {
+        "title": "E na vida real?",
+        "text": "As contas acima são o projeto ideal. Na prática há atrito, e as mini-argolas têm braços de alavanca menores. Em [testes da Aerodyne](https://www.flyaerodyne.com/e_files/content/pdf/Miniforce-System.pdf) com mini-argolas padrão, 1.000 N (uns 102 kgf) num tirante pediram em média **1,91 libra (uns 0,87 kgf) no cabo**, cerca de **117 para 1**. Com 3.000 N (uns 306 kgf), o cabo precisou de 7,82 libras (uns 3,5 kgf), cerca de **86 para 1**. Ainda é uma redução enorme, e é por isso que sujeira, cabo seco ou fita viciada fazem diferença: cada um deles aumenta o puxão necessário."
+      },
+      "video": {
+        "title": "Veja em câmera lenta",
+        "text": "Uma desconexão em velocidade normal e depois 20 vezes mais lenta. Repare como as argolas se soltam uma depois da outra.",
+        "frame": "Vídeo: demonstração de um sistema de 3 argolas se soltando, em câmera lenta (Armadillo Aerospace)"
+      },
+      "diagram": {
+        "legend": "Nos desenhos, o sistema visto de lado, com a frente à direita: cada argola vira uma barrinha, e as argolas média e pequena ficam apoiadas na argola de baixo, como gangorras em pé. Os números são de um paraquedista de 90 kg voando, com 45 kgf em cada tirante. Em azul, a força que chega; em vermelho, quem segura.",
+        "pivot": "apoio",
+        "riser": "tirante",
+        "large": "argola grande",
+        "middle": "argola média",
+        "small": "argola pequena",
+        "tab": "fita",
+        "loop": "loop",
+        "cable": "cabo",
+        "anchor": "preso no tirante",
+        "f45": "45 kgf",
+        "f4": "4,5 kgf",
+        "f045": "0,45 kgf",
+        "f023": "0,23 kgf"
+      }
+    },
+    "assembly": {
+      "1": {
+        "title": "1. Média pela grande",
+        "text": "A argola média passa por dentro da argola grande e dobra para cima."
+      },
+      "2": {
+        "title": "2. Pequena pela média",
+        "text": "A argola pequena passa por dentro da média e dobra para cima."
+      },
+      "3": {
+        "title": "3. Loop pela pequena",
+        "text": "O loop de travamento passa só por cima da argola pequena e entra no ilhós do tirante."
+      },
+      "4": {
+        "title": "4. Cabo pelo loop (por trás)",
+        "text": "Atrás do tirante, o loop passa pelo terminal do conduíte e o cabo atravessa o loop. A ponta do cabo fica guardada no tirante."
+      },
+      "side": {
+        "title": "Visto de lado",
+        "text": "O loop atravessa o tirante pelo ilhós e sai do outro lado. Ali atrás, o **cabo passa por dentro do loop**.",
+        "front": "frente",
+        "back": "trás"
+      },
+      "title": "5. Como é montado",
+      "intro": "A montagem é uma sequência de dobras. A regra de ouro: **cada argola passa por dentro de só uma outra argola**, e o loop passa **só pela argola pequena**.",
+      "legend": "Em cada passo, a seta vermelha mostra o movimento, e o tracejado, de onde a peça sai.",
+      "animation": {
+        "alt": "Os quatro passos da montagem, um depois do outro: a ponta do tirante, com a argola média, desce por trás da argola grande, e a argola média dobra para cima sobre ela; a argola pequena faz o mesmo sobre a média; o loop passa por cima da argola pequena e entra no ilhós; de lado, o loop atravessa o tirante e sai atrás, o terminal do conduíte encaixa nele e o cabo passa por dentro do loop e sobe para o canal; por fim, a montagem vista de trás e, pronta, de frente.",
+        "caption": "Os quatro passos, um depois do outro. O número no canto mostra o passo; o olho, a vista de lado."
+      },
+      "photos": "Quer ver fotos reais de cada passo? O [manual de rigger da FAA](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/prh_change1.pdf) mostra a montagem completa nas figuras 4-40 a 4-47 (páginas 4-11 e 4-12, em inglês).",
+      "warn": "**Atenção:** monte e desmonte sempre seguindo o manual do fabricante do seu equipamento. Se você está começando, faça junto com um instrutor ou rigger."
+    },
+    "sources": {
+      "1": "Bill Booth / 3-Ring, Inc.: [The Booth 3-Ring Release, informação para paraquedistas e riggers (1982, em inglês)](https://paraorg.dfv.aero/uploads/allgemein_3-ring.pdf)",
+      "2": "FAA: [Parachute Rigger Handbook, figuras 4-40 a 4-49 (em inglês)](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/prh_change1.pdf)",
+      "3": "Aerodyne: [Re-designing the three-ring release system, testes de força no cabo (em inglês)](https://www.flyaerodyne.com/e_files/content/pdf/Miniforce-System.pdf)",
+      "4": "USPA: [Keep an Eye Out: 3-Ring Flip-Through (em inglês)](https://www.uspa.org/about-uspa/uspa-news/keep-an-eye-out-3-ring-flip-through)",
+      "5": "Wikipedia: [3-ring release system (em inglês)](https://en.wikipedia.org/wiki/3-ring_release_system)",
+      "6": "Animação: [Acodered, Wikimedia Commons, licença CC BY-SA 3.0](https://commons.wikimedia.org/wiki/File:3Ring_release_animation.gif)",
+      "7": "Vídeo: [Armadillo Aerospace](https://www.youtube.com/watch?v=AItz8GcYx60)",
+      "title": "Fontes"
+    },
+    "disclaimer": "Este guia é educativo e não substitui o manual do fabricante do seu equipamento, o seu instrutor nem um rigger habilitado."
   }
 }

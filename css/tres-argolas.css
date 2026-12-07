@@ -1,0 +1,141 @@
+/* 3-ring guide (tres-argolas.html): the drawings, the animation, the force calculator and the videos.
+   The boxes and sources come from guide.css; colors from the tokens in styles.css. */
+.tr-main{
+  --tr-web:#2f343c; --tr-web-edge:#1a1d22; --tr-tab:#41474f; --tr-stitch:#727a85; --tr-ghost:#8b94a0; --tr-load:#1F6FD6; --tr-hold:var(--alert-line);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .tr-main{--tr-web:#4a505a; --tr-web-edge:#2b3037; --tr-tab:#5c636e; --tr-stitch:#8f97a2; --tr-ghost:#aeb6c1; --tr-load:#5AA2FF}
+}
+:root[data-theme="dark"] .tr-main{--tr-web:#4a505a; --tr-web-edge:#2b3037; --tr-tab:#5c636e; --tr-stitch:#8f97a2; --tr-ghost:#aeb6c1; --tr-load:#5AA2FF}
+
+/* The title breaks only between words: split by the site's hyphenation, "release" became "re-lease". */
+.tr-main .page-title{hyphens:manual}
+
+/* Drawings: text in the page's colors, webbing and hardware in fixed colors (they're objects). */
+.tr-main svg text{font-family:var(--body);font-size:14px;fill:var(--ink)}
+.tr-main svg .tr-mute{fill:var(--ink-soft)}
+.tr-main svg .tr-small{font-size:12px}
+
+/* 1. What it is: the text with the animation beside it (under it on a phone). */
+.tr-what{display:grid;gap:1rem 1.5rem;align-items:start}
+@media (min-width:40rem){.tr-what{grid-template-columns:minmax(0,1fr) 12rem}}
+.tr-anim{margin:0;display:grid;gap:.5rem;justify-items:center}
+.tr-anim img{display:block;width:100%;max-width:12rem;height:auto;border-radius:.8rem;background:#fff;border:1px solid var(--line)}
+.tr-anim figcaption{font-size:.85rem;color:var(--ink-soft);display:grid;gap:.3rem;max-width:20rem;text-align:center}
+.tr-credit{font-size:.78rem}
+/* The picture element holds the animation's place even before it loads (it would collapse to nothing). */
+.tr-anim picture{display:block;width:100%;max-width:12rem}
+/* Section 5: the animation after the drawn steps, centered and a bit bigger, as a recap. */
+.tr-anim-recap{margin:1.75rem 0 1.25rem}
+.tr-anim-recap picture,.tr-anim-recap img{max-width:15rem}
+
+/* 2. The parts: front and rear views side by side (stacked on a phone), then the list. */
+.tr-views{display:grid;gap:1rem;margin:1rem 0 .4rem}
+@media (min-width:40rem){.tr-views{grid-template-columns:1fr 1fr}}
+.tr-view{margin:0;display:grid;gap:.4rem;padding:.6rem .4rem .7rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}
+.tr-view figcaption{text-align:center;font-weight:700;font-size:.95rem}
+.tr-drawing{display:block;width:100%;height:auto;max-width:24rem;margin:0 auto}
+.guide-main .tr-drawing-note{text-align:center;margin-bottom:1rem}
+.tr-part-list{margin:0;display:grid;gap:.6rem}
+@media (min-width:40rem){.tr-part-list{grid-template-columns:1fr 1fr}}
+.tr-part-list div{padding:.6rem .8rem;background:var(--panel);border:1px solid var(--line);border-radius:.8rem}
+.tr-part-list dt{font-weight:700}
+.tr-part-list dd{margin:0;color:var(--ink-soft)}
+
+/* The drawings' pieces (scripts/draw-tres-argolas.mjs). Hardware keeps its own colors in both
+   themes, like in a photo; webbing, lines and labels follow the theme. */
+.d-web{fill:var(--tr-web);stroke:var(--tr-web-edge);stroke-width:1.2;stroke-linejoin:round}
+.d-tab{fill:var(--tr-tab);stroke:var(--tr-web-edge);stroke-width:1}
+.d-stitch{fill:none;stroke:var(--tr-stitch);stroke-width:1;stroke-dasharray:3 2.4}
+.d-fold{fill:none;stroke:var(--tr-web-edge);stroke-width:1.2}
+.d-ring-o{fill:none;stroke:#2c3138;stroke-linejoin:round}
+.d-ring-b{fill:none;stroke:#b8c0ca;stroke-linejoin:round}
+.d-ring-h{fill:none;stroke:#f4f6f8;stroke-linejoin:round}
+.d-metal{fill:#b8c0ca;stroke:#2c3138;stroke-width:1.3}
+.d-hole{fill:#111317}
+.d-loop-o{fill:none;stroke:#6f6a5e;stroke-width:4.8;stroke-linecap:round}
+.d-loop-b{fill:none;stroke:#f7f4ec;stroke-width:3.1;stroke-linecap:round}
+.d-cable-o{fill:none;stroke:#7d5f00;stroke-width:4.6;stroke-linecap:round}
+.d-cable-b{fill:none;stroke:#F2C230;stroke-width:3.1;stroke-linecap:round}
+.d-cable-hidden{fill:none;stroke:#d9a90f;stroke-width:2;stroke-dasharray:3 3;stroke-linecap:round}
+.d-housing-o{fill:none;stroke:#3a4048;stroke-width:12.6}
+.d-housing-b{fill:none;stroke:#bcc3cc;stroke-width:10}
+.d-housing-c{fill:none;stroke:#6f7782;stroke-width:10;stroke-dasharray:1.3 2.1}
+.d-sleeve{fill:#1d2025;stroke:#0d0f11;stroke-width:1}
+.d-handle{fill:#D7262B;stroke:#7f1316;stroke-width:1.4}
+.d-handle-h{fill:none;stroke:#ff8a8d;stroke-width:1.6;stroke-linecap:round;opacity:.7}
+.d-ghost{fill:none;stroke:var(--tr-ghost);stroke-width:2;stroke-dasharray:4 3}
+.d-hidden{fill:none;stroke:var(--tr-ghost);stroke-width:1.4;stroke-dasharray:3 2.5}
+.d-arrow{fill:none;stroke:var(--tr-hold);stroke-width:2.6;stroke-linecap:round}
+.d-arrow-head{fill:var(--tr-hold)}
+.d-break{fill:none;stroke:var(--ink-soft);stroke-width:1.4;stroke-linecap:round}
+.d-leader{fill:none;stroke:var(--ink-soft);stroke-width:1}
+.d-dot{fill:var(--ink)}
+.d-web-edge{fill:none;stroke:var(--tr-web-edge);stroke-linejoin:round}
+.d-web-side{fill:none;stroke:var(--tr-web);stroke-linejoin:round}
+.d-tab-side{fill:none;stroke:var(--tr-tab);stroke-linejoin:round}
+.tr-main svg .d-tag{font-size:5.4px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--ink-soft)}
+.tr-main svg .d-label{font-size:13px;font-weight:700}
+
+/* 3. Why: four short boxes. */
+.tr-why{display:grid;gap:.8rem;margin:1rem 0}
+@media (min-width:40rem){.tr-why{grid-template-columns:1fr 1fr}}
+.guide-main .tr-why .guide-box{margin:0}
+
+/* 4. How: one box per stage, its drawing beside the text (above it on a phone). */
+.guide-main section ol.tr-stages{list-style:none;padding:0;display:grid;gap:.8rem}
+.guide-main .tr-stages .guide-box{margin:0;display:grid;gap:.3rem 1.25rem;grid-template-areas:"title" "fig" "text"}
+.guide-main .tr-stages h3{grid-area:title}
+.guide-main .tr-stages p{grid-area:text}
+.tr-force{grid-area:fig;display:block;width:100%;max-width:21rem;height:auto;margin:.2rem auto .5rem}
+@media (min-width:40rem){
+  .guide-main .tr-stages .guide-box{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"fig title" "fig text"}
+  .tr-force{margin:0}
+}
+/* The forces: in blue what comes in, in red what holds. */
+.d-load,.d-hold{fill:none;stroke-linecap:round}
+.d-load{stroke:var(--tr-load)}
+.d-load-head{fill:var(--tr-load)}
+.d-hold{stroke:var(--tr-hold)}
+.d-hold-head{fill:var(--tr-hold)}
+.tr-main svg .d-value{font-size:6.6px;font-weight:800}
+.tr-main svg .d-load-text{fill:var(--tr-load)}
+.tr-main svg .d-hold-text{fill:var(--tr-hold)}
+.tr-main svg .d-what{font-size:5.6px;fill:var(--ink-soft)}
+.tr-main svg .d-ratio{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:11px}
+
+/* The calculator: the slider and examples, then one bar per stage. */
+.tr-calc h3{margin-top:0}
+.tr-calc-grid{display:grid;gap:1rem 1.5rem;align-items:start}
+@media (min-width:44rem){.tr-calc-grid{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}}
+.tr-calc label{font-weight:700;display:block}
+.tr-calc input[type="range"]{width:100%;height:2.75rem;accent-color:var(--accent)}
+.tr-calc input[type="range"]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.guide-main .tr-calc .tr-load{margin:0 0 .6rem;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
+.tr-presets{display:flex;flex-wrap:wrap;gap:.4rem}
+.tr-presets button{
+  font:inherit;font-size:.9rem;font-weight:700;min-height:2.75rem;padding:0 .9rem;cursor:pointer;
+  color:var(--ink);background:var(--sky-low);border:2px solid var(--line);border-radius:999px
+}
+.tr-presets button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.tr-presets button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tr-rows{display:grid;gap:.6rem}
+.tr-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .75rem;align-items:center;font-size:.95rem}
+.tr-bar-track{grid-column:1 / -1;grid-row:2;height:.9rem;background:var(--sky-low);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.tr-bar-track i{display:block;height:100%;background:var(--tr-load);border-radius:999px;transition:width .2s ease}
+.tr-row-cable .tr-bar-track i{background:var(--tr-hold)}
+.tr-row-cable{font-weight:700}
+.tr-value{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.tr-bar-track i{transition:none}}
+
+/* The videos: 16:9, the width of the text. */
+.tr-video{position:relative;aspect-ratio:16 / 9;margin:.5rem 0 1rem;border-radius:.8rem;overflow:hidden;background:#000}
+.tr-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* 5. Assembly: four steps, two per row on a phone. */
+.guide-main section ol.tr-steps{list-style:none;padding:0;margin-top:1.25rem;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem .8rem}
+.tr-steps li{display:grid;gap:.3rem;align-content:start;flex:0 1 calc(50% - .4rem);min-width:0}
+@media (min-width:44rem){.tr-steps li{flex-basis:calc(20% - .64rem)}}
+.tr-steps svg{display:block;width:100%;height:auto;max-width:11rem;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:.8rem}
+.guide-main .tr-steps h3{margin:.3rem 0 0;font-size:1rem}
+.guide-main .tr-steps p{margin:0;font-size:.92rem;color:var(--ink-soft)}

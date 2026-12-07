@@ -1,0 +1,82 @@
+/* The guides (traveling.html, tres-argolas.html): long reads with boxes, comparisons, tables and checklists.
+   Colors come from the tokens in styles.css. */
+.guide-main .page-top{--title-size:clamp(1.4rem,calc((100vw - 6.5rem) / 8.1),3.25rem)}
+
+.guide-main h2{
+  margin:2.75rem 0 .75rem;padding-top:1.1rem;border-top:1px solid var(--line);
+  font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(1.35rem,4.6vw,1.8rem);line-height:1.15;text-wrap:balance
+}
+.guide-main h3{margin:1.6rem 0 .4rem;font-size:1.12rem;line-height:1.3}
+/* Rules for the guide's own content (sections and boxes) only: the site menu also sits inside
+   <main>, and a list rule here would override its hidden state and show it all the time. */
+.guide-main :is(section,.guide-box) p{margin:0 0 .9rem}
+.guide-main :is(section,.guide-box) :is(ul,ol){margin:0 0 .9rem;padding-left:1.3rem;display:grid;gap:.4rem}
+.guide-main strong{font-weight:700}
+
+/* Links in the text: the text color, underlined in yellow. */
+.guide-main :is(section,.guide-box) a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.guide-main :is(section,.guide-box) a:hover{color:var(--accent-ink)}
+.guide-main :is(section,.guide-box) a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:.2rem}
+
+/* Boxes: the summary (outlined), warnings (yellow), the recommended choice (green). */
+.guide-box{margin:1.25rem 0;padding:1rem 1.2rem;background:var(--panel);border:1px solid var(--line);border-radius:1.1rem}
+.guide-main .guide-box > :last-child{margin-bottom:0}
+.guide-box h3{margin-top:0}
+.guide-box-title{font-weight:700;margin-bottom:.4rem}
+.guide-summary{border:2px solid var(--ink);box-shadow:var(--shadow)}
+.guide-warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.guide-warn strong:first-child{color:var(--warn-ink)}
+.guide-ok{background:var(--good-bg);border-color:var(--good-line)}
+
+/* "On this page": the sections in order. */
+.guide-main .guide-toc ol{margin:0}
+
+/* Carry-on and checked, side by side when there's room. */
+.guide-compare{display:grid;gap:1rem;margin:1.25rem 0}
+.guide-compare .guide-box{margin:0}
+@media (min-width:40rem){.guide-compare{grid-template-columns:1fr 1fr}}
+
+/* Lists to tick off (js/checklist.js remembers the ticks): a square box before each item, filled
+   yellow with a check mark when ticked. The whole line is the box's label, so tapping the text ticks it. */
+.guide-main section .guide-check{list-style:none;padding-left:0}
+.guide-tick{display:flex;gap:.75rem;align-items:flex-start;cursor:pointer}
+.guide-tick input{
+  appearance:none;flex:none;width:1.25rem;height:1.25rem;margin:.15em 0 0;cursor:pointer;
+  border:2px solid var(--ink);border-radius:.3rem;background:var(--panel);display:grid;place-items:center
+}
+.guide-tick input::after{
+  content:"";width:.35rem;height:.65rem;margin-top:-.15rem;border:solid var(--on-accent);border-width:0 2.5px 2.5px 0;
+  transform:rotate(45deg);opacity:0
+}
+.guide-tick input:checked{background:var(--accent);border-color:var(--accent)}
+.guide-tick input:checked::after{opacity:1}
+.guide-tick input:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.guide-tick:has(input:checked) > span{color:var(--ink-soft)}
+/* An item's own list (e.g. the documents of each AAD brand): plain bullets, under the item's text. */
+.guide-main .guide-check > li > ul{margin:.4rem 0 .2rem 2rem;gap:.25rem}
+
+/* "Untick all", under each list. */
+.guide-reset{
+  font:inherit;font-size:.9rem;font-weight:700;color:var(--ink);background:var(--panel);cursor:pointer;
+  border:2px solid var(--line);border-radius:999px;padding:.35rem .95rem;margin:0 0 .9rem
+}
+.guide-reset:hover{border-color:var(--accent);color:var(--accent-ink)}
+.guide-reset:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* The AADs compared: scrolls sideways on a phone, never the page. position:relative keeps the
+   hidden "(opens in a new tab)" labels of its links inside it; otherwise they widen the page. */
+.guide-table{position:relative;overflow-x:auto;margin:1.25rem 0;border:1px solid var(--line);border-radius:.8rem;background:var(--panel)}
+.guide-table:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.guide-table table{width:100%;min-width:38rem;border-collapse:collapse;font-size:.95rem;line-height:1.45}
+.guide-table th,.guide-table td{text-align:left;vertical-align:top;padding:.65rem .75rem;border-bottom:1px solid var(--line)}
+.guide-table tbody tr:last-child th,.guide-table tbody tr:last-child td{border-bottom:0}
+.guide-table thead th{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:1rem}
+.guide-table tbody th{width:8.5rem;color:var(--ink-soft);font-weight:700}
+
+.guide-note{color:var(--ink-soft);font-size:.92rem}
+
+/* What to say at security. */
+.guide-quote{margin:1.25rem 0;padding:.9rem 1.1rem;background:var(--panel);border-left:4px solid var(--accent);border-radius:0 .8rem .8rem 0}
+.guide-main .guide-quote p{margin:0}
+
+.guide-sources{font-size:.95rem}

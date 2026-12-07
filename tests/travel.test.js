@@ -24,8 +24,11 @@ test('formatted text: bold, emphasis and links; anything else stays plain text',
   ]);
   assert.deepEqual(parseRich('Sem formatação.'), [{ type: 'text', text: 'Sem formatação.' }]);
   assert.deepEqual(parseRich('[topo](#pode)'), [{ type: 'link', text: 'topo', href: '#pode' }]);
-  // Only https:// and # addresses become links, so a text can never run a script.
-  for (const bad of ['[x](javascript:alert(1))', '[x](http://example.com)']) {
+  // Another page of the site, by its name (opens in the same tab).
+  assert.deepEqual(parseRich('[revisão](revisao-emergencias-aff)'), [{ type: 'link', text: 'revisão', href: 'revisao-emergencias-aff' }]);
+  assert.deepEqual(parseRich('[DAA](glossary#acronym-aad)'), [{ type: 'link', text: 'DAA', href: 'glossary#acronym-aad' }]);
+  // Only https://, # and page-name addresses become links, so a text can never run a script.
+  for (const bad of ['[x](javascript:alert(1))', '[x](http://example.com)', '[x](../secret.html)', '[x](//evil.com)']) {
     assert.deepEqual(parseRich(bad).map((p) => p.type), ['text'], bad);
   }
 });
@@ -53,11 +56,11 @@ test('travel guide: every "On this page" link leads to its section', () => {
 });
 
 test('travel guide: every box to tick is a real checkbox with its text as label, and each list can be cleared', () => {
-  const lists = [...html.matchAll(/<ul class="travel-check" data-checklist="(\w+)">([\s\S]*?)\n {6}<\/ul>/g)];
+  const lists = [...html.matchAll(/<ul class="guide-check" data-checklist="(\w+)">([\s\S]*?)\n {6}<\/ul>/g)];
   assert.deepEqual(lists.map((m) => m[1]), ['docs', 'trip']);
   const ids = [];
   for (const [, name, body] of lists) {
-    const boxes = [...body.matchAll(/<label class="travel-tick"><input type="checkbox" id="([\w-]+)"><span data-i18n(?:-rich)?="[^"]+"><\/span><\/label>/g)].map((m) => m[1]);
+    const boxes = [...body.matchAll(/<label class="guide-tick"><input type="checkbox" id="([\w-]+)"><span data-i18n(?:-rich)?="[^"]+"><\/span><\/label>/g)].map((m) => m[1]);
     assert.equal(boxes.length, (body.match(/<li>/g) || []).length, `${name}: one box per item`);
     ids.push(...boxes);
     assert.match(html, new RegExp(`data-checklist-reset="${name}"`), `${name} has its "untick all" button`);

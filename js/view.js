@@ -26,9 +26,10 @@ function appendSegments(parent, segments) {
 
 /**
  * The formatting long texts may use (e.g. the travel guide): **bold**, *emphasis* and
- * [link text](address). Addresses must start with https:// or # (a place on the page).
+ * [link text](address). An address is another site (https://…), a place on the page (#…) or
+ * another page of this site by its name, with no ".html" (glossary, revisao-emergencias-aff#…).
  */
-const RICH = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(((?:https:\/\/|#)[^)\s]+)\)/g;
+const RICH = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(((?:https:\/\/|#)[^)\s]+|[a-z0-9-]+(?:#[\w-]+)?)\)/g;
 
 /**
  * Splits a text with that formatting into pieces.
@@ -58,7 +59,7 @@ function renderRich(node, text, t) {
     if (type !== 'link') return el(type, '', part);
     const link = el('a', '', part);
     link.href = href;
-    if (!href.startsWith('#')) {
+    if (href.startsWith('https://')) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.append(el('span', 'sr', ` ${t('feedback.newTab')}`));

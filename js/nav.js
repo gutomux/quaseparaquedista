@@ -33,12 +33,13 @@ export const MENU = Object.freeze([
   { key: 'navigation', href: 'navigation', group: 'tools' },
   { key: 'materials', href: 'materiais-instrucao', pages: ['apostila-aff', 'revisao-emergencias-aff', 'aff-videos', 'uspa-update'], group: 'study' },
   { key: 'travel', href: 'traveling', group: 'guides' },
+  { key: 'threeRing', href: 'tres-argolas', group: 'guides' },
   { key: 'about', href: 'sobre', group: 'about' },
 ]);
 
 /**
  * Each menu item's icon (SVG paths on a 24 × 24 grid), the same as its tile on the welcome page;
- * Home is a house, the travel guide an airplane seen from above and About us two people.
+ * Home is a house, the travel guide an airplane seen from above, the 3-ring guide three rings and About us two people.
  * A circle with r 1.3 is drawn filled.
  */
 const MENU_ICONS = Object.freeze({
@@ -49,6 +50,7 @@ const MENU_ICONS = Object.freeze({
   navigation: '<path d="M5 19h14"/><path d="M17 5v9H7"/><path d="m10 11-3 3 3 3"/><circle cx="17" cy="5" r="1.3"/>',
   materials: '<path d="M4 5.5C6.5 4.2 9.5 4.2 12 6c2.5-1.8 5.5-1.8 8-.5v13c-2.5-1.3-5.5-1.3-8 .5-2.5-1.8-5.5-1.8-8-.5z"/><path d="M12 6v13.5"/>',
   travel: '<path d="M12 3c.9 0 1.5.8 1.5 1.8V9.5l7 4v2l-7-2v4.2l2 1.6V21L12 20l-3.5 1v-1.7l2-1.6v-4.2l-7 2v-2l7-4V4.8C10.5 3.8 11.1 3 12 3z"/>',
+  threeRing: '<circle cx="12" cy="16.6" r="4.6"/><circle cx="12" cy="9.6" r="3.2"/><circle cx="12" cy="4.6" r="2"/>',
   about: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.4-3.2 2.6-5.5 5.5-5.5s5.1 2.3 5.5 5.5"/><path d="M15.5 5.3a3 3 0 0 1 0 5.4M17.5 14.3c1.8.7 2.8 2.7 3 5.2"/>',
 });
 
