@@ -22,13 +22,21 @@ const pdfs = unique([...[...html.matchAll(/data-pdf="([^"]+)"/g)].map((m) => m[1
 const videos = unique([...html.matchAll(/youtube-nocookie\.com\/embed\/([\w-]+)/g)].map((m) => m[1]));
 
 /**
+ * Sites whose linked PDFs are not checked. paraorg.dfv.aero, the German association's 3-ring PDF
+ * linked from the 3-ring guide: on 2026-12-09 the owner's network couldn't look up its address,
+ * though the file still loaded, and that stopped every commit, so the owner asked to leave it out.
+ */
+const NOT_CHECKED = ['paraorg.dfv.aero'];
+
+/**
  * PDFs linked from the texts (e.g. the travel guide's AAD cards and manuals): their links are
  * written in the i18n files ([text](https://….pdf)), in every language, not in the HTML.
  */
 const texts = (value) => (typeof value === 'string' ? [value] : Object.values(value).flatMap(texts));
 const locales = readdirSync(new URL('i18n/', ROOT)).filter((f) => f.endsWith('.json'));
 const linkedPdfs = unique(locales.flatMap((file) => texts(JSON.parse(readFileSync(new URL(`i18n/${file}`, ROOT), 'utf8')))
-  .flatMap((text) => parseRich(text).filter((p) => p.type === 'link' && /\.pdf([?#]|$)/i.test(p.href)).map((p) => p.href))));
+  .flatMap((text) => parseRich(text).filter((p) => p.type === 'link' && /\.pdf([?#]|$)/i.test(p.href)).map((p) => p.href))))
+  .filter((pdf) => !NOT_CHECKED.includes(new URL(pdf).hostname));
 
 const TIMEOUT_MS = 20000;
 
