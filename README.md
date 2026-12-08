@@ -111,6 +111,8 @@ js/page.js            Entry point for those pages: text, menu, and the PDF embed
 js/pdf-embed.js       Frames a PDF from its original site: directly where the browser can show PDFs,
                       through Google's document viewer on Android, which can't (and always for USPA)
 tests/                Unit tests for search, data validation, i18n and the simulator
+sitemap.xml           Every page, for search engines (see "Search engines")
+robots.txt            Points search engines to the sitemap; keeps the developer files out of search
 ```
 
 The layers only talk in one direction: `main` wires everything up, the `controller` asks `search.js` for results and tells `view.js` what to show, and the view reports user actions back through callbacks. `search.js`, `data.js` and `i18n.js` never touch the page, which is what makes them testable in Node.
@@ -255,6 +257,10 @@ The checks read the addresses from the HTML pages, and the PDFs linked from text
 1. Upload the whole folder to your repository, keeping the structure above (`index.html` at the root).
 2. In **Settings → Pages**, deploy from the `main` branch, `/ (root)` folder.
 3. Every change you push is republished in a minute or two.
+
+## Search engines
+
+`sitemap.xml` lists every page of the site under the address its own links use (`https://quaseparaquedista.com.br/` for the welcome page, the others without `.html`). `robots.txt` points search engines to it and keeps out the files only developers use (`README.md`, `package.json`, `tests/`, `scripts/`, `docs/`); the scripts, styles, texts and data the pages load stay open, since Google needs them to show the pages. A test checks that the sitemap lists exactly the site's pages, so when you add a page, add it to `sitemap.xml` too. After publishing a new sitemap, you can ask Google to read it in [Google Search Console](https://search.google.com/search-console) (Sitemaps); otherwise it finds it through `robots.txt`.
 
 ## Credits
 

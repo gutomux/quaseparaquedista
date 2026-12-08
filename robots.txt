@@ -1,0 +1,11 @@
+# Search engines may read every page of the site; the sitemap lists them.
+# Left out: the files only the site's developers use. The scripts, styles, texts and data the
+# pages load (js/, css/, i18n/, data/, images/) stay open: Google needs them to show the pages.
+User-agent: *
+Disallow: /README.md
+Disallow: /package.json
+Disallow: /tests/
+Disallow: /scripts/
+Disallow: /docs/
+
+Sitemap: https://quaseparaquedista.com.br/sitemap.xml

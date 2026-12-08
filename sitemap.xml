@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Every page of the site, for search engines (robots.txt points here), under the address the site's
+  own links use: the welcome page is the site's root, the others have no ".html". A test checks that
+  it lists exactly the site's pages: add a new page here when you add it to the site.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://quaseparaquedista.com.br/</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/glossary</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/wingload</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/freefall</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/navigation</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/materiais-instrucao</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/apostila-aff</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/revisao-emergencias-aff</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/aff-videos</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/uspa-update</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/traveling</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/tres-argolas</loc></url>
+  <url><loc>https://quaseparaquedista.com.br/sobre</loc></url>
+</urlset>
