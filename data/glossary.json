@@ -5078,6 +5078,28 @@
       }
     },
     {
+      "id": "term-radio",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Radio",
+          "definition": "Handheld radio, like a walkie-talkie, that students carry in a pocket of their helmet, its antenna out. Through it, an instructor on the ground guides their canopy flight and landing. Mandatory for students.",
+          "aliases": [
+            "Radio",
+            "Walkie-talkie"
+          ]
+        },
+        "pt_BR": {
+          "term": "Rádio",
+          "definition": "Rádio de mão, como um walkie-talkie, que o aluno leva num bolso do capacete, com a antena para fora. Por ele, um instrutor no chão orienta a navegação e o pouso. Obrigatório para alunos.",
+          "aliases": [
+            "Rádio",
+            "Walkie-talkie"
+          ]
+        }
+      }
+    },
+    {
       "id": "term-rear-riser",
       "type": "term",
       "translations": {
