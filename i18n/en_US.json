@@ -946,7 +946,8 @@
       }
     },
     "list": {
-      "title": "Parts of the rig"
+      "title": "Parts of the rig",
+      "choose": "Choose a part"
     },
     "groups": {
       "container": "Container",

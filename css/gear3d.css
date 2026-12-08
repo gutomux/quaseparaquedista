@@ -1,4 +1,4 @@
-/* The rig in 3D (equipamento.html): the 3D view and its controls, the info panel and the parts list.
+/* The rig in 3D (equipamento.html): the 3D view and its controls, the parts dropdown and the info panel.
    The highlight is cyan, never yellow: the cutaway cable is yellow. */
 .g3-main{
   --g3-bg:#e8edf3; --g3-hi:#19c3dd; --g3-hi-ink:#05262b; --g3-hi-soft:rgba(25,195,221,.16);
@@ -75,17 +75,25 @@
 .g3-button:disabled{opacity:.5;cursor:default}
 .g3-link:hover,.g3-button:hover:not(:disabled){border-color:var(--g3-hi)}
 
+/* The parts dropdown: the browser's own list, with its groups, in a field drawn like the page's other
+   controls; its border turns cyan, like the part in 3D, while a part is chosen. */
+.g3-parts{display:grid;gap:.5rem}
 .g3-parts-title{margin:0;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.15rem}
-.g3-group-title{margin:.9rem 0 .4rem;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
-.g3-group-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem}
-.g3-part{
-  font:inherit;font-size:.88rem;line-height:1.2;text-align:left;min-height:2.5rem;padding:.3rem .75rem;cursor:pointer;
-  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px
+.g3-select{position:relative}
+.g3-select select{
+  width:100%;min-height:2.75rem;padding:.4rem 2.6rem .4rem 1rem;font:inherit;font-size:.92rem;line-height:1.25;
+  color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;cursor:pointer;
+  appearance:none;-webkit-appearance:none;text-overflow:ellipsis
 }
-.g3-part:hover{border-color:var(--g3-hi)}
-.g3-part[aria-pressed="true"]{border-color:var(--g3-hi);background:var(--g3-hi-soft);font-weight:700}
+.g3-select select:hover,.g3-select select[data-chosen]{border-color:var(--g3-hi)}
+.g3-select select[data-chosen]{box-shadow:inset 0 0 0 1px var(--g3-hi)}
+.g3-select :is(option,optgroup){color:var(--ink);background:var(--panel)}
+.g3-select::after{
+  content:"";position:absolute;top:50%;right:1.15rem;width:.5rem;height:.5rem;margin-top:-.38rem;pointer-events:none;
+  border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)
+}
 
-:is(.g3-icon,.g3-views button,.g3-part,.g3-button,.g3-link):focus-visible,.g3-switch:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+:is(.g3-icon,.g3-views button,.g3-select select,.g3-button,.g3-link):focus-visible,.g3-switch:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
 
 .g3-refs{margin-top:2rem}
 .g3-refs h2{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.2rem}

@@ -27,11 +27,11 @@
 - **Choices made while building, for review:**
   - the Vector SE's colours: white fabric, grey binding, black webbing;
   - a cyan highlight, where the other parts fade but stay solid;
-  - shorter names on the model (`gear3d.parts.<id>.short`), with the full name in the info panel and the list;
+  - shorter names on the model (`gear3d.parts.<id>.short`), with the full name in the info panel and the dropdown;
   - a red cutaway handle (the Vector SE in the screenshots has a white one);
   - only the main pin cover flap is darker (the owner asked for that one); on the configurator both pin flaps share a colour, so the reserve's could match.
 - **Still open:**
-  - the part names (stage 1): the owner reviewed the page's names on 2026-12-09 and corrected three: "main lift web" stays in English, so the adjusters are just "Main lift web"; the main handle is "Punho do velame principal (pilotinho)", labelled "Pilotinho" on the model; and DAA is "Dispositivo de Abertura Automático", not "Disparador". Names for the later stages' parts still need the owner's review;
+  - the part names (stage 1): the owner reviewed the page's names on 2026-12-09 and corrected three: "main lift web" stays in English, so the adjusters are just "Main lift web"; the main handle is just "Pilotinho", in the list and on the model, since that's all Brazilian jumpers call it; and DAA is "Dispositivo de Abertura Automático", not "Disparador". Names for the later stages' parts still need the owner's review;
   - the new glossary entries;
   - stages 3 to 7.
 
@@ -55,7 +55,7 @@ A page where students and new jumpers learn the gear by handling it: a 3D model 
 - **3D view on top**, about two-thirds of the screen on a phone, with zoom, reset and full-screen buttons in a corner.
 - **Mode buttons** under the view. Animated modes get a step bar: play/pause, previous/next step and a caption for the current step.
 - **Info panel** for the selected part: its name, one or two lines on what it does, and a link to its glossary entry (and to the 3-ring page for the 3 rings).
-- **Parts list**, grouped like section 7. It is also the keyboard and screen-reader way in: focusing an item highlights it in 3D.
+- **Parts dropdown**, grouped like section 7, above the info panel (until 2026-12-09 a list of buttons; the owner asked for a dropdown to clear them from the page). It is also the keyboard and screen-reader way in: choosing a part selects and frames it in 3D.
 - Links to the references (section 8) and a disclaimer like the 3-ring page's.
 
 ## 4. Exploring the rig
@@ -127,7 +127,7 @@ The Portuguese names start from the CBPq guide; they still need the owner's revi
 
 | Portuguese | English | Glossary entry | Source |
 |---|---|---|---|
-| Punho do velame principal (pilotinho) | Main deployment handle | Hand deploy | CBPq p.18, SIM p.16 |
+| Pilotinho | Main deployment handle | Hand deploy | CBPq p.18, SIM p.16 |
 | ~~Punho auxiliar do velame principal para o MS~~ | Instructor's auxiliary main handle: left out, the owner's request | | CBPq p.18 |
 | Punho de desconexão do velame principal | Cutaway handle | Punho de desconexão | CBPq p.19, SIM p.16 |
 | Punho de acionamento do velame reserva | Reserve handle | Punho de acionamento do reserva | CBPq p.19, SIM p.16 |
@@ -196,7 +196,7 @@ The Portuguese names start from the CBPq guide; they still need the owner's revi
   - flat colours from the site's drawings, no image textures.
 - **Animations** are scripted steps (timelines and a small state machine), not physics: predictable, pausable, steppable and testable.
 - **Phones:** the view never traps page scrolling, there's a full-screen button, rendering pauses when the view is off-screen, and the pixel ratio is capped.
-- **No WebGL:** the page shows a still image and the parts list.
+- **No WebGL:** the page shows a still image and the parts dropdown.
 - **Suggested files:**
   - `equipamento.html`
   - `js/gear3d/` (`main.js`, `model.js`, `parts.js`, `scenarios.js`)

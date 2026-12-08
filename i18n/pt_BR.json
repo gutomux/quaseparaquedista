@@ -946,7 +946,8 @@
       }
     },
     "list": {
-      "title": "Partes do equipamento"
+      "title": "Partes do equipamento",
+      "choose": "Escolha uma parte"
     },
     "groups": {
       "container": "Container",
@@ -1008,7 +1009,7 @@
         "text": "Em equipamentos de aluno, uma fivela de cada lado do harness, no main lift web, ajusta o tamanho do equipamento ao corpo de cada aluno."
       },
       "mainHandle": {
-        "name": "Punho do velame principal (pilotinho)",
+        "name": "Pilotinho",
         "short": "Pilotinho",
         "text": "O puxador do pilotinho, preso no Boc. Você o puxa e lança o pilotinho: ele infla e puxa a bridle, a bridle tira o pino de fechamento e o principal sai."
       },

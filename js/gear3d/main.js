@@ -1,7 +1,7 @@
 /**
  * Entry point for equipamento.html, the rig in 3D: the texts, the site menu and footer, the parts
- * list, the info panel and the controls, then the 3D view (viewer.js), loaded once the page shows
- * and only where the browser can draw 3D. Without it, the parts list and the info panel still work.
+ * dropdown, the info panel and the controls, then the 3D view (viewer.js), loaded once the page shows
+ * and only where the browser can draw 3D. Without it, the parts dropdown and the info panel still work.
  *
  * A part can be opened from a link: equipamento#<part id> (the id from parts.js).
  */
@@ -38,37 +38,24 @@ function mountPage(root, t) {
   const name = (id) => t(`gear3d.parts.${id}.name`);
   const info = root.querySelector('[data-info]');
   const status = root.querySelector('[data-status]');
-  const buttons = new Map();
 
-  // The parts list, by group; a part's button highlights it in 3D (hover, focus) and selects it (click).
-  const groups = root.querySelector('[data-part-groups]');
+  // The parts dropdown, one group of options per list group: choosing a part selects it in 3D and
+  // frames it; its first option ("Choose a part") clears the choice.
+  const picker = root.querySelector('[data-part-select]');
   for (const group of GROUPS) {
-    const section = el('div', 'g3-group');
-    section.append(el('h3', 'g3-group-title', t(`gear3d.groups.${group}`)));
-    const list = el('ul', 'g3-group-list');
-    for (const part of PARTS.filter((p) => p.group === group)) {
-      const item = el('li');
-      const button = el('button', 'g3-part', name(part.id));
-      button.type = 'button';
-      button.setAttribute('aria-pressed', 'false');
-      button.addEventListener('click', () => select(part.id, { frame: true }));
-      for (const [on, id] of [['pointerenter', part.id], ['focus', part.id], ['pointerleave', null], ['blur', null]]) {
-        button.addEventListener(on, () => state.viewer?.setHovered(id));
-      }
-      buttons.set(part.id, button);
-      item.append(button);
-      list.append(item);
-    }
-    section.append(list);
-    groups.append(section);
+    const optgroup = el('optgroup');
+    optgroup.label = t(`gear3d.groups.${group}`);
+    for (const part of PARTS.filter((p) => p.group === group)) optgroup.append(Object.assign(el('option', '', name(part.id)), { value: part.id }));
+    picker.append(optgroup);
   }
+  picker.addEventListener('change', () => select(picker.value || null, { frame: true }));
 
   function select(id, options) {
     if (state.viewer) {
       state.viewer.select(id, options);
-      // From the list on a phone, the view may be scrolled away: bring it back to see the part.
+      // From the dropdown on a phone, the view may be scrolled away: bring it back to see the part.
       const view = root.querySelector('[data-view]').getBoundingClientRect();
-      if (view.top < 0 || view.bottom > innerHeight) root.querySelector('[data-stage]').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (id && (view.top < 0 || view.bottom > innerHeight)) root.querySelector('[data-stage]').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     } else {
       showSelected(id);
     }
@@ -76,7 +63,9 @@ function mountPage(root, t) {
 
   function showSelected(id) {
     state.selected = id;
-    for (const [partId, button] of buttons) button.setAttribute('aria-pressed', String(partId === id));
+    // The dropdown follows the choice, also when it's made on the model.
+    picker.value = id ?? '';
+    picker.toggleAttribute('data-chosen', Boolean(id));
     history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
     showInfo(id);
   }
