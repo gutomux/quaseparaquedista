@@ -112,6 +112,7 @@ js/pdf-embed.js       Frames a PDF from its original site: directly where the br
                       through Google's document viewer on Android, which can't (and always for USPA)
 tests/                Unit tests for search, data validation, i18n and the simulator
 sitemap.xml           Every page, for search engines (see "Search engines")
+favicon.svg           The site icon (tabs, bookmarks, Google's results), with favicon-192.png and favicon.ico
 robots.txt            Points search engines to the sitemap; keeps the developer files out of search
 ```
 
@@ -262,6 +263,10 @@ The checks read the addresses from the HTML pages, and the PDFs linked from text
 
 `sitemap.xml` lists every page of the site under the address its own links use (`https://quaseparaquedista.com.br/` for the welcome page, the others without `.html`). `robots.txt` points search engines to it and keeps out the files only developers use (`README.md`, `package.json`, `tests/`, `scripts/`, `docs/`); the scripts, styles, texts and data the pages load stay open, since Google needs them to show the pages. A test checks that the sitemap lists exactly the site's pages, so when you add a page, add it to `sitemap.xml` too. After publishing a new sitemap, you can ask Google to read it in [Google Search Console](https://search.google.com/search-console) (Sitemaps); otherwise it finds it through `robots.txt`.
 
+The site icon, a parachute, is a file every page links (`favicon.svg`, and `favicon-192.png` for browsers without SVG icons), so Google can show it next to the site in its results: it can't use an icon written into the page itself. Google takes an SVG or a square image whose side is a multiple of 48 px; `favicon.ico` (16, 32 and 48 px) is where browsers and other sites look by default. A test checks every page links them. Google updates the icon when it next reads the welcome page.
+
 ## Credits
+
+The site icon is the parachute emoji from [Twemoji](https://github.com/jdecked/twemoji), unchanged, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Based on the USPA Instructional Rating Manual 2026, the CBPq AFF student handbook (2023) and general skydiving knowledge.
