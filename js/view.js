@@ -53,7 +53,7 @@ export function parseRich(text) {
  * Fills a node with a formatted text, built element by element (never innerHTML).
  * Links to other sites open in a new tab and say so to screen readers.
  */
-function renderRich(node, text, t) {
+export function renderRich(node, text, t) {
   node.replaceChildren(...parseRich(text).map(({ type, text: part, href }) => {
     if (type === 'text') return document.createTextNode(part);
     if (type !== 'link') return el(type, '', part);

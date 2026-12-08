@@ -217,7 +217,10 @@
       "about": {
         "name": "Sobre nós"
       },
-      "language": "Idioma"
+      "language": "Idioma",
+      "gear3d": {
+        "name": "Equipamento em 3D"
+      }
     },
     "crumbs": "Você está em"
   },
@@ -904,5 +907,180 @@
       "title": "Fontes"
     },
     "disclaimer": "Este guia é educativo e não substitui o manual do fabricante do seu equipamento, o seu instrutor nem um rigger habilitado."
+  },
+  "gear3d": {
+    "meta": {
+      "title": "Equipamento em 3D",
+      "description": "Gire um equipamento de paraquedismo completo em 3D, veja o nome de cada parte e abra as abas para conferir os pinos, como na checagem antes do salto."
+    },
+    "heading": "Equipamento em 3D",
+    "intro": "Gire o equipamento para qualquer lado. Passe o mouse ou toque em uma parte para ver o nome dela, e abra as abas para ver o que fica embaixo, como na checagem antes do salto.",
+    "viewer": {
+      "title": "O equipamento em 3D",
+      "loading": "Carregando o equipamento em 3D…",
+      "noWebgl": "Este navegador não consegue mostrar o 3D. A lista de partes continua funcionando.",
+      "hint": "Arraste para girar, use a pinça ou a rodinha do mouse para aproximar e dois dedos para mover. Toque duas vezes numa aba para abri-la.",
+      "reset": "Voltar ao começo",
+      "fullscreen": "Tela cheia",
+      "exitFullscreen": "Sair da tela cheia",
+      "views": "Vistas",
+      "viewNames": {
+        "back": "Costas",
+        "front": "Frente",
+        "side": "Lado",
+        "top": "Cima"
+      },
+      "switches": {
+        "names": "Nomes",
+        "jumper": "Paraquedista"
+      }
+    },
+    "info": {
+      "empty": "Toque ou passe o mouse em uma parte do equipamento, ou escolha uma na lista.",
+      "under": "Fica embaixo de uma aba: {flap}.",
+      "open": "Abrir a aba",
+      "close": "Fechar a aba",
+      "glossary": "Ver no glossário",
+      "pages": {
+        "tres-argolas": "Ver o guia das 3 argolas"
+      }
+    },
+    "list": {
+      "title": "Partes do equipamento"
+    },
+    "groups": {
+      "container": "Container",
+      "harness": "Harness",
+      "handles": "Punhos",
+      "main": "Principal",
+      "reserve": "Reserva",
+      "safety": "Dispositivos de segurança",
+      "jumper": "Paraquedista"
+    },
+    "parts": {
+      "container": {
+        "name": "Container",
+        "text": "Um só container guarda os dois velames: o reserva na parte de cima, dobrado por um rigger, com o pilotinho de mola, e o principal na parte de baixo, dentro da bolsa (o bag)."
+      },
+      "reservePinFlap": {
+        "name": "Aba de proteção do pino do reserva",
+        "short": "Aba do pino do reserva",
+        "text": "Cobre o pino do reserva para nada enroscar nele. Pela janela transparente, o instrutor confere o pino e o selo sem abrir a aba. Abra para ver tudo: o pino, o loop, o selo, o RSL e o Skyhook."
+      },
+      "mainPinFlap": {
+        "name": "Aba de proteção do pino do principal",
+        "short": "Aba do pino do principal",
+        "text": "Cobre o pino que fecha a parte do principal, embaixo no container. Na checagem, abra e confira se o pino está bem preso no loop."
+      },
+      "riserCovers": {
+        "name": "Abas de proteção dos tirantes",
+        "short": "Abas dos tirantes",
+        "text": "Cobrem os tirantes do principal, dobrados sobre os ombros. Abra para ver os tirantes e o RSL."
+      },
+      "boc": {
+        "name": "Boc",
+        "text": "O bolso elástico na parte de baixo do container (em inglês, *bottom of container*), onde fica guardado o pilotinho do principal."
+      },
+      "harness": {
+        "name": "Harness",
+        "text": "As fitas que prendem o equipamento ao seu corpo e seguram toda a força da abertura."
+      },
+      "threeRings": {
+        "name": "Sistema 3 argolas",
+        "text": "Prende cada tirante do principal ao harness e solta os dois com um puxão no punho de desconexão."
+      },
+      "chestStrap": {
+        "name": "Tirante de peito",
+        "text": "Fecha o harness na frente do peito. Confira sempre se ele está passado do jeito certo pela fivela."
+      },
+      "legStraps": {
+        "name": "Tirantes de perna",
+        "text": "Passam em volta de cada coxa e mantêm o harness no lugar na abertura."
+      },
+      "legAdjusters": {
+        "name": "Fivela de ajuste dos tirantes de perna",
+        "short": "Fivelas de ajuste",
+        "text": "Ajustam o tamanho dos tirantes de perna ao seu corpo."
+      },
+      "mlwAdjusters": {
+        "name": "Ajuste de tamanho do harness",
+        "short": "Ajuste do harness",
+        "text": "Em equipamentos de aluno, uma fivela de cada lado do harness, no main lift web, ajusta o tamanho do equipamento ao corpo de cada aluno."
+      },
+      "mainHandle": {
+        "name": "Punho do velame principal",
+        "short": "Punho do principal",
+        "text": "O puxador do pilotinho, preso no Boc. Você o puxa e lança o pilotinho: ele infla e puxa a bridle, a bridle tira o pino de fechamento e o principal sai."
+      },
+      "cutawayHandle": {
+        "name": "Punho de desconexão do velame principal",
+        "short": "Punho de desconexão",
+        "text": "O punho vermelho do lado direito. Puxado, solta o velame principal pelos sistemas de 3 argolas."
+      },
+      "reserveHandle": {
+        "name": "Punho de acionamento do velame reserva",
+        "short": "Punho do reserva",
+        "text": "O punho do lado esquerdo. Puxado, tira o pino do reserva, e o pilotinho de mola abre o reserva."
+      },
+      "mainPin": {
+        "name": "Pino de fechamento",
+        "text": "Um pino curvo, na ponta da bridle. Passa pelo loop e mantém fechada a parte do principal. Quando o pilotinho infla, a bridle puxa o pino e essa parte abre."
+      },
+      "mainLoop": {
+        "name": "Loop de fechamento",
+        "text": "O laço que segura fechadas as abas da parte do principal, travado pelo pino."
+      },
+      "bridle": {
+        "name": "Bridle",
+        "text": "A fita que liga o pilotinho, guardado no Boc, ao pino de fechamento e ao bag do principal. Quando você lança o pilotinho, ele infla e puxa a bridle, que tira o pino e abre a parte do principal."
+      },
+      "risers": {
+        "name": "Tirantes",
+        "text": "As fitas que ligam as linhas do velame principal ao harness, pelos sistemas de 3 argolas."
+      },
+      "reservePin": {
+        "name": "Pino do reserva",
+        "text": "Um pino reto, com uma argola em cima, na ponta do cabo do punho do reserva. Mantém fechada a parte do reserva, em cima no container. Sai quando você puxa o punho do reserva, ou quando o RSL puxa."
+      },
+      "reserveLoop": {
+        "name": "Loop do reserva",
+        "text": "O laço que fecha a parte do reserva. É ele que o cortador do DAA corta para abrir o reserva."
+      },
+      "seal": {
+        "name": "Selo",
+        "text": "Linha e lacre que o rigger põe no pino: mostram que o reserva não foi aberto desde a última dobragem."
+      },
+      "aad": {
+        "name": "DAA (Disparador Automático do Reserva)",
+        "short": "DAA",
+        "text": "Abre o reserva sozinho se você ainda estiver em queda livre numa altura baixa. Na checagem, confira no display se ele está ligado. É só uma segurança a mais: puxar os punhos é sempre trabalho seu."
+      },
+      "rsl": {
+        "name": "RSL",
+        "short": "RSL",
+        "text": "Uma fita que liga o tirante direito ao pino do reserva: se o principal for desconectado, ela puxa o pino e o reserva abre. Por fora, só se vê o começo dela, no tirante; o resto corre por dentro do equipamento até o pino do reserva, onde a ponta dela, uma fita branca, vem amarrada na argola do alto do pino. Também é só uma segurança a mais. Em alguns equipamentos, fica do lado esquerdo."
+      },
+      "rslRelease": {
+        "name": "Desconector do RSL",
+        "short": "Desconector do RSL",
+        "text": "A alça amarela no tirante direito, junto do sistema de 3 argolas. Puxada, desconecta o RSL do tirante, e aí ele não abre mais o reserva. Quando usar depende dos procedimentos de emergência que você aprendeu: siga o seu instrutor."
+      },
+      "skyhook": {
+        "name": "Skyhook (MARD)",
+        "short": "Skyhook",
+        "text": "Um MARD: uma fita vermelha liga o RSL a um gancho na bridle do reserva, dentro do container. Depois de uma desconexão, o principal que vai embora puxa a bolsa do reserva para fora, e o reserva abre mais rápido. Também é só uma segurança a mais."
+      },
+      "altimeter": {
+        "name": "Altímetro",
+        "text": "Mostra a sua altura. Na queda livre, é ele que diz a hora de abrir."
+      }
+    },
+    "references": {
+      "title": "Referências",
+      "cbpq": "CBPq: [Apostila AFF](apostila-aff), páginas 18 e 19 do PDF (as partes do equipamento) e 21 (o velame)",
+      "uspa": "USPA: [Skydiver's Information Manual](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), página 16 do PDF, \"Basics of a Rig\" (em inglês)",
+      "upt": "UPT: [configurador 3D do Vector SE](https://uptvector-store.mmstudio.si/en/configurator/vectorse/), o equipamento de aluno usado como referência para a forma do modelo (em inglês)"
+    },
+    "disclaimer": "Modelo simplificado de um equipamento de aluno: os detalhes mudam de um fabricante para outro. Este guia é educativo e não substitui o manual do fabricante do seu equipamento, o seu instrutor nem um rigger habilitado."
   }
 }

@@ -8,7 +8,7 @@ const files = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
 const pages = files.map((f) => f.replace(/\.html$/, ''));
 
 test('menu: Home comes first, then the tools', () => {
-  assert.deepEqual(MENU.map((m) => m.key), ['home', 'glossary', 'wingLoad', 'freefall', 'navigation', 'materials', 'travel', 'threeRing', 'about']);
+  assert.deepEqual(MENU.map((m) => m.key), ['home', 'glossary', 'wingLoad', 'freefall', 'navigation', 'gear3d', 'materials', 'travel', 'threeRing', 'about']);
   assert.equal(MENU[0].href, './');
 });
 
@@ -76,7 +76,7 @@ test('menu: wing load has its own page, built from its glossary entry (still the
 });
 
 test('site footer: every page script adds it, and its text exists in every locale', () => {
-  for (const script of ['page.js', 'home.js', 'main.js', 'freefall/main.js', 'navigation/main.js']) {
+  for (const script of ['page.js', 'home.js', 'main.js', 'freefall/main.js', 'navigation/main.js', 'gear3d/main.js']) {
     const code = readFileSync(new URL(`../js/${script}`, import.meta.url), 'utf8');
     assert.match(code, /mountSiteFooter\(t\)/, `${script} adds the site footer`);
   }
