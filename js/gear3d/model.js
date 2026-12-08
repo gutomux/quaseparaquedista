@@ -422,21 +422,21 @@ function threeRingRelease({ riserTop = 220 } = {}) {
   const curve = (points) => points.map(([up, out]) => du(up, out));
 
   // The large ring, as on the Vector SE: a broad, flat ring, narrow at its round top and flaring down to
-  // its round bottom corners, with an opening (the riser's end comes through it) and, below a crossbar,
-  // a slot, through which the main lift web wraps its bottom bar. Its edges are rounded (the bevel adds
-  // 1.6 round each outline below) and its top leans out a little.
+  // its round bottom corners, with a round opening (the riser's end comes through it) and, below the
+  // crossbar under it, a slot, through which the main lift web wraps its bottom bar. Its edges are
+  // rounded (the bevel adds 1.6 round each outline below) and its top leans out a little.
   const BEVEL = 1.6;
   const smooth = (right, n) => {
     const all = [...right, ...right.slice(1, -1).reverse().map(([x, y]) => [-x, y])];
     return new THREE.CatmullRomCurve3(all.map(([x, y]) => v(x * U, y * U, 0)), true, 'centripetal').getSpacedPoints(n).slice(0, -1).map((p) => new THREE.Vector2(p.x, p.y));
   };
-  // Each outline's right half, from the top down. As on the Vector SE, it is about twice as wide and
-  // tall as the middle ring.
-  const shape = new THREE.Shape(smooth([[0, 45.4], [12.3, 44], [21.6, 39.6], [28.2, 32], [33.5, 20.5], [39.5, 3.5], [45.5, -15.5], [51.5, -34.5], [57, -52.4],
+  // The outline's right half, from the top down. As on the Vector SE, it is about twice as wide and tall
+  // as the middle ring, and as broad all round the opening as over its top.
+  const shape = new THREE.Shape(smooth([[0, 45.4], [13.5, 44.2], [24, 40], [32, 33], [38.5, 21.5], [42.5, 4], [46.5, -15.5], [51.5, -34.5], [57, -52.4],
     [60.9, -67], [62.9, -79], [61, -89.4], [54.2, -95.1], [0, -96.4]], 160));
-  const opening = smooth([[0, 34.6], [9.9, 33.4], [17.8, 29.4], [22.6, 21.5], [26.1, 10.8], [29.6, -2.7], [33.1, -17.8], [35.6, -32], [34.6, -43.5], [28.6, -50.4],
-    [15.9, -53.6], [0, -54.1]], 120);
-  const slot = outline(107.2, 21.2, 6.6, 6).map(([x, s]) => new THREE.Vector2(x * U, (s - 84.1) * U));
+  // The opening: a perfect circle (the owner's correction), its top just under the ring's top bar.
+  const opening = Array.from({ length: 120 }, (_, i) => new THREE.Vector2(34 * U * Math.cos((i * Math.PI) / 60), (0.6 + 34 * Math.sin((i * Math.PI) / 60)) * U));
+  const slot = outline(107.2, 21.2, 6.6, 6).map(([x, s]) => new THREE.Vector2(x * U, (s - 68.1) * U));
   shape.holes.push(new THREE.Path(opening), new THREE.Path(slot));
   const plate = new THREE.ExtrudeGeometry(shape, { depth: 4.4 * U, bevelEnabled: true, bevelThickness: 1.8 * U, bevelSize: BEVEL * U, bevelSegments: 4 });
   plate.translate(0, 0, -2.2 * U);
@@ -445,7 +445,7 @@ function threeRingRelease({ riserTop = 220 } = {}) {
 
   // The main lift web's top: round the front of the large ring's bottom bar and back through the slot;
   // behind the ring it goes on up under the riser (as on the Vector SE, where it shows through the opening).
-  const fold = strap(curve([[-116, -4], [-104, 1.5], [-101.5, 7], [-96, 10.5], [-90, 11.5], [-84.5, 10], [-80.5, 6], [-77.5, 1]]), COLOR.web,
+  const fold = strap(curve([[-116, -4], [-106, 3], [-100, 12], [-95, 17.5], [-87, 18.5], [-79, 18], [-74, 15], [-70, 10], [-66, 5], [-62.5, 1]]), COLOR.web,
     { width: 97 * U, thickness: 7 * U, across: alongBars });
   const behind = padded(curve([[-79, -1.5], [-60, -3], [-20, -3], [20, -3], [66, -3]]), COLOR.web,
     { width: [100, 96, 76, 68, 60].map((w) => w * U), thickness: 7 * U, outward: outFromBody, samples: 24, edges: false });
@@ -1359,17 +1359,17 @@ export function buildRig() {
   // cable, which goes up the left side and over the shoulder to the reserve pin.
   const handleY = 1.19;
   const at3 = (points) => points.map(([x, y, lift]) => front(x, y, lift));
-  const cutaway = at(mesh(new THREE.CapsuleGeometry(0.012, 0.05, 6, 16), COLOR.red, 'plastic'), front(-0.127, handleY, 0.022));
-  cutaway.rotation.y = -0.35;
+  // The cutaway handle: a soft pillow lying on the web along it, as on the Vector SE (wider than it is thick).
+  const cutaway = onBody(mesh(new RoundedBoxGeometry(0.036, 0.086, 0.024, 4, 0.0105), COLOR.red, 'plastic'), -0.126, 1.168, 0.017);
   // Each housing runs up the inside edge of its web, past the size adjuster, under the chest strap and into
   // the chest pad; at its lower end, a metal fitting, out of which the cable comes.
   const housingUp = (s) => {
     const points = at3([[0.1 * s, 1.241, 0.0135], [0.097 * s, 1.25, 0.009], [0.093 * s, 1.27, 0.0045], [0.093 * s, 1.29, 0.0045], [0.095 * s, 1.314, 0.005], [0.098 * s, 1.332, 0.012]]);
     return [cord(points, 0.0032, COLOR.housing, 'metal'), housingEnd(points[0], points[1])];
   };
-  const cutawayCables = [-1, 1].map((k) => cord(at3([[-0.1265 + 0.0018 * k, 1.224, 0.021], [-0.12 + 0.0016 * k, 1.233, 0.0185], [-0.109 + 0.0012 * k, 1.239, 0.0155], [-0.1 + 0.0008 * k, 1.241, 0.0135]]),
+  const cutawayCables = [-1, 1].map((k) => cord(at3([[-0.126 + 0.004 * k, 1.207, 0.02], [-0.122 + 0.003 * k, 1.222, 0.019], [-0.112 + 0.0018 * k, 1.234, 0.016], [-0.1 + 0.0008 * k, 1.241, 0.0135]]),
     0.0011, COLOR.cable));
-  add(part('cutawayHandle', [cutaway, ...cutawayCables, ...housingUp(-1)], { anchor: front(-0.127, handleY, 0.035), normal: [-0.3, 0, 1] }));
+  add(part('cutawayHandle', [cutaway, ...cutawayCables, ...housingUp(-1)], { anchor: front(-0.126, 1.205, 0.034), normal: [-0.3, 0, 1] }));
   // The D: its ends in a pocket on the web, its top bar level; the ripcord cable comes straight down out of
   // its housing and meets that bar square (lifting a point off the chest moves it out a little, so the
   // cable's x shifts to keep it upright).

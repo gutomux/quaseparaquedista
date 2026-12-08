@@ -9,7 +9,7 @@
   - the binding tapes and the pin cover flaps placed from the back view, each in proportion to the container's width at its height; the main pin cover flap a shade darker than the container and bound along its top too, so you can see where it ends (the owner's request);
   - on each side, one padded yoke that rises out of the top of the container, arches over the shoulder and widens into the chest pad, a sleeve round the main lift web;
   - the 3-ring release, the riser, its cover and the RSL laid along the yoke, so they follow it over the shoulder;
-  - the large ring as on the configurator (the owner's request): a broad, flat ring, narrow at its round top and flaring to round bottom corners, about twice the middle ring's size, with an opening the riser's end comes through and, below a crossbar, a slot; the main lift web wraps its bottom bar and goes on up behind it, so the web shows through the opening; being metal, its lower part stays straight where the chest pad swells, and tucks under the chest pad's top edge;
+  - the large ring as on the configurator (the owner's request): a broad, flat ring, narrow at its round top and flaring to round bottom corners, about twice the middle ring's size, with a round opening (a perfect circle, the owner's correction on 2026-12-09) the riser's end comes through and, below the crossbar under it, a slot; the main lift web wraps its bottom bar and goes on up behind it, so the web shows through the opening; being metal, its lower part stays straight where the chest pad swells, and tucks under the chest pad's top edge;
   - the RSL release (yellow) beside the right 3-ring; only the start of the RSL shows, going up the riser under its cover;
   - the chest strap high on the chest, just under the chest pads;
   - padded hip straps, and leg cuffs padded round the back of the thigh, closed in front by the webbing and its adjuster;
@@ -30,7 +30,7 @@
   - the Vector SE's colours: white fabric, grey binding, black webbing;
   - a cyan highlight, where the other parts fade but stay solid;
   - shorter names on the model (`gear3d.parts.<id>.short`), with the full name in the info panel and the dropdown;
-  - a red cutaway handle (the Vector SE in the screenshots has a white one);
+  - a red cutaway handle (the Vector SE in the screenshots has a white one), a soft pillow like the configurator's (the owner's correction on 2026-12-09: not a thin cylinder);
   - only the main pin cover flap is darker (the owner asked for that one); on the configurator both pin flaps share a colour, so the reserve's could match.
 - **Still open:**
   - the part names (stage 1): the owner reviewed the page's names on 2026-12-09 and corrected three: "main lift web" stays in English, so the adjusters are just "Main lift web"; the main handle is just "Pilotinho", in the list and on the model, since that's all Brazilian jumpers call it; and DAA is "Dispositivo de Abertura Automático", not "Disparador". Names for the later stages' parts still need the owner's review;
