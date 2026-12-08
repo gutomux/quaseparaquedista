@@ -1073,7 +1073,11 @@
       },
       "helmet": {
         "name": "Capacete",
-        "text": "Protege a sua cabeça, do embarque ao pouso. Para alunos, é obrigatório."
+        "text": "Protege a sua cabeça, do embarque ao pouso. O de aluno tem um bolso do lado para o rádio. Para alunos, é obrigatório."
+      },
+      "radio": {
+        "name": "Rádio",
+        "text": "Um rádio comum, de mão, como um walkie-talkie, guardado no bolso do capacete, com a antena para fora. Por ele, o instrutor no chão orienta você na navegação e no pouso. Para alunos, é obrigatório."
       },
       "goggles": {
         "name": "Óculos",

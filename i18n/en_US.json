@@ -1073,7 +1073,11 @@
       },
       "helmet": {
         "name": "Helmet",
-        "text": "Protects your head, from boarding to landing. Students must wear one."
+        "text": "Protects your head, from boarding to landing. A student's helmet has a pocket on the side for the radio. Students must wear one."
+      },
+      "radio": {
+        "name": "Radio",
+        "text": "An ordinary handheld radio, like a walkie-talkie, kept in the helmet's pocket with its antenna out. Through it, an instructor on the ground guides you under canopy and down to the landing. Students must have one."
       },
       "goggles": {
         "name": "Goggles",

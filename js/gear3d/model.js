@@ -21,7 +21,7 @@ import { RoundedBoxGeometry } from './three.js';
 
 /** As on the Vector SE's screenshots: white fabric with grey binding, black webbing, an orange main handle, the RSL release yellow; the jumper in a slate jumpsuit. */
 const COLOR = {
-  suit: '#4f5d77', skin: '#cdd5de', boots: '#2a2f36', helmet: '#22262c', trim: '#0f1012', goggles: '#17191c',
+  suit: '#4f5d77', skin: '#cdd5de', boots: '#2a2f36', helmet: '#ef6a22', trim: '#0f1012', goggles: '#17191c', radio: '#1b1d21', antenna: '#111214',
   fabric: '#ecebe5', flap: '#c6c9cc', binding: '#5d626a', pad: '#ecebe5', tab: '#41474f', boc: '#2b2f35',
   web: '#1d1f23', harness: '#1d1f23', keeper: '#121316', metal: '#c9d0d8', housing: '#aab1ba', red: '#d7262b', loop: '#f2efe6', bridle: '#525b68',
   hackey: '#f07c22', release: '#f5b800', skyhook: '#cf2a2f', cable: '#f0c43a', aad: '#1b1e23', seal: '#c62828', lead: '#8d949d', dial: '#f4f6f8',
@@ -866,16 +866,28 @@ function wristAltimeter() {
   return { group, anchor: group.position.clone().addScaledVector(out, 0.058).addScaledVector(along, -0.026), normal: out };
 }
 
-/* ---------- The helmet and goggles (both mandatory for students) ---------- */
+/* ---------- The helmet, its radio and the goggles (all mandatory for students) ---------- */
 
 /**
- * An open-face student helmet: a hard shell over the top and back of the head and over the ears, open
- * at the front from the forehead down, where the goggles go. Its shell is part of an ellipsoid round
- * the head; EDGE gives its lower edge's height (degrees above the middle) by the angle round the
- * head (0 in front, 90 at the ears, 180 behind).
+ * An open-face student helmet, as in the owner's photos: an orange hard shell over the top and back of
+ * the head and over the ears, open at the front from the forehead down, where the goggles go, with a
+ * pocket moulded into its left side for the radio. Its shell is part of an ellipsoid round the head;
+ * `edge` gives its lower edge's height (degrees above the middle) by the angle round the head (0 in
+ * front, 90 at the left ear, -90 at the right one, 180 behind).
  */
 const HELMET = Object.freeze({ center: [0, 1.666, 0.004], radii: [0.117, 0.121, 0.126], edge: [[0, 25], [45, 22], [64, 16], [76, -12], [92, -38], [125, -40], [180, -32]] });
+/** The radio's pocket, behind the left ear: its middle (degrees round and up the head), how far it spreads each way, and how far it stands out. */
+const POCKET = Object.freeze({ phi: 105, e: -4, spreadPhi: 30, spreadE: 42, depth: 0.04 });
+/** The radio, an ordinary walkie-talkie: its body (metres) and its antenna's length above it. */
+const RADIO = Object.freeze({ width: 0.052, height: 0.092, depth: 0.025, antenna: 0.102 });
 const degrees = (d) => (d * Math.PI) / 180;
+
+/** How far the pocket stands out of the shell at `phi` round the head and `e` up: flat on top, with steep sides. */
+function pocketBulge(phi, e) {
+  const fall = (t) => (t < 1 ? (1 - t ** 8) ** 2 : 0);
+  const dphi = ((((phi * 180) / Math.PI - POCKET.phi + 540) % 360) - 180) / POCKET.spreadPhi;
+  return POCKET.depth * fall(Math.abs(dphi)) * fall(Math.abs((e * 180) / Math.PI - POCKET.e) / POCKET.spreadE);
+}
 
 /** The height of the helmet's lower edge at `phi` round the head, smoothly between the EDGE points. */
 function helmetEdge(phi) {
@@ -887,57 +899,107 @@ function helmetEdge(phi) {
   return degrees(e0 + (e1 - e0) * t);
 }
 
-/** A point on the helmet's shell, `phi` round the head and `e` up, `lift` out of it. */
-function onHelmet(phi, e, lift = 0) {
-  const [cx, cy, cz] = HELMET.center;
-  const [rx, ry, rz] = HELMET.radii.map((r) => r + lift);
-  return v(cx + rx * Math.cos(e) * Math.sin(phi), cy + ry * Math.sin(e), cz + rz * Math.cos(e) * Math.cos(phi));
-}
-
-/** The helmet: its shell, the rubber trim along its edge, and the chin strap. */
-function helmet() {
-  const [around, down] = [96, 28];
+/** The point of the helmet's ellipsoid `phi` round the head and `e` up (without the pocket), and the way out there. */
+function ellipsoidAt(phi, e) {
   const [cx, cy, cz] = HELMET.center;
   const [rx, ry, rz] = HELMET.radii;
+  const p = v(cx + rx * Math.cos(e) * Math.sin(phi), cy + ry * Math.sin(e), cz + rz * Math.cos(e) * Math.cos(phi));
+  return { p, n: v((p.x - cx) / (rx * rx), (p.y - cy) / (ry * ry), (p.z - cz) / (rz * rz)).normalize() };
+}
+
+/** A point on the helmet's shell, pocket included, `phi` round the head and `e` up, `lift` out of it. */
+function onHelmet(phi, e, lift = 0) {
+  const { p, n } = ellipsoidAt(phi, e);
+  return p.addScaledVector(n, pocketBulge(phi, e) + lift);
+}
+
+/** How far a point is inside the helmet's shell (under it, pocket included), in metres; negative when it's outside. */
+export function insideHelmet(point) {
+  const c = v(...HELMET.center);
+  const d = vec(point).sub(c);
+  const [rx, ry, rz] = HELMET.radii;
+  const u = v(d.x / rx, d.y / ry, d.z / rz);
+  return onHelmet(Math.atan2(u.x, u.z), Math.asin(Math.min(Math.max(u.y / u.length(), -1), 1))).sub(c).length() - d.length();
+}
+
+/** Where the radio sits in its pocket: its middle, and which way is across it, up it (to the antenna) and out of the head. */
+function radioFrame() {
+  const [phi, e] = [degrees(POCKET.phi), degrees(POCKET.e)];
+  const { p, n } = ellipsoidAt(phi, e);
+  const [rx, ry, rz] = HELMET.radii;
+  const up = v(-rx * Math.sin(e) * Math.sin(phi), ry * Math.cos(e), -rz * Math.sin(e) * Math.cos(phi));
+  up.addScaledVector(n, -up.dot(n)).normalize();
+  return { center: p.addScaledVector(n, RADIO.depth / 2 + 0.002), across: new THREE.Vector3().crossVectors(up, n), up, out: n };
+}
+
+/** The helmet: its shell with the radio's pocket and the slot its antenna comes out of, the rubber trim along its edge, and the chin cup. */
+function helmet() {
+  const [around, down] = [120, 32];
   const position = [];
-  const normal = [];
   const index = [];
-  for (let i = 0; i <= around; i++) {
+  for (let i = 0; i < around; i++) {
     const phi = -Math.PI + (2 * Math.PI * i) / around;
     const low = helmetEdge(phi);
-    for (let j = 0; j <= down; j++) {
-      const p = onHelmet(phi, Math.PI / 2 - (Math.PI / 2 - low) * (j / down));
-      const n = v((p.x - cx) / (rx * rx), (p.y - cy) / (ry * ry), (p.z - cz) / (rz * rz)).normalize();
-      position.push(p.x, p.y, p.z);
-      normal.push(n.x, n.y, n.z);
-    }
+    for (let j = 0; j <= down; j++) position.push(...onHelmet(phi, Math.PI / 2 - (Math.PI / 2 - low) * (j / down)).toArray());
   }
   for (let i = 0; i < around; i++) {
+    const i2 = (i + 1) % around;
     for (let j = 0; j < down; j++) {
-      const [a, b] = [i * (down + 1) + j, (i + 1) * (down + 1) + j];
+      const [a, b] = [i * (down + 1) + j, i2 * (down + 1) + j];
       index.push(a, a + 1, b, b, a + 1, b + 1);
     }
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
-  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
   geometry.setIndex(index);
+  geometry.computeVertexNormals();
+  const normals = geometry.getAttribute('normal');
+  for (let i = 0; i < around; i++) normals.setXYZ(i * (down + 1), 0, 1, 0); // the top, where every column meets
   const shell = mesh(geometry, COLOR.helmet, 'shell');
   const edge = Array.from({ length: around }, (_, i) => {
     const phi = -Math.PI + (2 * Math.PI * i) / around;
     return onHelmet(phi, helmetEdge(phi), -0.001);
   });
   const trim = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge, true, 'centripetal'), 2 * around, 0.0032, 8, true), COLOR.trim, 'plastic');
-  // The chin strap, out from under the shell at both ears and round under the chin, in front of the neck.
-  const half = [[0.088, 1.594, 0.004], [0.07, 1.578, 0.04], [0.04, 1.571, 0.065], [0, 1.569, 0.075]];
-  const chinStrap = strap([...half, ...half.slice(0, -1).reverse().map(([x, y, z]) => [-x, y, z])], COLOR.web,
-    { width: 0.016, thickness: 0.002, outward: (p) => p.clone().sub(v(...HEAD.center)) });
-  return { pieces: [shell, trim, chinStrap], anchor: onHelmet(0, Math.PI / 2), normal: v(0.35, 0.45, 1) };
+  // The slot at the top of the pocket, where the radio's antenna comes out of the shell.
+  const { center, up } = radioFrame();
+  const top = center.clone().addScaledVector(up, RADIO.height / 2);
+  let out = 0;
+  while (out < RADIO.antenna && insideHelmet(top.clone().addScaledVector(up, out)) > 0) out += 0.001;
+  const slot = mesh(new THREE.CylinderGeometry(0.0078, 0.0078, 0.005, 24), COLOR.trim, 'plastic');
+  slot.quaternion.setFromUnitVectors(v(0, 1, 0), up);
+  slot.position.copy(top).addScaledVector(up, out);
+  // The chin cup, hard like the shell, under the chin, held by a strap from under the shell at each ear.
+  const cupHalf = [[0.056, 1.583, 0.05], [0.03, 1.571, 0.071], [0, 1.567, 0.08]];
+  const fromHead = (p) => p.clone().sub(v(...HEAD.center));
+  const cup = padded([...cupHalf, ...cupHalf.slice(0, -1).reverse().map(([x, y, z]) => [-x, y, z])], COLOR.helmet, { width: 0.03, thickness: 0.005, outward: fromHead, edges: false, samples: 32 });
+  cup.material.roughness = 0.3;
+  const cupStraps = [1, -1].map((s) => strap([[0.088 * s, 1.594, 0.004], [0.075 * s, 1.586, 0.03], [0.058 * s, 1.583, 0.048]], COLOR.web, { width: 0.014, thickness: 0.002, outward: fromHead, samples: 16 }));
+  return { pieces: [shell, trim, slot, cup, ...cupStraps], anchor: onHelmet(0, Math.PI / 2), normal: v(0.35, 0.45, 1) };
+}
+
+/**
+ * The student's radio: an ordinary handheld radio, a walkie-talkie, in the helmet's pocket. Only its
+ * antenna shows, coming up out of the top of the pocket; chosen, the rest shows through the shell.
+ */
+function radio() {
+  const { center, across, up, out } = radioFrame();
+  const body = mesh(new RoundedBoxGeometry(RADIO.width, RADIO.height, RADIO.depth, 3, 0.006), COLOR.radio, 'plastic');
+  body.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(across, up, out));
+  body.position.copy(center);
+  const top = center.clone().addScaledVector(up, RADIO.height / 2);
+  const base = mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.014, 20), COLOR.radio, 'plastic');
+  const whip = mesh(new THREE.CapsuleGeometry(0.0042, RADIO.antenna - 0.022, 6, 16), COLOR.antenna, 'plastic');
+  for (const [piece, along] of [[base, 0.007], [whip, 0.014 + (RADIO.antenna - 0.014) / 2]]) {
+    piece.quaternion.setFromUnitVectors(v(0, 1, 0), up);
+    piece.position.copy(top).addScaledVector(up, along);
+  }
+  return { pieces: [body, base, whip], anchor: top.clone().addScaledVector(up, RADIO.antenna + 0.006), normal: v(1, 0.25, -0.1) };
 }
 
 /**
  * Clear goggles over the eyes, under the helmet's front edge: the lens curves round the face, in a
- * black frame that dips over the nose, and the strap goes round the outside of the helmet.
+ * black frame that dips over the nose, and the strap goes round the head under the helmet.
  */
 function goggles() {
   const [hx, , hz] = HEAD.center;
@@ -972,10 +1034,10 @@ function goggles() {
   const steps = Array.from({ length: 13 }, (_, i) => -half + (2 * half * i) / 12);
   const rim = [...steps.map((phi) => onLens(phi, y + height)), onLens(half, y), ...steps.slice().reverse().map((phi) => onLens(phi, bottom(phi))), onLens(-half, y)];
   const frame = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true, 'centripetal'), 160, 0.0035, 8, true), COLOR.goggles, 'plastic');
-  // The strap: from each end of the frame back to the helmet, and round its outside at the height of the eyes.
-  const level = Math.asin((y - HELMET.center[1]) / HELMET.radii[1]);
-  const round = [78, 95, 120, 150, 180, 210, 240, 265, 282].map((d) => onHelmet(degrees(d), level, 0.0035));
-  const strapPoints = [onLens(half, y), onLens(half + 0.08, y, radius + 0.006), ...round, onLens(-half - 0.08, y, radius + 0.006), onLens(-half, y)];
+  // The strap: from each end of the frame round the back of the head, under the helmet (as it's worn): only its
+  // ends show, between the goggles and the helmet's front edge.
+  const round = Array.from({ length: 37 }, (_, k) => onLens(degrees(72 + 6 * k), y, radius - 0.003));
+  const strapPoints = [onLens(half, y), onLens(half + 0.1, y, radius - 0.0015), ...round, onLens(-half - 0.1, y, radius - 0.0015), onLens(-half, y)];
   const gogglesStrap = strap(strapPoints, COLOR.goggles, { width: 0.022, thickness: 0.002, outward: (p) => v(p.x - hx, 0, p.z - hz), samples: 64 });
   return { pieces: [lens, frame, gogglesStrap], anchor: onLens(0, y + height + 0.004), normal: v(0.15, 0.15, 1) };
 }
@@ -1320,7 +1382,7 @@ export function buildRig() {
 
   // What the student wears besides the rig: the helmet and goggles, both mandatory, and the altimeter on the
   // left wrist (chosen, it's seen up close, so its dial can be read).
-  for (const [id, { pieces, anchor, normal }] of [['helmet', helmet()], ['goggles', goggles()]]) add(part(id, pieces, { anchor, normal }));
+  for (const [id, { pieces, anchor, normal }] of [['helmet', helmet()], ['radio', radio()], ['goggles', goggles()]]) add(part(id, pieces, { anchor, normal }));
   const altimeter = wristAltimeter();
   add(part('altimeter', [altimeter.group], { anchor: altimeter.anchor, normal: altimeter.normal, distance: 0.3 }));
 

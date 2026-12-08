@@ -43,8 +43,9 @@ export const PARTS = Object.freeze([
   { id: 'rslRelease', group: 'safety', glossary: 'acronym-rsl' },
   { id: 'skyhook', group: 'safety', glossary: 'term-skyhook' },
 
-  // What the student wears besides the rig; the helmet and goggles are mandatory for students.
+  // What the student wears besides the rig; the helmet, its radio and the goggles are mandatory for students.
   { id: 'helmet', group: 'jumper' },
+  { id: 'radio', group: 'jumper', glossary: 'term-radio' },
   { id: 'goggles', group: 'jumper' },
   { id: 'altimeter', group: 'jumper', glossary: 'term-altimeter' },
 ]);

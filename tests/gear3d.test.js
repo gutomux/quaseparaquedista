@@ -104,9 +104,9 @@ test('3D gear model: handles and devices where the CBPq guide shows them (the ju
   assert.ok(at('aad').y > at('reservePin').y && at('reservePin').y > at('mainPin').y, 'the AAD on top, the reserve pin above the main pin');
 });
 
-test('3D gear model: the student wears the mandatory helmet and goggles: the helmet over the head and ears, the goggles in front of the eyes, under its front edge', async () => {
+test('3D gear model: the student wears the mandatory helmet, radio and goggles: the helmet over the head and ears, the radio in its pocket, the goggles in front of the eyes', async () => {
   const THREE = await import('../js/gear3d/three.js');
-  const { buildRig, HEAD } = await import('../js/gear3d/model.js');
+  const { buildRig, HEAD, insideHelmet } = await import('../js/gear3d/model.js');
   const { rig, parts } = buildRig();
   rig.updateMatrixWorld(true);
   const [hx, hy, hz] = HEAD.center;
@@ -122,6 +122,23 @@ test('3D gear model: the student wears the mandatory helmet and goggles: the hel
   assert.ok(lens.max.z > hz + HEAD.radius && nearest > HEAD.radius, 'the goggles in front of the face, clear of it');
   assert.ok(lens.min.y < hy + 0.01 && lens.max.y > hy + 0.02, 'at the height of the eyes');
   assert.ok(lens.max.y < parts.helmet.userData.anchor.y - 0.05, 'well under the top of the helmet');
+  // Their strap goes round the head under the helmet, not over it: past the sides of the face, all of it is under the shell.
+  const strapPoints = parts.goggles.children[2].geometry.getAttribute('position');
+  for (let i = 0; i < strapPoints.count; i++) {
+    const p = new THREE.Vector3().fromBufferAttribute(strapPoints, i);
+    if (Math.abs(Math.atan2(p.x - hx, p.z - hz)) > (80 * Math.PI) / 180) assert.ok(insideHelmet(p) > 0, `the goggles' strap is under the helmet (at ${p.toArray().map((c) => c.toFixed(3))})`);
+  }
+  // The radio: its body all under the shell, in the pocket on the left side; only the antenna comes out, upwards.
+  const [body, , whip] = parts.radio.children;
+  const points = (piece) => {
+    const p = piece.geometry.getAttribute('position');
+    return Array.from({ length: p.count }, (_, i) => new THREE.Vector3().fromBufferAttribute(p, i).applyMatrix4(piece.matrixWorld));
+  };
+  const deepest = Math.min(...points(body).map(insideHelmet));
+  assert.ok(deepest > 0, `the radio is inside the helmet (its farthest corner ${(-deepest * 1000).toFixed(1)} mm out)`);
+  assert.ok(points(body).every((p) => p.x > hx + 0.08), 'in the pocket on the left side');
+  const tip = points(whip).reduce((a, b) => (b.y > a.y ? b : a));
+  assert.ok(insideHelmet(tip) < -0.03 && tip.y > hy + HEAD.radius, 'its antenna sticks up out of the helmet');
 });
 
 test('3D gear model: the rig lies on the jumper, never inside them, with its flaps closed or open', async () => {
