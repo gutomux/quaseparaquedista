@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <script src="js/page-lang.js?v=2026-12-09.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="" data-i18n-attr="content: gear3d.meta.description">
+  <title>Equipamento em 3D</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-09.1">
+  <link rel="stylesheet" href="css/gear3d.css?v=2026-12-09.1">
+  <!-- The 3D library (scripts/build-three.mjs) starts downloading while the page's texts load. -->
+  <link rel="modulepreload" href="js/vendor/three-0.187.0.min.js">
+  <script type="module" src="js/gear3d/main.js?v=2026-12-09.1"></script>
+  <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
+  <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-title-key="gear3d.meta.title">
+  <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
+  <main class="g3-main">
+    <header class="page-top">
+      <h1 class="page-title" data-i18n="gear3d.heading"></h1>
+      <nav class="site-nav" data-site-nav></nav>
+    </header>
+    <p class="intro" data-i18n="gear3d.intro"></p>
+
+    <!-- js/gear3d/: the 3D view (viewer.js, model.js), the parts list and the info panel (main.js, parts.js). -->
+    <section class="g3" data-gear3d aria-labelledby="g3-title">
+      <h2 id="g3-title" class="sr" data-i18n="gear3d.viewer.title"></h2>
+      <div class="g3-stage" data-stage>
+        <div class="g3-view" data-view>
+          <div class="g3-labels" data-labels aria-hidden="true"></div>
+          <p class="g3-status" data-status data-i18n="gear3d.viewer.loading"></p>
+          <div class="g3-corner">
+            <button type="button" class="g3-icon" data-action="reset" data-needs-3d disabled data-i18n-attr="aria-label: gear3d.viewer.reset; title: gear3d.viewer.reset">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4.2h4.2"/></svg>
+            </button>
+            <button type="button" class="g3-icon" data-action="fullscreen" aria-pressed="false" data-i18n-attr="aria-label: gear3d.viewer.fullscreen; title: gear3d.viewer.fullscreen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="g3-toolbar">
+          <div class="g3-views" role="group" data-i18n-attr="aria-label: gear3d.viewer.views">
+            <button type="button" data-view-name="back" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.back"></button>
+            <button type="button" data-view-name="front" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.front"></button>
+            <button type="button" data-view-name="side" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.side"></button>
+            <button type="button" data-view-name="top" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.top"></button>
+          </div>
+          <div class="g3-switches">
+            <label class="g3-switch"><input type="checkbox" data-switch="names" data-needs-3d disabled><span data-i18n="gear3d.viewer.switches.names"></span></label>
+            <label class="g3-switch"><input type="checkbox" data-switch="jumper" checked data-needs-3d disabled><span data-i18n="gear3d.viewer.switches.jumper"></span></label>
+          </div>
+        </div>
+        <p class="g3-hint" data-i18n="gear3d.viewer.hint"></p>
+      </div>
+
+      <div class="g3-side">
+        <div class="g3-info" data-info aria-live="polite"></div>
+        <div class="g3-parts">
+          <h2 class="g3-parts-title" data-i18n="gear3d.list.title"></h2>
+          <div data-part-groups></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g3-refs" aria-labelledby="g3-refs-title">
+      <h2 id="g3-refs-title" data-i18n="gear3d.references.title"></h2>
+      <ul>
+        <li data-i18n-rich="gear3d.references.cbpq"></li>
+        <li data-i18n-rich="gear3d.references.uspa"></li>
+        <li data-i18n-rich="gear3d.references.upt"></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer" role="note" data-i18n="gear3d.disclaimer"></p>
+  </footer>
+</body>
+</html>

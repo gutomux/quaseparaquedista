@@ -217,7 +217,10 @@
       "about": {
         "name": "About us"
       },
-      "language": "Language"
+      "language": "Language",
+      "gear3d": {
+        "name": "3D gear"
+      }
     },
     "crumbs": "You are here"
   },
@@ -904,5 +907,180 @@
       "title": "Sources"
     },
     "disclaimer": "This guide is educational and does not replace your rig manufacturer's manual, your instructor or a certified rigger."
+  },
+  "gear3d": {
+    "meta": {
+      "title": "Skydiving gear in 3D",
+      "description": "Turn a complete skydiving rig in 3D, see the name of every part, and open the flaps to check the pins, like in the gear check before a jump."
+    },
+    "heading": "Skydiving gear in 3D",
+    "intro": "Turn the rig any way you like. Hover over or tap a part to see its name, and open the flaps to see what is under them, like in the gear check before a jump.",
+    "viewer": {
+      "title": "The rig in 3D",
+      "loading": "Loading the rig in 3D…",
+      "noWebgl": "This browser cannot show 3D. The parts list still works.",
+      "hint": "Drag to turn, pinch or use the mouse wheel to zoom, and use two fingers to move. Tap a flap twice to open it.",
+      "reset": "Start over",
+      "fullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "views": "Views",
+      "viewNames": {
+        "back": "Back",
+        "front": "Front",
+        "side": "Side",
+        "top": "Top"
+      },
+      "switches": {
+        "names": "Names",
+        "jumper": "Jumper"
+      }
+    },
+    "info": {
+      "empty": "Tap or hover over a part of the rig, or pick one from the list.",
+      "under": "It is under a flap: {flap}.",
+      "open": "Open the flap",
+      "close": "Close the flap",
+      "glossary": "See it in the glossary",
+      "pages": {
+        "tres-argolas": "See the 3-ring guide"
+      }
+    },
+    "list": {
+      "title": "Parts of the rig"
+    },
+    "groups": {
+      "container": "Container",
+      "harness": "Harness",
+      "handles": "Handles",
+      "main": "Main",
+      "reserve": "Reserve",
+      "safety": "Safety devices",
+      "jumper": "Jumper"
+    },
+    "parts": {
+      "container": {
+        "name": "Container",
+        "text": "One container holds both canopies: the reserve in its top part, packed by a rigger, with its spring-loaded pilot chute, and the main in its bottom part, in its deployment bag."
+      },
+      "reservePinFlap": {
+        "name": "Reserve pin cover flap",
+        "short": "Reserve pin flap",
+        "text": "Covers the reserve pin so nothing can snag it. Through its clear window, an instructor can check the pin and the seal without opening it. Open it to see everything: the pin, the loop, the seal, the RSL and the Skyhook."
+      },
+      "mainPinFlap": {
+        "name": "Main pin cover flap",
+        "short": "Main pin flap",
+        "text": "Covers the pin that closes the main's part, at the bottom of the container. In a gear check, open it and make sure the pin is properly through the loop."
+      },
+      "riserCovers": {
+        "name": "Riser covers",
+        "short": "Riser covers",
+        "text": "They cover the main risers, folded over the shoulders. Open them to see the risers and the RSL."
+      },
+      "boc": {
+        "name": "BOC pouch",
+        "text": "The elastic pouch at the bottom of the container (*bottom of container*), where the main pilot chute is stowed."
+      },
+      "harness": {
+        "name": "Harness",
+        "text": "The webbing that holds the rig to your body and takes all the force of the opening."
+      },
+      "threeRings": {
+        "name": "3-ring release",
+        "text": "Holds each main riser to the harness, and lets both go with one pull on the cutaway handle."
+      },
+      "chestStrap": {
+        "name": "Chest strap",
+        "text": "Closes the harness across your chest. Always check it is threaded through its buckle the right way."
+      },
+      "legStraps": {
+        "name": "Leg straps",
+        "text": "They go around each thigh and keep the harness in place during the opening."
+      },
+      "legAdjusters": {
+        "name": "Leg strap adjusters",
+        "short": "Leg strap adjusters",
+        "text": "They adjust the leg straps to your size."
+      },
+      "mlwAdjusters": {
+        "name": "Main lift web adjusters",
+        "short": "MLW adjusters",
+        "text": "On student rigs, an adjuster on each side of the harness, on the main lift web, fits the rig to each student's size."
+      },
+      "mainHandle": {
+        "name": "Main deployment handle",
+        "short": "Main handle",
+        "text": "The pilot chute's handle, in the BOC pouch. You pull it and throw the pilot chute: it inflates and pulls the bridle, the bridle pulls the closing pin, and the main comes out."
+      },
+      "cutawayHandle": {
+        "name": "Cutaway handle",
+        "short": "Cutaway handle",
+        "text": "The red handle on the right. Pulled, it releases the main canopy through the 3-ring releases."
+      },
+      "reserveHandle": {
+        "name": "Reserve handle",
+        "short": "Reserve handle",
+        "text": "The handle on the left. Pulled, it takes out the reserve pin, and the spring-loaded pilot chute opens the reserve."
+      },
+      "mainPin": {
+        "name": "Main closing pin",
+        "text": "A curved pin, on the end of the bridle. It goes through the loop and keeps the main's part closed. When the pilot chute inflates, the bridle pulls the pin and that part opens."
+      },
+      "mainLoop": {
+        "name": "Main closing loop",
+        "text": "The loop that holds the flaps of the main's part closed, locked by the pin."
+      },
+      "bridle": {
+        "name": "Bridle",
+        "text": "The tape that connects the pilot chute, stowed in the BOC, to the closing pin and to the main's deployment bag. When you throw the pilot chute, it inflates and pulls the bridle, which pulls the pin and opens the main's part."
+      },
+      "risers": {
+        "name": "Risers",
+        "text": "The webbing that connects the main canopy's lines to the harness, through the 3-ring releases."
+      },
+      "reservePin": {
+        "name": "Reserve pin",
+        "text": "A straight pin with a ring at its top, on the end of the reserve handle's cable. It keeps the reserve's part, at the top of the container, closed. It comes out when you pull the reserve handle, or when the RSL pulls it."
+      },
+      "reserveLoop": {
+        "name": "Reserve closing loop",
+        "text": "The loop that closes the reserve's part. It is what the AAD's cutter cuts to open the reserve."
+      },
+      "seal": {
+        "name": "Seal",
+        "text": "Thread and a seal the rigger puts on the pin: they show the reserve has not been opened since it was packed."
+      },
+      "aad": {
+        "name": "AAD (automatic activation device)",
+        "short": "AAD",
+        "text": "Opens the reserve by itself if you are still in freefall too low. In a gear check, look at its display to make sure it is on. It is only a back-up: pulling the handles is always your job."
+      },
+      "rsl": {
+        "name": "RSL (reserve static line)",
+        "short": "RSL",
+        "text": "A lanyard from the right riser to the reserve pin: if the main is cut away, it pulls the pin and the reserve opens. From outside you only see where it starts, on the riser; the rest runs inside the rig to the reserve pin, where its end, a white lanyard, is tied to the ring at the top of the pin. It is also only a back-up. On some rigs it is on the left."
+      },
+      "rslRelease": {
+        "name": "RSL release",
+        "short": "RSL release",
+        "text": "The yellow handle on the right riser, by the 3-ring release. Pulled, it disconnects the RSL from the riser, so it no longer opens the reserve. When to use it depends on the emergency procedures you were taught: follow your instructor."
+      },
+      "skyhook": {
+        "name": "Skyhook (MARD)",
+        "short": "Skyhook",
+        "text": "A MARD: a red lanyard joins the RSL to a hook on the reserve's bridle, inside the container. After a cutaway, the departing main pulls the reserve's bag out, so the reserve opens faster. It is also only a back-up."
+      },
+      "altimeter": {
+        "name": "Altimeter",
+        "text": "Shows your altitude. In freefall, it tells you when it is time to open."
+      }
+    },
+    "references": {
+      "title": "References",
+      "cbpq": "CBPq: [AFF Handbook](apostila-aff), PDF pages 18 and 19 (the parts of the rig) and 21 (the canopy), in Portuguese",
+      "uspa": "USPA: [Skydiver's Information Manual](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), PDF page 16, \"Basics of a Rig\"",
+      "upt": "UPT: [Vector SE 3D configurator](https://uptvector-store.mmstudio.si/en/configurator/vectorse/), the student rig the model's shape is based on"
+    },
+    "disclaimer": "A simplified model of a student rig: details change from one manufacturer to another. This guide is educational and does not replace your rig manufacturer's manual, your instructor or a certified rigger."
   }
 }

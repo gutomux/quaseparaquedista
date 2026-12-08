@@ -31,6 +31,7 @@ export const MENU = Object.freeze([
   { key: 'wingLoad', href: 'wingload', group: 'tools' },
   { key: 'freefall', href: 'freefall', group: 'tools' },
   { key: 'navigation', href: 'navigation', group: 'tools' },
+  { key: 'gear3d', href: 'equipamento', group: 'tools' },
   { key: 'materials', href: 'materiais-instrucao', pages: ['apostila-aff', 'revisao-emergencias-aff', 'aff-videos', 'uspa-update'], group: 'study' },
   { key: 'travel', href: 'traveling', group: 'guides' },
   { key: 'threeRing', href: 'tres-argolas', group: 'guides' },
@@ -39,7 +40,8 @@ export const MENU = Object.freeze([
 
 /**
  * Each menu item's icon (SVG paths on a 24 × 24 grid), the same as its tile on the welcome page;
- * Home is a house, the travel guide an airplane seen from above, the 3-ring guide three rings and About us two people.
+ * Home is a house, the 3D gear a closed container (reserve on top, main below, the main pin), the travel guide an
+ * airplane seen from above, the 3-ring guide three rings and About us two people.
  * A circle with r 1.3 is drawn filled.
  */
 const MENU_ICONS = Object.freeze({
@@ -48,6 +50,7 @@ const MENU_ICONS = Object.freeze({
   wingLoad: '<circle cx="12" cy="6" r="2.5"/><path d="M7.5 9.5h9L19 20H5z"/>',
   freefall: '<path d="M3 10.5a9 7 0 0 1 18 0"/><path d="M3 10.5 12 19l9-8.5M8.2 10l3.8 9 3.8-9"/><circle cx="12" cy="20.3" r="1.3"/>',
   navigation: '<path d="M5 19h14"/><path d="M17 5v9H7"/><path d="m10 11-3 3 3 3"/><circle cx="17" cy="5" r="1.3"/>',
+  gear3d: '<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M6 10.5h12M10 6.5h4"/><circle cx="12" cy="15.5" r="1.3"/>',
   materials: '<path d="M4 5.5C6.5 4.2 9.5 4.2 12 6c2.5-1.8 5.5-1.8 8-.5v13c-2.5-1.3-5.5-1.3-8 .5-2.5-1.8-5.5-1.8-8-.5z"/><path d="M12 6v13.5"/>',
   travel: '<path d="M12 3c.9 0 1.5.8 1.5 1.8V9.5l7 4v2l-7-2v4.2l2 1.6V21L12 20l-3.5 1v-1.7l2-1.6v-4.2l-7 2v-2l7-4V4.8C10.5 3.8 11.1 3 12 3z"/>',
   threeRing: '<circle cx="12" cy="16.6" r="4.6"/><circle cx="12" cy="9.6" r="3.2"/><circle cx="12" cy="4.6" r="2"/>',
