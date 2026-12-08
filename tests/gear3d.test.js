@@ -104,6 +104,26 @@ test('3D gear model: handles and devices where the CBPq guide shows them (the ju
   assert.ok(at('aad').y > at('reservePin').y && at('reservePin').y > at('mainPin').y, 'the AAD on top, the reserve pin above the main pin');
 });
 
+test('3D gear model: the student wears the mandatory helmet and goggles: the helmet over the head and ears, the goggles in front of the eyes, under its front edge', async () => {
+  const THREE = await import('../js/gear3d/three.js');
+  const { buildRig, HEAD } = await import('../js/gear3d/model.js');
+  const { rig, parts } = buildRig();
+  rig.updateMatrixWorld(true);
+  const [hx, hy, hz] = HEAD.center;
+  const helmet = new THREE.Box3().setFromObject(parts.helmet);
+  assert.ok(helmet.max.y > hy + HEAD.radius + 0.01, 'the helmet covers the top of the head');
+  assert.ok(helmet.min.x < hx - HEAD.radius && helmet.max.x > hx + HEAD.radius, 'and both sides');
+  const lensMesh = parts.goggles.children[0];
+  const lens = new THREE.Box3().setFromObject(lensMesh);
+  const position = lensMesh.geometry.getAttribute('position');
+  const head = new THREE.Vector3(hx, hy, hz);
+  let nearest = Infinity;
+  for (let i = 0; i < position.count; i++) nearest = Math.min(nearest, new THREE.Vector3().fromBufferAttribute(position, i).distanceTo(head));
+  assert.ok(lens.max.z > hz + HEAD.radius && nearest > HEAD.radius, 'the goggles in front of the face, clear of it');
+  assert.ok(lens.min.y < hy + 0.01 && lens.max.y > hy + 0.02, 'at the height of the eyes');
+  assert.ok(lens.max.y < parts.helmet.userData.anchor.y - 0.05, 'well under the top of the helmet');
+});
+
 test('3D gear model: the rig lies on the jumper, never inside them, with its flaps closed or open', async () => {
   const THREE = await import('../js/gear3d/three.js');
   const { buildRig, insideJumper } = await import('../js/gear3d/model.js');

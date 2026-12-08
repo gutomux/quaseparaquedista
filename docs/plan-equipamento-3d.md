@@ -20,6 +20,7 @@
   - no instructor's auxiliary main handle (the owner's request);
   - the handles' cables, from the owner's screenshots of the configurator: the cutaway handle hangs from its two yellow cables, which go into a housing up the right main lift web into the chest pad; each cutaway housing comes out of its chest pad beside its 3-ring release, on the inner side; the reserve handle hangs from its ripcord, whose housing goes up the left web into the chest pad, out beside the left 3-ring on the outer side and over the shoulder under the riser cover to the top of the container; the ripcord comes straight down out of the fitting at its housing's end and meets the D's level top bar square (the owner's request); the housings' visible ends have metal fittings;
   - the AAD's control unit as on the configurator: a grey body, its display, a small red light and the button, its cable going into the container;
+  - the helmet and goggles, both mandatory for students (the owner's request, 2026-12-09): an open-face hard shell over the top and back of the head and the ears, with a chin strap, and clear goggles under its front edge, their strap round the helmet; parts of their own in the "Paraquedista" group;
   - the altimeter (2026-12-09, from the owner's pictures of analog altimeters): an octagonal black case with screws, a dial in thousands of feet with red and yellow sectors, the needle on 0, the zeroing knob and a black strap round the left wrist; its 0 points to the hand, as worn to be read in freefall; chosen, it's framed from 30 cm so the dial can be read;
   - a test that no part goes into the jumper, with the flaps closed or open.
 
@@ -176,6 +177,8 @@ The Portuguese names start from the CBPq guide; they still need the owner's revi
 | Collins lanyard | Collins lanyard | new | |
 | MARD (Skyhook) | MARD (Skyhook) | MARD, Skyhook | |
 | DAA: unidade de controle e cortador | AAD: control unit and cutter | DAA, CYPRES | CBPq p.18–19, SIM p.16 |
+| Capacete | Helmet (mandatory for students) | new | the owner |
+| Óculos | Goggles (mandatory for students) | new | the owner |
 | Altímetro | Altimeter | Altímetro | SIM p.16 |
 
 ## 8. Accuracy and references

@@ -1071,6 +1071,14 @@
         "short": "Skyhook",
         "text": "Um MARD: uma fita vermelha liga o RSL a um gancho na bridle do reserva, dentro do container. Depois de uma desconexão, o principal que vai embora puxa a bolsa do reserva para fora, e o reserva abre mais rápido. Também é só uma segurança a mais."
       },
+      "helmet": {
+        "name": "Capacete",
+        "text": "Protege a sua cabeça, do embarque ao pouso. Para alunos, é obrigatório."
+      },
+      "goggles": {
+        "name": "Óculos",
+        "text": "Protegem os seus olhos do vento na queda livre, para você enxergar o altímetro e o chão. Para alunos, são obrigatórios."
+      },
       "altimeter": {
         "name": "Altímetro",
         "text": "Mostra a sua altura. Na queda livre, é ele que diz a hora de abrir."

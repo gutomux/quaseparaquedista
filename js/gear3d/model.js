@@ -21,7 +21,7 @@ import { RoundedBoxGeometry } from './three.js';
 
 /** As on the Vector SE's screenshots: white fabric with grey binding, black webbing, an orange main handle, the RSL release yellow; the jumper in a slate jumpsuit. */
 const COLOR = {
-  suit: '#4f5d77', skin: '#cdd5de', boots: '#2a2f36', helmet: '#2a2f36',
+  suit: '#4f5d77', skin: '#cdd5de', boots: '#2a2f36', helmet: '#22262c', trim: '#0f1012', goggles: '#17191c',
   fabric: '#ecebe5', flap: '#c6c9cc', binding: '#5d626a', pad: '#ecebe5', tab: '#41474f', boc: '#2b2f35',
   web: '#1d1f23', harness: '#1d1f23', keeper: '#121316', metal: '#c9d0d8', housing: '#aab1ba', red: '#d7262b', loop: '#f2efe6', bridle: '#525b68',
   hackey: '#f07c22', release: '#f5b800', skyhook: '#cf2a2f', cable: '#f0c43a', aad: '#1b1e23', seal: '#c62828', lead: '#8d949d', dial: '#f4f6f8',
@@ -31,13 +31,13 @@ const COLOR = {
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
 const vec = (p) => (p.isVector3 ? p.clone() : v(...p));
 
-/** Each piece gets a material of its own, so one part can fade while the rest stays. */
+/** Each piece gets a material of its own, so one part can fade while the rest stays. (A 'shell' is glossy and seen from inside too, like the helmet.) */
 function material(color, kind = 'fabric') {
   return new THREE.MeshStandardMaterial({
     color,
-    roughness: kind === 'metal' ? 0.3 : kind === 'plastic' ? 0.45 : 0.85,
+    roughness: kind === 'metal' || kind === 'shell' ? 0.3 : kind === 'plastic' ? 0.45 : 0.85,
     metalness: kind === 'metal' ? 0.45 : 0,
-    side: kind === 'band' ? THREE.DoubleSide : THREE.FrontSide,
+    side: kind === 'band' || kind === 'shell' ? THREE.DoubleSide : THREE.FrontSide,
   });
 }
 const mesh = (geometry, color, kind) => new THREE.Mesh(geometry, material(color, kind));
@@ -114,6 +114,9 @@ export const LIMBS = Object.freeze({
   shin: [[0.11, 0.5, 0.012], [0.115, 0.09, 0], 0.052],
 });
 
+/** The head: a ball, the face towards +z. */
+export const HEAD = Object.freeze({ center: [0, 1.66, 0.01], radius: 0.1 });
+
 /** How far a point is inside the jumper (torso or limbs), in metres; 0 or less when it's outside. */
 export function insideJumper(p) {
   const r = torsoRadius(p.y);
@@ -136,10 +139,8 @@ function buildJumper() {
   const torso = mesh(new THREE.LatheGeometry(TORSO.map(([r, y]) => new THREE.Vector2(r, y)), 48), COLOR.suit);
   torso.scale.z = DEPTH;
   jumper.add(torso, limb(...LIMBS.neck, COLOR.suit));
-  const head = at(mesh(new THREE.SphereGeometry(0.1, 32, 20), COLOR.skin), [0, 1.66, 0.01]);
-  const helmet = at(mesh(new THREE.SphereGeometry(0.108, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.55), COLOR.helmet), [0, 1.662, 0.004]);
-  helmet.rotation.x = -0.3;
-  jumper.add(head, helmet);
+  // The helmet and goggles are parts of their own (helmet(), goggles()).
+  jumper.add(at(mesh(new THREE.SphereGeometry(HEAD.radius, 32, 20), COLOR.skin), HEAD.center));
   for (const s of [1, -1]) {
     const m = ([x, y, z]) => [x * s, y, z];
     for (const name of ['upperArm', 'forearm', 'thigh', 'shin']) {
@@ -865,6 +866,120 @@ function wristAltimeter() {
   return { group, anchor: group.position.clone().addScaledVector(out, 0.058).addScaledVector(along, -0.026), normal: out };
 }
 
+/* ---------- The helmet and goggles (both mandatory for students) ---------- */
+
+/**
+ * An open-face student helmet: a hard shell over the top and back of the head and over the ears, open
+ * at the front from the forehead down, where the goggles go. Its shell is part of an ellipsoid round
+ * the head; EDGE gives its lower edge's height (degrees above the middle) by the angle round the
+ * head (0 in front, 90 at the ears, 180 behind).
+ */
+const HELMET = Object.freeze({ center: [0, 1.666, 0.004], radii: [0.117, 0.121, 0.126], edge: [[0, 25], [45, 22], [64, 16], [76, -12], [92, -38], [125, -40], [180, -32]] });
+const degrees = (d) => (d * Math.PI) / 180;
+
+/** The height of the helmet's lower edge at `phi` round the head, smoothly between the EDGE points. */
+function helmetEdge(phi) {
+  const a = Math.abs((phi * 180) / Math.PI);
+  const k = HELMET.edge.findIndex(([at0]) => at0 >= a);
+  if (k <= 0) return degrees(HELMET.edge[0][1]);
+  const [[a0, e0], [a1, e1]] = [HELMET.edge[k - 1], HELMET.edge[k]];
+  const t = (1 - Math.cos((Math.PI * (a - a0)) / (a1 - a0))) / 2;
+  return degrees(e0 + (e1 - e0) * t);
+}
+
+/** A point on the helmet's shell, `phi` round the head and `e` up, `lift` out of it. */
+function onHelmet(phi, e, lift = 0) {
+  const [cx, cy, cz] = HELMET.center;
+  const [rx, ry, rz] = HELMET.radii.map((r) => r + lift);
+  return v(cx + rx * Math.cos(e) * Math.sin(phi), cy + ry * Math.sin(e), cz + rz * Math.cos(e) * Math.cos(phi));
+}
+
+/** The helmet: its shell, the rubber trim along its edge, and the chin strap. */
+function helmet() {
+  const [around, down] = [96, 28];
+  const [cx, cy, cz] = HELMET.center;
+  const [rx, ry, rz] = HELMET.radii;
+  const position = [];
+  const normal = [];
+  const index = [];
+  for (let i = 0; i <= around; i++) {
+    const phi = -Math.PI + (2 * Math.PI * i) / around;
+    const low = helmetEdge(phi);
+    for (let j = 0; j <= down; j++) {
+      const p = onHelmet(phi, Math.PI / 2 - (Math.PI / 2 - low) * (j / down));
+      const n = v((p.x - cx) / (rx * rx), (p.y - cy) / (ry * ry), (p.z - cz) / (rz * rz)).normalize();
+      position.push(p.x, p.y, p.z);
+      normal.push(n.x, n.y, n.z);
+    }
+  }
+  for (let i = 0; i < around; i++) {
+    for (let j = 0; j < down; j++) {
+      const [a, b] = [i * (down + 1) + j, (i + 1) * (down + 1) + j];
+      index.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
+  geometry.setIndex(index);
+  const shell = mesh(geometry, COLOR.helmet, 'shell');
+  const edge = Array.from({ length: around }, (_, i) => {
+    const phi = -Math.PI + (2 * Math.PI * i) / around;
+    return onHelmet(phi, helmetEdge(phi), -0.001);
+  });
+  const trim = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge, true, 'centripetal'), 2 * around, 0.0032, 8, true), COLOR.trim, 'plastic');
+  // The chin strap, out from under the shell at both ears and round under the chin, in front of the neck.
+  const half = [[0.088, 1.594, 0.004], [0.07, 1.578, 0.04], [0.04, 1.571, 0.065], [0, 1.569, 0.075]];
+  const chinStrap = strap([...half, ...half.slice(0, -1).reverse().map(([x, y, z]) => [-x, y, z])], COLOR.web,
+    { width: 0.016, thickness: 0.002, outward: (p) => p.clone().sub(v(...HEAD.center)) });
+  return { pieces: [shell, trim, chinStrap], anchor: onHelmet(0, Math.PI / 2), normal: v(0.35, 0.45, 1) };
+}
+
+/**
+ * Clear goggles over the eyes, under the helmet's front edge: the lens curves round the face, in a
+ * black frame that dips over the nose, and the strap goes round the outside of the helmet.
+ */
+function goggles() {
+  const [hx, , hz] = HEAD.center;
+  const [y, radius, half, height] = [1.672, 0.107, degrees(60), 0.021];
+  const onLens = (phi, at0, r = radius) => v(hx + r * Math.sin(phi), at0, hz + r * Math.cos(phi));
+  const bottom = (phi) => y - height + 0.011 * Math.exp(-((phi / 0.25) ** 2)); // up over the nose
+  const [around, down] = [48, 6];
+  const position = [];
+  const normal = [];
+  const index = [];
+  for (let i = 0; i <= around; i++) {
+    const phi = -half + (2 * half * i) / around;
+    for (let j = 0; j <= down; j++) {
+      const p = onLens(phi, y + height - (y + height - bottom(phi)) * (j / down));
+      position.push(p.x, p.y, p.z);
+      normal.push(Math.sin(phi), 0, Math.cos(phi));
+    }
+  }
+  for (let i = 0; i < around; i++) {
+    for (let j = 0; j < down; j++) {
+      const [a, b] = [i * (down + 1) + j, (i + 1) * (down + 1) + j];
+      index.push(a, a + 1, b, b, a + 1, b + 1);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(position, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normal, 3));
+  geometry.setIndex(index);
+  const lens = new THREE.Mesh(geometry,
+    new THREE.MeshStandardMaterial({ color: '#dcecf4', roughness: 0.1, metalness: 0, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide }));
+  // The frame: along the top, down the end, back along the bottom (over the nose) and up the other end.
+  const steps = Array.from({ length: 13 }, (_, i) => -half + (2 * half * i) / 12);
+  const rim = [...steps.map((phi) => onLens(phi, y + height)), onLens(half, y), ...steps.slice().reverse().map((phi) => onLens(phi, bottom(phi))), onLens(-half, y)];
+  const frame = mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rim, true, 'centripetal'), 160, 0.0035, 8, true), COLOR.goggles, 'plastic');
+  // The strap: from each end of the frame back to the helmet, and round its outside at the height of the eyes.
+  const level = Math.asin((y - HELMET.center[1]) / HELMET.radii[1]);
+  const round = [78, 95, 120, 150, 180, 210, 240, 265, 282].map((d) => onHelmet(degrees(d), level, 0.0035));
+  const strapPoints = [onLens(half, y), onLens(half + 0.08, y, radius + 0.006), ...round, onLens(-half - 0.08, y, radius + 0.006), onLens(-half, y)];
+  const gogglesStrap = strap(strapPoints, COLOR.goggles, { width: 0.022, thickness: 0.002, outward: (p) => v(p.x - hx, 0, p.z - hz), samples: 64 });
+  return { pieces: [lens, frame, gogglesStrap], anchor: onLens(0, y + height + 0.004), normal: v(0.15, 0.15, 1) };
+}
+
 /**
  * Builds the jumper and the rig. Returns the scene group, the jumper (which hides as a whole) and
  * the parts by id.
@@ -1203,7 +1318,9 @@ export function buildRig() {
   add(part('reserveHandle', [cord(at3(dHandle.map(([x, dy, lift]) => [x, dY + dy, lift])), 0.0042, COLOR.metal, 'metal'), ripcord, ...housingUp(1), reserveHousing],
     { anchor: front(0.088, handleY, 0.033), normal: [0.3, 0, 1] }));
 
-  // The altimeter, on the left wrist; chosen, it's seen up close, so its dial can be read.
+  // What the student wears besides the rig: the helmet and goggles, both mandatory, and the altimeter on the
+  // left wrist (chosen, it's seen up close, so its dial can be read).
+  for (const [id, { pieces, anchor, normal }] of [['helmet', helmet()], ['goggles', goggles()]]) add(part(id, pieces, { anchor, normal }));
   const altimeter = wristAltimeter();
   add(part('altimeter', [altimeter.group], { anchor: altimeter.anchor, normal: altimeter.normal, distance: 0.3 }));
 

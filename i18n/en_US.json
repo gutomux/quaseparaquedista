@@ -1071,6 +1071,14 @@
         "short": "Skyhook",
         "text": "A MARD: a red lanyard joins the RSL to a hook on the reserve's bridle, inside the container. After a cutaway, the departing main pulls the reserve's bag out, so the reserve opens faster. It is also only a back-up."
       },
+      "helmet": {
+        "name": "Helmet",
+        "text": "Protects your head, from boarding to landing. Students must wear one."
+      },
+      "goggles": {
+        "name": "Goggles",
+        "text": "Keep the wind out of your eyes in freefall, so you can see your altimeter and the ground. Students must wear them."
+      },
       "altimeter": {
         "name": "Altimeter",
         "text": "Shows your altitude. In freefall, it tells you when it is time to open."
