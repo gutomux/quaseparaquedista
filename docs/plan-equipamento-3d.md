@@ -20,6 +20,7 @@
   - no instructor's auxiliary main handle (the owner's request);
   - the handles' cables, from the owner's screenshots of the configurator: the cutaway handle hangs from its two yellow cables, which go into a housing up the right main lift web into the chest pad; each cutaway housing comes out of its chest pad beside its 3-ring release, on the inner side; the reserve handle hangs from its ripcord, whose housing goes up the left web into the chest pad, out beside the left 3-ring on the outer side and over the shoulder under the riser cover to the top of the container; the ripcord comes straight down out of the fitting at its housing's end and meets the D's level top bar square (the owner's request); the housings' visible ends have metal fittings;
   - the AAD's control unit as on the configurator: a grey body, its display, a small red light and the button, its cable going into the container;
+  - the altimeter (2026-12-09, from the owner's pictures of analog altimeters): an octagonal black case with screws, a dial in thousands of feet with red and yellow sectors, the needle on 0, the zeroing knob and a black strap round the left wrist; its 0 points to the hand, as worn to be read in freefall; chosen, it's framed from 30 cm so the dial can be read;
   - a test that no part goes into the jumper, with the flaps closed or open.
 
   The student-rig switch is gone: it is always a student rig.

@@ -115,7 +115,6 @@ test('3D gear model: the rig lies on the jumper, never inside them, with its fla
     }
     rig.updateMatrixWorld(true);
     for (const [id, group] of Object.entries(parts)) {
-      if (id === 'altimeter') continue; // worn on the wrist
       let deepest = 0;
       group.traverse((o) => {
         if (!o.isMesh) return;

@@ -25,7 +25,7 @@ const COLOR = {
   fabric: '#ecebe5', flap: '#c6c9cc', binding: '#5d626a', pad: '#ecebe5', tab: '#41474f', boc: '#2b2f35',
   web: '#1d1f23', harness: '#1d1f23', keeper: '#121316', metal: '#c9d0d8', housing: '#aab1ba', red: '#d7262b', loop: '#f2efe6', bridle: '#525b68',
   hackey: '#f07c22', release: '#f5b800', skyhook: '#cf2a2f', cable: '#f0c43a', aad: '#1b1e23', seal: '#c62828', lead: '#8d949d', dial: '#f4f6f8',
-  aadBody: '#8b9095', screen: '#8c9d68', aadButton: '#e2ad45',
+  aadBody: '#8b9095', screen: '#8c9d68', aadButton: '#e2ad45', altimeter: '#1a1c20', bezel: '#2c2f35', needle: '#121316',
 };
 
 const v = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -302,12 +302,14 @@ function housingEnd(end, next, radius = 0.0039) {
 }
 
 /**
- * A part: pieces grouped and tagged with its id, with where its label goes and which way it faces.
+ * A part: pieces grouped and tagged with its id, with where its label goes and which way it faces,
+ * and, for a small part with details to read, how close the view comes when it's chosen (`distance`, metres).
  */
-function part(id, pieces, { anchor, normal }) {
+function part(id, pieces, { anchor, normal, distance }) {
   const group = new THREE.Group();
   group.name = id;
   group.userData = { part: id, anchor: vec(anchor), normal: vec(normal).normalize() };
+  if (distance) group.userData.distance = distance;
   for (const piece of pieces) {
     piece.traverse((o) => {
       o.userData.part = id;
@@ -747,6 +749,122 @@ function yokeLine(s) {
   return rows;
 }
 
+/* ---------- The altimeter ---------- */
+
+/**
+ * The altimeter's dial, drawn on a canvas like the analog altimeters in the owner's pictures: thousands
+ * of feet, 0 to 11 clockwise from the top, a tick every 200 ft, a red sector up to 2,500 ft and a yellow
+ * one up to 3,500 ft. Only where there is a canvas (the browser): in the tests the face is plain.
+ */
+function dialTexture() {
+  if (typeof document === 'undefined') return null;
+  const size = 1024;
+  const c = size / 2;
+  const canvas = Object.assign(document.createElement('canvas'), { width: size, height: size });
+  const g = canvas.getContext('2d');
+  const angle = (k) => (k * Math.PI) / 6 - Math.PI / 2; // k thousand feet
+  const polar = (k, r) => [c + c * r * Math.cos(angle(k)), c + c * r * Math.sin(angle(k))];
+  g.fillStyle = '#f4f3ec';
+  g.fillRect(0, 0, size, size);
+  for (const [from, to, color] of [[0, 2.5, '#ef4a2b'], [2.5, 3.5, '#f7cf22']]) {
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(c, c);
+    g.arc(c, c, c * 0.7, angle(from), angle(to));
+    g.closePath();
+    g.fill();
+  }
+  g.strokeStyle = g.fillStyle = '#141518';
+  for (let i = 0; i < 60; i++) {
+    const major = i % 5 === 0;
+    g.lineWidth = size * (major ? 0.017 : 0.008);
+    g.beginPath();
+    g.moveTo(...polar(i / 5, major ? 0.57 : 0.635));
+    g.lineTo(...polar(i / 5, 0.7));
+    g.stroke();
+  }
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.font = `bold ${size * 0.105}px "Helvetica Neue", Arial, sans-serif`;
+  for (let k = 0; k < 12; k++) {
+    const [x, y] = polar(k, 0.84);
+    g.fillText(String(k), x, y + size * 0.005);
+  }
+  g.font = `bold ${size * 0.04}px "Helvetica Neue", Arial, sans-serif`;
+  g.fillText('×1000 ft', c * 0.66, c);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 8;
+  return texture;
+}
+
+/** An octagon: a square `half` from its middle to each side, with its corners cut `cut` back. */
+function octagon(half, cut) {
+  return new THREE.Shape([[cut - half, half], [half - cut, half], [half, half - cut], [half, cut - half], [half - cut, -half], [cut - half, -half], [-half, cut - half], [-half, half - cut]]
+    .map(([x, y]) => new THREE.Vector2(x, y)));
+}
+
+/**
+ * The altimeter on the left wrist, like the analog ones in the owner's pictures: an octagonal black case
+ * with a screw at each corner, the dial under its bezel, the needle on 0 (on the ground), the knob that
+ * zeroes it, and a black strap round the wrist through the case's sides. As it's worn to be read with
+ * the arm up in freefall, its 0 points to the hand, so on the standing jumper the dial is upside down.
+ * Built round the forearm's axis: x is the dial's 3 o'clock, y its 12 (along the arm, to the hand) and
+ * z out of the back of the wrist.
+ */
+function wristAltimeter() {
+  const [elbow, wrist, radius] = [v(...LIMBS.forearm[0]), v(...LIMBS.forearm[1]), LIMBS.forearm[2]];
+  const along = wrist.clone().sub(elbow).normalize();
+  const back = v(0.93, 0.31, -0.05);
+  const out = back.addScaledVector(along, -back.dot(along)).normalize();
+  const group = new THREE.Group();
+  group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3().crossVectors(along, out), along, out));
+  group.position.copy(wrist).addScaledVector(along, -0.05);
+
+  // The strap: out of the case's sides, down to the arm and round it (across the top it runs inside the case).
+  const rs = radius + 0.0023;
+  const ring = (deg) => [rs * Math.sin((deg * Math.PI) / 180), rs * Math.cos((deg * Math.PI) / 180)];
+  const side = [[0.012, 0.0485], [0.0262, 0.0485], [0.0318, 0.0452], [0.0355, 0.0372], ring(62), ring(85), ring(115), ring(145)];
+  const loop = [[0, 0.0485], ...side, ring(180), ...side.map(([x, z]) => [-x, z]).reverse()];
+  const wristStrap = strap(loop.map(([x, z]) => v(x, 0, z)), COLOR.web, { width: 0.03, thickness: 0.003, across: v(0, 1, 0), closed: true, samples: 96 });
+
+  // The case on the strap, its bezel on top with a round window, and the dial at the bottom of the window.
+  const body = mesh(new THREE.ExtrudeGeometry(octagon(0.026, 0.0105), { depth: 0.0095, bevelThickness: 0.0016, bevelSize: 0.0016, bevelSegments: 3 }), COLOR.altimeter, 'plastic');
+  body.position.z = 0.0454;
+  const bezelShape = octagon(0.0258, 0.0102);
+  bezelShape.holes.push(new THREE.Path().absarc(0, 0, 0.0216, 0, Math.PI * 2, false));
+  const bezel = mesh(new THREE.ExtrudeGeometry(bezelShape, { depth: 0.0018, bevelThickness: 0.0005, bevelSize: 0.0005, bevelSegments: 2, curveSegments: 48 }), COLOR.bezel, 'plastic');
+  bezel.position.z = 0.057;
+  const screws = [[1, 1], [1, -1], [-1, 1], [-1, -1]].flatMap(([sx, sy]) => [[0.0155 * sx, 0.0222 * sy], [0.0222 * sx, 0.0155 * sy]]).map(([x, y]) => {
+    const screw = at(mesh(new THREE.CylinderGeometry(0.0009, 0.0009, 0.0006, 12), COLOR.metal, 'metal'), [x, y, 0.0596]);
+    screw.rotation.x = Math.PI / 2;
+    return screw;
+  });
+  const map = dialTexture();
+  const face = mesh(new THREE.CircleGeometry(0.0214, 64), map ? '#ffffff' : COLOR.dial, 'plastic');
+  face.material.map = map;
+  face.position.z = 0.0567;
+
+  // The needle on 0, with its short, wide tail, and the hub it turns on.
+  const needleShape = new THREE.Shape([[-0.00055, 0], [-0.0002, 0.0138], [0.0002, 0.0138], [0.00055, 0], [0.0016, -0.0036]].map(([x, y]) => new THREE.Vector2(x, y)));
+  needleShape.absarc(0, -0.0036, 0.0016, 0, Math.PI, true);
+  const needle = mesh(new THREE.ExtrudeGeometry(needleShape, { depth: 0.0004, bevelEnabled: false }), COLOR.needle, 'plastic');
+  needle.position.z = 0.0571;
+  const hub = mesh(new THREE.CylinderGeometry(0.0017, 0.0017, 0.0012, 24), COLOR.needle, 'plastic');
+  hub.rotation.x = Math.PI / 2;
+  hub.position.z = 0.0578;
+
+  // The knob that zeroes it, on the side towards the elbow.
+  const knob = mesh(new THREE.CylinderGeometry(0.0034, 0.0034, 0.011, 18), COLOR.metal, 'metal');
+  knob.material.flatShading = true;
+  knob.rotation.z = Math.PI / 2;
+  knob.position.set(0, -0.0291, 0.0495);
+
+  group.add(wristStrap, body, bezel, ...screws, face, needle, hub, knob);
+  // Its name goes on the case's edge towards the elbow (above it, on the standing jumper), off the dial.
+  return { group, anchor: group.position.clone().addScaledVector(out, 0.058).addScaledVector(along, -0.026), normal: out };
+}
+
 /**
  * Builds the jumper and the rig. Returns the scene group, the jumper (which hides as a whole) and
  * the parts by id.
@@ -1085,17 +1203,9 @@ export function buildRig() {
   add(part('reserveHandle', [cord(at3(dHandle.map(([x, dy, lift]) => [x, dY + dy, lift])), 0.0042, COLOR.metal, 'metal'), ripcord, ...housingUp(1), reserveHousing],
     { anchor: front(0.088, handleY, 0.033), normal: [0.3, 0, 1] }));
 
-  // The altimeter, on the left wrist.
-  const d2 = v(...ARM.wrist).sub(v(...ARM.elbow)).normalize();
-  const n = v(0.93, 0.31, -0.05).normalize();
-  const center = v(...ARM.wrist).addScaledVector(d2, -0.05).addScaledVector(n, 0.045);
-  const dial = mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.014, 28), COLOR.aad, 'plastic');
-  const face = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.002, 28), COLOR.dial, 'plastic');
-  face.position.y = 0.0075;
-  dial.add(face);
-  dial.position.copy(center);
-  dial.quaternion.setFromUnitVectors(v(0, 1, 0), n);
-  add(part('altimeter', [dial], { anchor: center, normal: n }));
+  // The altimeter, on the left wrist; chosen, it's seen up close, so its dial can be read.
+  const altimeter = wristAltimeter();
+  add(part('altimeter', [altimeter.group], { anchor: altimeter.anchor, normal: altimeter.normal, distance: 0.3 }));
 
   return { rig, jumper, parts };
 }

@@ -73,7 +73,8 @@ export class GearViewer {
     this.background = new THREE.Color('#eef2f6');
 
     this.controls = new OrbitControls(this.camera, this.canvas);
-    Object.assign(this.controls, { enableDamping: true, dampingFactor: 0.09, minDistance: 0.45, maxDistance: 6, autoRotateSpeed: 0.7, zoomSpeed: 0.9 });
+    // Zooming in stops 25 cm from what you look at: close enough to read the altimeter's dial.
+    Object.assign(this.controls, { enableDamping: true, dampingFactor: 0.09, minDistance: 0.25, maxDistance: 6, autoRotateSpeed: 0.7, zoomSpeed: 0.9 });
     this.controls.target.set(...TARGET);
     this.controls.addEventListener('change', () => this.requestRender());
     // Touching the rig stops the slow turn for good.
@@ -245,11 +246,11 @@ export class GearViewer {
     return localAnchor ? group.localToWorld(localAnchor.clone()) : anchor.clone();
   }
 
-  /** Moves the camera to look at a part from the side it faces, closer for small parts. */
+  /** Moves the camera to look at a part from the side it faces, closer for small parts, or as close as the part asks (the altimeter, to read its dial). */
   frame(id) {
-    const { normal } = this.parts[id].userData;
+    const { normal, distance: close } = this.parts[id].userData;
     const anchor = this.anchorOf(id);
-    const distance = Math.min(Math.max(this.sizes[id] * 4.5, 0.55), 1.6);
+    const distance = close ?? Math.min(Math.max(this.sizes[id] * 4.5, 0.55), 1.6);
     const position = anchor.clone().addScaledVector(normal, distance).add(new THREE.Vector3(0, distance * 0.15, 0));
     this.moveCamera(position, anchor.clone());
   }
