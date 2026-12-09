@@ -219,7 +219,8 @@
       },
       "language": "Idioma",
       "gear3d": {
-        "name": "Equipamento em 3D"
+        "name": "Equipamento em 3D",
+        "text": "Gire o equipamento, abra as abas e descubra pra que serve cada parte."
       }
     },
     "crumbs": "Você está em"

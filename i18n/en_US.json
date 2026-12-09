@@ -219,7 +219,8 @@
       },
       "language": "Language",
       "gear3d": {
-        "name": "3D gear"
+        "name": "3D gear",
+        "text": "Turn the rig, open the flaps and find out what each part is for."
       }
     },
     "crumbs": "You are here"

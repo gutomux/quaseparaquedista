@@ -46,7 +46,7 @@ A page where students and new jumpers learn the gear by handling it: a 3D model 
 | Topic | Decision |
 |---|---|
 | Name and address | "Equipamento em 3D" / "3D gear", at `/equipamento` (to confirm when building) |
-| Menu | **Ferramentas**, with the glossary, wing loading, freefall and navigation |
+| Menu | **Ferramentas**, with the glossary, wing loading, freefall and navigation, and a card on the welcome page like theirs |
 | Look | Built in code (Three.js) from simple shapes, in the same clean style and colours as the site's drawings; not a bought or photo-realistic model |
 | Jumper | A simple mannequin wears the rig, with a switch to hide it |
 | Publishing | **In stages** (the owner's choice on 2026-12-09, replacing "every mode in the first version"): the rig and its flaps first, then each mode of section 6 when it's ready |
@@ -207,7 +207,7 @@ The Portuguese names start from the CBPq guide; they still need the owner's revi
   - `js/gear3d/` (`main.js`, `model.js`, `parts.js`, `scenarios.js`)
   - `css/gear3d.css`
   - texts under a new `gear3d` key in `i18n/pt_BR.json` and `i18n/en_US.json`
-  - the menu item in `js/nav.js` (`group: 'tools'`)
+  - the menu item in `js/nav.js` (`group: 'tools'`), and its card on the welcome page (`index.html`, with the menu's icon; its description is `nav.menu.gear3d.text`)
   - `tests/gear3d.test.js`
 - **Tests:**
   - every part has its texts in both languages, and its glossary entry exists;

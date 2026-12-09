@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { MENU } from '../js/nav.js';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const messages = (locale) => JSON.parse(read(`i18n/${locale}.json`));
@@ -11,9 +12,10 @@ test('welcome page: the tools are linked right after the welcome text', () => {
   const lead = html.indexOf('home-lead');
   const tools = html.indexOf('class="home-tools"');
   assert.ok(lead > 0 && tools > lead && tools < html.indexOf('class="home-intro"'), 'tool cards come right after the welcome text');
-  for (const href of ['glossary', 'wingload', 'freefall', 'navigation', 'materiais-instrucao']) {
-    assert.match(html, new RegExp(`<a class="home-tool" href="${href}">`), `links to ${href}`);
-  }
+  // A card for every tool in the menu, and for the training materials, in the menu's order.
+  const cards = [...html.slice(tools, html.indexOf('</ul>', tools)).matchAll(/<a class="home-tool" href="([^"]+)">[\s\S]*?data-i18n="nav\.menu\.(\w+)\.name"/g)].map((m) => `${m[2]} → ${m[1]}`);
+  const expected = MENU.filter((m) => m.group === 'tools' || m.group === 'study').map((m) => `${m.key} → ${m.href}`);
+  assert.deepEqual(cards, expected);
 });
 
 test('welcome page: each visitor card leads somewhere, with a call to action', () => {

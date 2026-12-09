@@ -33,7 +33,7 @@ a.home-audience[href]:hover{border-color:var(--ink)}
 .home-audience-cta [aria-hidden]{display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--accent);color:var(--on-accent)}
 .home-audience-cta[hidden]{display:none}
 
-/* The three tools: big tappable cards, one per row on phones, side by side on wide screens */
+/* The tools: big tappable cards, one per row on phones, up to three side by side on wide screens */
 .home-tools{list-style:none;margin:0 0 1.75rem;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
 .home-tool{
   display:flex;align-items:center;gap:.85rem;height:100%;padding:.85rem 1rem;text-decoration:none;color:var(--ink);
