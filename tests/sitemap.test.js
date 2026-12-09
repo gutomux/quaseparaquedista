@@ -19,6 +19,13 @@ test('sitemap: lists every page of the site once, under the address its links us
   assert.equal(xml.match(/<url>/g).length, listed.length, 'every entry has its address');
 });
 
+test('every page names its https address as its canonical one, as the sitemap lists it', () => {
+  for (const page of pages) {
+    const canonical = [...read(page).matchAll(/<link rel="canonical" href="([^"]*)">/g)].map((m) => m[1]);
+    assert.deepEqual(canonical, [address(page)], page);
+  }
+});
+
 test('robots.txt: points search engines to the sitemap, and leaves open what the pages load', () => {
   const robots = read('robots.txt');
   assert.match(robots, new RegExp(`^Sitemap: ${SITE.replace(/\./g, '\\.')}sitemap\\.xml$`, 'm'));
