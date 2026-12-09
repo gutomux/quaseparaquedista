@@ -999,11 +999,6 @@
         "name": "Tirantes de perna",
         "text": "Passam em volta de cada coxa e mantêm o harness no lugar na abertura."
       },
-      "legAdjusters": {
-        "name": "Fivela de ajuste dos tirantes de perna",
-        "short": "Fivelas de ajuste",
-        "text": "Ajustam o tamanho dos tirantes de perna ao seu corpo."
-      },
       "mlwAdjusters": {
         "name": "Main lift web",
         "short": "Main lift web",

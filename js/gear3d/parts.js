@@ -22,7 +22,6 @@ export const PARTS = Object.freeze([
   { id: 'threeRings', group: 'harness', glossary: 'term-three-ring-release', page: 'tres-argolas' },
   { id: 'chestStrap', group: 'harness', glossary: 'term-chest-strap' },
   { id: 'legStraps', group: 'harness', glossary: 'term-leg-straps' },
-  { id: 'legAdjusters', group: 'harness' },
   { id: 'mlwAdjusters', group: 'harness' },
 
   { id: 'mainHandle', group: 'handles', glossary: 'term-hand-deploy-pilot-chute' },

@@ -999,11 +999,6 @@
         "name": "Leg straps",
         "text": "They go around each thigh and keep the harness in place during the opening."
       },
-      "legAdjusters": {
-        "name": "Leg strap adjusters",
-        "short": "Leg strap adjusters",
-        "text": "They adjust the leg straps to your size."
-      },
       "mlwAdjusters": {
         "name": "Main lift web adjusters",
         "short": "MLW adjusters",

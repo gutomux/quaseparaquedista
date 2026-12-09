@@ -1330,10 +1330,9 @@ export function buildRig() {
   ], { anchor: front(0, chestY, 0.012), normal: [0, 0, 1] }));
 
   // The leg straps: round each thigh a padded cuff, high in front where the strap comes down from the
-  // hip junction and lowest under the seat; in front, the webbing and its adjuster close it.
+  // hip junction and lowest under the seat; in front, the webbing and its adjuster close it (the adjuster
+  // is part of the leg strap, not a part of its own).
   const legs = [];
-  const legAdjusters = [];
-  let adjusterLabel;
   const deg = Math.PI / 180;
   const angles = (from, to, n) => Array.from({ length: n }, (_, k) => (from + ((to - from) * k) / (n - 1)) * deg);
   for (const s of [1, -1]) {
@@ -1347,11 +1346,9 @@ export function buildRig() {
     legs.push(strap([front(0.112 * s, 0.962, 0.008), front(0.12 * s, 0.935, 0.01), ringAt(60 * deg)], COLOR.harness, { width: 0.034, thickness: 0.005, outward: bodyOutward }));
     const adjuster = at(mesh(new RoundedBoxGeometry(0.014, 0.044, 0.008, 2, 0.003), COLOR.metal, 'metal'), ringAt(100 * deg, 0.006).toArray());
     adjuster.rotation.y = Math.atan2(s * Math.cos(100 * deg), Math.sin(100 * deg));
-    legAdjusters.push(adjuster);
-    if (s === -1) adjusterLabel = ringAt(100 * deg, 0.014);
+    legs.push(adjuster);
   }
   add(part('legStraps', legs, { anchor: [0.195, 0.866, 0.003], normal: [1, 0, 0.4] }));
-  add(part('legAdjusters', legAdjusters, { anchor: adjusterLabel, normal: [0, 0, 1] }));
 
   // The handles, on the main lift webs, each hanging from its cables, which go up into their housings
   // under the web (as on the Vector SE): the cutaway handle (a red pillow, right) from its two yellow

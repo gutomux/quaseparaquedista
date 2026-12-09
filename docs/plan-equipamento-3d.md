@@ -33,7 +33,7 @@
   - a red cutaway handle (the Vector SE in the screenshots has a white one), a soft pillow like the configurator's (the owner's correction on 2026-12-09: not a thin cylinder);
   - only the main pin cover flap is darker (the owner asked for that one); on the configurator both pin flaps share a colour, so the reserve's could match.
 - **Still open:**
-  - the part names (stage 1): the owner reviewed the page's names on 2026-12-09 and corrected three: "main lift web" stays in English, so the adjusters are just "Main lift web"; the main handle is just "Pilotinho", in the list and on the model, since that's all Brazilian jumpers call it; and DAA is "Dispositivo de Abertura Automático", not "Disparador". Names for the later stages' parts still need the owner's review;
+  - the part names (stage 1): the owner reviewed the page's names on 2026-12-09 and corrected three: "main lift web" stays in English, so the adjusters are just "Main lift web"; the main handle is just "Pilotinho", in the list and on the model, since that's all Brazilian jumpers call it; and DAA is "Dispositivo de Abertura Automático", not "Disparador". The same day, the owner removed the leg strap adjusters from the list: an adjuster is just part of its leg strap, so on the model it belongs to the leg straps. Names for the later stages' parts still need the owner's review;
   - the new glossary entries;
   - stages 3 to 7.
 
@@ -123,7 +123,7 @@ The Portuguese names start from the CBPq guide; they still need the owner's revi
 | Harness | Harness | Arnês | CBPq p.21 |
 | Tirante de peito | Chest strap | Tirante de peito | CBPq p.19 |
 | Tirantes de perna | Leg straps | Tirantes de perna | CBPq p.19 |
-| Fivela de ajuste dos tirantes de perna | Leg strap adjuster | new | CBPq p.19 |
+| ~~Fivela de ajuste dos tirantes de perna~~ | Leg strap adjuster: not a part of its own, the owner's choice (it is part of the leg strap) | | CBPq p.19 |
 
 **Handles and cables**
 
