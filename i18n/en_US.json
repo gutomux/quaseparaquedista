@@ -941,6 +941,9 @@
       "under": "It is under a flap: {flap}.",
       "open": "Open the flap",
       "close": "Close the flap",
+      "dismiss": "Close the explanation",
+      "more": "Show more",
+      "less": "Show less",
       "glossary": "See it in the glossary",
       "pages": {
         "tres-argolas": "See the 3-ring guide"

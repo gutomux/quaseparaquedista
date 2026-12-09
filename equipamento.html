@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-12-09.8"></script>
+  <script src="js/page-lang.js?v=2026-12-09.9"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="" data-i18n-attr="content: gear3d.meta.description">
   <title>Equipamento em 3D</title>
@@ -12,11 +12,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-09.8">
-  <link rel="stylesheet" href="css/gear3d.css?v=2026-12-09.8">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-09.9">
+  <link rel="stylesheet" href="css/gear3d.css?v=2026-12-09.9">
   <!-- The 3D library (scripts/build-three.mjs) starts downloading while the page's texts load. -->
   <link rel="modulepreload" href="js/vendor/three-0.187.0.min.js">
-  <script type="module" src="js/gear3d/main.js?v=2026-12-09.8"></script>
+  <script type="module" src="js/gear3d/main.js?v=2026-12-09.9"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -44,6 +44,8 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
             </button>
           </div>
+          <!-- On phones and tablets, and in full screen, the chosen part's explanation: a card over the bottom of the view, where the eye already is (main.js). -->
+          <div class="g3-card" data-card aria-live="polite" hidden></div>
         </div>
         <div class="g3-toolbar">
           <div class="g3-views" role="group" data-i18n-attr="aria-label: gear3d.viewer.views">
@@ -61,7 +63,7 @@
       </div>
 
       <div class="g3-side">
-        <!-- Every part in one dropdown, by group (main.js adds them from parts.js), above the panel that explains the chosen one. -->
+        <!-- Every part in one dropdown, by group (main.js adds them from parts.js), above the panel that explains the chosen one on wide screens. -->
         <div class="g3-parts">
           <h2 class="g3-parts-title"><label for="g3-part" data-i18n="gear3d.list.title"></label></h2>
           <div class="g3-select">

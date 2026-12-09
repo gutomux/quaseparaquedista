@@ -43,6 +43,10 @@ export class GearViewer {
     this.tweens = [];
     this.flapState = {};
     this.visible = true;
+    // How much of the view's bottom a card covers (see setInset), and whether a tap slides the part into view.
+    this.inset = 0;
+    this.insetTo = 0;
+    this.centerOnTap = false;
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -135,7 +139,7 @@ export class GearViewer {
       this.pointer = null;
       const id = this.pick(e);
       if (id && this.parts[id].userData.flap && id === this.selected) this.toggleFlap(id);
-      else this.select(id);
+      else this.select(id, { center: this.centerOnTap });
     });
     new ResizeObserver(() => this.resize()).observe(this.host);
     new IntersectionObserver(([entry]) => {
@@ -166,8 +170,29 @@ export class GearViewer {
     this.renderer.setSize(w, h, false);
     this.composer.setSize(w, h);
     this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
+    this.applyInset();
     this.requestRender();
+  }
+
+  /**
+   * Keeps what the camera looks at in the middle of the part of the view that a card over its bottom
+   * leaves free (the card `px` high; 0 for none): the picture slides up by half the card.
+   */
+  setInset(px) {
+    if (px === this.insetTo) return;
+    this.insetTo = px;
+    const from = this.inset;
+    this.tweens = this.tweens.filter((tw) => tw !== this.insetTween);
+    this.insetTween = this.tween(this.reducedMotion ? 0 : 300, (k) => {
+      this.inset = from + (px - from) * k;
+      this.applyInset();
+    });
+  }
+
+  applyInset() {
+    const { clientWidth: w, clientHeight: h } = this.host;
+    if (this.inset > 0.5 && w && h) this.camera.setViewOffset(w, h, 0, this.inset / 2, w, h);
+    else this.camera.clearViewOffset();
   }
 
   /** The part under a pointer event (null for nothing, or for the jumper's body in front of it). */
@@ -187,13 +212,17 @@ export class GearViewer {
     this.refresh();
   }
 
-  /** Highlights a part (null: none). With frame, the camera moves to it; a part under a closed flap opens the flap. */
-  select(id, { frame = false } = {}) {
+  /**
+   * Highlights a part (null: none). With frame, the camera moves to it; with center, the view slides
+   * to it; a part under a closed flap opens the flap.
+   */
+  select(id, { frame = false, center = false } = {}) {
     if (id && !this.parts[id]) return;
     this.selected = id;
     const flap = id ? flapOf(id) : null;
     if (flap && !this.flapState[flap]) this.setFlap(flap, true);
     if (id && frame) this.frame(id);
+    else if (id && center) this.center(id);
     this.onSelect(id);
     this.refresh();
   }
@@ -255,6 +284,12 @@ export class GearViewer {
     this.moveCamera(position, anchor.clone());
   }
 
+  /** Slides the view to a part, without turning or zooming: its label point comes to the middle, and the camera then turns round it and zooms towards it. */
+  center(id) {
+    const shift = this.anchorOf(id).sub(this.controls.target);
+    this.moveCamera(this.camera.position.clone().add(shift), this.controls.target.clone().add(shift));
+  }
+
   moveCamera(position, target, instant = false) {
     this.controls.autoRotate = false;
     const [p0, t0] = [this.camera.position.clone(), this.controls.target.clone()];
@@ -268,10 +303,12 @@ export class GearViewer {
     if (!duration) {
       apply(1);
       this.requestRender();
-      return;
+      return null;
     }
-    this.tweens.push({ start: performance.now(), duration, apply });
+    const tween = { start: performance.now(), duration, apply };
+    this.tweens.push(tween);
     this.requestRender();
+    return tween;
   }
 
   setShowNames(on) {

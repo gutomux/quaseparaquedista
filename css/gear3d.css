@@ -59,8 +59,43 @@
 .g3-stage:fullscreen{background:var(--sky-low);padding:1rem;grid-template-rows:minmax(0,1fr) auto auto}
 .g3-stage:fullscreen .g3-view{height:auto}
 
+/* The chosen part's explanation on phones and tablets (one column), and in full screen: a card over the
+   bottom of the view, where the eye already is. The view slides the part into the space above it. */
+.g3-card{
+  position:absolute;left:.5rem;right:.5rem;bottom:.5rem;z-index:2;max-height:calc(100% - 4rem);overflow:auto;
+  padding:.65rem .85rem .8rem;background:var(--panel);border:1px solid var(--line);border-radius:1rem;box-shadow:var(--shadow)
+}
+.g3-card[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.g3-card{animation:g3-card-in .2s ease-out}}
+@keyframes g3-card-in{from{opacity:0;transform:translateY(.75rem)}}
+.g3-card :is(.g3-info-group,.g3-info-name){padding-right:2.5rem}
+.g3-card .g3-info-name{margin-bottom:.3rem;font-size:1.1rem}
+.g3-card .g3-info-text{margin:0;font-size:.95rem}
+/* A long text shows its first three lines; "more" sits at the end of the third, over a fade. */
+.g3-card:not([data-expanded]) .g3-info-text{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden}
+.g3-card-body{position:relative;margin-bottom:.6rem}
+.g3-card .g3-info-note{margin-bottom:.6rem;font-size:.85rem}
+.g3-more{
+  padding:0;font:inherit;font-size:.95rem;font-weight:700;color:var(--ink);background:none;border:0;cursor:pointer;
+  text-decoration:underline;text-decoration-color:var(--g3-hi);text-decoration-thickness:2px;text-underline-offset:3px
+}
+.g3-more[hidden]{display:none}
+.g3-card:not([data-expanded]) .g3-more{position:absolute;right:0;bottom:0;padding-left:2.5rem;background:linear-gradient(to right,transparent,var(--panel) 2rem)}
+.g3-card-close{
+  position:absolute;top:.3rem;right:.3rem;display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;
+  color:var(--ink);background:none;border:0;border-radius:999px;cursor:pointer
+}
+.g3-card-close svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.g3-card-close:hover{background:var(--g3-hi-soft)}
+
 .g3-side{display:grid;gap:1rem;min-width:0}
-.g3-info{padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:1.1rem;min-height:6.5rem}
+.g3-info{display:none;padding:1rem 1.1rem;background:var(--panel);border:1px solid var(--line);border-radius:1.1rem;min-height:6.5rem}
+/* Wide screens: the panel beside the view explains the part; the card only in full screen. */
+@media (min-width:62rem){
+  .g3-info{display:block}
+  .g3-info[hidden],.g3-card{display:none}
+  .g3-stage:fullscreen .g3-card:not([hidden]){display:block}
+}
 .g3-info-empty{margin:0;color:var(--ink-soft)}
 .g3-info-group{margin:0 0 .2rem;font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft)}
 .guide-main .g3-info-name,.g3-info-name{margin:0 0 .4rem;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.3rem;line-height:1.15;text-wrap:balance}
@@ -93,7 +128,7 @@
   border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)
 }
 
-:is(.g3-icon,.g3-views button,.g3-select select,.g3-button,.g3-link):focus-visible,.g3-switch:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+:is(.g3-icon,.g3-views button,.g3-select select,.g3-button,.g3-link,.g3-card-close,.g3-more):focus-visible,.g3-switch:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
 
 .g3-refs{margin-top:2rem}
 .g3-refs h2{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.2rem}

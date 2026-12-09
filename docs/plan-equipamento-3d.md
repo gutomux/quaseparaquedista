@@ -65,6 +65,7 @@ A page where students and new jumpers learn the gear by handling it: a 3D model 
 
 - Drag to rotate in any direction, pinch or scroll to zoom, two fingers to pan. The rig turns slowly on load and stops as soon as you touch it.
 - **Hover (computer) or tap (phone)** a part: it is highlighted and its name appears next to it. Click or tap to open the info panel.
+- **On phones and tablets** (one column, below 62rem) and in full screen, the info is a card over the bottom of the 3D view (the owner's choice on 2026-12-09, from three options: above the view, a card in it, a strip under it), since the panel under the view was out of sight after a tap. A tapped part slides into the space above the card; long texts show three lines and "Ver mais"; a ✕ closes it, and so does opening or closing a flap from it (the owner's request), so the flap and what's under it show in full.
 - **Highlight:** everything else fades and the part gets a thin outline, **never yellow** (it would look like the yellow cutaway cable, the problem we had with the glow in the 3-ring drawings).
 - "Show all names" switch; preset views (front, back, side, top).
 - Links that open a given part or mode (like the glossary's entry links), so a part can be shared.

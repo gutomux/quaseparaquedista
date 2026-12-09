@@ -1,7 +1,8 @@
 /**
  * Entry point for equipamento.html, the rig in 3D: the texts, the site menu and footer, the parts
- * dropdown, the info panel and the controls, then the 3D view (viewer.js), loaded once the page shows
- * and only where the browser can draw 3D. Without it, the parts dropdown and the info panel still work.
+ * dropdown, the info panel (on phones and tablets, a card over the 3D view) and the controls, then the
+ * 3D view (viewer.js), loaded once the page shows and only where the browser can draw 3D. Without it,
+ * the parts dropdown and the info still work.
  *
  * A part can be opened from a link: equipamento#<part id> (the id from parts.js).
  */
@@ -37,6 +38,7 @@ function mountPage(root, t) {
   const state = { viewer: null, selected: null, flaps: {}, counted: new Set() };
   const name = (id) => t(`gear3d.parts.${id}.name`);
   const info = root.querySelector('[data-info]');
+  const card = root.querySelector('[data-card]');
   const status = root.querySelector('[data-status]');
 
   // The parts dropdown, one group of options per list group: choosing a part selects it in 3D and
@@ -70,39 +72,82 @@ function mountPage(root, t) {
     showInfo(id);
   }
 
-  /** The info panel: the part's group, name, what it does, its flap, and links to learn more. */
-  function showInfo(id) {
-    info.replaceChildren();
-    if (!id) {
-      info.append(el('p', 'g3-info-empty', t('gear3d.info.empty')));
-      return;
-    }
+  /** What the panel and the card say about a part: its group, name, what it does, its flap, and links to learn more. */
+  function details(id) {
     const part = partById(id);
-    info.append(el('p', 'g3-info-group', t(`gear3d.groups.${part.group}`)), el('h2', 'g3-info-name', name(id)));
+    const nodes = [el('p', 'g3-info-group', t(`gear3d.groups.${part.group}`)), el('h2', 'g3-info-name', name(id))];
     const text = el('p', 'g3-info-text');
     renderRich(text, t(`gear3d.parts.${id}.text`), t);
-    info.append(text);
+    nodes.push(text);
     const under = flapOf(id);
-    if (under) info.append(el('p', 'g3-info-note', t('gear3d.info.under', { flap: name(under) })));
+    if (under) nodes.push(el('p', 'g3-info-note', t('gear3d.info.under', { flap: name(under) })));
     const actions = el('div', 'g3-info-actions');
-    const flapId = part.flap ? id : null;
-    if (flapId) {
-      const toggle = el('button', 'g3-button', t(state.flaps[flapId] ? 'gear3d.info.close' : 'gear3d.info.open'));
+    if (part.flap) {
+      const toggle = el('button', 'g3-button', t(state.flaps[id] ? 'gear3d.info.close' : 'gear3d.info.open'));
       toggle.type = 'button';
-      toggle.dataset.flapToggle = flapId;
-      toggle.addEventListener('click', () => state.viewer?.toggleFlap(flapId));
+      toggle.dataset.flapToggle = id;
+      toggle.addEventListener('click', () => state.viewer?.toggleFlap(id));
       toggle.disabled = !state.viewer;
       actions.append(toggle);
     }
     if (part.glossary) actions.append(Object.assign(el('a', 'g3-link', t('gear3d.info.glossary')), { href: glossaryLink(part) }));
     if (part.page) actions.append(Object.assign(el('a', 'g3-link', t(`gear3d.info.pages.${part.page}`)), { href: part.page }));
-    if (actions.children.length) info.append(actions);
+    if (actions.children.length) nodes.push(actions);
+    return nodes;
   }
+
+  /**
+   * The chosen part, explained in the panel beside the view (wide screens) and in the card over the
+   * bottom of the view (phones, tablets, full screen; CSS shows one of them). In the card, a long text
+   * starts as its first lines, with a button for the rest, and a ✕ closes it (choosing no part), as
+   * does opening or closing a flap from it.
+   */
+  function showInfo(id) {
+    info.replaceChildren(...(id ? details(id) : [el('p', 'g3-info-empty', t('gear3d.info.empty'))]));
+    card.hidden = !id;
+    card.removeAttribute('data-expanded');
+    card.replaceChildren();
+    if (id) {
+      const [group, title, text, ...rest] = details(id);
+      const more = el('button', 'g3-more', t('gear3d.info.more'));
+      more.type = 'button';
+      more.setAttribute('aria-expanded', 'false');
+      more.addEventListener('click', () => {
+        const open = card.toggleAttribute('data-expanded');
+        more.textContent = t(open ? 'gear3d.info.less' : 'gear3d.info.more');
+        more.setAttribute('aria-expanded', String(open));
+      });
+      const body = el('div', 'g3-card-body');
+      body.append(text, more);
+      const close = el('button', 'g3-card-close');
+      close.type = 'button';
+      close.setAttribute('aria-label', t('gear3d.info.dismiss'));
+      // Fixed markup, never page or user text.
+      close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+      close.addEventListener('click', () => select(null));
+      card.append(close, group, title, body, ...rest);
+      // Opening or closing a flap from the card closes the card too: the flap, and what's under it,
+      // can then be seen in full, not faded behind a chosen part.
+      card.querySelector('[data-flap-toggle]')?.addEventListener('click', () => select(null));
+    }
+    fitCard();
+  }
+
+  /**
+   * Shows the card's "more" button only while its text is cut short, and tells the 3D view how much of
+   * it the card covers, so the view keeps the part in sight above the card.
+   */
+  function fitCard() {
+    const text = card.querySelector('.g3-info-text');
+    const more = card.querySelector('.g3-more');
+    if (more && !card.hasAttribute('data-expanded')) more.hidden = text.scrollHeight <= text.clientHeight + 1;
+    state.viewer?.setInset(card.offsetHeight ? card.offsetParent.clientHeight - card.offsetTop : 0);
+  }
+  new ResizeObserver(() => fitCard()).observe(card);
 
   function flapChanged(id, open) {
     state.flaps[id] = open;
-    const toggle = info.querySelector(`[data-flap-toggle="${id}"]`);
-    if (toggle) toggle.textContent = t(open ? 'gear3d.info.close' : 'gear3d.info.open');
+    for (const toggle of root.querySelectorAll(`[data-flap-toggle="${id}"]`)) toggle.textContent = t(open ? 'gear3d.info.close' : 'gear3d.info.open');
     // Count each flap once per visit, the first time it's opened.
     if (open && !state.counted.has(id)) {
       state.counted.add(id);
@@ -119,6 +164,13 @@ function mountPage(root, t) {
     state.viewer.setView('start');
   });
   const stage = root.querySelector('[data-stage]');
+  // The card is used where the page is one column (phones, tablets) and in full screen: there, a part
+  // tapped on the model slides into the space above it.
+  const wide = window.matchMedia('(min-width: 62rem)');
+  const follow = () => {
+    if (state.viewer) state.viewer.centerOnTap = !wide.matches || document.fullscreenElement === stage;
+  };
+  wide.addEventListener('change', follow);
   const fullscreen = root.querySelector('[data-action="fullscreen"]');
   if (document.fullscreenEnabled && stage.requestFullscreen) {
     fullscreen.addEventListener('click', () => (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen()));
@@ -126,6 +178,9 @@ function mountPage(root, t) {
       const on = document.fullscreenElement === stage;
       fullscreen.setAttribute('aria-label', t(on ? 'gear3d.viewer.exitFullscreen' : 'gear3d.viewer.fullscreen'));
       fullscreen.setAttribute('aria-pressed', String(on));
+      // In full screen the card explains the part, so the panel (out of sight anyway) says nothing.
+      info.hidden = on;
+      follow();
     });
   } else {
     fullscreen.hidden = true;
@@ -149,6 +204,7 @@ function mountPage(root, t) {
     /** Hands the page over to the 3D view, applying the switches as they are now. */
     attach(viewer) {
       state.viewer = viewer;
+      follow();
       root.querySelectorAll('[data-switch]').forEach((input) => switches[input.dataset.switch](input.checked));
       root.querySelectorAll('[data-needs-3d]').forEach((node) => {
         node.disabled = false;

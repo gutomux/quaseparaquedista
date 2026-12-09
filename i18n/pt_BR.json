@@ -941,6 +941,9 @@
       "under": "Fica embaixo de uma aba: {flap}.",
       "open": "Abrir a aba",
       "close": "Fechar a aba",
+      "dismiss": "Fechar a explicação",
+      "more": "Ver mais",
+      "less": "Ver menos",
       "glossary": "Ver no glossário",
       "pages": {
         "tres-argolas": "Ver o guia das 3 argolas"

@@ -50,12 +50,22 @@ test('3D gear: every text on the page, and every text its script uses, exists in
   const keys = [
     ...[...html.matchAll(/data-i18n(?:-rich)?="([^"]+)"/g)].map((m) => m[1]),
     ...[...html.matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap((m) => m[1].split(';').map((pair) => pair.split(':')[1].trim())),
-    ...['empty', 'under', 'open', 'close', 'glossary', 'pages.tres-argolas'].map((k) => `gear3d.info.${k}`),
+    ...['empty', 'under', 'open', 'close', 'dismiss', 'more', 'less', 'glossary', 'pages.tres-argolas'].map((k) => `gear3d.info.${k}`),
     'gear3d.viewer.noWebgl', 'gear3d.viewer.exitFullscreen', 'nav.menu.gear3d.name',
   ];
   assert.ok(keys.length > 30);
   for (const locale of LOCALES) for (const key of keys) assert.equal(typeof get(messages(locale), key), 'string', `${locale}: ${key}`);
   assert.match(messages('pt_BR').gear3d.info.under, /\{flap\}/);
+});
+
+test('3D gear: on phones, tablets and in full screen, the chosen part is explained in a card inside the 3D view', () => {
+  const html = read('equipamento.html');
+  const view = html.slice(html.indexOf('data-view>'), html.indexOf('class="g3-toolbar"'));
+  assert.match(view, /<div class="g3-card" data-card aria-live="polite" hidden><\/div>\s*<\/div>/, 'the card is the last thing in the view');
+  const css = read('css/gear3d.css');
+  const wide = css.slice(css.indexOf('/* Wide screens: the panel beside the view explains the part'));
+  assert.match(wide, /\.g3-card\{display:none\}/, 'wide screens: the panel explains the part');
+  assert.match(wide, /\.g3-stage:fullscreen \.g3-card:not\(\[hidden\]\)\{display:block\}/, 'and the card does in full screen, where the panel is out of sight');
 });
 
 test('3D gear: the page loads the pinned Three.js bundle, which keeps its MIT license', () => {
