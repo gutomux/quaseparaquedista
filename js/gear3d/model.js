@@ -687,9 +687,9 @@ function onFace(y) {
 /** A point given in a frame's own coordinates, in the rig's. */
 const inFrame = (frame, point) => v(...point).applyMatrix4(frame.matrix);
 
-/** A grommet on the back (in a face frame): a flat metal ring round the hole a closing loop comes out of. */
-function grommet(outer, inner) {
-  const ring = at(mesh(new THREE.TorusGeometry((outer + inner) / 2, (outer - inner) / 2, 10, 36), COLOR.metal, 'metal'), [0, 0, -0.0006]);
+/** A grommet on the back (in a face frame), or `lift` off it on a flap: a flat metal ring round the hole a closing loop comes out of. */
+function grommet(outer, inner, lift = 0) {
+  const ring = at(mesh(new THREE.TorusGeometry((outer + inner) / 2, (outer - inner) / 2, 10, 36), COLOR.metal, 'metal'), [0, 0, -0.0006 - lift]);
   ring.scale.z = 0.3;
   return ring;
 }
@@ -1067,9 +1067,9 @@ export function buildRig() {
   // which curves away up there.
   const onReserve = ([x, y, z]) => onBack(x, FLAPS.reservePinFlap.window + y, -z).point;
   const outAt = (x, y) => onBack(x, FLAPS.reservePinFlap.window + y).normal;
-  // The RSL's lanyard there, from where it comes out at the top down to the ring round the pin (see
-  // below), and the keeper on the container that holds it: a small Velcro tab across it.
-  const rslPath = [[-0.031, 0.119, 0.003], [-0.027, 0.106, -0.0026], [-0.0215, 0.09, -0.0026], [-0.0155, 0.072, -0.0026], [-0.0105, 0.056, -0.0026], [-0.007, 0.045, -0.0027], [-0.0048, 0.038, -0.0034]];
+  // The RSL's lanyard there, from where it comes out at the top, from under the top tape, down the top
+  // flap to the ring round the pin (see below), and the keeper that holds it: a small Velcro tab across it.
+  const rslPath = [[-0.0345, 0.1328, 0.003], [-0.0335, 0.1295, -0.0012], [-0.031, 0.119, -0.0026], [-0.027, 0.106, -0.0026], [-0.0215, 0.09, -0.0026], [-0.0155, 0.072, -0.0026], [-0.0105, 0.056, -0.0026], [-0.007, 0.045, -0.0027], [-0.0048, 0.038, -0.0034]];
   const keeperPath = [[-0.0257, 0.077, -0.0008], [-0.0172, 0.077, -0.0052], [-0.0087, 0.077, -0.0008]];
   const keeper = strap(keeperPath.map(onReserve), COLOR.keeper, { width: 0.009, thickness: 0.0012, outward: keeperPath.map(([x, y]) => outAt(x, y)) });
 
@@ -1081,7 +1081,6 @@ export function buildRig() {
     [[275, 130], [407, 130], [545, 130]].map(ref),
     ...mirrored([[275, 135], [200, 240], [130, 345]]),
     ...mirrored([[115, 230], [122, 290], [130, 350]]),
-    ...mirrored([[335, 470], [290, 478], [215, 525]]),
   ];
   // The main's closing flaps, as on the owner's rig: the two side flaps close first, then the bottom flap
   // comes up over them, its tip on top at the pin; the loop comes up through the three flaps' grommets,
@@ -1107,9 +1106,30 @@ export function buildRig() {
   const tangent = Math.atan2(low[1] - mf.pin, low[0]) + Math.acos(tipR / Math.hypot(low[0], low[1] - mf.pin));
   const tip = Array.from({ length: 9 }, (_, k) => tangent + ((Math.PI - 2 * tangent) * k) / 8).map((a) => [tipR * Math.cos(a), mf.pin + tipR * Math.sin(a)]);
   const bottomLeft = [...[[190, 1045], [245, 1000]].map(ref), low, mix(low, tip[0], 0.5)];
+  // The reserve's closing flaps, as on the owner's rig: the left and right side flaps close first, then
+  // the top flap comes down over them, its tip on top, just under the pin's end; the loop comes up
+  // through the three flaps' grommets, and the pin holds them all. The top flap is a shade darker, as on
+  // the owner's rig, and sewn on under the top tape, like the reserve pin flap, which covers them all.
+  // The side flaps' lower edges come in from the container's sides, past the reserve pin flap's bottom
+  // corners, and meet just under the top flap's tip.
+  const rf = FLAPS.reservePinFlap;
+  const topFlap = { top: rf.top - 0.001, tip: rf.window - 0.032, hwTop: 0.05, hwTip: 0.025, round: 0.006, lift: 0.0011 };
+  const sideLength = Math.hypot(topFlap.hwTop - topFlap.hwTip, topFlap.top - topFlap.tip);
+  const [ux, uy] = [(topFlap.hwTop - topFlap.hwTip) / sideLength, (topFlap.top - topFlap.tip) / sideLength]; // up its side
+  // The tip's corners are rounded round `hub` (the left one's; the right one mirrors it), from the side,
+  // at angle `turn`, down to the tip's edge.
+  const hub = [topFlap.hwTip - (topFlap.round * (1 - ux)) / uy, topFlap.tip + topFlap.round];
+  const turn = Math.atan2(-ux, uy);
+  const turnAt = hub[1] + topFlap.round * Math.sin(turn);
+  const topHalf = (y) => (y > turnAt ? topFlap.hwTip + ((y - topFlap.tip) * ux) / uy : hub[0] + Math.sqrt(Math.max(topFlap.round ** 2 - (y - hub[1]) ** 2, 0)));
+  const topRows = [...Array.from({ length: 12 }, (_, k) => topFlap.top + ((turnAt - topFlap.top) * k) / 12),
+    ...Array.from({ length: 7 }, (_, k) => hub[1] + topFlap.round * Math.sin(turn + ((-Math.PI / 2 - turn) * k) / 6))];
+  const topFlapPatch = mesh(backPatch(topRows, (y) => Array.from({ length: 9 }, (_, k) => topHalf(y) * (k / 4 - 1)), topFlap.lift), COLOR.flap, 'band');
+  const sideLows = [...[[215, 525], [290, 478], [335, 470]].map(ref), [0.03, rf.window - 0.0418], [0.015, rf.window - 0.039]];
   const flapEdges = [
     binding(sideFlap, 0.0016, 0.011, 160), binding(mirror(sideFlap), 0.0016, 0.011, 160),
     binding([...bottomLeft, ...tip, ...mirror(bottomLeft).reverse()], 0.0024, 0.011, 200),
+    binding([...sideLows, [0, rf.window - 0.0382], ...mirror(sideLows).reverse()], 0.0016, 0.011, 200),
   ];
   // Binding along the back's side edges, on the sides just round the corner (seen from the side on
   // the Vector SE; from behind it's the outline).
@@ -1117,21 +1137,23 @@ export function buildRig() {
     const ys = Array.from({ length: 20 }, (_, k) => EDGE - 0.004 - ((EDGE - 0.004 - 1.012) * k) / 19);
     return cord(ys.map((y) => v(side * (widthAt(y) / 2 - 0.0012), y, backZ(y) - depthAt(y) + cornerAt(y) * 0.85)), 0.0026, COLOR.binding);
   };
-  add(part('container', [mesh(containerShell(), COLOR.fabric), ...tapes.map((p) => binding(p)), ...flapEdges, sideEdge(1), sideEdge(-1),
-    placed(reserveFace, [grommet(0.012, 0.005)]), placed(mainFace, [grommet(0.012, 0.0058)]), keeper],
+  add(part('container', [mesh(containerShell(), COLOR.fabric), ...tapes.map((p) => binding(p)), ...flapEdges, topFlapPatch, sideEdge(1), sideEdge(-1),
+    placed(reserveFace, [grommet(0.012, 0.005, topFlap.lift)]), placed(mainFace, [grommet(0.012, 0.0058)]), keeper],
   { anchor: onBack(0.13, 1.25, 0.01).point, normal: [0.4, 0.1, -1] }));
 
   // Under the reserve pin cover flap (its window over the pin and the seal), as on a real rig (the
   // owner's photos): the reserve loop out of its grommet; the pin, a ring at its top lying on the back
   // and the pin going straight down from it through the loop; swaged to its top, the ripcord cable,
-  // going up to the top of the container, where it goes in (its housing comes over the left shoulder
-  // from the reserve handle); and the rigger's seal, its thread from the ring to the lead seal and round the pin.
+  // going up the top flap to the top of the container, where it goes in under the top tape (its housing
+  // comes over the left shoulder from the reserve handle); and the rigger's seal, its thread from the
+  // ring to the lead seal and round the pin.
   const HEAD = [-0.004, 0.0272]; // the middle of the ring at the top of the pin
   const pinTop = onReserve([0.0012, 0.022, OUT]); // where the pin leaves its ring (the ring's lower left)
   const swageTop = onReserve([0.0196, 0.0374, OUT - 0.0002]);
   add(part('reserveLoop', [placed(reserveFace, [closingLoop('x', [-0.0003, -0.004], 0.0046, 0.0064, 0.0012)])],
     { anchor: inFrame(reserveFace, [0.007, -0.006, -0.008]), normal: [0.2, 0.2, -1] }));
-  const cable = cord([swageTop, ...[[0.026, 0.05, -0.0025], [0.032, 0.068, -0.0025], [0.038, 0.09, -0.0024], [0.042, 0.106, -0.002], [0.045, 0.118, 0.003]].map(onReserve)], 0.0014, COLOR.metal, 'metal');
+  const cable = cord([swageTop, ...[[0.026, 0.05, -0.0025], [0.03, 0.068, -0.0025], [0.033, 0.09, -0.0024], [0.035, 0.106, -0.0024], [0.036, 0.12, -0.0022], [0.0365, 0.1295, -0.0012],
+    [0.0367, 0.1328, 0.003]].map(onReserve)], 0.0014, COLOR.metal, 'metal');
   const head = at(mesh(new THREE.TorusGeometry(0.0074, 0.0012, 8, 28), COLOR.metal, 'metal'), [HEAD[0], HEAD[1], OUT]);
   add(part('reservePin', [limb(pinTop, onReserve([-0.002, -0.03, OUT]), 0.0013, COLOR.metal, 'metal'), placed(reserveFace, [head]), limb(pinTop, swageTop, 0.0021, COLOR.metal, 'metal'), cable],
     { anchor: onReserve([-0.0008, -0.012, -0.008]), normal: [0, 0.2, -1] }));
@@ -1145,15 +1167,15 @@ export function buildRig() {
   ], { anchor: onReserve([-0.0145, 0.0085, -0.009]), normal: [-0.2, 0.2, -1] }));
   // From the right, the RSL's end (it came over the right shoulder, under the riser cover): its lanyard,
   // white with a red tracer, down through the keeper and tied to the ring at the top of the pin, so that
-  // when the RSL pulls, it pulls the pin. Where the lanyard comes out at the top, the Skyhook's red
-  // tape, sewn to it, goes into the reserve's part, to the hook on the reserve's bridle (UPT's Skyhook
+  // when the RSL pulls, it pulls the pin. Near the top, the Skyhook's red tape, sewn to it, goes into the
+  // reserve's part under the top flap's edge, to the hook on the reserve's bridle (UPT's Skyhook
   // instructions).
   const rslKnot = mesh(new THREE.SphereGeometry(0.0034, 14, 10), COLOR.loop);
   rslKnot.position.copy(onReserve([HEAD[0] - 0.0002, HEAD[1] + 0.0082, OUT - 0.001]));
   rslKnot.scale.set(1.1, 1.25, 0.8);
   const rslEnd = [cord(rslPath.map(onReserve), 0.0021, COLOR.loop),
     cord(rslPath.slice(1, -1).map(([x, y, z]) => onReserve([x + 0.0006, y, z - 0.0018])), 0.0006, COLOR.seal), rslKnot];
-  const tab = [[-0.0262, 0.1035, -0.0047], [-0.0325, 0.1075, -0.0038], [-0.0385, 0.112, -0.002], [-0.042, 0.1155, 0.003]];
+  const tab = [[-0.0262, 0.1035, -0.0047], [-0.0325, 0.1075, -0.0038], [-0.0385, 0.1105, -0.003], [-0.043, 0.112, -0.0019], [-0.0462, 0.1128, 0.002]];
   add(part('skyhook', [strap(tab.map(onReserve), COLOR.skyhook, { width: 0.0075, thickness: 0.0018, outward: tab.map(([x, y]) => outAt(x, y)) })],
     { anchor: onReserve([-0.036, 0.108, -0.008]), normal: [-0.2, 0.2, -1] }));
 
