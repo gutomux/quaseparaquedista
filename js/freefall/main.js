@@ -7,7 +7,7 @@ import { CONFIG } from '../config.js';
 import { loadMessages, createTranslator } from '../i18n.js';
 import { currentLocale } from '../locale.js';
 import { applyTranslations } from '../view.js';
-import { CONTROLS, GROUPS, NEUTRAL, SPEED, isOn, toggle, activeControls, comboNote, describe, createState, step } from './sim.js';
+import { CONTROLS, GROUPS, NEUTRAL, SPEED, toggle, activeControls, comboNote, latestChange, describe, createState, step } from './sim.js';
 import { FreefallView } from './view.js';
 import { mountSiteMenu, mountSiteFooter } from '../nav.js';
 
@@ -92,12 +92,17 @@ async function init() {
     updateTip();
   };
 
+  // The strip under the scene (phones and tablets) explains the latest change (sim.latestChange).
+  let order = []; // the controls on, in the order they were turned on
+
   const pressControl = (id) => {
     if (waitingForStart) setPaused(false);
     finishTip();
+    const before = pose;
     setPose(toggle(pose, id));
-    // On phones the full explanation is below the buttons; show it briefly over the scene too.
-    if (isOn(pose, id)) view.flashExplanation(t(`freefall.explain.${id}`));
+    const change = latestChange(order, before, pose, id);
+    order = change.order;
+    view.explain(t(`freefall.${change.key}`), change.key.startsWith('combos.'));
   };
 
   view.bind({
@@ -107,12 +112,15 @@ async function init() {
     onReset: () => {
       state = { ...state, x: 0, y: 0, heading: 0 };
       setPose({ ...NEUTRAL });
+      order = [];
+      view.explain(t('freefall.explain.neutral'));
     },
     onPause: () => setPaused(!paused),
     onStart: () => setPaused(false),
   });
 
   render();
+  view.explain(t('freefall.explain.neutral'));
   view.setPaused(paused);
   view.setMotionNote(waitingForStart);
   updateTip();
@@ -122,5 +130,5 @@ async function init() {
 
 init().catch((error) => {
   console.error(error);
-  document.querySelector('#caption').textContent = 'The page text could not be loaded. Refresh the page to try again.';
+  for (const box of document.querySelectorAll('#caption, #ff-strip')) box.textContent = 'The page text could not be loaded. Refresh the page to try again.';
 });

@@ -44,30 +44,12 @@ export class FreefallView {
     this.resetButton = root.querySelector('#reset');
     this.motionNote = root.querySelector('#motion-note');
     this.tip = root.querySelector('#ff-tip');
-    this.flash = root.querySelector('#ff-flash');
+    this.strip = root.querySelector('#ff-strip');
     this.startButton = root.querySelector('#motion-start');
     this.buttons = new Map();
 
     this.buildScene();
     this.buildControls(controls, groups);
-    this.placeReadout();
-  }
-
-  /**
-   * On phones the movement readout sits over the scene's corner. With a large system font
-   * it would cover the jumper, so then it moves to a bar below the scene instead.
-   */
-  placeReadout() {
-    const stage = this.root.querySelector('.ff-stage');
-    const readout = this.root.querySelector('.ff-readout');
-    if (!stage || !readout || typeof ResizeObserver === 'undefined') return;
-    const check = () => {
-      stage.classList.remove('readout-below');
-      const overlaid = getComputedStyle(readout).position === 'absolute';
-      if (overlaid && readout.offsetHeight > this.scene.offsetHeight * 0.32) stage.classList.add('readout-below');
-    };
-    new ResizeObserver(check).observe(this.scene);
-    new ResizeObserver(check).observe(readout);
   }
 
   buildScene() {
@@ -172,12 +154,13 @@ export class FreefallView {
     this.tip.hidden = !visible;
   }
 
-  /** Briefly show a short explanation over the scene (phones only, see freefall.css). */
-  flashExplanation(text, seconds = 5) {
-    clearTimeout(this.flashTimer);
-    this.flash.textContent = text;
-    this.flash.hidden = false;
-    this.flashTimer = setTimeout(() => { this.flash.hidden = true; }, seconds * 1000);
+  /**
+   * Explain the latest change in the strip under the scene (phones and tablets, see freefall.css),
+   * where it stays until the next one; a combination's result stands out.
+   */
+  explain(text, combo = false) {
+    this.strip.classList.toggle('is-combo', combo);
+    this.strip.replaceChildren(el('p', '', text));
   }
 
   setPaused(paused) {

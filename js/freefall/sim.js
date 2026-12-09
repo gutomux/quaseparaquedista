@@ -99,6 +99,22 @@ export function comboNote(pose) {
   return COMBOS.find((combo) => combo.controls.every((id) => isOn(pose, id)))?.id ?? null;
 }
 
+/**
+ * What to explain after a control is pressed (on phones, in the strip under the scene): the control
+ * just turned on, or the combination's result when that completes one; after turning one off, the
+ * combination still formed, or else the latest control still on; with none on, the neutral position.
+ * @param {string[]} order The controls on before the press, in the order they were turned on.
+ * @returns {{order: string[], key: string}} The controls on now, in that order, and the text to show:
+ *   'combos.<id>' or 'explain.<id>' (under freefall. in the i18n files).
+ */
+export function latestChange(order, before, after, id) {
+  const on = isOn(after, id);
+  const next = [...order.filter((c) => c !== id && isOn(after, c)), ...(on ? [id] : [])];
+  const combo = comboNote(after);
+  if (combo && (!on || combo !== comboNote(before))) return { order: next, key: `combos.${combo}` };
+  return { order: next, key: `explain.${on ? id : next.at(-1) ?? 'neutral'}` };
+}
+
 /** Ids of the controls that are on, in button order. */
 export function activeControls(pose) {
   return CONTROLS.filter((c) => pose[c.group] === c.value).map((c) => c.id);

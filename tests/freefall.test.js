@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-  CONTROLS, GROUPS, COMBOS, NEUTRAL, SPEED, airSpeed, toggle, isOn, activeControls, comboNote, effects, describe, createState, step,
+  CONTROLS, GROUPS, COMBOS, NEUTRAL, SPEED, airSpeed, toggle, isOn, activeControls, comboNote, latestChange, effects, describe, createState, step,
 } from '../js/freefall/sim.js';
 import { buildModel, projectModel } from '../js/freefall/figure.js';
 
@@ -195,6 +195,42 @@ test('the air keeps a good speed in the slowest position, and follows the fall r
     const { fallRate } = effects(on(...ids));
     assert.equal(airSpeed(fallRate), SPEED.air * fallRate, `${ids.join('+') || 'neutral'} unchanged`);
   }
+});
+
+/** Presses controls one after another, as on the page, and returns what the strip says after each. */
+const strip = (...ids) => {
+  let [order, pose] = [[], { ...NEUTRAL }];
+  return ids.map((id) => {
+    const after = toggle(pose, id);
+    const change = latestChange(order, pose, after, id);
+    [order, pose] = [change.order, after];
+    return change.key;
+  });
+};
+
+test('the strip explains the latest change: the control just turned on, or the combination it completes', () => {
+  assert.deepEqual(strip('legsStretch', 'armsForward', 'dipLeft', 'archFlat'), ['explain.legsStretch', 'combos.moreArea', 'explain.dipLeft', 'combos.slowFall']);
+  // Its opposite turns a control off: the one just pressed is explained.
+  assert.deepEqual(strip('legsStretch', 'legsTuck'), ['explain.legsStretch', 'explain.legsTuck']);
+});
+
+test('after a control is turned off, the strip explains what is left: a combination, the latest control on, or neutral', () => {
+  assert.deepEqual(strip('legsStretch', 'armsForward', 'dipLeft', 'dipLeft'), ['explain.legsStretch', 'combos.moreArea', 'explain.dipLeft', 'combos.moreArea']);
+  assert.deepEqual(strip('archMore', 'dipRight', 'legsTuck', 'legsTuck', 'dipRight', 'archMore'),
+    ['explain.archMore', 'explain.dipRight', 'explain.legsTuck', 'explain.dipRight', 'explain.archMore', 'explain.neutral']);
+  // A control turned off by its opposite leaves the order too.
+  assert.deepEqual(strip('legsStretch', 'archMore', 'legsTuck', 'legsTuck'), ['explain.legsStretch', 'explain.archMore', 'explain.legsTuck', 'explain.archMore']);
+});
+
+test('the page: on phones and tablets the strip, stuck with the scene, explains each change; wide screens keep the caption', () => {
+  const html = readFileSync(new URL('../freefall.html', import.meta.url), 'utf8');
+  const stage = html.slice(html.indexOf('class="ff-stage"'), html.indexOf('class="ff-panel"'));
+  assert.match(stage, /<div id="ff-strip" class="ff-strip" aria-live="polite"><\/div>/, 'the strip is in the stage, so it stays on screen with the scene');
+  assert.ok(!html.includes('ff-flash'), 'no more notes over the scene');
+  const css = readFileSync(new URL('../css/freefall.css', import.meta.url), 'utf8');
+  assert.match(css, /@media \(min-width:900px\)\{\.ff-strip\{display:none\}\}/);
+  const narrow = css.slice(css.indexOf('@media (max-width:899px){'));
+  assert.match(narrow.slice(0, narrow.indexOf('\n}')), /\.ff-caption\{display:none\}/, 'below 900px the caption is left out');
 });
 
 test('every control and group has text in every locale', () => {

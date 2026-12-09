@@ -195,7 +195,7 @@ Long texts shown with `data-i18n-rich` (the guides) can also use **bold** as `**
 
 The jumper is a simple 3D body, so turns really rotate it: facing you, you see both arms and legs spread out. The compass in the corner shows the same body from above. There is no speed gauge; the air dots show the fall rate. The scene is seen from a camera falling at the neutral rate, so a jumper falling faster sinks down the window and one falling slower rises, wrapping around at the edges like the forward and backward drift. The dots can't pass through the jumper: they hit the body's outline, slide along it and come off its edges, turning blue for a moment, so you can see which way each body position pushes the air.
 
-On a first visit a tip suggests what to try first; on phones, each change also shows a short explanation over the scene for a few seconds (the full one is below the buttons).
+On a first visit a tip suggests what to try first. On phones and tablets (below 900px), the caption gives way to a strip under the scene, stuck to the top of the screen with it while the buttons scroll, that explains the latest change (the position just turned on, or the result when it completes a combination) and stays until the next one; its height fits the longest text, so the buttons never move. Above it, the movement readout is a row under the scene, as on bigger screens, with room for two lines. Nothing covers the jumper any more: a 5-second note over the scene used to, and on phones the readout over its corner (the owner's choices on 2026-12-09 and 2026-12-10).
 
 Buttons in the same group are opposites, so only one can be on. Effects add up: stretched legs with arms pulled back moves forward faster, and stretched legs with arms forward cancel out.
 
