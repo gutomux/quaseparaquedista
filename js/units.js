@@ -1,6 +1,6 @@
 /**
  * Altitudes and speeds in the texts, shown in the units the reader picks: feet and km/h unless
- * they choose others with the switch on the AAD guide, remembered on the device.
+ * they choose others with a units switch (the AAD and RSL guides have one), remembered on the device.
  *
  * A rich text (see view.js) writes a quantity between double braces, with its numbers as the
  * source gives them (no thousands separator, a point for decimals):
@@ -104,7 +104,7 @@ export function currentUnits() {
 
 /**
  * Change the units: remember them, rewrite every quantity in the page and tell the page's
- * scripts (the AAD chart listens for "qp:units" on the document).
+ * scripts (the AAD chart and the switches listen for "qp:units" on the document).
  */
 export function setUnits(units, t, root = document) {
   current = { ...currentUnits(), ...units };
@@ -118,4 +118,51 @@ export function setUnits(units, t, root = document) {
     if (quantity) node.textContent = formatQuantity(quantity, current, t);
   }
   root.dispatchEvent?.(new CustomEvent('qp:units', { detail: current }));
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/**
+ * A units switch: a row of pills for each kind of quantity the page shows (altitudes in feet or
+ * metres, speeds in km/h, mph or m/s). Every switch on the page shows the same choice, and a
+ * change rewrites every quantity on the page. Texts from units.switch.* in the i18n files.
+ * @param {HTMLElement} root An empty [data-units-switch="<an id for its labels>"]; its
+ *   data-units-kinds ("altitude", "altitude speed") picks the rows, every kind by default.
+ * @param {Function} t Translator from createTranslator().
+ */
+export function mountUnitsSwitch(root, t) {
+  const kinds = (root.dataset.unitsKinds || Object.keys(UNITS).join(' ')).split(/\s+/).filter((k) => UNITS[k]);
+  root.replaceChildren(...kinds.map((kind) => {
+    const box = el('div', 'guide-choice');
+    const label = el('span', 'guide-choice-label', t(`units.switch.${kind}`));
+    label.id = `${root.dataset.unitsSwitch}-${kind}`;
+    const row = el('div', 'guide-segments');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-labelledby', label.id);
+    for (const unit of UNITS[kind]) {
+      const button = el('button', 'guide-segment', t(`units.switch.names.${unit}`));
+      button.type = 'button';
+      Object.assign(button.dataset, { kind, unit });
+      button.addEventListener('click', () => setUnits({ [kind]: unit }, t));
+      row.append(button);
+    }
+    box.append(label, row);
+    return box;
+  }));
+  const mark = () => {
+    const units = currentUnits();
+    for (const button of root.querySelectorAll('[data-unit]')) button.setAttribute('aria-pressed', String(units[button.dataset.kind] === button.dataset.unit));
+  };
+  document.addEventListener('qp:units', mark);
+  mark();
+}
+
+/** Every units switch on the page (see mountUnitsSwitch). */
+export function mountUnitsSwitches(doc, t) {
+  for (const root of doc.querySelectorAll('[data-units-switch]')) mountUnitsSwitch(root, t);
 }

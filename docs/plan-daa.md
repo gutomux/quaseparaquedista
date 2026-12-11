@@ -1,6 +1,6 @@
 # Plan: "DAA" (AAD guide)
 
-**Status:** built locally on 2026-12-11, after the owner's answers (section 10), not yet committed. Every fact below comes from the sources in section 9, with its page or section. Section 11 says how the built page differs from this plan.
+**Status:** built on 2026-12-11, after the owner's answers (section 10), and published (b48be4e; the M2 Multi added in 0ab8ced). Every fact below comes from the sources in section 9, with its page or section. Section 11 says how the built page differs from this plan.
 
 ## 1. Goal
 
@@ -47,7 +47,7 @@ Title, intro, a summary box (four points) and contents, then:
   - the **processing unit**, inside, out of sight;
   - the **cutter**, on the reserve's closing loop.
 - If you are still falling fast at a low altitude, it cuts the reserve's closing loop, and the reserve's spring-loaded pilot chute does the rest. It does not open the reserve itself (CYPRES guide p. 3; CBPq AFF handbook p. 18).
-- **It is only a backup: pulling is always your job** (USPA SIM 5-G; CBPq AFF handbook p. 18).
+- **It is only a backup: pulling is always your job** (USPA SIM 4-3 G; CBPq AFF handbook p. 18).
 - Brands:
   - CYPRES (Airtec, Germany, since 1991);
   - Vigil (A.A.D., Belgium);
@@ -132,7 +132,7 @@ Sources: CYPRES §2.1–2.5 and Vigil §3.3.
 ### 4.6 What it can't do, and care
 
 - **It's no reason to pull later.** Leave it room: the main fully open about 1,000 ft above its activation altitude (Vigil §3.3; Airtec, quoted by USPA 2018).
-- **It can fire under an open main** if you dive the canopy hard below its altitude, giving two canopies out. Swoopers use Speed or Xtreme (CYPRES §2.1, §2.4; USPA SIM 5-G and 4-1).
+- **It can fire under an open main** if you dive the canopy hard below its altitude, giving two canopies out. Swoopers use Speed or Xtreme (CYPRES §2.1, §2.4; USPA SIM 4-3 G and 4-1).
 - **Wingsuit and flat spins:** it may not fire, because you fall too slowly (CYPRES §2.4; USPA 2025).
 - **Sometimes it fires too low:** in at least nine fatal accidents the AAD fired, but the reserve didn't open in time. Some jumpers raise its activation altitude: a CYPRES 2 up to 1,650 ft, a Vigil semi-permanently (USPA 2018).
 
@@ -189,7 +189,7 @@ Each stage is shown locally before anything is committed.
 - CBPq, [Código Esportivo 2025](https://old.cbpq.org.br/site/download/i/ged/documentos/2025/09/369.pdf) (updated 22 Feb 2025): Arts. 76 and 76-A (PDF p. 14), Art. 104 (PDF p. 18), Art. 218.
 - CBPq, AFF handbook (document 668, as on the site's Apostila AFF page): p. 18 (PDF p. 20) the DAA; p. 39 (PDF p. 41) landing with the plane, DAA off.
 - CBPq, [Disparador Automático do Paraquedas](https://www.cbpq.org.br/disparador-automatico/).
-- USPA, [Skydiver's Information Manual 2026](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0) (the same link as on the 3D page): Section 5-G (PDF p. 150); ISP Categories C and D (PDF pp. 48, 54–55); BSRs, student equipment (PDF p. 113); recommendations for everyone (PDF p. 156).
+- USPA, [Skydiver's Information Manual 2026](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0) (the same link as on the 3D page): Section 4-3 G (PDF p. 150); ISP Categories C and D (PDF pp. 48, 54–55); BSRs, student equipment (PDF p. 113); recommendations for everyone (PDF p. 156).
 - USPA, fatality summaries:
   - [2017](https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary): 40% in 1983–1987; "you must use it";
   - [2021](https://www.uspa.org/a-positive-directionthe-2021-fatality-summary): no no-pull or low-pull deaths for six and seven years;

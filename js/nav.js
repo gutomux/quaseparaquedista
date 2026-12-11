@@ -36,14 +36,15 @@ export const MENU = Object.freeze([
   { key: 'travel', href: 'traveling', group: 'guides' },
   { key: 'threeRing', href: 'tres-argolas', group: 'guides' },
   { key: 'aad', href: 'aad', group: 'guides' },
+  { key: 'rsl', href: 'rsl-skyhook', group: 'guides' },
   { key: 'about', href: 'sobre', group: 'about' },
 ]);
 
 /**
  * Each menu item's icon (SVG paths on a 24 × 24 grid), the same as its tile on the welcome page;
  * Home is a house, the 3D gear a closed container (reserve on top, main below, the main pin), the travel guide an
- * airplane seen from above, the 3-ring guide three rings, the AAD guide its control unit (display and button)
- * and About us two people.
+ * airplane seen from above, the 3-ring guide three rings, the AAD guide its control unit (display and button),
+ * the RSL guide a lanyard tied to the ring on top of the reserve pin, and About us two people.
  * A circle with r 1.3 is drawn filled.
  */
 const MENU_ICONS = Object.freeze({
@@ -57,6 +58,7 @@ const MENU_ICONS = Object.freeze({
   travel: '<path d="M12 3c.9 0 1.5.8 1.5 1.8V9.5l7 4v2l-7-2v4.2l2 1.6V21L12 20l-3.5 1v-1.7l2-1.6v-4.2l-7 2v-2l7-4V4.8C10.5 3.8 11.1 3 12 3z"/>',
   threeRing: '<circle cx="12" cy="16.6" r="4.6"/><circle cx="12" cy="9.6" r="3.2"/><circle cx="12" cy="4.6" r="2"/>',
   aad: '<rect x="3" y="7" width="18" height="10" rx="2.5"/><rect x="5.8" y="9.8" width="7.4" height="4.4" rx=".6"/><circle cx="16.6" cy="12" r="1.3"/>',
+  rsl: '<path d="M5.5 3v6.5c0 4 2.8 6 6.8 6h3"/><circle cx="17.6" cy="15.5" r="2.3"/><path d="M17.6 17.8V21.5"/>',
   about: '<circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.4-3.2 2.6-5.5 5.5-5.5s5.1 2.3 5.5 5.5"/><path d="M15.5 5.3a3 3 0 0 1 0 5.4M17.5 14.3c1.8.7 2.8 2.7 3 5.2"/>',
 });
 

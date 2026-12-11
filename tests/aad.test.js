@@ -31,7 +31,7 @@ test('AAD guide: every text on the page and in its script exists in every locale
     ...['zone', 'band', 'slower', 'path'].map((k) => `aad.chart.legend.${k}`),
     ...['fired', 'notFired'].flatMap((v) => [`aad.chart.verdict.${v}`, ...JUMPS.map((j) => `aad.chart.outcome.${v}.${j}`)]),
     'aad.chart.outcome.vigilBelly', 'aad.chart.outcome.studentSwitch',
-    ...['altitude', 'speed', 'names.ft', 'names.m', 'names.kmh', 'names.mph', 'names.ms'].map((k) => `aad.units.${k}`),
+    ...['altitude', 'speed', 'names.ft', 'names.m', 'names.kmh', 'names.mph', 'names.ms'].map((k) => `units.switch.${k}`),
     ...['ft', 'm', 'kmh', 'mph', 'ms'].map((u) => `units.${u}`),
     'nav.menu.aad.name', 'gear3d.info.pages.aad',
   ];
@@ -212,7 +212,7 @@ test('AAD guide: two units switches with their own labels, the chart, and the pa
   assert.deepEqual(switches, ['aad-units', 'aad-chart-units']);
   assert.equal((html.match(/data-aad-chart/g) || []).length, 1);
   const guides = MENU.filter((m) => m.group === 'guides').map((m) => m.href);
-  assert.deepEqual(guides, ['traveling', 'tres-argolas', 'aad']);
+  assert.deepEqual(guides.slice(0, 3), ['traveling', 'tres-argolas', 'aad']);
   assert.match(read('js/nav.js'), /\n {2}aad: '<rect/, 'the menu has its icon');
   assert.match(read('js/gear3d/parts.js'), /id: 'aad',[^}]*page: 'aad'/, 'the 3D gear links its AAD to the guide');
 });

@@ -1,12 +1,12 @@
 /**
- * The AAD guide (aad.html): the modes of the two AADs it covers, a model of how each one decides
- * to fire, the activation zone chart, and the switch for the page's units.
+ * The AAD guide (aad.html): the modes of the AADs it covers, a model of how each one decides to
+ * fire, and the activation zone chart. The page's units switches are js/units.js's.
  *
  * The modes' numbers are the manuals' own: CYPRES 2 User's Guide (Airtec, 2025), §2.1–2.5, and
  * Vigil Cuatro User's Manual (A.A.D., US v2022.01), §3.3–3.4. The page's modes table writes the
  * same numbers in its texts, and a test checks they match these (tests/aad.test.js).
  */
-import { formatQuantity, valuesIn, currentUnits, setUnits, UNITS, metres, metresPerSecond } from './units.js';
+import { formatQuantity, valuesIn, currentUnits, UNITS, metres, metresPerSecond } from './units.js';
 import { renderRich } from './view.js';
 
 /** An altitude as a manual gives it, in feet and metres (one value, or a range). */
@@ -327,7 +327,7 @@ export function mountChart(root, t) {
   const rule = el('div', 'aad-rule');
   const head = el('div', 'aad-rule-head');
   const when = el('p', 'aad-rule-when');
-  const replay = el('button', 'aad-replay', t('aad.chart.replay'));
+  const replay = el('button', 'guide-replay', t('aad.chart.replay'));
   replay.type = 'button';
   head.append(when, replay);
   const lamp = () => {
@@ -354,14 +354,14 @@ export function mountChart(root, t) {
 
   /** A row of buttons for one choice; the pressed one is the current value. */
   const choice = (name, options, current, onPick) => {
-    const box = el('div', 'aad-choice');
-    const label = el('span', 'aad-choice-label', t(`aad.chart.${name}`));
+    const box = el('div', 'guide-choice');
+    const label = el('span', 'guide-choice-label', t(`aad.chart.${name}`));
     label.id = `aad-chart-${name}`;
-    const row = el('div', 'aad-segments');
+    const row = el('div', 'guide-segments');
     row.setAttribute('role', 'group');
     row.setAttribute('aria-labelledby', label.id);
     for (const [value, text] of options) {
-      const button = el('button', 'aad-segment', text);
+      const button = el('button', 'guide-segment', text);
       button.type = 'button';
       button.setAttribute('aria-pressed', String(value === current));
       button.addEventListener('click', () => onPick(value));
@@ -691,40 +691,8 @@ export function mountChart(root, t) {
   seen.observe(drawing);
 }
 
-/**
- * The units switch: altitudes in feet or metres, speeds in km/h, mph or m/s. Every switch on the
- * page shows the same choice, and a change rewrites every quantity on the page (units.js).
- * @param {HTMLElement} root An empty [data-units-switch="<an id for its labels>"].
- */
-export function mountUnitsSwitch(root, t) {
-  root.replaceChildren(...Object.entries(UNITS).map(([kind, units]) => {
-    const box = el('div', 'aad-choice');
-    const label = el('span', 'aad-choice-label', t(`aad.units.${kind}`));
-    label.id = `${root.dataset.unitsSwitch}-${kind}`;
-    const row = el('div', 'aad-segments');
-    row.setAttribute('role', 'group');
-    row.setAttribute('aria-labelledby', label.id);
-    for (const unit of units) {
-      const button = el('button', 'aad-segment', t(`aad.units.names.${unit}`));
-      button.type = 'button';
-      Object.assign(button.dataset, { kind, unit });
-      button.addEventListener('click', () => setUnits({ [kind]: unit }, t));
-      row.append(button);
-    }
-    box.append(label, row);
-    return box;
-  }));
-  const mark = () => {
-    const units = currentUnits();
-    for (const button of root.querySelectorAll('[data-unit]')) button.setAttribute('aria-pressed', String(units[button.dataset.kind] === button.dataset.unit));
-  };
-  document.addEventListener('qp:units', mark);
-  mark();
-}
-
-/** Everything on the AAD guide that needs its script: the units switches and the chart. */
+/** Everything on the AAD guide that needs its script: the chart (the units switches are units.js's). */
 export function mountAadGuide(doc, t) {
-  for (const root of doc.querySelectorAll('[data-units-switch]')) mountUnitsSwitch(root, t);
   const chart = doc.querySelector('[data-aad-chart]');
   if (chart) mountChart(chart, t);
 }

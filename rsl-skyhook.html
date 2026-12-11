@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <script src="js/page-lang.js?v=2026-12-12.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="" data-i18n-attr="content: rsl.meta.description">
+  <title>RSL, Collins e Skyhook</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="canonical" href="https://quaseparaquedista.com.br/rsl-skyhook">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-12.1">
+  <link rel="stylesheet" href="css/guide.css?v=2026-12-12.1">
+  <link rel="stylesheet" href="css/rsl.css?v=2026-12-12.1">
+  <script type="module" src="js/page.js?v=2026-12-12.1"></script>
+  <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
+  <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-title-key="rsl.meta.title">
+  <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes).
+       data-i18n-rich texts may have **bold**, *emphasis*, [links](https://… or a page name) and
+       altitudes such as {{1000 ft|300 m}}, shown in the units the reader picks (js/units.js). -->
+  <main class="guide-main rsl-main">
+    <header class="page-top">
+      <h1 class="page-title" data-i18n="rsl.heading"></h1>
+      <nav class="site-nav" data-site-nav></nav>
+    </header>
+    <p class="intro" data-i18n="rsl.intro"></p>
+
+    <div class="guide-box guide-summary">
+      <p class="guide-box-title" data-i18n="rsl.summary.title"></p>
+      <ul>
+        <li data-i18n-rich="rsl.summary.1"></li>
+        <li data-i18n-rich="rsl.summary.2"></li>
+        <li data-i18n-rich="rsl.summary.3"></li>
+        <li data-i18n-rich="rsl.summary.4"></li>
+      </ul>
+    </div>
+
+    <nav class="guide-box guide-toc" data-i18n-attr="aria-label: rsl.toc.title">
+      <p class="guide-box-title" data-i18n="rsl.toc.title" aria-hidden="true"></p>
+      <ol>
+        <li><a href="#o-que-e" data-i18n="rsl.toc.what"></a></li>
+        <li><a href="#evolucao" data-i18n="rsl.toc.history"></a></li>
+        <li><a href="#por-que" data-i18n="rsl.toc.why"></a></li>
+        <li><a href="#como-funciona" data-i18n="rsl.toc.how"></a></li>
+        <li><a href="#diferenca" data-i18n="rsl.toc.diff"></a></li>
+        <li><a href="#desativar" data-i18n="rsl.toc.disconnect"></a></li>
+        <li><a href="#limites" data-i18n="rsl.toc.limits"></a></li>
+        <li><a href="#fontes" data-i18n="rsl.toc.sources"></a></li>
+      </ol>
+    </nav>
+
+    <!-- js/units.js: altitudes in feet or meters, for the whole page (remembered on the device). -->
+    <div class="guide-units-bar">
+      <p class="guide-units-title" data-i18n="units.switch.title"></p>
+      <div class="guide-units" data-units-switch="rsl-units" data-units-kinds="altitude"></div>
+    </div>
+
+    <section id="o-que-e" aria-labelledby="o-que-e-title">
+      <h2 id="o-que-e-title" data-i18n="rsl.what.title"></h2>
+      <p data-i18n-rich="rsl.what.1"></p>
+      <dl class="rsl-parts">
+        <div><dt data-i18n="rsl.what.parts.rsl.name"></dt><dd data-i18n-rich="rsl.what.parts.rsl.text"></dd></div>
+        <div><dt data-i18n="rsl.what.parts.collins.name"></dt><dd data-i18n-rich="rsl.what.parts.collins.text"></dd></div>
+        <div><dt data-i18n="rsl.what.parts.skyhook.name"></dt><dd data-i18n-rich="rsl.what.parts.skyhook.text"></dd></div>
+      </dl>
+      <p data-i18n-rich="rsl.what.where"></p>
+      <p data-i18n-rich="rsl.what.mard"></p>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="rsl.what.backup"></p>
+      </div>
+    </section>
+
+    <section id="evolucao" aria-labelledby="evolucao-title">
+      <h2 id="evolucao-title" data-i18n="rsl.history.title"></h2>
+      <p data-i18n-rich="rsl.history.intro"></p>
+      <!-- In time order; a test checks the years go up. -->
+      <ol class="rsl-timeline">
+        <li data-year="1963"><p class="rsl-year" data-i18n="rsl.history.items.before.year"></p><div><h3 data-i18n="rsl.history.items.before.title"></h3><p data-i18n-rich="rsl.history.items.before.text"></p></div></li>
+        <li data-year="1964" class="is-key"><p class="rsl-year" data-i18n="rsl.history.items.rsl.year"></p><div><h3 data-i18n="rsl.history.items.rsl.title"></h3><p data-i18n-rich="rsl.history.items.rsl.text"></p></div></li>
+        <li data-year="1976"><p class="rsl-year" data-i18n="rsl.history.items.rings.year"></p><div><h3 data-i18n="rsl.history.items.rings.title"></h3><p data-i18n-rich="rsl.history.items.rings.text"></p></div></li>
+        <li data-year="1990"><p class="rsl-year" data-i18n="rsl.history.items.standard.year"></p><div><h3 data-i18n="rsl.history.items.standard.title"></h3><p data-i18n-rich="rsl.history.items.standard.text"></p></div></li>
+        <li data-year="1998" class="is-key"><p class="rsl-year" data-i18n="rsl.history.items.collins.year"></p><div><h3 data-i18n="rsl.history.items.collins.title"></h3><p data-i18n-rich="rsl.history.items.collins.text"></p></div></li>
+        <li data-year="2003" class="is-key"><p class="rsl-year" data-i18n="rsl.history.items.skyhook.year"></p><div><h3 data-i18n="rsl.history.items.skyhook.title"></h3><p data-i18n-rich="rsl.history.items.skyhook.text"></p></div></li>
+        <li data-year="2009"><p class="rsl-year" data-i18n="rsl.history.items.tweaks.year"></p><div><h3 data-i18n="rsl.history.items.tweaks.title"></h3><p data-i18n-rich="rsl.history.items.tweaks.text"></p></div></li>
+        <li data-year="2018"><p class="rsl-year" data-i18n="rsl.history.items.others.year"></p><div><h3 data-i18n="rsl.history.items.others.title"></h3><p data-i18n-rich="rsl.history.items.others.text"></p></div></li>
+        <li data-year="2024"><p class="rsl-year" data-i18n="rsl.history.items.today.year"></p><div><h3 data-i18n="rsl.history.items.today.title"></h3><p data-i18n-rich="rsl.history.items.today.text"></p></div></li>
+      </ol>
+    </section>
+
+    <section id="por-que" aria-labelledby="por-que-title">
+      <h2 id="por-que-title" data-i18n="rsl.why.title"></h2>
+      <p data-i18n-rich="rsl.why.1"></p>
+      <!-- Two of USPA's cases as altimeter strips, the ground to 1,100 ft; a test checks the strips match the texts. -->
+      <figure class="guide-box rsl-falls">
+        <figcaption class="guide-box-title" data-i18n="rsl.why.chart.title"></figcaption>
+        <div class="rsl-falls-cases">
+          <div class="rsl-fall" data-cut="1000" data-pull="200">
+            <p class="rsl-fall-year">2018</p>
+            <div class="rsl-fall-strip">
+              <div class="rsl-fall-track" aria-hidden="true"><i class="rsl-fall-gap" style="bottom:18.2%;height:72.7%"></i><i class="rsl-fall-mark" style="bottom:90.9%"></i><i class="rsl-fall-mark is-pull" style="bottom:18.2%"></i></div>
+              <div class="rsl-fall-notes">
+                <p class="rsl-fall-note" style="bottom:90.9%" data-i18n-rich="rsl.why.chart.cases.2018.cut"></p>
+                <p class="rsl-fall-note is-gap" style="bottom:54.5%" data-i18n-rich="rsl.why.chart.cases.2018.fall"></p>
+                <p class="rsl-fall-note is-pull" style="bottom:18.2%" data-i18n-rich="rsl.why.chart.cases.2018.pull"></p>
+              </div>
+            </div>
+          </div>
+          <div class="rsl-fall" data-cut="1000" data-pull="300">
+            <p class="rsl-fall-year">2019</p>
+            <div class="rsl-fall-strip">
+              <div class="rsl-fall-track" aria-hidden="true"><i class="rsl-fall-gap" style="bottom:27.3%;height:63.6%"></i><i class="rsl-fall-mark" style="bottom:90.9%"></i><i class="rsl-fall-mark is-pull" style="bottom:27.3%"></i></div>
+              <div class="rsl-fall-notes">
+                <p class="rsl-fall-note" style="bottom:90.9%" data-i18n-rich="rsl.why.chart.cases.2019.cut"></p>
+                <p class="rsl-fall-note is-gap" style="bottom:59.1%" data-i18n-rich="rsl.why.chart.cases.2019.fall"></p>
+                <p class="rsl-fall-note is-pull" style="bottom:27.3%" data-i18n-rich="rsl.why.chart.cases.2019.pull"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="guide-note" data-i18n-rich="rsl.why.chart.note"></p>
+      </figure>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="rsl.why.cases.intro"></p>
+        <p data-i18n-rich="rsl.why.cases.2018"></p>
+        <p data-i18n-rich="rsl.why.cases.2019"></p>
+        <p data-i18n-rich="rsl.why.cases.2022"></p>
+      </div>
+      <p data-i18n-rich="rsl.why.fast"></p>
+      <p data-i18n-rich="rsl.why.aad"></p>
+      <div class="rsl-boxes">
+        <div class="guide-box"><p data-i18n-rich="rsl.why.brazil"></p></div>
+        <div class="guide-box"><p data-i18n-rich="rsl.why.usa"></p></div>
+      </div>
+    </section>
+
+    <section id="como-funciona" aria-labelledby="como-funciona-title">
+      <h2 id="como-funciona-title" data-i18n="rsl.how.title"></h2>
+      <p data-i18n-rich="rsl.how.intro"></p>
+      <ol class="rsl-steps">
+        <li><span data-i18n-rich="rsl.how.steps.1"></span></li>
+        <li><span data-i18n-rich="rsl.how.steps.2"></span></li>
+        <li><span data-i18n-rich="rsl.how.steps.3"></span></li>
+        <li><span data-i18n-rich="rsl.how.steps.4"></span></li>
+        <li><span data-i18n-rich="rsl.how.steps.5"></span></li>
+      </ol>
+      <div class="rsl-boxes rsl-boxes-3">
+        <div class="guide-box"><h3 data-i18n="rsl.how.collins.title"></h3><p data-i18n-rich="rsl.how.collins.text"></p></div>
+        <div class="guide-box"><h3 data-i18n="rsl.how.total.title"></h3><p data-i18n-rich="rsl.how.total.text"></p></div>
+        <div class="guide-box"><h3 data-i18n="rsl.how.horseshoe.title"></h3><p data-i18n-rich="rsl.how.horseshoe.text"></p></div>
+      </div>
+
+      <!-- js/rsl.js: a cutaway step by step, for the chosen gear and situation (drawings: js/rsl-scene.js). -->
+      <div class="guide-box rsl-lab">
+        <h3 data-i18n="rsl.lab.title"></h3>
+        <p class="guide-note" data-i18n-rich="rsl.lab.intro"></p>
+        <div data-rsl-lab></div>
+        <p class="guide-note" data-i18n-rich="rsl.lab.note"></p>
+      </div>
+    </section>
+
+    <section id="diferenca" aria-labelledby="diferenca-title">
+      <h2 id="diferenca-title" data-i18n="rsl.diff.title"></h2>
+      <p data-i18n-rich="rsl.diff.intro"></p>
+      <div class="guide-compare">
+        <div class="guide-box"><p data-i18n-rich="rsl.diff.rsl"></p></div>
+        <div class="guide-box guide-ok"><p data-i18n-rich="rsl.diff.skyhook"></p></div>
+      </div>
+
+      <h3 data-i18n="rsl.diff.see.title"></h3>
+      <p data-i18n-rich="rsl.diff.see.intro"></p>
+      <!-- Drawings generated by scripts/draw-rsl.mjs (between the drawing:… markers); their numbers are the table's rows. -->
+      <div class="rsl-see">
+        <figure class="rsl-see-front">
+<!-- drawing:shackle -->
+<svg class="rsl-shackle" viewBox="0 0 240 182" aria-hidden="true"><rect class="r-web" x="80" y="150" width="38" height="40" rx="3"/><rect class="r-webbing" x="84" y="0" width="30" height="114" rx="2"/><circle class="r-ring" cx="99" cy="140" r="17"/><circle class="r-ring r-ring-mid" cx="99" cy="117" r="10"/><circle class="r-ring r-ring-small" cx="99" cy="103" r="6"/><rect class="r-tab" x="110" y="80" width="9" height="11" rx="1.5"/><circle class="r-ring r-ring-small" cx="122" cy="86" r="5"/><path class="r-shackle" d="M124 80H146Q152 80 152 86Q152 92 146 92H124Z"/><path class="r-shackle-gate" d="M128 86H148"/><path class="r-release" d="M144 92H158V116Q158 122 152 122H150Q144 122 144 116Z"/><path class="r-release-loop" d="M147 106H155"/><path class="r-rsl-o r-big" d="M146 81C142 56 132 28 128 0"/><path class="r-rsl r-big" d="M146 81C142 56 132 28 128 0"/><path class="r-leader" d="M204 64L150 86"/><circle class="r-dot" cx="150" cy="86" r="2.2"/><circle class="r-num" cx="204" cy="64" r="10"/><text class="r-num-text" x="204" y="68.5" text-anchor="middle">1</text></svg>
+<!-- /drawing:shackle -->
+          <figcaption data-i18n-rich="rsl.diff.see.front"></figcaption>
+        </figure>
+        <figure>
+<!-- drawing:check-rsl -->
+<svg class="rsl-check" viewBox="0 0 300 210" aria-hidden="true"><path class="r-suit" d="M0 84Q8 44 58 36H242Q292 44 300 84V210H0Z"/><circle class="r-helmet" cx="150" cy="4" r="34"/><rect class="r-container" x="66" y="66" width="168" height="170" rx="14"/><path class="r-web" d="M66 86L38 0H78L104 72Z"/><path class="r-web" d="M234 86L262 0H222L196 72Z"/><path class="r-topflap" d="M112 67H188L182 112Q180 124 170 126H130Q120 124 118 112Z"/><circle class="r-grommet" cx="150" cy="117" r="5"/><path class="r-loop-o" d="M150 115V104M150 104a4 5.5 0 1 1 0.01 0"/><path class="r-loop-b" d="M150 115V104M150 104a4 5.5 0 1 1 0.01 0"/><path class="r-pin-o r-big" d="M150 83V120"/><path class="r-pin r-big" d="M150 83V120"/><circle class="r-pin-ring r-big" cx="150" cy="79" r="5"/><path class="r-hidden r-hidden-ripcord" d="M100 61L66 0"/><path class="r-ripcord-o" d="M150 75C150 66 146 62 136 62L100 61"/><path class="r-ripcord" d="M150 75C150 66 146 62 136 62L100 61"/><path class="r-hidden" d="M236 0L202 62"/><path class="r-rsl-o r-big" d="M202 62L164 63"/><path class="r-rsl r-big" d="M202 62L164 63"/><path class="r-rsl-o r-big" d="M164 63C157 64 153 69 152 76"/><path class="r-rsl r-big" d="M164 63C157 64 153 69 152 76"/><path class="r-leader" d="M264 100L192 62"/><circle class="r-dot" cx="192" cy="62" r="2.2"/><circle class="r-num" cx="264" cy="100" r="10"/><text class="r-num-text" x="264" y="104.5" text-anchor="middle">2</text><path class="r-leader" d="M224 132L156 81"/><circle class="r-dot" cx="156" cy="81" r="2.2"/><circle class="r-num" cx="224" cy="132" r="10"/><text class="r-num-text" x="224" y="136.5" text-anchor="middle">3</text><path class="r-leader" d="M26 62L112 61"/><circle class="r-dot" cx="112" cy="61" r="2.2"/><circle class="r-num" cx="26" cy="62" r="10"/><text class="r-num-text" x="26" y="66.5" text-anchor="middle">4</text></svg>
+<!-- /drawing:check-rsl -->
+          <figcaption data-i18n="rsl.diff.see.captions.rsl"></figcaption>
+        </figure>
+        <figure>
+<!-- drawing:check-collins -->
+<svg class="rsl-check" viewBox="0 0 300 210" aria-hidden="true"><path class="r-suit" d="M0 84Q8 44 58 36H242Q292 44 300 84V210H0Z"/><circle class="r-helmet" cx="150" cy="4" r="34"/><rect class="r-container" x="66" y="66" width="168" height="170" rx="14"/><path class="r-web" d="M66 86L38 0H78L104 72Z"/><path class="r-web" d="M234 86L262 0H222L196 72Z"/><path class="r-topflap" d="M112 67H188L182 112Q180 124 170 126H130Q120 124 118 112Z"/><circle class="r-grommet" cx="150" cy="117" r="5"/><path class="r-loop-o" d="M150 115V104M150 104a4 5.5 0 1 1 0.01 0"/><path class="r-loop-b" d="M150 115V104M150 104a4 5.5 0 1 1 0.01 0"/><path class="r-pin-o r-big" d="M150 83V120"/><path class="r-pin r-big" d="M150 83V120"/><circle class="r-pin-ring r-big" cx="150" cy="79" r="5"/><path class="r-hidden r-hidden-ripcord" d="M100 61L66 0"/><path class="r-ripcord-o" d="M150 75C150 66 146 62 136 62L100 61"/><path class="r-ripcord" d="M150 75C150 66 146 62 136 62L100 61"/><path class="r-housing" d="M112 116L104 99"/><path class="r-cable r-big" d="M104 99L98 84L86 52"/><path class="r-hidden" d="M236 0L202 62"/><path class="r-rsl-o r-big" d="M202 62L164 63"/><path class="r-rsl r-big" d="M202 62L164 63"/><path class="r-rsl-o r-big" d="M164 63C157 64 153 69 152 76"/><path class="r-rsl r-big" d="M164 63C157 64 153 69 152 76"/><path class="r-rsl-o r-big" d="M164 63L114 63Q104 64 100 80"/><path class="r-rsl r-big" d="M164 63L114 63Q104 64 100 80"/><ellipse class="r-collins r-big" cx="98" cy="84" rx="7" ry="5" transform="rotate(-62 98 84)"/><path class="r-leader" d="M264 100L192 62"/><circle class="r-dot" cx="192" cy="62" r="2.2"/><circle class="r-num" cx="264" cy="100" r="10"/><text class="r-num-text" x="264" y="104.5" text-anchor="middle">2</text><path class="r-leader" d="M224 132L156 81"/><circle class="r-dot" cx="156" cy="81" r="2.2"/><circle class="r-num" cx="224" cy="132" r="10"/><text class="r-num-text" x="224" y="136.5" text-anchor="middle">3</text><path class="r-leader" d="M26 62L112 61"/><circle class="r-dot" cx="112" cy="61" r="2.2"/><circle class="r-num" cx="26" cy="62" r="10"/><text class="r-num-text" x="26" y="66.5" text-anchor="middle">4</text><path class="r-leader" d="M40 118L95 87"/><circle class="r-dot" cx="95" cy="87" r="2.2"/><circle class="r-num" cx="40" cy="118" r="10"/><text class="r-num-text" x="40" y="122.5" text-anchor="middle">5</text></svg>
+<!-- /drawing:check-collins -->
+          <figcaption data-i18n="rsl.diff.see.captions.collins"></figcaption>
+        </figure>
+        <figure>
+<!-- drawing:check-skyhook -->
+<svg class="rsl-check" viewBox="0 0 300 210" aria-hidden="true"><path class="r-suit" d="M0 84Q8 44 58 36H242Q292 44 300 84V210H0Z"/><circle class="r-helmet" cx="150" cy="4" r="34"/><rect class="r-container" x="66" y="66" width="168" height="170" rx="14"/><path class="r-web" d="M66 86L38 0H78L104 72Z"/><path class="r-web" d="M234 86L262 0H222L196 72Z"/><path class="r-topflap" d="M112 67H188L182 112Q180 124 170 126H130Q120 124 118 112Z"/><circle class="r-grommet" cx="150" cy="117" r="5"/><path class="r-loop-o" d="M150 115V104M150 104a4 5.5 0 1 1 0.01 0"/><path class="r-loop-b" d="M150 115V104M150 104a4 5.5 0 1 1 0.01 0"/><path class="r-pin-o r-big" d="M150 83V120"/><path class="r-pin r-big" d="M150 83V120"/><circle class="r-pin-ring r-big" cx="150" cy="79" r="5"/><path class="r-hidden r-hidden-ripcord" d="M100 61L66 0"/><path class="r-ripcord-o" d="M150 75C150 66 146 62 136 62L100 61"/><path class="r-ripcord" d="M150 75C150 66 146 62 136 62L100 61"/><path class="r-housing" d="M112 116L104 99"/><path class="r-cable r-big" d="M104 99L98 84L86 52"/><path class="r-hidden" d="M236 0L202 62"/><path class="r-rsl-o r-big" d="M202 62L164 63"/><path class="r-rsl r-big" d="M202 62L164 63"/><path class="r-rsl-o r-big" d="M164 63C157 64 153 69 152 76"/><path class="r-rsl r-big" d="M164 63C157 64 153 69 152 76"/><path class="r-rsl-o r-big" d="M164 63L114 63Q104 64 100 80"/><path class="r-rsl r-big" d="M164 63L114 63Q104 64 100 80"/><ellipse class="r-collins r-big" cx="98" cy="84" rx="7" ry="5" transform="rotate(-62 98 84)"/><path class="r-skyhook r-big" d="M164 63C172 70 180 84 181 100"/><path class="r-skyhook-in r-big" d="M181 100C182 116 180 136 176 156"/><path class="r-leader" d="M264 100L192 62"/><circle class="r-dot" cx="192" cy="62" r="2.2"/><circle class="r-num" cx="264" cy="100" r="10"/><text class="r-num-text" x="264" y="104.5" text-anchor="middle">2</text><path class="r-leader" d="M224 132L156 81"/><circle class="r-dot" cx="156" cy="81" r="2.2"/><circle class="r-num" cx="224" cy="132" r="10"/><text class="r-num-text" x="224" y="136.5" text-anchor="middle">3</text><path class="r-leader" d="M26 62L112 61"/><circle class="r-dot" cx="112" cy="61" r="2.2"/><circle class="r-num" cx="26" cy="62" r="10"/><text class="r-num-text" x="26" y="66.5" text-anchor="middle">4</text><path class="r-leader" d="M40 118L95 87"/><circle class="r-dot" cx="95" cy="87" r="2.2"/><circle class="r-num" cx="40" cy="118" r="10"/><text class="r-num-text" x="40" y="122.5" text-anchor="middle">5</text><path class="r-leader" d="M252 168L181 104"/><circle class="r-dot" cx="181" cy="104" r="2.2"/><circle class="r-num" cx="252" cy="168" r="10"/><text class="r-num-text" x="252" y="172.5" text-anchor="middle">6</text></svg>
+<!-- /drawing:check-skyhook -->
+          <figcaption data-i18n="rsl.diff.see.captions.skyhook"></figcaption>
+        </figure>
+      </div>
+      <p class="guide-note" data-i18n-rich="rsl.diff.see.note"></p>
+      <!-- Which of the numbered parts each rig has; a test checks the rows match the drawings. -->
+      <div class="guide-table rsl-look" tabindex="0" role="region" data-i18n-attr="aria-label: rsl.diff.see.table.label">
+        <table>
+          <thead>
+            <tr><th scope="col" data-i18n="rsl.diff.see.table.what"></th><th scope="col" data-i18n="rsl.diff.see.table.cols.rsl"></th><th scope="col" data-i18n="rsl.diff.see.table.cols.collins"></th><th scope="col" data-i18n="rsl.diff.see.table.cols.skyhook"></th></tr>
+          </thead>
+          <tbody>
+            <tr data-look="1 1 1"><th scope="row" data-i18n-rich="rsl.diff.see.table.rows.1"></th><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.rsl"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.collins"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.skyhook"></td></tr>
+            <tr data-look="1 1 1"><th scope="row" data-i18n-rich="rsl.diff.see.table.rows.2"></th><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.rsl"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.collins"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.skyhook"></td></tr>
+            <tr data-look="1 1 1"><th scope="row" data-i18n-rich="rsl.diff.see.table.rows.3"></th><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.rsl"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.collins"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.skyhook"></td></tr>
+            <tr data-look="1 1 1"><th scope="row" data-i18n-rich="rsl.diff.see.table.rows.4"></th><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.rsl"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.collins"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.skyhook"></td></tr>
+            <tr data-look="0 1 1"><th scope="row" data-i18n-rich="rsl.diff.see.table.rows.5"></th><td class="is-no" data-i18n="rsl.diff.see.table.no" data-i18n-attr="data-label: rsl.diff.see.table.cols.rsl"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.collins"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.skyhook"></td></tr>
+            <tr data-look="0 0 1"><th scope="row" data-i18n-rich="rsl.diff.see.table.rows.6"></th><td class="is-no" data-i18n="rsl.diff.see.table.no" data-i18n-attr="data-label: rsl.diff.see.table.cols.rsl"></td><td class="is-no" data-i18n="rsl.diff.see.table.no" data-i18n-attr="data-label: rsl.diff.see.table.cols.collins"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.skyhook"></td></tr>
+            <tr data-look="0 0 1"><th scope="row" data-i18n-rich="rsl.diff.see.table.rows.7"></th><td class="is-no" data-i18n="rsl.diff.see.table.no" data-i18n-attr="data-label: rsl.diff.see.table.cols.rsl"></td><td class="is-no" data-i18n="rsl.diff.see.table.no" data-i18n-attr="data-label: rsl.diff.see.table.cols.collins"></td><td class="is-yes" data-i18n="rsl.diff.see.table.yes" data-i18n-attr="data-label: rsl.diff.see.table.cols.skyhook"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 data-i18n="rsl.diff.inside.title"></h3>
+      <p data-i18n-rich="rsl.diff.inside.intro"></p>
+      <div class="rsl-inside-pair">
+        <figure>
+<!-- drawing:inside-rsl -->
+<svg class="rsl-inside" viewBox="0 20 300 190" aria-hidden="true"><path class="r-tray" d="M28 66V202H152V66"/><rect class="r-bag" x="38" y="138" width="104" height="60" rx="7"/><path class="r-bag-fold" d="M48 154H132M48 168H132M48 182H132"/><path class="r-spring" d="M52 134L128 129.5L52 125L128 120.5L52 116L128 111.5L52 107L128 102.5L52 98"/><rect class="r-pc" x="46" y="90" width="88" height="9" rx="3"/><path class="r-bridle r-big" d="M120 94C134 94 142 98 141 104L132 108L142 112L132 116L142 120L132 124L141 128L122 136"/><path class="r-loop-o" d="M90 198V66"/><path class="r-loop-b" d="M90 198V66"/><path class="r-flapline" d="M28 66C46 62 64 64 96 70"/><path class="r-flapline" d="M152 66C134 62 116 64 84 70"/><circle class="r-grommet" cx="90" cy="68.5" r="3.4"/><path class="r-loop-o" d="M90 66V53M90 53.5a3.6 5 0 1 1 0.01 0"/><path class="r-loop-b" d="M90 66V53M90 53.5a3.6 5 0 1 1 0.01 0"/><path class="r-pin-o" d="M78 49H112"/><path class="r-pin" d="M78 49H112"/><circle class="r-pin-ring" cx="116.5" cy="49" r="4.5"/><path class="r-leader" d="M173 42L112 49"/><circle class="r-dot" cx="112" cy="49" r="2.2"/><text class="r-label" x="178" y="46" data-i18n="rsl.diff.inside.labels.pin"></text><path class="r-leader" d="M173 82L128 94"/><circle class="r-dot" cx="128" cy="94" r="2.2"/><text class="r-label" x="178" y="86" data-i18n="rsl.diff.inside.labels.pc"></text><path class="r-leader" d="M173 108L141 104"/><circle class="r-dot" cx="141" cy="104" r="2.2"/><text class="r-label" x="178" y="112" data-i18n="rsl.diff.inside.labels.bridle"></text><path class="r-leader" d="M173 176L138 176"/><circle class="r-dot" cx="138" cy="176" r="2.2"/><text class="r-label" x="178" y="180" data-i18n="rsl.diff.inside.labels.bag"></text><text class="r-label r-label-note" x="178" y="196" data-i18n="rsl.diff.inside.labels.bagNote"></text></svg>
+<!-- /drawing:inside-rsl -->
+          <figcaption data-i18n-rich="rsl.diff.inside.captions.rsl"></figcaption>
+        </figure>
+        <figure>
+<!-- drawing:inside-skyhook -->
+<svg class="rsl-inside" viewBox="0 20 300 190" aria-hidden="true"><path class="r-tray" d="M28 66V202H152V66"/><rect class="r-bag" x="38" y="138" width="104" height="60" rx="7"/><path class="r-bag-fold" d="M48 154H132M48 168H132M48 182H132"/><path class="r-spring" d="M52 134L128 129.5L52 125L128 120.5L52 116L128 111.5L52 107L128 102.5L52 98"/><rect class="r-pc" x="46" y="90" width="88" height="9" rx="3"/><path class="r-bridle r-big" d="M120 94C134 94 142 98 141 104L132 108L142 112L132 116L142 120L132 124L141 128L122 136"/><path class="r-loop-o" d="M90 198V66"/><path class="r-loop-b" d="M90 198V66"/><path class="r-flapline" d="M28 66C46 62 64 64 96 70"/><path class="r-flapline" d="M152 66C134 62 116 64 84 70"/><circle class="r-grommet" cx="90" cy="68.5" r="3.4"/><path class="r-loop-o" d="M90 66V53M90 53.5a3.6 5 0 1 1 0.01 0"/><path class="r-loop-b" d="M90 66V53M90 53.5a3.6 5 0 1 1 0.01 0"/><path class="r-pin-o" d="M78 49H112"/><path class="r-pin" d="M78 49H112"/><circle class="r-pin-ring" cx="116.5" cy="49" r="4.5"/><path class="r-skyhook r-big" d="M122 40C134 44 144 52 146 66"/><path class="r-skyhook-in r-big" d="M146 66C148 84 146 104 141 115"/><rect class="r-hook" x="135" y="113" width="12" height="7" rx="2"/><path class="r-leader" d="M173 26L112 49"/><circle class="r-dot" cx="112" cy="49" r="2.2"/><text class="r-label" x="178" y="30" data-i18n="rsl.diff.inside.labels.pin"></text><path class="r-leader" d="M173 82L128 94"/><circle class="r-dot" cx="128" cy="94" r="2.2"/><text class="r-label" x="178" y="86" data-i18n="rsl.diff.inside.labels.pc"></text><path class="r-leader" d="M173 100L141 104"/><circle class="r-dot" cx="141" cy="104" r="2.2"/><text class="r-label" x="178" y="104" data-i18n="rsl.diff.inside.labels.bridle"></text><path class="r-leader" d="M173 176L138 176"/><circle class="r-dot" cx="138" cy="176" r="2.2"/><text class="r-label" x="178" y="180" data-i18n="rsl.diff.inside.labels.bag"></text><text class="r-label r-label-note" x="178" y="196" data-i18n="rsl.diff.inside.labels.bagNote"></text><path class="r-leader" d="M173 54L138 49"/><circle class="r-dot" cx="138" cy="49" r="2.2"/><text class="r-label" x="178" y="58" data-i18n="rsl.diff.inside.labels.lanyard"></text><path class="r-leader" d="M173 132L146 117"/><circle class="r-dot" cx="146" cy="117" r="2.2"/><text class="r-label" x="178" y="136" data-i18n="rsl.diff.inside.labels.hook"></text></svg>
+<!-- /drawing:inside-skyhook -->
+          <figcaption data-i18n-rich="rsl.diff.inside.captions.skyhook"></figcaption>
+        </figure>
+      </div>
+
+      <h3 data-i18n="rsl.diff.strip.title"></h3>
+      <p data-i18n-rich="rsl.diff.strip.intro"></p>
+      <!-- js/rsl.js draws the two cutaways, stage by stage (STRIPS): a column per stage, a row per rig. -->
+      <div class="rsl-compare" tabindex="0" role="region" data-i18n-attr="aria-label: rsl.diff.strip.title">
+        <div data-rsl-compare></div>
+      </div>
+      <p class="guide-note rsl-swipe" data-i18n="rsl.diff.strip.swipe"></p>
+
+      <h3 data-i18n="rsl.diff.table.title"></h3>
+      <div class="guide-table rsl-changes" tabindex="0" role="region" data-i18n-attr="aria-label: rsl.diff.table.label">
+        <table>
+          <thead>
+            <tr><th scope="col"><span class="sr" data-i18n="rsl.diff.table.cols.what"></span></th><th scope="col" data-i18n="rsl.diff.table.cols.rsl"></th><th scope="col" data-i18n="rsl.diff.table.cols.skyhook"></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.pin.what"></th><td data-i18n-rich="rsl.diff.table.rows.pin.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.pin.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.out.what"></th><td data-i18n-rich="rsl.diff.table.rows.out.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.out.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.time.what"></th><td data-i18n-rich="rsl.diff.table.rows.time.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.time.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.altitude.what"></th><td data-i18n-rich="rsl.diff.table.rows.altitude.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.altitude.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.linked.what"></th><td data-i18n-rich="rsl.diff.table.rows.linked.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.linked.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.leaves.what"></th><td data-i18n-rich="rsl.diff.table.rows.leaves.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.leaves.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.opening.what"></th><td data-i18n-rich="rsl.diff.table.rows.opening.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.opening.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.total.what"></th><td data-i18n-rich="rsl.diff.table.rows.total.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.total.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.disconnect.what"></th><td data-i18n-rich="rsl.diff.table.rows.disconnect.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.disconnect.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+            <tr><th scope="row" data-i18n="rsl.diff.table.rows.handle.what"></th><td data-i18n-rich="rsl.diff.table.rows.handle.rsl" data-i18n-attr="data-label: rsl.diff.table.cols.rsl"></td><td data-i18n-rich="rsl.diff.table.rows.handle.skyhook" data-i18n-attr="data-label: rsl.diff.table.cols.skyhook"></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="desativar" aria-labelledby="desativar-title">
+      <h2 id="desativar-title" data-i18n="rsl.disconnect.title"></h2>
+      <p data-i18n-rich="rsl.disconnect.intro"></p>
+      <div class="guide-table rsl-when" tabindex="0" role="region" data-i18n-attr="aria-label: rsl.disconnect.table.label">
+        <table>
+          <thead>
+            <tr><th scope="col" data-i18n="rsl.disconnect.table.situation"></th><th scope="col" data-i18n="rsl.disconnect.table.do"></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.twoOut.situation"></th><td data-i18n-rich="rsl.disconnect.rows.twoOut.do"></td></tr>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.downplane.situation"></th><td data-i18n-rich="rsl.disconnect.rows.downplane.do"></td></tr>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.water.situation"></th><td data-i18n-rich="rsl.disconnect.rows.water.do"></td></tr>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.wind.situation"></th><td data-i18n-rich="rsl.disconnect.rows.wind.do"></td></tr>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.roof.situation"></th><td data-i18n-rich="rsl.disconnect.rows.roof.do"></td></tr>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.wires.situation"></th><td data-i18n-rich="rsl.disconnect.rows.wires.do"></td></tr>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.entangled.situation"></th><td data-i18n-rich="rsl.disconnect.rows.entangled.do"></td></tr>
+            <tr><th scope="row" data-i18n-rich="rsl.disconnect.rows.crw.situation"></th><td data-i18n-rich="rsl.disconnect.rows.crw.do"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="guide-note" data-i18n-rich="rsl.disconnect.tandem"></p>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="rsl.disconnect.follow"></p>
+      </div>
+    </section>
+
+    <section id="limites" aria-labelledby="limites-title">
+      <h2 id="limites-title" data-i18n="rsl.limits.title"></h2>
+      <h3 data-i18n="rsl.limits.check.title"></h3>
+      <ul>
+        <li data-i18n-rich="rsl.limits.check.1"></li>
+        <li data-i18n-rich="rsl.limits.check.2"></li>
+        <li data-i18n-rich="rsl.limits.check.3"></li>
+      </ul>
+      <h3 data-i18n="rsl.limits.care.title"></h3>
+      <ul>
+        <li data-i18n-rich="rsl.limits.care.1"></li>
+        <li data-i18n-rich="rsl.limits.care.2"></li>
+      </ul>
+      <h3 data-i18n="rsl.limits.cant.title"></h3>
+      <div class="rsl-boxes">
+        <div class="guide-box"><h3 data-i18n="rsl.limits.cant.total.title"></h3><p data-i18n-rich="rsl.limits.cant.total.text"></p></div>
+        <div class="guide-box"><h3 data-i18n="rsl.limits.cant.noCutaway.title"></h3><p data-i18n-rich="rsl.limits.cant.noCutaway.text"></p></div>
+        <div class="guide-box"><h3 data-i18n="rsl.limits.cant.collision.title"></h3><p data-i18n-rich="rsl.limits.cant.collision.text"></p></div>
+        <div class="guide-box"><h3 data-i18n="rsl.limits.cant.altitude.title"></h3><p data-i18n-rich="rsl.limits.cant.altitude.text"></p></div>
+      </div>
+      <h3 data-i18n="rsl.limits.myths.title"></h3>
+      <ul class="rsl-myths">
+        <li data-i18n-rich="rsl.limits.myths.1"></li>
+        <li data-i18n-rich="rsl.limits.myths.2"></li>
+        <li data-i18n-rich="rsl.limits.myths.3"></li>
+        <li data-i18n-rich="rsl.limits.myths.4"></li>
+      </ul>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="rsl.limits.last"></p>
+      </div>
+    </section>
+
+    <section id="fontes" aria-labelledby="fontes-title">
+      <h2 id="fontes-title" data-i18n="rsl.sources.title"></h2>
+      <ul class="guide-sources">
+        <li data-i18n-rich="rsl.sources.1"></li>
+        <li data-i18n-rich="rsl.sources.2"></li>
+        <li data-i18n-rich="rsl.sources.3"></li>
+        <li data-i18n-rich="rsl.sources.4"></li>
+        <li data-i18n-rich="rsl.sources.5"></li>
+        <li data-i18n-rich="rsl.sources.6"></li>
+        <li data-i18n-rich="rsl.sources.7"></li>
+        <li data-i18n-rich="rsl.sources.8"></li>
+        <li data-i18n-rich="rsl.sources.9"></li>
+        <li data-i18n-rich="rsl.sources.10"></li>
+        <li data-i18n-rich="rsl.sources.11"></li>
+        <li data-i18n-rich="rsl.sources.12"></li>
+        <li data-i18n-rich="rsl.sources.13"></li>
+        <li data-i18n-rich="rsl.sources.14"></li>
+        <li data-i18n-rich="rsl.sources.15"></li>
+        <li data-i18n-rich="rsl.sources.16"></li>
+        <li data-i18n-rich="rsl.sources.17"></li>
+        <li data-i18n-rich="rsl.sources.18"></li>
+        <li data-i18n-rich="rsl.sources.19"></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer" role="note" data-i18n="rsl.disclaimer"></p>
+  </footer>
+</body>
+</html>

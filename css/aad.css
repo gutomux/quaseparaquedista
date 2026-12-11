@@ -1,6 +1,6 @@
-/* AAD guide (aad.html): the units switch, the drawings, the then-and-now bars, the activation zone
-   chart and the modes. Boxes, the table and the sources come from guide.css; colors from the
-   tokens in styles.css. */
+/* AAD guide (aad.html): the drawings, the then-and-now bars, the activation zone chart and the
+   modes. Boxes, the table, the sources, the pills and the units switches come from guide.css;
+   colors from the tokens in styles.css. */
 .aad-main{--aad-fabric:#2f343c; --aad-flap:#41474f}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .aad-main{--aad-fabric:#4a505a; --aad-flap:#5c636e}
@@ -10,22 +10,7 @@
 /* The title breaks only between words ("Dispositivo" stays whole). */
 .aad-main .page-title{hyphens:manual}
 
-/* Choices (units, and the chart's brand, mode and jump): a label, then a row of pills; the picked one filled. */
-.aad-choice{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem}
-.aad-choice-label{font-size:.85rem;font-weight:700;color:var(--ink-soft);min-width:4.5rem}
-.aad-segments{display:flex;flex-wrap:wrap;gap:.35rem}
-.aad-segment{
-  font:inherit;font-size:.9rem;font-weight:700;min-height:2.6rem;padding:0 .85rem;cursor:pointer;white-space:nowrap;
-  color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:999px
-}
-.aad-segment:hover{border-color:var(--ink)}
-.aad-segment[aria-pressed="true"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
-.aad-segment:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-
-/* The units for the whole page, under the contents. */
-.aad-units-bar{margin:1.25rem 0;padding:.8rem 1.1rem;display:grid;gap:.5rem;background:var(--panel);border:1px solid var(--line);border-radius:1.1rem}
-.guide-main .aad-units-title{margin:0;font-weight:700}
-.aad-units{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+/* The choices (pills) and the units switches are guide.css's. */
 
 /* 1. What it is: the three parts, then the container opening in three drawings. */
 .aad-parts{margin:0 0 1rem;display:grid;gap:.6rem}
@@ -103,13 +88,12 @@
 .guide-main .aad-lab h3{margin-top:0}
 .aad-controls{display:grid;gap:.55rem;margin:.9rem 0 .75rem}
 /* Each choice's name in a column of its own, so the rows of pills line up and wrap under each other. */
-.aad-controls .aad-choice{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:start}
-.aad-controls .aad-choice-label{min-width:0;padding-top:.65rem}
+.aad-controls .guide-choice{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:start}
+.aad-controls .guide-choice-label{min-width:0;padding-top:.65rem}
 /* On a phone, the name above its pills: two pills fit side by side in the full width. */
 @media (max-width:30rem){
-  .aad-controls .aad-choice{grid-template-columns:1fr;gap:.25rem}
-  .aad-controls .aad-choice-label{padding-top:0}
-  .aad-segment{padding:0 .75rem}
+  .aad-controls .guide-choice{grid-template-columns:1fr;gap:.25rem}
+  .aad-controls .guide-choice-label{padding-top:0}
 }
 .aad-plot{margin:0 -.4rem;min-height:300px}
 .aad-plot svg{display:block;max-width:100%;height:auto}
@@ -175,12 +159,6 @@
 .guide-main .aad-outcome p{margin:0 0 .5rem}
 .guide-main .aad-outcome p:last-child{margin-bottom:0}
 .aad-outcome-note{font-size:.92rem;color:var(--ink-soft)}
-.aad-replay{
-  font:inherit;font-size:.9rem;font-weight:700;min-height:2.6rem;padding:0 .95rem;cursor:pointer;
-  color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:999px
-}
-.aad-replay:hover{border-color:var(--ink)}
-.aad-replay:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .aad-units-chart{margin:.9rem 0 .6rem}
 
 /* 4. The modes: who each row is for, then a column per brand, each cell starting with its mode's name. */

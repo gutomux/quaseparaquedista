@@ -1,7 +1,7 @@
 /**
  * Entry point for the simple content pages (training materials, PDFs, videos):
  * detect the locale, fill in the text and the site menu, then the tabs, the boxes to tick, the 3-ring force calculator,
- * the AAD guide's chart and units, and the PDF if the page has them.
+ * the units switches, the AAD guide's chart, the RSL guide's cutaways, and the PDF if the page has them.
  * The page names its title key with <body data-title-key="...">.
  */
 import { CONFIG } from './config.js';
@@ -36,10 +36,22 @@ async function init() {
     mountForceCalculator(forces, t('meta.lang'));
   }
 
-  // The AAD guide: its units switches and its activation zone chart.
-  if (document.querySelector('[data-aad-chart], [data-units-switch]')) {
+  // The guides' units switches (altitudes in feet or metres, speeds in km/h, mph or m/s).
+  if (document.querySelector('[data-units-switch]')) {
+    const { mountUnitsSwitches } = await import('./units.js');
+    mountUnitsSwitches(document, t);
+  }
+
+  // The AAD guide's activation zone chart.
+  if (document.querySelector('[data-aad-chart]')) {
     const { mountAadGuide } = await import('./aad.js');
     mountAadGuide(document, t);
+  }
+
+  // The RSL guide's cutaway, step by step, and its two cutaways side by side.
+  if (document.querySelector('[data-rsl-lab], [data-rsl-compare]')) {
+    const { mountRslGuide } = await import('./rsl.js');
+    mountRslGuide(document, t);
   }
 
   // The USPA newsletter page learns its PDF (the latest issue) from a data file first.

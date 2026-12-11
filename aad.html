@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-12-11.2"></script>
+  <script src="js/page-lang.js?v=2026-12-12.1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="" data-i18n-attr="content: aad.meta.description">
   <title>DAA (Dispositivo de Abertura Automático)</title>
@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-11.2">
-  <link rel="stylesheet" href="css/guide.css?v=2026-12-11.2">
-  <link rel="stylesheet" href="css/aad.css?v=2026-12-11.2">
-  <script type="module" src="js/page.js?v=2026-12-11.2"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-12.1">
+  <link rel="stylesheet" href="css/guide.css?v=2026-12-12.1">
+  <link rel="stylesheet" href="css/aad.css?v=2026-12-12.1">
+  <script type="module" src="js/page.js?v=2026-12-12.1"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -53,10 +53,10 @@
       </ol>
     </nav>
 
-    <!-- js/aad.js: altitudes in feet or meters, speeds in km/h, mph or m/s, for the whole page (remembered on the device). -->
-    <div class="aad-units-bar">
-      <p class="aad-units-title" data-i18n="aad.units.title"></p>
-      <div class="aad-units" data-units-switch="aad-units"></div>
+    <!-- js/units.js: altitudes in feet or meters, speeds in km/h, mph or m/s, for the whole page (remembered on the device). -->
+    <div class="guide-units-bar">
+      <p class="guide-units-title" data-i18n="units.switch.title"></p>
+      <div class="guide-units" data-units-switch="aad-units"></div>
     </div>
 
     <section id="o-que-e" aria-labelledby="o-que-e-title">
@@ -149,7 +149,7 @@
         <h3 data-i18n="aad.chart.title"></h3>
         <p class="guide-note" data-i18n-rich="aad.chart.intro"></p>
         <div class="aad-chart" data-aad-chart></div>
-        <div class="aad-units aad-units-chart" data-units-switch="aad-chart-units"></div>
+        <div class="guide-units aad-units-chart" data-units-switch="aad-chart-units"></div>
         <p class="guide-note" data-i18n-rich="aad.chart.model"></p>
       </div>
     </section>

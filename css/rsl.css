@@ -1,0 +1,242 @@
+/* RSL guide (rsl-skyhook.html): the parts, the timeline, the cases, the cutaway step by step and the
+   two cutaways side by side, the gear-check drawings and the tables. Boxes, tables, sources, pills and
+   the units switch come from guide.css; colors from the tokens in styles.css. */
+.rsl-main{
+  --rsl-fabric:#2f343c; --rsl-fabric-edge:#1b1e23; --rsl-flap:#41474f; --rsl-web:#2a2e34;
+  --rsl-suit:#8b9aad; --rsl-inside:#16191d
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .rsl-main{--rsl-fabric:#4a505a; --rsl-fabric-edge:#6b737e; --rsl-flap:#5c636e; --rsl-web:#5f6672; --rsl-suit:#7d8c9f; --rsl-inside:#0d0f12}
+}
+:root[data-theme="dark"] .rsl-main{--rsl-fabric:#4a505a; --rsl-fabric-edge:#6b737e; --rsl-flap:#5c636e; --rsl-web:#5f6672; --rsl-suit:#7d8c9f; --rsl-inside:#0d0f12}
+
+/* ---------- The scene (js/rsl-scene.js): a jumper from behind, in a cutaway ----------
+   Gear keeps its own colors, as in a photo: the yellow cutaway cables and Collins loop, the white RSL,
+   the red Skyhook lanyard, the blue pilot chute. Lines, risers and marks follow the theme. */
+.rsl-frame{display:block;width:100%;height:auto}
+.r-main{fill:#7b69b9;stroke:#4b3d86;stroke-width:1.2;stroke-linejoin:round}
+.r-main-cell{fill:none;stroke:#4b3d86;stroke-width:.8;opacity:.75}
+.r-line{fill:none;stroke:var(--ink-soft);stroke-width:.8}
+.r-riser{fill:none;stroke:var(--ink);stroke-width:3.4;stroke-linecap:round}
+.r-riser-end{fill:var(--panel);stroke:var(--ink);stroke-width:1.4}
+.r-twist{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-linecap:round}
+.r-alert{fill:var(--alert-line)}
+.r-alert-mark{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.r-motion{fill:none;stroke:var(--ink-soft);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.r-suit{fill:var(--rsl-suit)}
+.r-limb{fill:none;stroke:var(--rsl-suit);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+.r-leg{fill:none;stroke:var(--rsl-suit);stroke-width:7.5;stroke-linecap:round}
+.r-container{fill:var(--rsl-fabric);stroke:var(--rsl-fabric-edge);stroke-width:1}
+.r-seam{fill:none;stroke:var(--rsl-fabric-edge);stroke-width:1}
+.r-flap{fill:none;stroke:var(--rsl-flap);stroke-width:4.5;stroke-linecap:round}
+.r-inside{fill:var(--rsl-inside)}
+.r-helmet{fill:#e8742c;stroke:#a24a14;stroke-width:1.2}
+.r-bag{fill:#e6dfcf;stroke:#8d8677;stroke-width:1}
+.r-bag-fold{fill:none;stroke:#c3b9a4;stroke-width:.8}
+.r-spring{fill:none;stroke:#9aa3ad;stroke-width:1.6;stroke-linejoin:round}
+.r-pc{fill:#2f6fb3;stroke:#1d4675;stroke-width:1;stroke-linejoin:round}
+.r-pc-mesh{fill:none;stroke:#1d4675;stroke-width:.7}
+.r-bridle{fill:none;stroke:#b9b2a2;stroke-width:1.6;stroke-linecap:round}
+.r-reserve{fill:#f4f6f8;stroke:#7d8792;stroke-width:1.2;stroke-linejoin:round}
+.r-reserve-cell{fill:none;stroke:#aab3bd;stroke-width:.8}
+/* The RSL: a white lanyard with a dark edge, so it shows on the dark container and on the page. */
+.r-rsl-o{fill:none;stroke:#1d2026;stroke-width:3.8;stroke-linecap:round;stroke-linejoin:round}
+.r-rsl{fill:none;stroke:#f3f0e8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.r-pin{fill:none;stroke:#c3cbd4;stroke-width:2.2;stroke-linecap:round}
+.r-pin-ring{fill:none;stroke:#c3cbd4;stroke-width:1.2}
+.r-cable{fill:none;stroke:#f2c230;stroke-width:2;stroke-linecap:round}
+.r-collins{fill:none;stroke:#f2c230;stroke-width:2;paint-order:stroke}
+.r-skyhook{fill:none;stroke:#d1342a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.r-skyhook-in{fill:none;stroke:#d1342a;stroke-width:1.4;stroke-dasharray:2 1.6;opacity:.9}
+.r-hook{fill:#2f5fa8;stroke:#1c3a6b;stroke-width:.6}
+.r-speed{fill:none;stroke:var(--ink-soft);stroke-width:1.2;stroke-dasharray:4 3;opacity:.6}
+.r-handle-cutaway{fill:#d7262b;stroke:#7f1316;stroke-width:1}
+.r-handle-reserve{fill:#c9d0d8;stroke:#5b6470;stroke-width:1.2}
+.r-handle-reserve-grip{fill:none;stroke:#5b6470;stroke-width:1.2}
+.r-handle-pull{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rsl-main svg .r-time{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:15px;fill:var(--ink)}
+.r-danger{fill:none;stroke:var(--alert-line);stroke-width:2;stroke-dasharray:5 3}
+
+/* ---------- The fixed drawings (scripts/draw-rsl.mjs): the gear check, the shackle, the reserve cut through ---------- */
+.rsl-check,.rsl-shackle,.rsl-inside{display:block;width:100%;height:auto}
+.r-web{fill:var(--rsl-web)}
+.r-webbing{fill:var(--rsl-web);stroke:var(--rsl-fabric-edge);stroke-width:1}
+.r-topflap{fill:var(--rsl-flap)}
+.r-grommet{fill:#d5dbe2;stroke:#2c3138;stroke-width:1.2}
+.r-loop-o{fill:none;stroke:#6f6a5e;stroke-width:4.2;stroke-linecap:round}
+.r-loop-b{fill:none;stroke:#f7f4ec;stroke-width:2.4;stroke-linecap:round}
+.r-pin-o{fill:none;stroke:#2c3138;stroke-width:5;stroke-linecap:round}
+.r-ripcord-o{fill:none;stroke:#2c3138;stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.r-ripcord{fill:none;stroke:#c9d1da;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.r-housing{fill:none;stroke:#15171b;stroke-width:6;stroke-linecap:round}
+/* The close-ups' lanyards, pin and cables, drawn bigger than in the cutaways. */
+.r-rsl-o.r-big{stroke-width:7.5}
+.r-rsl.r-big{stroke-width:4}
+.r-pin-o.r-big{stroke-width:6.5}
+.r-pin.r-big{stroke-width:3.6}
+.r-pin-ring.r-big{stroke-width:2.6;stroke:#c9d1da}
+.r-cable.r-big{stroke-width:3.4;stroke-linejoin:round}
+.r-collins.r-big{stroke-width:3.4;stroke:#e0a800}
+.r-skyhook.r-big{stroke-width:4}
+.r-skyhook-in.r-big{stroke-width:2.6;stroke-dasharray:4 3}
+.r-bridle.r-big{stroke-width:2.6;stroke-linejoin:round}
+.r-ring{fill:none;stroke:#9aa4b0;stroke-width:6}
+.r-ring-mid{stroke-width:4.4}
+.r-ring-small{stroke-width:3}
+.r-tab{fill:var(--rsl-web)}
+.r-shackle{fill:#c9d1da;stroke:#5b6470;stroke-width:1.4}
+.r-shackle-gate{fill:none;stroke:#5b6470;stroke-width:1.2}
+.r-release{fill:#f2c230;stroke:#8a6a00;stroke-width:1.2}
+.r-release-loop{fill:none;stroke:#8a6a00;stroke-width:1.4;stroke-linecap:round}
+.r-tray{fill:none;stroke:var(--rsl-fabric);stroke-width:7;stroke-linejoin:round}
+.r-flapline{fill:none;stroke:var(--rsl-flap);stroke-width:7;stroke-linecap:round}
+.r-leader{fill:none;stroke:var(--ink-soft);stroke-width:1.2}
+.r-dot{fill:var(--ink)}
+.r-num{fill:var(--ink)}
+.rsl-main svg .r-num-text{font-family:var(--display);font-weight:800;font-size:13px;fill:var(--panel)}
+.rsl-main svg .r-label{font-family:var(--body);font-size:13px;font-weight:700;fill:var(--ink)}
+.rsl-main svg .r-side{font-family:var(--body);font-size:12px;font-weight:700;fill:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+/* Where a lanyard or cable runs hidden inside the rig: dashed. */
+.r-hidden{fill:none;stroke:#f3f0e8;stroke-width:2.2;stroke-dasharray:4 4;stroke-linecap:round;opacity:.8}
+.r-hidden-ripcord{stroke:#c9d1da}
+
+/* ---------- The page ---------- */
+/* The title breaks only between words. */
+.rsl-main .page-title{hyphens:manual}
+
+/* 1. The three parts, one under the other (each builds on the one before): the name, then what it does. */
+.rsl-parts{margin:0 0 1rem;display:grid;gap:.6rem}
+.rsl-parts div{padding:.7rem .9rem;background:var(--panel);border:1px solid var(--line);border-radius:.8rem}
+.rsl-parts dt{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.15rem}
+.rsl-parts dd{margin:.25rem 0 0;color:var(--ink-soft)}
+@media (min-width:36rem){
+  .rsl-parts div{display:grid;grid-template-columns:6.5rem minmax(0,1fr);gap:1rem;align-items:baseline}
+  .rsl-parts dd{margin:0}
+}
+
+/* 2. The timeline: the year, a rail with a dot, then what came; the three parts of this page get a filled dot. */
+.guide-main section ol.rsl-timeline{list-style:none;padding:0;margin:1.25rem 0;gap:0}
+.rsl-timeline li{position:relative;display:grid;grid-template-columns:6.6rem 1.7rem minmax(0,1fr);padding:0 0 1.15rem}
+.rsl-timeline li::before{content:"";position:absolute;left:calc(6.6rem + .85rem - 1px);top:.6rem;bottom:-.6rem;width:2px;background:var(--line)}
+.rsl-timeline li:last-child::before{display:none}
+.rsl-timeline li::after{content:"";position:absolute;left:calc(6.6rem + .85rem - .45rem);top:.35rem;width:.9rem;height:.9rem;box-sizing:border-box;border-radius:50%;background:var(--panel);border:2px solid var(--ink-soft)}
+.rsl-timeline li.is-key::after{background:var(--ink);border-color:var(--ink)}
+.guide-main .rsl-timeline .rsl-year{grid-column:1;margin:0;font-family:var(--display);font-stretch:108%;font-weight:800;font-size:1.02rem;line-height:1.35;text-align:right;font-variant-numeric:tabular-nums}
+.rsl-timeline li > div{grid-column:3}
+.guide-main .rsl-timeline h3{margin:0 0 .2rem;font-size:1.05rem}
+.guide-main .rsl-timeline p{margin:0}
+@media (max-width:30rem){
+  .rsl-timeline li{grid-template-columns:1.7rem minmax(0,1fr)}
+  .rsl-timeline li::before{left:calc(.85rem - 1px)}
+  .rsl-timeline li::after{left:calc(.85rem - .45rem)}
+  .guide-main .rsl-timeline .rsl-year{grid-column:2;text-align:left}
+  .rsl-timeline li > div{grid-column:2}
+}
+
+/* 3. Two of USPA's cases as altimeter strips, from the ground to 1,100 ft: where they cut away, where they
+   opened the reserve, and the freefall in between, in the alarm color. */
+.rsl-falls-cases{display:grid;gap:1.25rem;margin:.5rem 0 .9rem}
+@media (min-width:36rem){.rsl-falls-cases{grid-template-columns:1fr 1fr}}
+.guide-main .rsl-falls .rsl-fall-year{margin:0 0 .5rem;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.3rem;line-height:1}
+.rsl-fall-strip{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.9rem;height:14rem;margin-bottom:.4rem}
+.rsl-fall-track{position:relative;background:var(--sky-low);border:1px solid var(--line);border-bottom:3px solid var(--ink-soft);border-radius:.6rem .6rem 0 0}
+.rsl-fall-gap{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,var(--alert-bg) 0 5px,var(--alert-line) 5px 7px)}
+.rsl-fall-mark{position:absolute;left:-.35rem;right:-.35rem;height:3px;background:var(--ink);transform:translateY(50%)}
+.rsl-fall-mark.is-pull{background:var(--alert-line)}
+.rsl-fall-notes{position:relative}
+.guide-main .rsl-falls .rsl-fall-note{position:absolute;left:0;right:0;margin:0;transform:translateY(50%);font-size:.92rem;line-height:1.3}
+.guide-main .rsl-falls .rsl-fall-note.is-gap{font-weight:700;color:var(--alert-ink)}
+
+/* 4. How it works: the steps, numbered. */
+.guide-main section ol.rsl-steps{list-style:none;padding:0;counter-reset:step;margin:.6rem 0 1.2rem;gap:.55rem}
+.rsl-steps li{counter-increment:step;display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:.65rem;align-items:start}
+.rsl-steps li::before{
+  content:counter(step);display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--ink);color:var(--panel);font-family:var(--display);font-weight:800;font-size:.95rem
+}
+.rsl-steps li span{padding-top:.15rem}
+
+/* Boxes two by two when there's room; the three "what if" boxes one under the other. */
+.rsl-boxes{display:grid;gap:.8rem;margin:1rem 0}
+@media (min-width:40rem){.rsl-boxes:not(.rsl-boxes-3){grid-template-columns:1fr 1fr}}
+.guide-main .rsl-boxes .guide-box{margin:0}
+
+/* "Veja a desconexão": the pills, what the gear adds, the drawing beside its caption, the steps. */
+.guide-main .rsl-lab h3{margin-top:0}
+.rsl-controls{display:grid;gap:.55rem;margin:.9rem 0 .6rem}
+.rsl-controls .guide-choice{display:grid;grid-template-columns:6.6rem minmax(0,1fr);align-items:start}
+.rsl-controls .guide-choice-label{min-width:0;padding-top:.65rem}
+@media (max-width:30rem){
+  .rsl-controls .guide-choice{grid-template-columns:1fr;gap:.25rem}
+  .rsl-controls .guide-choice-label{padding-top:0}
+}
+.guide-main .rsl-lab .rsl-adds{margin:.3rem 0 .9rem;padding:.55rem .85rem;background:var(--sky-low);border:1px solid var(--line);border-radius:.8rem}
+.rsl-stage{display:grid;gap:.9rem;align-items:start}
+@media (min-width:34rem){.rsl-stage{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}}
+.rsl-picture{width:100%;max-width:17rem;margin:0 auto;background:var(--sky-low);border:1px solid var(--line);border-radius:.9rem;overflow:hidden}
+.guide-main .rsl-lab .rsl-counter{margin:0 0 .35rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.guide-main .rsl-lab .rsl-caption{margin:0 0 .8rem;font-size:1.05rem;min-height:4.7em}
+.guide-main .rsl-lab .rsl-verdict{margin:0;padding:.6rem .85rem;border:2px solid var(--line);border-radius:.8rem;font-weight:700}
+.guide-main .rsl-lab .rsl-verdict.is-ok{background:var(--good-bg);border-color:var(--good-line);color:var(--good-ink)}
+.guide-main .rsl-lab .rsl-verdict.is-danger{background:var(--alert-bg);border-color:var(--alert-line);color:var(--alert-ink)}
+.guide-main .rsl-lab .rsl-verdict.is-you{background:var(--sky-low);border-color:var(--ink-soft);color:var(--ink)}
+.rsl-nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1rem 0 .4rem}
+.rsl-dots{display:flex;flex-wrap:wrap;gap:.35rem;flex:1 1 auto;justify-content:center}
+.rsl-dot{width:1.75rem;height:1.75rem;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--panel);cursor:pointer}
+.rsl-dot:hover{border-color:var(--ink)}
+.rsl-dot[aria-current="step"]{background:var(--ink);border-color:var(--ink)}
+.rsl-dot:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* On a phone, the dots on a line of their own, the three buttons together under them. */
+@media (max-width:30rem){.rsl-dots{order:-1;flex-basis:100%;justify-content:flex-start}}
+
+/* 5. How to spot them: the shackle and the three rigs from behind, two by two; then the table. */
+.rsl-see,.rsl-inside-pair{display:grid;gap:.8rem;margin:1rem 0 .4rem}
+@media (min-width:36rem){.rsl-see,.rsl-inside-pair{grid-template-columns:1fr 1fr}}
+.rsl-see figure,.rsl-inside-pair figure{margin:0;display:grid;gap:.45rem;align-content:start;padding:.6rem .6rem .75rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}
+.rsl-see figcaption{font-size:.95rem;font-weight:700;text-align:center}
+.rsl-inside-pair figcaption{font-size:.92rem;line-height:1.4}
+.guide-main .rsl-look table{table-layout:fixed}
+.rsl-look thead th:not(:first-child){width:7.6rem;text-align:center;white-space:nowrap}
+.rsl-look td{text-align:center;font-weight:700}
+.rsl-look td.is-yes{color:var(--good-ink)}
+.rsl-look td.is-yes::before{content:"✓ ";color:var(--good-line)}
+.rsl-look td.is-no{color:var(--ink-soft);font-weight:400}
+.guide-table.rsl-look tbody th,.guide-table.rsl-changes tbody th,.guide-table.rsl-when tbody th{color:var(--ink);font-weight:400}
+.guide-main .rsl-changes table,.guide-main .rsl-when table{table-layout:fixed}
+.guide-table.rsl-changes tbody th{font-weight:700;color:var(--ink-soft)}
+.guide-table.rsl-when tbody th{font-weight:700}
+.rsl-changes thead th:first-child{width:11rem}
+.rsl-when thead th:first-child{width:14rem}
+/* On a phone, a block per row instead of a table to scroll sideways: its name, then each column's
+   value, named by the cell (data-label). The headers stay for screen readers. */
+@media (max-width:40rem){
+  .guide-main .rsl-look table,.guide-main .rsl-changes table,.guide-main .rsl-when table{min-width:0}
+  :is(.rsl-look,.rsl-changes,.rsl-when) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .guide-table:is(.rsl-look,.rsl-changes,.rsl-when) :is(tbody,tr,th,td){display:block;width:auto}
+  :is(.rsl-look,.rsl-changes,.rsl-when) tr{padding:.7rem .85rem;border-bottom:1px solid var(--line)}
+  :is(.rsl-look,.rsl-changes,.rsl-when) tbody tr:last-child{border-bottom:0}
+  .guide-table:is(.rsl-look,.rsl-changes,.rsl-when) :is(th,td){padding:0;border-bottom:0}
+  .guide-table.rsl-changes tbody th,.guide-table.rsl-when tbody th{width:auto;margin-bottom:.3rem}
+  .rsl-look tbody th{margin-bottom:.35rem}
+  .rsl-look td{display:inline-block;margin-right:1rem;text-align:left}
+  :is(.rsl-look,.rsl-changes) td::before{content:attr(data-label) ": ";font-weight:700;color:var(--ink-soft)}
+  .rsl-changes td{margin-top:.25rem}
+  .rsl-look td.is-yes::before{content:attr(data-label) ": ✓ "}
+}
+
+/* The two cutaways side by side: a column per stage, a row per rig; on a phone it scrolls sideways,
+   both rows together. */
+.rsl-compare{position:relative;overflow-x:auto;margin:1rem 0 1.25rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}
+.rsl-compare:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.rsl-compare-grid{display:grid;grid-template-columns:repeat(5,minmax(7.2rem,1fr));gap:.45rem .6rem;padding:.8rem;min-width:39rem}
+.guide-main .rsl-compare .rsl-compare-stage{margin:0;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);line-height:1.3}
+.guide-main .rsl-compare .rsl-compare-title{grid-column:1 / -1;margin:.55rem 0 0;padding-top:.55rem;border-top:1px solid var(--line);font-family:var(--display);font-stretch:108%;font-weight:800;font-size:1.05rem}
+.rsl-compare-step{margin:0;display:grid;gap:.35rem;align-content:start}
+.rsl-compare-picture{background:var(--sky-low);border-radius:.6rem;overflow:hidden}
+.rsl-compare-step figcaption{font-size:.84rem;line-height:1.35}
+
+.guide-main .rsl-myths li{margin-bottom:.2rem}
+/* The hint to swipe the comparison, only where it scrolls. */
+.guide-main .rsl-swipe{margin:-.75rem 0 1.25rem}
+@media (min-width:44rem){.guide-main .rsl-swipe{display:none}}
+.rsl-main svg .r-label-note{font-weight:400;fill:var(--ink-soft)}

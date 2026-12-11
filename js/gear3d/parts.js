@@ -38,9 +38,9 @@ export const PARTS = Object.freeze([
   { id: 'seal', group: 'reserve' },
 
   { id: 'aad', group: 'safety', glossary: 'acronym-aad', page: 'aad' },
-  { id: 'rsl', group: 'safety', glossary: 'acronym-rsl' },
-  { id: 'rslRelease', group: 'safety', glossary: 'acronym-rsl' },
-  { id: 'skyhook', group: 'safety', glossary: 'term-skyhook' },
+  { id: 'rsl', group: 'safety', glossary: 'acronym-rsl', page: 'rsl-skyhook' },
+  { id: 'rslRelease', group: 'safety', glossary: 'acronym-rsl', page: 'rsl-skyhook' },
+  { id: 'skyhook', group: 'safety', glossary: 'term-skyhook', page: 'rsl-skyhook' },
 
   // What the student wears besides the rig; the helmet, its radio and the goggles are mandatory for students.
   { id: 'helmet', group: 'jumper' },

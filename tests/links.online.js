@@ -25,8 +25,10 @@ const videos = unique([...html.matchAll(/youtube-nocookie\.com\/embed\/([\w-]+)/
  * Sites whose linked PDFs are not checked. paraorg.dfv.aero, the German association's 3-ring PDF
  * linked from the 3-ring guide: on 2026-12-09 the owner's network couldn't look up its address,
  * though the file still loaded, and that stopped every commit, so the owner asked to leave it out.
+ * web.archive.org, the Internet Archive's copy of the 1998 Collins lanyard bulletin (RSL guide):
+ * it limits automated requests and answers "429 Too Many Requests", which would stop commits.
  */
-const NOT_CHECKED = ['paraorg.dfv.aero'];
+const NOT_CHECKED = ['paraorg.dfv.aero', 'web.archive.org'];
 
 /**
  * PDFs linked from the texts (e.g. the travel guide's AAD cards and manuals): their links are

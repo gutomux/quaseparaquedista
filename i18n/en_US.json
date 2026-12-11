@@ -217,6 +217,9 @@
       "aad": {
         "name": "AAD"
       },
+      "rsl": {
+        "name": "RSL & Skyhook"
+      },
       "about": {
         "name": "About us"
       },
@@ -936,18 +939,6 @@
       "limits": "What it can't do",
       "sources": "Sources"
     },
-    "units": {
-      "title": "Units on this page",
-      "altitude": "Altitude",
-      "speed": "Speed",
-      "names": {
-        "ft": "feet",
-        "m": "meters",
-        "kmh": "km/h",
-        "mph": "mph",
-        "ms": "m/s"
-      }
-    },
     "what": {
       "1": "The **AAD** (automatic activation device; in Portuguese, *DAA*) is a small computer installed in the reserve's part of the container. It measures the air pressure all the time, and from it knows how high you are and how fast you are falling.",
       "2": "If you are still falling fast at a low altitude, it **cuts the reserve's closing loop**. The flaps come free, and the spring-loaded pilot chute jumps out and pulls the reserve. It's the same path as when you pull the reserve handle, except that instead of pulling the pin out of the loop, the AAD cuts the loop.",
@@ -1217,7 +1208,7 @@
       "3": "Airtec: [CYPRES 2 User's Guide (2025)](https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf), sections 1, 2, 4, 6, 8 and 14",
       "4": "A.A.D.: [Vigil Cuatro User's Manual (US v2022.01)](https://www.vigil.aero/_files/ugd/ac507a_8280b8209b27422ba54730e8efa91960.pdf), sections 1, 3, 4 and 5",
       "5": "MarS: [M2 Multi User Manual (2017)](https://www.m2aad.com/wp-content/uploads/2018/12/manual_m2_multi_en_10_17_09_web-1.pdf), sections 1, 3, 5, 9 and 10",
-      "6": "USPA: [Skydiver's Information Manual 2026](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), section 5-G, ISP category D and night jumps",
+      "6": "USPA: [Skydiver's Information Manual 2026](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), section 4-3 G, ISP category D and night jumps",
       "7": "USPA: [the 2017 fatality summary](https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary)",
       "8": "USPA: [the 2025 fatality summary](https://www.uspa.org/uspa-news/a-need-for-vigilance-the-2025-fatality-summary)",
       "9": "USPA: [the 2021 non-fatal incident summary](https://www.uspa.org/about-uspa/uspa-news/the-2021-non-fatal-incident-summary)",
@@ -1229,12 +1220,522 @@
     },
     "disclaimer": "This guide is educational and does not replace your AAD maker's manual, your instructor or a certified rigger."
   },
+  "rsl": {
+    "meta": {
+      "title": "RSL, Collins and Skyhook",
+      "description": "What the RSL, the Collins lanyard and the Skyhook (MARD) are, how they came about, the difference between an RSL alone and an RSL with a Skyhook, how to spot each on a rig, and when to disconnect the RSL."
+    },
+    "heading": "RSL, Collins and Skyhook",
+    "intro": "When you cut away a malfunctioning main, who opens the reserve? You, by pulling the reserve handle. And, if your rig has one, a lanyard from the main to the reserve pin: the RSL. The Collins lanyard and the Skyhook came later, to fix what the RSL alone didn't. Here you'll see what each one does, how they came about, how to spot each on a rig, and when to disconnect the RSL.",
+    "summary": {
+      "title": "In short",
+      "1": "The **RSL** links a main riser to the reserve pin: when the main leaves, it **pulls the pin**, and the reserve starts to open.",
+      "2": "The **Collins lanyard** releases the other riser if only the RSL riser goes, so the reserve **never opens with the main still attached**. The **Skyhook** uses the departing main to **get the reserve out of its bag in half a second**.",
+      "3": "In Brazil, the RSL is **required for students and on tandem rigs** and recommended for everyone (CBPq).",
+      "4": "They are only backups: after cutting away, **always pull the reserve handle**."
+    },
+    "toc": {
+      "title": "On this page",
+      "what": "What it is",
+      "history": "How they came about",
+      "why": "Why it matters",
+      "how": "How it works",
+      "diff": "RSL alone vs with a Skyhook",
+      "disconnect": "When to disconnect the RSL",
+      "limits": "Limits, care and myths",
+      "sources": "Sources"
+    },
+    "what": {
+      "title": "What it is",
+      "1": "Three parts, each built on the one before. They all sit between the main risers and the reserve:",
+      "parts": {
+        "rsl": {
+          "name": "RSL",
+          "text": "*Reserve static line*, in Brazil also called **Stevens**. A lanyard from a main riser to the reserve pin. When the malfunctioning main leaves, the riser pulls the lanyard, and the lanyard pulls the pin: the reserve starts to open."
+        },
+        "collins": {
+          "name": "Collins",
+          "text": "A loop at the RSL's other end, with the other riser's cutaway cable running through it. If only the RSL riser goes (it broke, or released early), the RSL pulls that cable and releases the other riser **before** opening the reserve."
+        },
+        "skyhook": {
+          "name": "Skyhook",
+          "text": "A hook on the reserve bridle, joined to the RSL by a red lanyard. When the main leaves, it pulls the reserve bag (freebag) out: the main becomes a super pilot chute. It is a **MARD** (*main-assisted reserve deployment*)."
+        }
+      },
+      "where": "**Where it is.** The RSL clips to a main riser with a shackle, by the 3-ring release: on the right riser on the Vector and the Infinity, on the left on some other rigs (CBPq). The shackle has a release that frees the RSL from the riser: on the Vector, a yellow tab. From the riser, the lanyard runs inside the rig, over the shoulder, and comes out at the top edge of the container, where its end is tied to the reserve pin's ring. See it on the [3D gear](equipamento#rsl) and, further down, [how to spot each part](#diferenca).",
+      "mard": "**MARD is the type; Skyhook is the brand.** The Skyhook, by UPT (the maker of the Vector), was the first MARD, and its name stuck. Sun Path's Javelin uses the Skyhook itself, under licence, and Aerodyne's Icon offers it as an option. Other makers have their own: Ace (Peregrine, Glide), Air Anchor (Strong), Boost (Sunrise, Wings), Mojo (Rigging Innovations, Curv), Trap (Mirage), AeroMARD (Aerodyne, Icon V) and Velocity's MARD (Infinity). Each works a little differently: check your rig's manual. This page uses the Skyhook as its example.",
+      "backup": "**They are only backups.** After cutting away, always pull the reserve handle, as in CBPq's emergency procedure: the red handle, then the metal handle. The RSL and the AAD are there to catch the jumper's possible mistakes and, in CBPq's words, \"must not replace the correct procedures\"."
+    },
+    "history": {
+      "title": "How they came about",
+      "intro": "Each part came to fix a problem the one before left open. That's why the order matters: a Collins lanyard only exists on an RSL, and the Skyhook brings the two together.",
+      "items": {
+        "before": {
+          "year": "Before 1964",
+          "title": "Only the reserve handle",
+          "text": "Nothing linked the main to the reserve. After releasing a malfunctioning main, only the jumper could open the reserve."
+        },
+        "rsl": {
+          "year": "1964",
+          "title": "The RSL",
+          "text": "Perry Stevens, of Security Parachutes, ties the main risers to the reserve ripcord: first on chest-mounted reserves, later on the first rig with both parachutes on the back. That's why the RSL is also called the **Stevens**. *The problem it solved:* jumpers who released the main and didn't open the reserve, or opened it too late."
+        },
+        "rings": {
+          "year": "1976",
+          "title": "The 3 rings",
+          "text": "Bill Booth launches the [3-ring release](tres-argolas): one handle releases both risers at once."
+        },
+        "standard": {
+          "year": "1990",
+          "title": "RSLs as standard",
+          "text": "The RSL had spread with student rigs carrying both parachutes on the back: with one, a student who only managed to pull the cutaway handle still got the reserve opening. In 1990, the PIA, the makers' association, asks for every rig to come with an RSL as standard. Since the early 1990s nearly every rig has one, standard or optional (FAA)."
+        },
+        "collins": {
+          "year": "1998",
+          "title": "The Collins lanyard",
+          "text": "Since 1994, Relative Workshop (now UPT) had had three main riser failures on its tandem rigs. If the RSL riser broke or released early, the RSL could open the reserve with the main still on the other riser, and the two could tangle. The answer was a loop that releases the other riser first: the **Collins lanyard**, required on every Tandem Vector from June 1998."
+        },
+        "skyhook": {
+          "year": "2003",
+          "title": "The Skyhook",
+          "text": "The spring pilot chute is slow to get the reserve out: 3 to 4 times slower than the Skyhook, says UPT. The Skyhook, from the same Relative Workshop, does it all in one piece: it pulls the pin (RSL), releases the other riser if needed (Collins), and uses the departing main to pull the reserve out. It was already leaving the factory in October 2003, and Bill Booth filed the patent that year. It was the first MARD."
+        },
+        "tweaks": {
+          "year": "2009 to 2014",
+          "title": "Refinements",
+          "text": "UPT redesigns the Vector 3's Collins loop as a separate piece, and Sun Path does the same on the Javelin. By 2011, UPT's instructions describe the Skyhook II: blue, with clear covers, sealed with red thread."
+        },
+        "others": {
+          "year": "2018",
+          "title": "Other MARDs",
+          "text": "USPA already lists five MARDs from other makers, besides the Skyhook. In 2020, Velocity launches one for the Infinity, also with a Collins lanyard."
+        },
+        "today": {
+          "year": "Today",
+          "title": "Nearly everyone",
+          "text": "In the US, according to USPA, \"almost every skydiver\" now uses an AAD and an RSL, with or without a MARD (2024). USPA recommends an RSL with a MARD for everyone, and CBPq requires the RSL for students and on tandem rigs."
+        }
+      }
+    },
+    "why": {
+      "title": "Why it matters",
+      "1": "After releasing the main, you're back in freefall until the reserve opens. \"Seconds count,\" says **USPA**, the United States Parachute Association: every year, jumpers die who cut away and didn't open the reserve, or opened it too low. An RSL starts opening the reserve the moment the main leaves, whatever the altitude or speed.",
+      "chart": {
+        "title": "Cut away, and only later opened the reserve (USPA)",
+        "cases": {
+          "2018": {
+            "cut": "cut away at about {{1000 ft|300 m}}",
+            "fall": "about {{800 ft|240 m}} in freefall",
+            "pull": "opened the reserve at about {{200 ft|60 m}}: too late"
+          },
+          "2019": {
+            "cut": "cut away at about {{1000 ft|300 m}}",
+            "fall": "about {{700 ft|210 m}} trying to get stable",
+            "pull": "opened the reserve at about {{300 ft|90 m}}: too late"
+          }
+        },
+        "note": "From the ground up to {{1100 ft|335 m}}. With a connected RSL, the reserve would have started opening up top, at the cutaway."
+      },
+      "cases": {
+        "intro": "**Three cases from USPA's yearly summaries:**",
+        "2018": "**2018.** A very experienced jumper went into a spin under her main, cut away at about {{1000 ft|300 m}} and only opened the reserve at about {{200 ft|60 m}}: it had no time to inflate. Her rig had no AAD, and the RSL she usually wore wasn't connected that day. USPA: \"She would likely still be alive if it had been.\"",
+        "2019": "**2019.** A jumper with more than 1,000 jumps cut away from a spin at about {{1000 ft|300 m}}, tried to get stable in freefall and only opened the reserve at about {{300 ft|90 m}}. His rig had no RSL or MARD, which, USPA says, would have opened the reserve right after the cutaway.",
+        "2022": "**2022.** A jumper spun for 32 seconds under her main, cut away at about {{200 ft|60 m}} and never pulled the reserve. There was no RSL. That low, USPA says, even an RSL might not have had time, but it would have been the best chance."
+      },
+      "fast": "**How much time it saves.** With a Skyhook, the reserve bag (freebag) is out at 0.2 s, the lines are stretched at 0.4 s and the reserve is out of its bag at 0.5 s: 3 to 4 times faster than the pilot chute alone, says UPT. Compared with a plain RSL, a MARD saves about {{50-100 ft|15-30 m}} (USPA). Without an RSL, jumpers who try to get stable before pulling the reserve fall about {{400-500 ft|120-150 m}} doing it (UPT), and after a cutaway it can take up to {{1000 ft|300 m}} to stop tumbling (USPA).",
+      "aad": "**And the AAD?** Each covers the other. After a low cutaway, the AAD may take a while to fire, because you must be falling fast; the RSL acts the moment the main leaves (FAA). See the [AAD guide](aad).",
+      "brazil": "**In Brazil.** CBPq's sporting code requires the RSL (Stevens) on tandem rigs and for students in training, and recommends it for every other category (Art. 75). Student rigs must have one (Arts. 104 and 126), so must tandem rigs (Art. 218), and *wingsuit* jumpers need an RSL and hard housings at the cutaway (Art. 316).",
+      "usa": "**In the US.** USPA requires the RSL for students until the A license and recommends an RSL, preferably with a MARD, for everyone, with the possible exception of canopy formation (CRW). For freefly, camera, *wingsuit*, movement and demo jumps, it recommends an RSL with a MARD."
+    },
+    "how": {
+      "title": "How it works",
+      "intro": "A normal cutaway with an RSL, step by step:",
+      "steps": {
+        "1": "**You pull the cutaway handle**, hard and to full arm extension (USPA). The two yellow cables come out of the 3-ring loops. The cable on the RSL side is at least 1 inch (2.5 cm) longer, so that riser goes last: the RSL only pulls once the main has let go on both sides (FAA).",
+        "2": "**The main leaves**, and the RSL riser pulls the lanyard.",
+        "3": "**The lanyard pulls the reserve pin**, and the flaps open.",
+        "4": "**The reserve comes out.** With an RSL alone, the spring pilot chute pulls the reserve out, and it has to catch air first. With a Skyhook, the departing main pulls the reserve bag (freebag) out (see [the difference](#diferenca)).",
+        "5": "**You pull the reserve handle anyway.** If the RSL already opened the reserve, it does no harm; if it didn't, it's what opens it."
+      },
+      "collins": {
+        "title": "What if only one riser goes?",
+        "text": "If the RSL riser breaks or releases before the other one, an RSL without a Collins lanyard can open the reserve with the main still on the other riser, and the two can tangle (FAA). With a Collins lanyard, the RSL first pulls the other riser's cable: that riser lets go, the whole main leaves, and only then does the pin come out."
+      },
+      "total": {
+        "title": "And in a total malfunction?",
+        "text": "If nothing came out, the main is still in its container, and the risers have nowhere to go: the RSL pulls nothing. Only the reserve handle opens the reserve. With a Skyhook, the reserve pilot chute launches as usual and, after traveling about {{5 ft|1.5 m}}, the bridle frees itself from the Skyhook lanyard. \"It's like a race,\" says UPT: whichever is traveling away faster, the main or the pilot chute, controls the deployment."
+      },
+      "horseshoe": {
+        "title": "What if the main stays caught on you?",
+        "text": "In a horseshoe (the main, or its pilot chute, caught on you), the risers start opening the reserve, then stop pulling, and the reserve pilot chute takes over. With a Skyhook, it may even help the pilot chute out of your burble before letting go (UPT)."
+      }
+    },
+    "lab": {
+      "title": "Watch the cutaway",
+      "intro": "Pick the gear and the situation and follow the steps. Then switch the gear and compare: what does each part add?",
+      "gear": "Gear",
+      "gears": {
+        "none": "No RSL",
+        "rsl": "RSL",
+        "collins": "RSL + Collins",
+        "skyhook": "Skyhook"
+      },
+      "situation": "Situation",
+      "situations": {
+        "normal": "Normal cutaway",
+        "oneRiser": "Only the RSL riser releases",
+        "total": "Total malfunction"
+      },
+      "adds": {
+        "none": "**No RSL:** after cutting away, only you open the reserve.",
+        "rsl": "**RSL:** opens the reserve by itself when the main leaves.",
+        "collins": "**RSL + Collins:** and, if only the RSL riser lets go, it releases the other one before opening the reserve.",
+        "skyhook": "**Skyhook** (RSL + Collins + MARD): and it uses the departing main to pull the reserve out of its bag."
+      },
+      "step": "Step {n} of {total}",
+      "stepsLabel": "Steps",
+      "back": "Back",
+      "next": "Next",
+      "again": "Play again",
+      "steps": {
+        "malfunction": "A malfunctioning main. You pull the cutaway handle.",
+        "leftFirst": "The left riser lets go first. The RSL riser goes a moment later, because its cable is longer.",
+        "leftFirstCollins": "The left riser lets go first, and its cable slides out of the Collins loop, which is left empty. The RSL riser goes a moment later, because its cable is longer.",
+        "noRslGone": "Both risers let go, and the main leaves. Without an RSL, nothing links the main to the reserve: the reserve stays closed.",
+        "freefallPull": "You fall in freefall until you pull the reserve handle. Jumpers who try to get stable before pulling fall about {{400-500 ft|120-150 m}} doing it (UPT).",
+        "pinByHandle": "The reserve handle pulls the pin, and the spring pilot chute jumps out.",
+        "rslPin": "The main leaves and pulls the RSL: the reserve pin comes out, and the flaps open.",
+        "pcJumps": "The spring pilot chute jumps out. It has to catch air, out of the burble behind your back.",
+        "pcLines": "The pilot chute pulls the bag out, and the lines stretch: 3 to 4 times slower than with a Skyhook (UPT).",
+        "pcLinesPlain": "The pilot chute pulls the bag out, and the lines stretch.",
+        "openPull": "The reserve opens. And you pull the reserve handle anyway.",
+        "open": "The reserve opens.",
+        "skyhookPin": "The main leaves and pulls the RSL: the pin comes out and, through the red lanyard, the hook pulls the reserve bridle.",
+        "skyhookBag": "The departing main yanks the reserve bag (freebag) out: 0.2 s (UPT).",
+        "skyhookLines": "The lines stretch: 0.4 s (UPT).",
+        "skyhookOut": "The reserve is out of its bag: 0.5 s (UPT). And it doesn't open any harder for it: you weren't at freefall speed.",
+        "skyhookOpen": "The reserve opens, and the main flies off with the empty bag and the pilot chute. And you pull the reserve handle anyway.",
+        "oneRiser": "The RSL riser (here, the right one) lets go before the other: the main hangs from the left riser only.",
+        "oneRiserNone": "Without an RSL, the reserve stays closed. It's a malfunction: you pull the cutaway handle, the left riser lets go and the main leaves.",
+        "oneRiserRslPin": "The riser that went pulls the RSL, and the reserve pin comes out, with the main still on the left riser.",
+        "oneRiserTangle": "The reserve pilot chute jumps out next to the main, which is still attached to you: the two can tangle (FAA).",
+        "collinsPulls": "The riser that went pulls the RSL. Its other end, the Collins loop, pulls the left riser's cable out.",
+        "collinsReleases": "The left riser lets go, and the whole main leaves, pulling the RSL.",
+        "collinsPin": "Only then does the reserve pin come out, and the spring pilot chute jumps out, clear of the main.",
+        "collinsSkyhook": "Only then does the pin come out, and the main yanks the reserve bag (freebag) out, as in a normal cutaway with a Skyhook.",
+        "collinsSkyhookLines": "The lines stretch, pulled by the main.",
+        "totalNothing": "You pulled, but nothing came out: the main is still in its container, and you're still in freefall.",
+        "totalCutaway": "You do your emergency procedure: the cutaway handle first. The risers let go, but the main stays packed: nothing is leaving to pull the RSL.",
+        "totalCutawayNone": "You do your emergency procedure: the cutaway handle first. The risers let go, but the main stays packed.",
+        "totalPin": "Then the reserve handle: the pin comes out, and the spring pilot chute jumps out.",
+        "totalHooked": "Then the reserve handle: the pin comes out, and the pilot chute jumps out and pulls the bridle, still on the Skyhook lanyard.",
+        "totalRelease": "After about {{5 ft|1.5 m}}, the bridle frees itself from the Skyhook lanyard. As the main went nowhere, the pilot chute \"won the race\" (UPT).",
+        "totalOpen": "The reserve opens, from the reserve handle."
+      },
+      "verdict": {
+        "none": {
+          "normal": "The reserve depended on you alone.",
+          "oneRiser": "Nothing opened by itself: the whole procedure was up to you.",
+          "total": "Only the reserve handle opened the reserve."
+        },
+        "rsl": {
+          "normal": "The reserve opened by itself, as soon as the main left.",
+          "oneRiser": "Danger: the reserve opened with the main still on one riser. That's what the Collins lanyard is for.",
+          "total": "The RSL did nothing: in a total malfunction, only the reserve handle opens the reserve."
+        },
+        "collins": {
+          "normal": "The reserve opened by itself, as soon as the main left. The Collins lanyard didn't need to act.",
+          "oneRiser": "The Collins lanyard released the other riser first: the reserve opened clear of the main.",
+          "total": "The RSL and the Collins lanyard did nothing: in a total malfunction, only the reserve handle opens the reserve."
+        },
+        "skyhook": {
+          "normal": "The reserve was out of its bag in 0.5 s, pulled out by the main itself.",
+          "oneRiser": "The Collins lanyard released the other riser, and the main pulled the reserve out of its bag: fast, and with no main still attached to you.",
+          "total": "The Skyhook let go by itself and didn't get in the way: only the reserve handle opens the reserve."
+        }
+      },
+      "note": "Schematic drawings, seen from behind: your right is on the right. The times are UPT's, for the Skyhook; the other steps have no measured times."
+    },
+    "scene": {
+      "time": {
+        "t02": "0.2 s",
+        "t04": "0.4 s",
+        "t05": "0.5 s"
+      }
+    },
+    "diff": {
+      "title": "RSL alone vs RSL with a Skyhook",
+      "intro": "The difference, in one sentence each:",
+      "rsl": "**RSL alone: it pulls the reserve pin.** From there it's up to the reserve's spring pilot chute: it jumps out, has to catch air, and pulls the bag out.",
+      "skyhook": "**RSL with a Skyhook: it pulls the pin, and the main pulls the reserve out of its bag.** Through the red lanyard, the RSL also pulls the reserve bridle: the departing main pulls the bag out, like a super pilot chute.",
+      "see": {
+        "title": "How to spot them on a rig",
+        "intro": "At a gear check, look for these. The drawings show the Vector, the rig on the [3D gear](equipamento#skyhook) page; on other rigs the routing changes, and your rig's manual shows its own (FAA).",
+        "front": "**①** In front, on the right riser: the RSL shackle and its release.",
+        "captions": {
+          "rsl": "RSL alone",
+          "collins": "RSL + Collins",
+          "skyhook": "RSL + Collins + Skyhook (as on the Vector)"
+        },
+        "note": "Seen from behind, as at a gear check: the jumper's left is on the left of the drawing. The numbers are the table's.",
+        "table": {
+          "label": "What to look for on each rig",
+          "what": "What to look for",
+          "cols": {
+            "rsl": "RSL alone",
+            "collins": "+ Collins",
+            "skyhook": "+ Skyhook"
+          },
+          "yes": "yes",
+          "no": "no",
+          "rows": {
+            "1": "**①** The **RSL shackle** on the riser, with its release (on the Vector, the yellow tab)",
+            "2": "**②** The **RSL lanyard**, which comes from the riser inside the rig and shows at the top edge of the container",
+            "3": "**③** The **RSL's end** on the reserve pin's ring",
+            "4": "**④** The **reserve handle's cable**, reaching the pin over the left shoulder (don't mistake it for the RSL)",
+            "5": "**⑤** The **yellow Collins loop**, by the left shoulder, with the left riser's cutaway cable running through it",
+            "6": "**⑥** The **red Skyhook lanyard**, leaving the RSL by the pin and going into the reserve",
+            "7": "**⑦** Inside, only the rigger sees it: the **Skyhook hook** on the bridle"
+          }
+        }
+      },
+      "inside": {
+        "title": "Inside the reserve",
+        "intro": "Inside, the difference is the hook on the bridle (**⑦**). The rigger checks it at the reserve repack: the Skyhook sits about {{5 ft|1.5 m}} from the pilot chute and {{7 ft|2.1 m}} from the bag, sealed with red thread (UPT).",
+        "captions": {
+          "rsl": "**RSL alone:** the spring pilot chute on top of the bag, joined to it by the bridle.",
+          "skyhook": "**With a Skyhook:** the red lanyard runs in to the hook, on the bridle between the pilot chute and the bag."
+        },
+        "labels": {
+          "pin": "reserve pin",
+          "pc": "spring pilot chute",
+          "bridle": "bridle",
+          "bag": "reserve bag",
+          "bagNote": "(freebag)",
+          "lanyard": "red lanyard",
+          "hook": "hook (Skyhook)"
+        }
+      },
+      "strip": {
+        "title": "The cutaway, side by side",
+        "intro": "The same five moments, on both rigs. To go step by step, with other rigs and situations, use [Watch the cutaway](#como-funciona).",
+        "stages": {
+          "1": "Cutaway",
+          "2": "Pin out",
+          "3": "What pulls the bag",
+          "4": "Line stretch",
+          "5": "Reserve out of the bag"
+        },
+        "titles": {
+          "rsl": "RSL alone",
+          "skyhook": "RSL with a Skyhook"
+        },
+        "swipe": "Swipe sideways to see all five moments.",
+        "rsl": {
+          "1": "A malfunctioning main: the cutaway handle.",
+          "2": "The main leaves, and the RSL pulls the pin.",
+          "3": "The spring pilot chute jumps out and has to catch air.",
+          "4": "It pulls the bag out: the lines stretch, 3 to 4 times slower (UPT).",
+          "5": "The reserve is out of its bag."
+        },
+        "skyhook": {
+          "1": "A malfunctioning main: the cutaway handle.",
+          "2": "The main pulls the pin and, through the red lanyard, the bridle.",
+          "3": "The main yanks the bag out: 0.2 s.",
+          "4": "The lines stretch: 0.4 s.",
+          "5": "The reserve is out of its bag: 0.5 s (UPT)."
+        }
+      },
+      "table": {
+        "title": "What changes",
+        "label": "What changes between an RSL alone and an RSL with a Skyhook",
+        "cols": {
+          "what": "What",
+          "rsl": "RSL alone",
+          "skyhook": "RSL with a Skyhook"
+        },
+        "rows": {
+          "pin": {
+            "what": "What pulls the pin",
+            "rsl": "The RSL",
+            "skyhook": "The RSL"
+          },
+          "out": {
+            "what": "What pulls the reserve out",
+            "rsl": "The reserve's spring pilot chute",
+            "skyhook": "The departing main"
+          },
+          "time": {
+            "what": "Line stretch",
+            "rsl": "3 to 4 times slower than with a Skyhook (UPT)",
+            "skyhook": "At 0.4 s (UPT)"
+          },
+          "altitude": {
+            "what": "Altitude",
+            "rsl": "—",
+            "skyhook": "About {{50-100 ft|15-30 m}} less lost than with an RSL (USPA)"
+          },
+          "linked": {
+            "what": "You stay linked to the main until…",
+            "rsl": "The pin comes out",
+            "skyhook": "The reserve leaves its bag (USPA)"
+          },
+          "leaves": {
+            "what": "What leaves with the main",
+            "rsl": "Nothing of the reserve's",
+            "skyhook": "The empty bag and the reserve pilot chute"
+          },
+          "opening": {
+            "what": "The opening",
+            "rsl": "Normal",
+            "skyhook": "No harder: you weren't at freefall speed (UPT; USPA)"
+          },
+          "total": {
+            "what": "In a total malfunction",
+            "rsl": "Does nothing: pull the reserve handle",
+            "skyhook": "Does nothing: the hook lets the bridle go after about {{5 ft|1.5 m}} (UPT)"
+          },
+          "disconnect": {
+            "what": "To disconnect it",
+            "rsl": "The release on the shackle",
+            "skyhook": "The same release disconnects the RSL, the Collins lanyard and the Skyhook (UPT)"
+          },
+          "handle": {
+            "what": "Pull the reserve handle?",
+            "rsl": "**Always**",
+            "skyhook": "**Always**"
+          }
+        }
+      }
+    },
+    "disconnect": {
+      "title": "When to disconnect the RSL",
+      "intro": "Sometimes you **don't want** the reserve to open by itself when the main leaves. Then you disconnect the RSL before cutting away, by pulling the release on its shackle (on the Vector, the yellow tab). Disconnecting the RSL disconnects the Collins lanyard and the Skyhook too (UPT; USPA).",
+      "table": {
+        "label": "When to disconnect the RSL",
+        "situation": "Situation",
+        "do": "What to do"
+      },
+      "rows": {
+        "twoOut": {
+          "situation": "Two canopies out (biplane, *side by side*)",
+          "do": "Disconnect the RSL. If you cut away the main with the RSL still connected, it can keep the main attached to you (CBPq; USPA)."
+        },
+        "downplane": {
+          "situation": "*Downplane*",
+          "do": "Disconnect the RSL and cut away the main at once (CBPq; USPA)."
+        },
+        "water": {
+          "situation": "Landing in water",
+          "do": "Disconnect the RSL while still under canopy, before you reach the water. A packed reserve floats for 45 minutes or more (CBPq; USPA)."
+        },
+        "wind": {
+          "situation": "Dragged by the wind after landing",
+          "do": "Let go of one toggle and pull the other in until the canopy collapses. If the wind keeps dragging you, disconnect the RSL and cut away (CBPq; USPA)."
+        },
+        "roof": {
+          "situation": "On a roof or an obstacle, in the wind",
+          "do": "Disconnect the RSL and cut away (CBPq; USPA)."
+        },
+        "wires": {
+          "situation": "Power lines, with your feet on the ground",
+          "do": "Disconnect the RSL and cut away, leaving the main behind. Hanging in the wires, don't cut away (USPA)."
+        },
+        "entangled": {
+          "situation": "Entangled with another jumper",
+          "do": "If time and altitude allow, disconnect the RSL, cut away and get clear before opening the reserve (USPA)."
+        },
+        "crw": {
+          "situation": "CRW (canopy formation)",
+          "do": "It usually stays disconnected for the whole jump (USPA)."
+        }
+      },
+      "tandem": "Tandem instructors often disconnect the RSL to land in high winds. USPA weighs it: on the ground you can still pull a toggle in, and then disconnect and cut away; but after a low collision or an accidental cutaway, you can't reconnect the RSL.",
+      "follow": "Each situation follows the emergency procedures you were taught: when in doubt, follow your instructor. Review the emergencies in the [AFF course emergency review](revisao-emergencias-aff)."
+    },
+    "limits": {
+      "title": "Limits, care and myths",
+      "check": {
+        "title": "At the gear check",
+        "1": "The RSL **hooked up and routed correctly** (USPA), from the shackle to the reserve pin, without going through anything. One jumper made 75 jumps with the RSL routed through the 3-ring's large ring: in a cutaway, it could have held the main back and, with a MARD, even kept the reserve from coming out (USPA, 2020).",
+        "2": "The lanyard **stowed in place**, never tucked between the shoulder and the harness, where it can snag and open the reserve by accident (USPA, 2019).",
+        "3": "At the *pin check*, the RSL's end on the reserve pin (see [how to spot it](#diferenca))."
+      },
+      "care": {
+        "title": "Care",
+        "1": "Don't connect the risers to each other unless the maker says so (USPA).",
+        "2": "Risers, RSL and Skyhook: changes and installation only by a rigger. Risers with the RSL ring in the wrong place can open the reserve when the main opens (FAA)."
+      },
+      "cant": {
+        "title": "What it can't do",
+        "total": {
+          "title": "Total malfunction",
+          "text": "If the main never came out, the RSL has nothing to pull: only the reserve handle opens the reserve."
+        },
+        "noCutaway": {
+          "title": "Reserve without a cutaway",
+          "text": "With a MARD, pulling the reserve without cutting away has held the reserve back: its pilot chute didn't have the drag to free the MARD, because the main was still attached to you (USPA)."
+        },
+        "collision": {
+          "title": "Collisions",
+          "text": "In 2025, in a canopy collision, a jumper's RSL came apart under the load instead of leaving with the main, and the reserve had no time to open (USPA)."
+        },
+        "altitude": {
+          "title": "Altitude",
+          "text": "Don't decide any lower because of it. Below {{1000 ft|305 m}}, don't cut away: open the reserve (USPA)."
+        }
+      },
+      "myths": {
+        "title": "Myths",
+        "1": "**\"RSLs are for students.\"** Wrong: every year, the numbers show experienced jumpers who could have avoided death with an RSL or MARD (USPA, 2018).",
+        "2": "**\"A MARD makes the reserve open harder.\"** No: the main was still slowing you down, so you aren't at freefall speed (UPT; USPA).",
+        "3": "**\"In a spinning malfunction, get stable before opening the reserve.\"** The tangle this tries to avoid is rare, and the numbers show many lives saved by RSLs (FAA). USPA knows of a single fatal case, outside the US, of a MARD-deployed reserve opening with line twists; they generally come out clean, even from violent spins.",
+        "4": "**\"Cameras and RSLs don't mix.\"** \"There is no real-world data to support this claim\" (USPA, 2017)."
+      },
+      "last": "**It is the second line of defense.** The first is you: pull at the right altitude, decide early and do your whole emergency procedure, cutaway handle and reserve handle."
+    },
+    "sources": {
+      "title": "Sources",
+      "1": "CBPq: [Código Esportivo 2025 (in Portuguese)](https://old.cbpq.org.br/site/download/i/ged/documentos/2025/09/369.pdf), articles 75, 104, 126, 218 and 316",
+      "2": "CBPq: [AFF student handbook](apostila-aff), pages 17, 18, 37, 46, 48 and 62",
+      "3": "CBPq: [Emergencies, AFF course review](revisao-emergencias-aff): two canopies out, water, roofs and high winds",
+      "4": "USPA: [Skydiver's Information Manual 2026](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), sections 1-A, 1-E, 2-1 M, 4-1 E and G, 4-3 F, 4-4 C and 5-5 F",
+      "5": "FAA: [Parachute Rigger Handbook](https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/prh_change1.pdf), pages 2-21 to 2-24, 5-1 and 5-17",
+      "6": "UPT: [Skyhook](https://uptvector.com/skyhook-overview/)",
+      "7": "UPT: [SkyHook RSL Packing Instructions (2011)](https://uptvector.com/wp-content/uploads/2018/09/09109skyhPackIns-2.pdf)",
+      "8": "UPT: the Vector 3 *split RSL* instructions (2009), in the [Norwegian association's service order 2014-2](https://nlf.no/siteassets/fallskjerm/serviceordre/so-2014-02-upt-vector-med-skyhook-bytte-til-split-collins-lanyard.pdf)",
+      "9": "Relative Workshop: [PSB 031898, Collins Lanyard (1998, Internet Archive copy)](https://web.archive.org/web/2024id_/https://paraorg.dfv.aero/uploads/1998-3189_s_imi_rws_collins-lanyard_31898.pdf)",
+      "10": "Relative Workshop: [PSB 20031203, Skyhook RSL (2003)](https://pia.com/wp-content/uploads/SB_PSB20031203.pdf)",
+      "11": "USPA: Riley Marshall, [MARDs—How They Work and What to Expect (2018)](https://www.uspa.org/mardshow-they-work-and-what-to-expect)",
+      "12": "USPA: [Safety Check: Should You Disconnect Your RSL or MARD? (2021)](https://www.uspa.org/Discover/News/safety-check-should-you-disconnect-your-rsl-or-mard)",
+      "13": "USPA: [Keep an Eye Out: RSL Lanyard (2019)](https://www.uspa.org/keep-an-eye-out-rsl-lanyard) and [Improper RSL Routing (2020)](https://www.uspa.org/keep-an-eye-out-improper-rsl-routing)",
+      "14": "USPA: [Letters, October 2019](https://www.uspa.org/about-uspa/uspa-news/letters-18): the main kept on by the RSL after two canopies out",
+      "15": "USPA: [Velocity Sports Equipment Releases MARD for Infinity Container (2020)](https://www.uspa.org/about-uspa/uspa-news/velocity-sports-equipment-releases-mard-for-infinity-container)",
+      "16": "USPA: Kevin Gibson, [Piggybacks and Three-Ring Circuses (2021)](https://www.uspa.org/piggybacks-and-three-ring-circusesa-slightly-irreverent-look-back-at-skydiving-equipment)",
+      "17": "USPA: yearly fatality summaries for [2017](https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary), [2018](https://www.uspa.org/a-record-lowthe-2018-fatality-summary), [2019](https://www.uspa.org/striving-for-zerothe-2019-fatality-summary), [2021](https://www.uspa.org/a-positive-directionthe-2021-fatality-summary), [2022](https://www.uspa.org/about-uspa/uspa-news/a-step-backwardthe-2022-fatality-summary), [2024](https://www.uspa.org/a-milestone-in-safetythe-2024-fatality-summary) and [2025](https://www.uspa.org/uspa-news/a-need-for-vigilance-the-2025-fatality-summary)",
+      "18": "Aerodyne: [Icon](https://www.flyaerodyne.com/icons/)",
+      "19": "Google Patents: [US 7,118,073, Skyhook reserve parachute deployment system](https://patents.google.com/patent/US7118073B2/en)"
+    },
+    "disclaimer": "This guide is educational and does not replace your rig maker's manual, your instructor or a certified rigger."
+  },
   "units": {
     "ft": "ft",
     "m": "m",
     "kmh": "km/h",
     "mph": "mph",
-    "ms": "m/s"
+    "ms": "m/s",
+    "switch": {
+      "title": "Units on this page",
+      "altitude": "Altitude",
+      "speed": "Speed",
+      "names": {
+        "ft": "feet",
+        "m": "meters",
+        "kmh": "km/h",
+        "mph": "mph",
+        "ms": "m/s"
+      }
+    }
   },
   "gear3d": {
     "meta": {
@@ -1274,7 +1775,8 @@
       "glossary": "See it in the glossary",
       "pages": {
         "tres-argolas": "See the 3-ring guide",
-        "aad": "See the AAD guide"
+        "aad": "See the AAD guide",
+        "rsl-skyhook": "See the RSL and Skyhook guide"
       }
     },
     "list": {
