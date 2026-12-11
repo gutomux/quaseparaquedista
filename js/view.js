@@ -8,6 +8,7 @@
  */
 
 import { shareLink } from './share.js';
+import { QUANTITY, parseQuantity, formatQuantity, currentUnits } from './units.js';
 
 /** Small helper to create an element with a class and optional text. */
 function el(tag, className, text) {
@@ -50,13 +51,37 @@ export function parseRich(text) {
 }
 
 /**
+ * A piece of text with its altitudes and speeds ({{750 ft|225 m}}, {{35 m/s}}: see units.js) in
+ * the reader's units, each in a span that remembers the quantity, so a change of units can rewrite it.
+ */
+function withQuantities(text, t) {
+  const nodes = [];
+  let at = 0;
+  for (const m of text.matchAll(QUANTITY)) {
+    const quantity = parseQuantity(m[1]);
+    if (!quantity) continue;
+    if (m.index > at) nodes.push(document.createTextNode(text.slice(at, m.index)));
+    const span = el('span', 'qty', formatQuantity(quantity, currentUnits(), t));
+    span.dataset.qty = m[1];
+    nodes.push(span);
+    at = m.index + m[0].length;
+  }
+  if (at < text.length) nodes.push(document.createTextNode(text.slice(at)));
+  return nodes;
+}
+
+/**
  * Fills a node with a formatted text, built element by element (never innerHTML).
  * Links to other sites open in a new tab and say so to screen readers.
  */
 export function renderRich(node, text, t) {
-  node.replaceChildren(...parseRich(text).map(({ type, text: part, href }) => {
-    if (type === 'text') return document.createTextNode(part);
-    if (type !== 'link') return el(type, '', part);
+  node.replaceChildren(...parseRich(text).flatMap(({ type, text: part, href }) => {
+    if (type === 'text') return withQuantities(part, t);
+    if (type !== 'link') {
+      const emphasis = el(type);
+      emphasis.append(...withQuantities(part, t));
+      return emphasis;
+    }
     const link = el('a', '', part);
     link.href = href;
     if (href.startsWith('https://')) {

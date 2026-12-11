@@ -50,7 +50,7 @@ test('3D gear: every text on the page, and every text its script uses, exists in
   const keys = [
     ...[...html.matchAll(/data-i18n(?:-rich)?="([^"]+)"/g)].map((m) => m[1]),
     ...[...html.matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap((m) => m[1].split(';').map((pair) => pair.split(':')[1].trim())),
-    ...['empty', 'under', 'open', 'close', 'dismiss', 'more', 'less', 'glossary', 'pages.tres-argolas'].map((k) => `gear3d.info.${k}`),
+    ...['empty', 'under', 'open', 'close', 'dismiss', 'more', 'less', 'glossary', 'pages.tres-argolas', 'pages.aad'].map((k) => `gear3d.info.${k}`),
     'gear3d.viewer.noWebgl', 'gear3d.viewer.exitFullscreen', 'nav.menu.gear3d.name',
   ];
   assert.ok(keys.length > 30);

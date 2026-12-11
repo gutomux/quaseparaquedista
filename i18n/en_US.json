@@ -214,6 +214,9 @@
       "threeRing": {
         "name": "3-ring release system"
       },
+      "aad": {
+        "name": "AAD"
+      },
       "about": {
         "name": "About us"
       },
@@ -909,6 +912,320 @@
     },
     "disclaimer": "This guide is educational and does not replace your rig manufacturer's manual, your instructor or a certified rigger."
   },
+  "aad": {
+    "meta": {
+      "title": "AAD (automatic activation device)",
+      "description": "What an AAD (CYPRES, Vigil) is, why it saves lives, how it decides to open the reserve, the Expert, Pro, Student, Tandem, Speed and Xtreme modes, and how to switch it on, check it and switch it off."
+    },
+    "heading": "AAD (automatic activation device)",
+    "intro": "A small computer, a cutter and the reserve's closing loop. If you are still in freefall at a low altitude, for whatever reason, this is what opens your reserve. Here you'll see how it decides, its modes, how to switch it on and off, and what the numbers say about the lives it saves.",
+    "summary": {
+      "1": "The AAD **opens the reserve by itself** if you are still falling fast at a low altitude: it cuts the reserve's closing loop.",
+      "2": "In Brazil it is **mandatory for every category**, switched on and serviced on schedule (CBPq).",
+      "3": "**Switch it on on the ground**, at the drop zone, on the day you jump, never in the plane. In the gear check, make sure it's **on and in the right mode**.",
+      "4": "It is only a backup: **pulling at the right altitude is always your job**.",
+      "title": "Quick summary"
+    },
+    "toc": {
+      "title": "On this page",
+      "what": "What it is",
+      "why": "Why it matters",
+      "how": "How it decides",
+      "modes": "The modes",
+      "use": "How to use it",
+      "limits": "What it can't do",
+      "sources": "Sources"
+    },
+    "units": {
+      "title": "Units on this page",
+      "altitude": "Altitude",
+      "speed": "Speed",
+      "names": {
+        "ft": "feet",
+        "m": "meters",
+        "kmh": "km/h",
+        "mph": "mph",
+        "ms": "m/s"
+      }
+    },
+    "what": {
+      "1": "The **AAD** (automatic activation device; in Portuguese, *DAA*) is a small computer installed in the reserve's part of the container. It measures the air pressure all the time, and from it knows how high you are and how fast you are falling.",
+      "2": "If you are still falling fast at a low altitude, it **cuts the reserve's closing loop**. The flaps come free, and the spring-loaded pilot chute jumps out and pulls the reserve. It's the same path as when you pull the reserve handle, except that instead of pulling the pin out of the loop, the AAD cuts the loop.",
+      "title": "1. What it is",
+      "parts": {
+        "intro": "It has three parts:",
+        "control": {
+          "name": "Control unit",
+          "text": "The display and the button, at the top of the container, where you switch the AAD on and off and check it. [See it on the 3D gear](equipamento#aad)."
+        },
+        "processing": {
+          "name": "Processing unit",
+          "text": "The computer, the pressure sensor and the battery, in a small box hidden inside the reserve's part."
+        },
+        "cutter": {
+          "name": "Cutter",
+          "text": "A small cylinder the reserve's closing loop runs through. When the AAD fires, a blade inside it cuts the loop."
+        }
+      },
+      "cut": {
+        "1": "**Closed:** the pin goes through the loop, and the loop holds the flaps.",
+        "2": "**The AAD fires:** the cutter cuts the loop.",
+        "3": "**The flaps come free** and the spring pilot chute jumps out, pulling the reserve.",
+        "note": "Schematic drawings of the reserve's part of the container, cut through and seen from behind. Where the cutter sits changes from one container to another.",
+        "labels": {
+          "pin": "pin",
+          "flaps": "flaps",
+          "cutter": "cutter",
+          "pc": "spring pilot chute",
+          "loop": "closing loop",
+          "reserve": "reserve (in its bag)"
+        }
+      },
+      "brands": "The most used brands are **CYPRES**, by Airtec (Germany), around since 1991, and **Vigil**, by A.A.D. (Belgium). There is also the **M2**, by MarS (Czech Republic). The numbers on this page are those of the current models: CYPRES 2 and Vigil Cuatro.",
+      "backup": "**It is only a backup.** It is there for when something goes badly wrong: you lose track of your altitude, lose stability and can't pull, or are knocked out in a collision. Pulling at the right altitude and doing your emergency procedures is always your job."
+    },
+    "why": {
+      "1": "Not opening the parachute, or opening it too late, used to be one of the biggest causes of death in skydiving. The numbers below are from **USPA**, the United States Parachute Association, which publishes a summary of the country's accidents every year.",
+      "2": "According to USPA, what brought that number down were **reliable AADs** and **higher opening altitudes**. Before 2025, the last US death from not opening a parachute was in 2015.",
+      "title": "2. Why it matters",
+      "chart": {
+        "title": "Share of US skydiving deaths caused by not opening the parachute",
+        "then": {
+          "years": "1983 to 1987",
+          "value": "40%",
+          "what": "didn't open, or opened too late"
+        },
+        "now": {
+          "years": "2006 to 2025",
+          "value": "4.9%",
+          "what": "didn't open any parachute"
+        },
+        "note": "Source: USPA, fatality summaries for 2017 (1983 to 1987) and 2025 (2006 to 2025). The older number also counts those who opened too late."
+      },
+      "saves": "**Who it saves.** In 2022, USPA received 26 reports of AADs firing, and in 14 of them it likely saved the jumper's life. Most of them (79%) were students or A-licensed jumpers who lost stability and didn't open. Two were experienced jumpers (D license) who were knocked out: one hit the plane, the other collided with someone in freefall. In 2021, according to USPA, it saved at least 10 lives.",
+      "y2025": "**2025, the warning.** In 2025, 3 of the 16 skydiving deaths in the US were jumpers who didn't open any parachute. One had no AAD. Another had one, but its display showed only a black square: either the AAD broke on impact, or it was never switched on. In the third, the AAD fired, but the reserve pilot chute only came out on impact. According to USPA, three of the year's deaths might have ended differently with a properly working AAD.",
+      "brazil": "**In Brazil, it is mandatory.** The CBPq's Sporting Code requires the AAD switched on and serviced as its maker's manual says, for every category (Art. 76). The only exception is swoop training with high-performance canopies, from {{5000 ft|1524 m}} at most. Student rigs need an AAD made for that use (Art. 104), and tandem rigs an AAD installed as its maker's manual says and within its service life (Art. 218). And if the AAD fires through negligence, lack of skill or recklessness, the jumper is suspended for 30 days and goes through the procedures again with an instructor named by the CBPq (Art. 76-A).",
+      "makers": "The makers also count the lives saved worldwide: more than 5,400 with CYPRES since 1991, according to Airtec, and 625 with Vigil, according to A.A.D."
+    },
+    "how": {
+      "1": "Switched on on the ground, the AAD takes the air pressure there as **zero**. From the pressure, it knows your **altitude** above that zero; from how fast the pressure changes, your **speed of fall**. In flight, the Vigil works this out 8 times a second.",
+      "2": "It fires when **two things happen at once**: you are **below its activation altitude** and falling **faster than its activation speed**. In the CYPRES's Expert mode, that's below {{750 ft|225 m}}, faster than {{35 m/s}}. In freefall, face to earth, you fall at about {{50 m/s}}; under a good canopy, far slower, and it doesn't fire.",
+      "3": "Close to the ground it stops working, because opening the reserve there would be too late: the CYPRES below about {{130 ft|40 m}}, the Vigil below {{150 ft|46 m}}.",
+      "4": "Face to earth, the AAD sits in the low pressure behind your body and can read an altitude higher than the real one: up to {{260 ft|79 m}}, according to Vigil's maker. The Vigil makes up for it: in Pro mode, it fires between {{840 ft|256 m}} and {{1100 ft|335 m}}, depending on your body position.",
+      "title": "3. How it decides"
+    },
+    "chart": {
+      "title": "Try it: does it fire or not?",
+      "intro": "Pick a brand, a mode and a jump. The jump runs from the left ({{3000 ft|914 m}}) to the right (the ground), and the line is higher the faster you fall. The red box is where the AAD fires: low and fast at the same time.",
+      "brand": "Brand",
+      "mode": "Mode",
+      "jump": "Jump",
+      "jumps": {
+        "normal": "Normal jump",
+        "noPull": "No pull",
+        "partial": "Partial malfunction",
+        "lowPull": "Low pull",
+        "swoop": "Low turn"
+      },
+      "replay": "Play again",
+      "fires": "fires",
+      "fired": "fired",
+      "pull": "pull",
+      "closest": "closest",
+      "ground": "ground",
+      "axisAltitude": "Altitude ({unit})",
+      "axisSpeed": "Speed of fall ({unit})",
+      "legend": {
+        "zone": "Where it fires",
+        "band": "Depends on body position",
+        "slower": "Slower than freefall: fires higher",
+        "path": "The jump (the dot is you)"
+      },
+      "phases": {
+        "freefall": "freefall",
+        "canopy": "canopy open",
+        "partial": "main opened badly",
+        "turn": "turn",
+        "reserve": "reserve open",
+        "twoCanopies": "two canopies"
+      },
+      "rule": {
+        "now": "Now",
+        "fired": "When it fired",
+        "closest": "The closest it came to firing",
+        "below": "Below {altitude}",
+        "belowSlower": "Below {altitude} (or {slower}, when slower)",
+        "faster": "Faster than {speed}",
+        "and": "and",
+        "yes": "yes",
+        "no": "no"
+      },
+      "verdict": {
+        "fired": "It fires",
+        "notFired": "It doesn't fire",
+        "notYet": "Not yet"
+      },
+      "outcome": {
+        "fired": {
+          "normal": "It fires at {altitude}.",
+          "noPull": "You didn't pull and are still falling at {speed}, faster than the {limit} of {mode} mode. At {altitude}, the cutter cuts the loop and the reserve opens.",
+          "partial": "The main opened badly and you are falling at {speed}, faster than the {limit} of {mode} mode. At {altitude} it fires: the reserve comes out with the main still attached, two canopies out. It helps, but it isn't the plan: the emergency procedure is yours, and much higher.",
+          "lowPull": "You pulled at {pull}, too low. The main is still opening as you pass {altitude} at {speed}: it fires, and both canopies come out, close to the ground. That's why you plan to have the main fully open about {{1000 ft|300 m}} above the activation altitude.",
+          "swoop": "In a hard turn under the main, you come down at up to {speed}, faster than the {limit} of {mode} mode. At {altitude} it fires: the reserve comes out under a turning main, close to the ground. Jumpers who turn like that use Speed (CYPRES) or Xtreme (Vigil) mode."
+        },
+        "notFired": {
+          "normal": "Under a good canopy you fall at about {speed}, far slower than the {limit} of {mode} mode. It doesn't fire.",
+          "noPull": "It doesn't fire.",
+          "partial": "The main opened badly and you are falling at {speed}, slower than the {limit} of {mode} mode: it doesn't fire. Here nobody will sort it out for you: cut away and pull the reserve, at your procedure's altitude.",
+          "lowPull": "It doesn't fire.",
+          "swoop": "The turn reaches {speed}, slower than the {limit} of {mode} mode, made for high-performance canopy piloting: it doesn't fire."
+        },
+        "vigilBelly": "Face to earth, the Vigil fires near the bottom of its range; in other positions, up to {high}.",
+        "studentSwitch": "After 10 seconds under a good canopy between {from} and {to}, the CYPRES Student fires only above {limit}, so it won't fire in a turn."
+      },
+      "alt": "Chart of the jump: speed of fall along the altitude, down to the ground. The red box is where the {brand} in {mode} mode fires. Jump: {jump}. Result: {verdict}.",
+      "model": "A simplified model: freefall face to earth at about {{50 m/s}} (CYPRES manual), the pull at {{5500 ft|1676 m}} as in the AFF course, and typical speeds for the rest. The CYPRES manual doesn't say from what speed Student mode counts as freefall; on the chart, that change is gradual."
+    },
+    "modes": {
+      "title": "4. The modes",
+      "intro": "Each mode is a pair of numbers, activation altitude and activation speed, made for one kind of jump. A CYPRES comes in one mode, which you can tell by its button's color: red (Expert), yellow (Student), blue (Tandem) or red marked \"Speed\". The CYPRES with a magenta button (*changeable MODE*) and every Vigil Cuatro let you choose the mode.",
+      "table": {
+        "label": "The modes of the CYPRES 2 and the Vigil Cuatro",
+        "mode": "Mode",
+        "licensed": {
+          "name": "Expert (CYPRES) / Pro (Vigil)",
+          "for": "Licensed jumpers",
+          "cypres": "Below {{750 ft|225 m}}, faster than {{35 m/s}}",
+          "vigil": "Below {{840-1100 ft|256-335 m}}, faster than {{35 m/s}}"
+        },
+        "student": {
+          "name": "Student",
+          "for": "Students",
+          "cypres": "Faster than {{13 m/s}}: below {{750 ft|225 m}} in freefall, or {{1000 ft|300 m}} when slower (a main that opened badly, a cutaway). Under a good canopy, it moves to {{20 m/s}}.",
+          "vigil": "Below {{1040-1300 ft|317-396 m}}, faster than {{20 m/s}}"
+        },
+        "tandem": {
+          "name": "Tandem",
+          "for": "Tandem jumps",
+          "cypres": "Below {{1900 ft|580 m}}, faster than {{35 m/s}}",
+          "vigil": "Below {{2040-2300 ft|622-701 m}}, faster than {{35 m/s}}"
+        },
+        "canopy": {
+          "name": "Speed (CYPRES) / Xtreme (Vigil)",
+          "for": "High-performance canopy piloting (*swoop*)",
+          "cypres": "Below {{750 ft|225 m}}, faster than {{46 m/s|102 mph}}; doesn't fire below {{330 ft|100 m}}",
+          "vigil": "Below {{840-1100 ft|256-335 m}}, faster than {{43 m/s}}; doesn't fire below {{300 ft|91 m}}"
+        }
+      },
+      "stops": "In the other modes, the CYPRES stops working below {{130 ft|40 m}} and the Vigil below {{150 ft|46 m}}. The Vigil's ranges depend on body position (section 3).",
+      "student": "**Student fires more easily.** With a low activation speed, it also fires if you fall too fast to be under a good canopy, as with a main that opened badly. In that case the CYPRES fires higher, at {{1000 ft|300 m}}, to give more time. And after 10 seconds under a good canopy between {{2700 ft|800 m}} and {{1000 ft|300 m}}, its activation speed rises to {{20 m/s}}, so it won't fire in a turn.",
+      "speed": "**Speed and Xtreme** are for high-performance canopy piloting (*swoop*): they fire only at higher speeds and not close to the ground. On the other hand, in a real emergency, such as a low cutaway, they may take longer to fire (Vigil manual).",
+      "check": "**Check the mode at every gear check.** The CYPRES manual warns that the wrong mode can injure or kill. In 2021, USPA recorded a jumper with 150 jumps who rented a rig without noticing its AAD was in Student mode: it fired in a spiral."
+    },
+    "use": {
+      "title": "5. How to use it",
+      "when": {
+        "title": "When to switch it on",
+        "text": "**On the ground, where the plane takes off, on the day you jump.** The best moment is just before putting the rig on. **Never switch it on in the plane**: it takes the pressure where it was switched on as zero. Once on, it works for 14 hours, enough for a day of jumping."
+      },
+      "on": {
+        "title": "Switching it on: four clicks",
+        "intro": "The CYPRES 2 and the Vigil Cuatro switch on the same way, made so it can't happen by accident:",
+        "steps": {
+          "1": "Click the button once.",
+          "2": "The **red light** comes on: click again, right away.",
+          "3": "It comes on again: click again, right away.",
+          "4": "It comes on again: click again, right away. That's **four clicks**.",
+          "5": "It runs a **self-test** and shows on its display that it's on."
+        },
+        "cypres": "The first click is short; the light comes on about 1 second later. The self-test takes about 10 seconds, with a countdown on the display, and ends showing **0**: ready for 14 hours.",
+        "vigil": "The first press on the orange button is longer (1 or 2 seconds), until «Cuatro» and then «Vigil» appear. The self-test shows «BAT OK», «Cut OK» and «Ctrl OK» and ends showing the **mode** (PRO, STUDENT…): ready for 14 hours.",
+        "missed": "Clicked too early or too late? It ignores it and stays off: just start again."
+      },
+      "check": {
+        "title": "In the gear check: on and in the right mode",
+        "on": "On: the display shows a number (CYPRES) or the mode (Vigil).",
+        "off": "Off: the display is empty, nothing on it.",
+        "labels": {
+          "light": "light",
+          "button": "button",
+          "display": "display"
+        },
+        "text": "When someone checks your back, top to bottom, the first item is **\"AAD on and set to correct mode\"** (USPA). **An empty display, with no number or mode, means the AAD is off: don't jump like that.** On a changeable-mode AAD, check the mode too: on a CYPRES, the digit under the engraved mode on the display; on a Vigil, the mode's name."
+      },
+      "reset": {
+        "1": "you landed off, on ground higher or lower than the drop zone: more than {{30 ft|10 m}} of difference for a CYPRES, {{90 ft|27.5 m}} for a Vigil;",
+        "2": "the rig left the drop zone, by car or on foot, and came back. Switch a Vigil off **before** traveling in a closed vehicle;",
+        "3": "the flight, from takeoff to landing, took more than an hour and a half (CYPRES);",
+        "4": "you're about to make a night jump, so its 14 hours cover the jump (USPA);",
+        "5": "you're in doubt.",
+        "title": "When to switch it off and on again",
+        "intro": "Switching it off and on again makes the AAD take its zero again. Do it before the next jump if:"
+      },
+      "offset": {
+        "title": "Landing somewhere higher or lower: the offset",
+        "text": "If the plane takes off from one place and you'll land at another, higher or lower, the AAD needs to know the difference: that's the *offset*, set when you switch it on. On a CYPRES it goes up to {{3000 ft|1000 m}}, up or down, and counts for the next jump only. On a Vigil it goes up to {{6000 ft|2000 m}}, in steps of {{150 ft|50 m}}, and stays set until you change it. Ask your instructor or a rigger for help the first time."
+      },
+      "plane": {
+        "title": "Landing with the plane",
+        "text": "If the jump is called off and you come down in the plane, **switch the AAD off** (CBPq's [AFF course handbook](apostila-aff)). In Student mode this matters even more: a plane descending fast can go past its activation speed. The CYPRES manual says to switch a Student off above {{1500 ft|450 m}}, or have the plane descend slowly below that."
+      },
+      "off": {
+        "title": "Switching it off",
+        "text": "The same way: four clicks, each right after the red light (the Vigil says «Goodbye»). If you don't switch it off, it switches itself off 14 hours after it was switched on; Vigil's maker asks you to switch it off by hand at the end of the day, before leaving the drop zone."
+      },
+      "service": {
+        "1": "In Brazil, the services in the maker's manual are mandatory (CBPq, Art. 76).",
+        "2": "**CYPRES 2** made from 2017 on: optional service at 5 and 10 years, and a service life of 15.5 years.",
+        "3": "**Vigil Cuatro**: a mandatory battery change between 8 and 12 years after it was made (on units installed from October 2018 on), and a service life of 20 years.",
+        "4": "After it fires, the cutter is replaced and a rigger packs the reserve again.",
+        "title": "Service and service life"
+      }
+    },
+    "limits": {
+      "title": "6. What it can't do",
+      "low": {
+        "title": "It's no license to open low",
+        "text": "Plan to have the main **fully open about {{1000 ft|300 m}} above the activation altitude** (Airtec and Vigil). With a low pull, the AAD may fire while the main is still opening, and then there are two canopies out, close to the ground (USPA)."
+      },
+      "canopy": {
+        "title": "It can fire under an open main",
+        "text": "In a hard turn close to the ground you can go faster than {{35 m/s}}, and Expert and Pro modes fire. In 2021, USPA received 8 reports like that, all of them spirals below the activation altitude. High-performance canopy pilots use Speed or Xtreme."
+      },
+      "slow": {
+        "title": "Sometimes it doesn't fire",
+        "text": "Falling too slowly, as in a flat spin or in a wingsuit, you may stay below its activation speed. And switched off, it does nothing."
+      },
+      "late": {
+        "title": "Sometimes it fires too late",
+        "text": "USPA counts at least nine fatal accidents in which the AAD fired at its designed altitude but the reserve didn't open in time. That's why some jumpers raise the activation altitude: a CYPRES 2 goes up to {{1650 ft|495 m}}, in steps of {{100 ft|30 m}}, and a Vigil goes up with an altitude correction. Raise it, and you also need to open your main higher."
+      },
+      "last": "**It's the last line of defense, not the first.** The first is you: altitude awareness, pulling at the right altitude and well-practiced emergency procedures. Review yours in the [AFF emergency review](revisao-emergencias-aff) and with your instructor."
+    },
+    "sources": {
+      "1": "CBPq: [Código Esportivo 2025](https://old.cbpq.org.br/site/download/i/ged/documentos/2025/09/369.pdf) (the sporting code, in Portuguese), articles 53, 76, 76-A, 104 and 218",
+      "2": "CBPq: [AFF course handbook](apostila-aff), pages 18 and 39",
+      "3": "Airtec: [CYPRES 2 User's Guide (2025)](https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf), sections 1, 2, 4, 6 and 14",
+      "4": "A.A.D.: [Vigil Cuatro User's Manual (US v2022.01)](https://www.vigil.aero/_files/ugd/ac507a_8280b8209b27422ba54730e8efa91960.pdf), sections 1, 3, 4 and 5",
+      "5": "USPA: [Skydiver's Information Manual 2026](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), section 5-G, ISP category D and night jumps",
+      "6": "USPA: [the 2017 fatality summary](https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary)",
+      "7": "USPA: [the 2025 fatality summary](https://www.uspa.org/uspa-news/a-need-for-vigilance-the-2025-fatality-summary)",
+      "8": "USPA: [the 2021 non-fatal incident summary](https://www.uspa.org/about-uspa/uspa-news/the-2021-non-fatal-incident-summary)",
+      "9": "USPA: [the 2022 non-fatal incident summary, part two](https://www.uspa.org/the-2022-non-fatal-incident-summarypart-two-non-landing-incidents)",
+      "10": "USPA: [Should I consider adjusting the activation altitude of my AAD? (2018)](https://www.uspa.org/Information/News/should-i-consider-adjusting-the-activation-altitude-of-my-automatic-activation-device)",
+      "11": "Airtec: [CYPRES saves](https://www.cypres.aero/blog/saves)",
+      "12": "A.A.D.: [Vigil life saving reports](https://www.vigil.aero/submit-life-saving-report)",
+      "title": "Sources"
+    },
+    "disclaimer": "This guide is educational and does not replace your AAD maker's manual, your instructor or a certified rigger."
+  },
+  "units": {
+    "ft": "ft",
+    "m": "m",
+    "kmh": "km/h",
+    "mph": "mph",
+    "ms": "m/s"
+  },
   "gear3d": {
     "meta": {
       "title": "Skydiving gear in 3D",
@@ -946,7 +1263,8 @@
       "less": "Show less",
       "glossary": "See it in the glossary",
       "pages": {
-        "tres-argolas": "See the 3-ring guide"
+        "tres-argolas": "See the 3-ring guide",
+        "aad": "See the AAD guide"
       }
     },
     "list": {

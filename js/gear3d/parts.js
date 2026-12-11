@@ -37,7 +37,7 @@ export const PARTS = Object.freeze([
   { id: 'reserveLoop', group: 'reserve', glossary: 'term-closing-loop' },
   { id: 'seal', group: 'reserve' },
 
-  { id: 'aad', group: 'safety', glossary: 'acronym-aad' },
+  { id: 'aad', group: 'safety', glossary: 'acronym-aad', page: 'aad' },
   { id: 'rsl', group: 'safety', glossary: 'acronym-rsl' },
   { id: 'rslRelease', group: 'safety', glossary: 'acronym-rsl' },
   { id: 'skyhook', group: 'safety', glossary: 'term-skyhook' },

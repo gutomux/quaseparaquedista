@@ -1,0 +1,214 @@
+/* AAD guide (aad.html): the units switch, the drawings, the then-and-now bars, the activation zone
+   chart and the modes. Boxes, the table and the sources come from guide.css; colors from the
+   tokens in styles.css. */
+.aad-main{--aad-fabric:#2f343c; --aad-flap:#41474f}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .aad-main{--aad-fabric:#4a505a; --aad-flap:#5c636e}
+}
+:root[data-theme="dark"] .aad-main{--aad-fabric:#4a505a; --aad-flap:#5c636e}
+
+/* The title breaks only between words ("Dispositivo" stays whole). */
+.aad-main .page-title{hyphens:manual}
+
+/* Choices (units, and the chart's brand, mode and jump): a label, then a row of pills; the picked one filled. */
+.aad-choice{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .6rem}
+.aad-choice-label{font-size:.85rem;font-weight:700;color:var(--ink-soft);min-width:4.5rem}
+.aad-segments{display:flex;flex-wrap:wrap;gap:.35rem}
+.aad-segment{
+  font:inherit;font-size:.9rem;font-weight:700;min-height:2.6rem;padding:0 .85rem;cursor:pointer;white-space:nowrap;
+  color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:999px
+}
+.aad-segment:hover{border-color:var(--ink)}
+.aad-segment[aria-pressed="true"]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.aad-segment:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+/* The units for the whole page, under the contents. */
+.aad-units-bar{margin:1.25rem 0;padding:.8rem 1.1rem;display:grid;gap:.5rem;background:var(--panel);border:1px solid var(--line);border-radius:1.1rem}
+.guide-main .aad-units-title{margin:0;font-weight:700}
+.aad-units{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
+
+/* 1. What it is: the three parts, then the container opening in three drawings. */
+.aad-parts{margin:0 0 1rem;display:grid;gap:.6rem}
+@media (min-width:40rem){.aad-parts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.aad-parts div{padding:.6rem .8rem;background:var(--panel);border:1px solid var(--line);border-radius:.8rem}
+.aad-parts dt{font-weight:700}
+.aad-parts dd{margin:0;color:var(--ink-soft)}
+
+/* Same scale in every drawing: the first is twice as wide (it has the labels), 280 against 140. */
+.guide-main section ol.aad-cut-steps{list-style:none;padding:0;margin:1.25rem 0 .5rem;display:grid;gap:.8rem;grid-template-columns:1fr 1fr}
+.aad-cut-steps li:first-child{grid-column:1 / -1}
+@media (min-width:40rem){
+  .guide-main section ol.aad-cut-steps{grid-template-columns:2fr 1fr 1fr}
+  .aad-cut-steps li:first-child{grid-column:auto}
+}
+.aad-cut-steps figure{margin:0;height:100%;display:grid;align-content:space-between;gap:.5rem;padding:.6rem .5rem .75rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}
+.aad-cut{display:block;width:100%;height:auto;margin:0 auto}
+.aad-cut-steps li:first-child .aad-cut{max-width:21rem}
+.aad-cut-steps figcaption{font-size:.9rem;line-height:1.4;text-align:center}
+.guide-main .aad-drawing-note{text-align:center}
+
+/* The drawings' pieces (scripts/draw-aad.mjs). Hardware and fabric keep their own colors, like in a
+   photo (the container's darker in dark mode, so it shows); lines and labels follow the theme. */
+.a-tray{fill:none;stroke:var(--aad-fabric);stroke-width:7;stroke-linejoin:round}
+.a-flap{fill:none;stroke:var(--aad-flap);stroke-width:7;stroke-linecap:round}
+.a-bag{fill:#e6dfcf;stroke:#8d8677;stroke-width:1.2}
+.a-bag-fold{fill:none;stroke:#c3b9a4;stroke-width:1}
+.a-grommet{fill:#d5dbe2;stroke:#2c3138;stroke-width:1.2}
+.a-spring{fill:none;stroke:#9aa3ad;stroke-width:2.2;stroke-linejoin:round}
+.a-cap,.a-pc{fill:#2f6fb3;stroke:#1d4675;stroke-width:1.2}
+.a-pc-mesh{fill:none;stroke:#1d4675;stroke-width:1}
+.a-bridle{fill:none;stroke:#b9b2a2;stroke-width:2.2;stroke-linecap:round}
+.a-cutter{fill:#1d2025;stroke:#0d0f11;stroke-width:1}
+.a-cutter-h{fill:none;stroke:#6b7480;stroke-width:1.2;stroke-linecap:round}
+.a-loop-o{fill:none;stroke:#6f6a5e;stroke-width:4.2;stroke-linecap:round}
+.a-loop-b{fill:none;stroke:#f7f4ec;stroke-width:2.4;stroke-linecap:round}
+.a-pin-o{fill:none;stroke:#2c3138;stroke-width:5;stroke-linecap:round}
+.a-pin{fill:none;stroke:#b8c0ca;stroke-width:3;stroke-linecap:round}
+.a-pin-ring{fill:none;stroke:#2c3138;stroke-width:2.4}
+.a-burst{fill:#D92D20;stroke:#fff;stroke-width:1}
+.a-arrow{fill:none;stroke:var(--alert-line);stroke-width:2.6;stroke-linecap:round}
+.a-arrow-head{fill:var(--alert-line)}
+.a-leader{fill:none;stroke:var(--ink-soft);stroke-width:1}
+.a-dot{fill:var(--ink)}
+.aad-main svg .a-label{font-family:var(--body);font-size:13px;font-weight:700;fill:var(--ink)}
+/* The control unit, schematic: a dark body, the display (a number when on, empty when off), the light and the button. */
+.u-body{fill:#2b2f35;stroke:#16181c;stroke-width:1.5}
+.u-lcd-on{fill:#b7c4a1;stroke:#5d6b4a;stroke-width:1.2}
+.u-lcd-off{fill:#aab599;stroke:#5d6b4a;stroke-width:1.2}
+.aad-main svg .u-digit{font-family:var(--display);font-weight:800;font-size:24px;fill:#1f2a16}
+.u-led{fill:#5a1f1f;stroke:#000;stroke-width:.8}
+.u-button{fill:#D7262B;stroke:#7f1316;stroke-width:1.4}
+.u-button-h{fill:none;stroke:#ff8a8d;stroke-width:1.6;stroke-linecap:round;opacity:.7}
+
+/* 2. Why it matters: two bars out of all the deaths (the whole track is 100%). */
+.aad-then-now{display:grid;gap:.9rem}
+.aad-bar{display:grid;grid-template-columns:7rem minmax(0,1fr) 4.2rem;gap:.15rem .8rem;align-items:center}
+.aad-bar-years{font-weight:700;font-variant-numeric:tabular-nums}
+.aad-bar-track{height:1rem;background:var(--sky-low);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.aad-bar-track i{display:block;height:100%;min-width:.45rem;background:var(--alert-line);border-radius:999px}
+.aad-bar-value{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.45rem;line-height:1;text-align:right;font-variant-numeric:tabular-nums}
+.aad-bar-what{grid-column:2 / -1;font-size:.9rem;color:var(--ink-soft)}
+@media (max-width:30rem){
+  .aad-bar{grid-template-columns:minmax(0,1fr) 4.2rem}
+  .aad-bar-years,.aad-bar-what{grid-column:1 / -1}
+}
+
+/* Boxes two by two when there's room. */
+.aad-boxes{display:grid;gap:.8rem;margin:1rem 0}
+@media (min-width:40rem){.aad-boxes{grid-template-columns:1fr 1fr}}
+.guide-main .aad-boxes .guide-box{margin:0}
+
+/* 3. The chart: the choices, the drawing (altitude across, speed up the side; drawn at the size it shows, js/aad.js),
+   the legend, the two lights and the outcome. */
+.guide-main .aad-lab h3{margin-top:0}
+.aad-controls{display:grid;gap:.55rem;margin:.9rem 0 .75rem}
+/* Each choice's name in a column of its own, so the rows of pills line up and wrap under each other. */
+.aad-controls .aad-choice{display:grid;grid-template-columns:3.6rem minmax(0,1fr);align-items:start}
+.aad-controls .aad-choice-label{min-width:0;padding-top:.65rem}
+/* On a phone, the name above its pills: two pills fit side by side in the full width. */
+@media (max-width:30rem){
+  .aad-controls .aad-choice{grid-template-columns:1fr;gap:.25rem}
+  .aad-controls .aad-choice-label{padding-top:0}
+  .aad-segment{padding:0 .75rem}
+}
+.aad-plot{margin:0 -.4rem;min-height:300px}
+.aad-plot svg{display:block;max-width:100%;height:auto}
+.aad-plot svg text{font-family:var(--body);font-size:12px;fill:var(--ink-soft)}
+.aad-plot-bg{fill:var(--panel)}
+.aad-grid line{stroke:var(--line);stroke-width:1}
+.aad-grid .aad-guide{stroke:var(--alert-line);stroke-dasharray:3 3;opacity:.8}
+.aad-zone{fill:var(--alert-bg);stroke:var(--alert-line);stroke-width:1.5}
+.aad-zone-band{fill:url(#aad-hatch)}
+.aad-hatch-bg{fill:var(--alert-bg)}
+.aad-hatch-line{stroke:var(--alert-line);stroke-width:1.6;opacity:.6}
+.aad-zone-off{fill:none}
+.aad-zone-off.is-switched{fill:var(--panel);stroke:var(--alert-line);stroke-width:1.2;stroke-dasharray:4 3}
+.aad-plot svg .aad-zone-text{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;fill:var(--alert-ink)}
+.aad-plot svg .aad-tick-fire{font-weight:700;fill:var(--alert-ink)}
+.aad-plot svg .aad-axis{font-weight:700;fill:var(--ink)}
+.aad-path{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.aad-path-ahead{fill:none;stroke:var(--ink-soft);stroke-width:1.4;stroke-dasharray:3 4;opacity:.55}
+.aad-pull{fill:var(--panel);stroke:var(--ink);stroke-width:2}
+.aad-plot svg .aad-mark-text{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+/* What the jumper is doing, along the line; and where it fired, or came closest. */
+.aad-plot svg .aad-phase{font-size:12px;font-weight:700;fill:var(--ink-soft);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.aad-fire,.aad-closest{opacity:0;transition:opacity .15s}
+.aad-fire.is-shown,.aad-closest.is-shown{opacity:1}
+.aad-closest-ring{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:3 2.5}
+.aad-plot svg .aad-closest-text{font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.aad-fire-star{fill:var(--alert-line);stroke:var(--panel);stroke-width:1.5}
+.aad-plot svg .aad-fire-text{font-size:13px;font-weight:800;fill:var(--alert-ink);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.aad-dot{fill:var(--ink);stroke:var(--panel);stroke-width:2.5}
+@media (prefers-reduced-motion:reduce){.aad-fire,.aad-closest{transition:none}}
+
+.guide-main .aad-lab ul.aad-legend{list-style:none;padding:0;margin:.4rem 0 .8rem;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font-size:.85rem;color:var(--ink-soft)}
+.aad-key{display:inline-block;width:1.1rem;height:.8rem;margin-right:.4rem;vertical-align:-.08rem;border-radius:.2rem}
+.aad-key-zone{background:var(--alert-bg);border:1.5px solid var(--alert-line)}
+.aad-key-band{background:repeating-linear-gradient(45deg,var(--alert-bg) 0 3px,var(--alert-line) 3px 4.5px)}
+.aad-key-path{height:0;border-top:2.6px solid var(--ink);border-radius:0;vertical-align:.22rem}
+
+/* The rule as two lights: low enough, and fast enough; both lit, it fires. A tick and a word
+   ("sim"/"não", for screen readers) say it too, not only the color. */
+.aad-rule{margin:.2rem 0 .75rem;padding:.75rem .9rem .85rem;background:var(--sky-low);border:1px solid var(--line);border-radius:.9rem}
+.aad-rule-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem .75rem;margin-bottom:.55rem}
+.guide-main .aad-rule .aad-rule-when{margin:0;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.aad-rule-checks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:stretch;gap:.5rem}
+.aad-rule-and{align-self:center;font-weight:700;color:var(--ink-soft)}
+.aad-check{display:flex;align-items:center;gap:.6rem;padding:.5rem .7rem;background:var(--panel);border:2px solid var(--line);border-radius:.8rem;transition:border-color .15s}
+.aad-check.is-on{border-color:var(--alert-line)}
+.aad-lamp{flex:none;display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;border:2px solid var(--line);background:var(--panel);transition:background-color .15s,border-color .15s}
+.aad-lamp::after{content:"";width:.35rem;height:.65rem;margin-top:-.15rem;border:solid var(--panel);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);opacity:0}
+.aad-check.is-on .aad-lamp{background:var(--alert-line);border-color:var(--alert-line)}
+.aad-check.is-on .aad-lamp::after{opacity:1}
+.aad-check-text{display:grid;line-height:1.3;min-width:0}
+.aad-check-name{font-weight:700;font-size:.92rem}
+.aad-check-now{font-size:.88rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.guide-main .aad-rule .aad-verdict{margin:.6rem 0 0;font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.2rem}
+.aad-verdict.is-fired{color:var(--alert-ink)}
+@media (max-width:34rem){
+  .aad-rule-checks{grid-template-columns:minmax(0,1fr)}
+  .aad-rule-and{justify-self:center;font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){.aad-check,.aad-lamp{transition:none}}
+
+.aad-outcome{padding:.8rem 1rem;background:var(--sky-low);border:1px solid var(--line);border-radius:.9rem}
+.guide-main .aad-outcome p{margin:0 0 .5rem}
+.guide-main .aad-outcome p:last-child{margin-bottom:0}
+.aad-outcome-note{font-size:.92rem;color:var(--ink-soft)}
+.aad-replay{
+  font:inherit;font-size:.9rem;font-weight:700;min-height:2.6rem;padding:0 .95rem;cursor:pointer;
+  color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:999px
+}
+.aad-replay:hover{border-color:var(--ink)}
+.aad-replay:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.aad-units-chart{margin:.9rem 0 .6rem}
+
+/* 4. The modes: each mode's name, and under it who it's for; the cells hold sentences. */
+.guide-main .aad-modes table{table-layout:fixed}
+.aad-modes thead th:first-child,.aad-modes tbody th{width:10.5rem}
+.aad-mode-for{display:block;margin-top:.15rem;font-weight:400;font-size:.88rem}
+/* On a phone, a block per mode instead of a table to scroll sideways: its name, then each brand's line,
+   named by the cell (data-label). The headers stay for screen readers. */
+@media (max-width:40rem){
+  .guide-main .aad-modes table{min-width:0}
+  .aad-modes thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .aad-modes tbody,.aad-modes tr,.aad-modes tbody th,.aad-modes td{display:block;width:auto}
+  .aad-modes tr{padding:.7rem .85rem;border-bottom:1px solid var(--line)}
+  .aad-modes tbody tr:last-child{border-bottom:0}
+  .guide-table.aad-modes th,.guide-table.aad-modes td{padding:0;border-bottom:0}
+  .guide-table.aad-modes td{margin-top:.45rem}
+  .aad-modes td::before{content:attr(data-label);display:block;font-weight:700}
+}
+
+/* 5. How to use it: the four clicks as numbered steps; the control unit on and off. */
+.guide-main section ol.aad-clicks{list-style:none;padding:0;counter-reset:click;margin:.6rem 0 1rem;gap:.45rem}
+.aad-clicks li{counter-increment:click;display:grid;grid-template-columns:1.9rem minmax(0,1fr);gap:.65rem;align-items:start}
+.aad-clicks li::before{
+  content:counter(click);display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;
+  background:var(--ink);color:var(--panel);font-family:var(--display);font-weight:800;font-size:.95rem
+}
+.aad-clicks li span{padding-top:.15rem}
+.aad-display-states{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0 1rem}
+.aad-display-states figure{margin:0;flex:1 1 14rem;display:grid;gap:.35rem;justify-items:center;padding:.7rem .6rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}
+.aad-unit{display:block;height:6.5rem;width:auto;max-width:100%}
+.aad-display-states figcaption{font-size:.9rem;text-align:center}
