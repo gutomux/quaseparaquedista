@@ -2,7 +2,7 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-12-11.1"></script>
+  <script src="js/page-lang.js?v=2026-12-11.2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="" data-i18n-attr="content: aad.meta.description">
   <title>DAA (Dispositivo de Abertura Automático)</title>
@@ -12,10 +12,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-11.1">
-  <link rel="stylesheet" href="css/guide.css?v=2026-12-11.1">
-  <link rel="stylesheet" href="css/aad.css?v=2026-12-11.1">
-  <script type="module" src="js/page.js?v=2026-12-11.1"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-11.2">
+  <link rel="stylesheet" href="css/guide.css?v=2026-12-11.2">
+  <link rel="stylesheet" href="css/aad.css?v=2026-12-11.2">
+  <script type="module" src="js/page.js?v=2026-12-11.2"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -142,6 +142,7 @@
       <p data-i18n-rich="aad.how.2"></p>
       <p data-i18n-rich="aad.how.3"></p>
       <p data-i18n-rich="aad.how.4"></p>
+      <p data-i18n-rich="aad.how.5"></p>
 
       <!-- js/aad.js: the activation zone of the chosen brand and mode, and a jump flown across it. -->
       <div class="guide-box aad-lab">
@@ -160,13 +161,14 @@
       <div class="guide-table aad-modes" tabindex="0" role="region" data-i18n-attr="aria-label: aad.modes.table.label">
         <table role="table">
           <thead role="rowgroup">
-            <tr role="row"><th role="columnheader" scope="col" data-i18n="aad.modes.table.mode"></th><th role="columnheader" scope="col">CYPRES 2</th><th role="columnheader" scope="col">Vigil Cuatro</th></tr>
+            <tr role="row"><th role="columnheader" scope="col" data-i18n="aad.modes.table.for"></th><th role="columnheader" scope="col">CYPRES 2</th><th role="columnheader" scope="col">Vigil Cuatro</th><th role="columnheader" scope="col">M2 Multi</th></tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row" data-modes="expert pro"><th role="rowheader" scope="row"><span data-i18n="aad.modes.table.licensed.name"></span><span class="aad-mode-for" data-i18n-rich="aad.modes.table.licensed.for"></span></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.licensed.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.licensed.vigil"></td></tr>
-            <tr role="row" data-modes="student student"><th role="rowheader" scope="row"><span data-i18n="aad.modes.table.student.name"></span><span class="aad-mode-for" data-i18n-rich="aad.modes.table.student.for"></span></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.student.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.student.vigil"></td></tr>
-            <tr role="row" data-modes="tandem tandem"><th role="rowheader" scope="row"><span data-i18n="aad.modes.table.tandem.name"></span><span class="aad-mode-for" data-i18n-rich="aad.modes.table.tandem.for"></span></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.tandem.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.tandem.vigil"></td></tr>
-            <tr role="row" data-modes="speed xtreme"><th role="rowheader" scope="row"><span data-i18n="aad.modes.table.canopy.name"></span><span class="aad-mode-for" data-i18n-rich="aad.modes.table.canopy.for"></span></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.canopy.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.canopy.vigil"></td></tr>
+            <tr role="row" data-modes="expert pro professional"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.licensed.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.licensed.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.licensed.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.licensed.m2"></td></tr>
+            <tr role="row" data-modes="student student student"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.student.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.student.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.student.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.student.m2"></td></tr>
+            <tr role="row" data-modes="- - intermediate"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.intermediate.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.intermediate.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.intermediate.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.intermediate.m2"></td></tr>
+            <tr role="row" data-modes="tandem tandem tandem"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.tandem.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.tandem.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.tandem.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.tandem.m2"></td></tr>
+            <tr role="row" data-modes="speed xtreme canopy"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.canopy.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.canopy.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.canopy.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.canopy.m2"></td></tr>
           </tbody>
         </table>
       </div>
@@ -195,9 +197,10 @@
         <li><span data-i18n-rich="aad.use.on.steps.4"></span></li>
         <li><span data-i18n-rich="aad.use.on.steps.5"></span></li>
       </ol>
-      <div class="guide-compare">
+      <div class="aad-brands">
         <div class="guide-box"><p class="guide-box-title">CYPRES 2</p><p data-i18n-rich="aad.use.on.cypres"></p></div>
         <div class="guide-box"><p class="guide-box-title">Vigil Cuatro</p><p data-i18n-rich="aad.use.on.vigil"></p></div>
+        <div class="guide-box"><p class="guide-box-title">M2 Multi</p><p data-i18n-rich="aad.use.on.m2"></p></div>
       </div>
       <p data-i18n-rich="aad.use.on.missed"></p>
 
@@ -243,6 +246,7 @@
         <li data-i18n-rich="aad.use.service.2"></li>
         <li data-i18n-rich="aad.use.service.3"></li>
         <li data-i18n-rich="aad.use.service.4"></li>
+        <li data-i18n-rich="aad.use.service.5"></li>
       </ul>
     </section>
 
@@ -274,6 +278,7 @@
         <li data-i18n-rich="aad.sources.10"></li>
         <li data-i18n-rich="aad.sources.11"></li>
         <li data-i18n-rich="aad.sources.12"></li>
+        <li data-i18n-rich="aad.sources.13"></li>
       </ul>
     </section>
   </main>

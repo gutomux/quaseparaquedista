@@ -915,7 +915,7 @@
   "aad": {
     "meta": {
       "title": "DAA (Dispositivo de Abertura Automático)",
-      "description": "O que é o DAA (CYPRES, Vigil), por que ele salva vidas, como ele decide abrir o reserva, os modos Expert, Pro, Student, Tandem, Speed e Xtreme, e como ligar, conferir e desligar."
+      "description": "O que é o DAA (CYPRES, Vigil, M2), por que ele salva vidas, como ele decide abrir o reserva, os modos de cada marca e como ligar, conferir e desligar."
     },
     "heading": "DAA (Dispositivo de Abertura Automático)",
     "intro": "Um computadorzinho, um cortador e o loop do reserva. Se você ainda estiver em queda livre numa altitude baixa, por qualquer motivo, é isso que abre o seu reserva. Aqui você vê como ele decide, os modos, como ligar e desligar, e o que os números dizem sobre as vidas que ele salva.",
@@ -981,7 +981,7 @@
           "reserve": "reserva (no bag)"
         }
       },
-      "brands": "As marcas mais usadas são o **CYPRES**, da Airtec (Alemanha), que existe desde 1991, e o **Vigil**, da A.A.D. (Bélgica). Há também o **M2**, da MarS (República Tcheca). Os números desta página são os dos modelos atuais: CYPRES 2 e Vigil Cuatro.",
+      "brands": "As marcas mais usadas são o **CYPRES**, da Airtec (Alemanha), que existe desde 1991, e o **Vigil**, da A.A.D. (Bélgica). Há também o **M2**, da MarS (República Tcheca). Os números desta página são os dos modelos atuais: CYPRES 2, Vigil Cuatro e M2 Multi.",
       "backup": "**É só uma segurança a mais.** Ele existe para quando algo dá muito errado: você perde a noção da altitude, perde a estabilidade e não consegue comandar, ou desmaia numa colisão. Comandar na altitude certa e fazer os procedimentos de emergência é sempre trabalho seu."
     },
     "why": {
@@ -1008,10 +1008,11 @@
       "makers": "Os fabricantes também contam as vidas salvas no mundo todo: mais de 5.400 com o CYPRES desde 1991, segundo a Airtec, e 625 com o Vigil, segundo a A.A.D."
     },
     "how": {
-      "1": "Ligado no solo, o DAA toma a pressão do ar daquele lugar como o **zero**. Pela pressão, ele sabe a sua **altitude** acima desse zero; pela rapidez com que a pressão muda, a sua **velocidade de queda**. Em voo, o Vigil faz essa conta 8 vezes por segundo.",
+      "1": "Ligado no solo, o DAA toma a pressão do ar daquele lugar como o **zero**. Pela pressão, ele sabe a sua **altitude** acima desse zero; pela rapidez com que a pressão muda, a sua **velocidade de queda**. Em voo, o Vigil e o M2 fazem essa conta 8 vezes por segundo.",
       "2": "Ele dispara quando **duas coisas acontecem ao mesmo tempo**: você está **abaixo da altitude de disparo** e caindo **mais rápido que a velocidade de disparo**. No modo Expert do CYPRES, isso é abaixo de {{750 ft|225 m}}, a mais de {{35 m/s}}. Em queda livre, de barriga para baixo, você cai a uns {{50 m/s}}; sob um velame bom, bem mais devagar, e ele não dispara.",
-      "3": "Perto do chão ele para de funcionar, porque abrir o reserva ali já não daria tempo: o CYPRES abaixo de uns {{130 ft|40 m}}, o Vigil abaixo de {{150 ft|46 m}}.",
-      "4": "De barriga para baixo, o DAA fica na zona de baixa pressão atrás do seu corpo e pode ler uma altitude maior que a real: até {{260 ft|79 m}}, segundo o fabricante do Vigil. O Vigil compensa isso: no modo Pro, dispara entre {{840 ft|256 m}} e {{1100 ft|335 m}}, conforme a posição do corpo.",
+      "3": "Perto do chão ele para de funcionar, porque abrir o reserva ali já não daria tempo: o CYPRES abaixo de uns {{130 ft|40 m}}, o Vigil abaixo de {{150 ft|46 m}} e o M2 abaixo de {{195 ft|60 m}} a {{330 ft|100 m}}, conforme o modo (nos modos de pilotagem de alta performance, mais alto).",
+      "4": "De barriga para baixo, o DAA fica na zona de baixa pressão atrás do seu corpo e pode ler uma altitude maior que a real: até {{260 ft|79 m}}, segundo o fabricante do Vigil. O Vigil compensa isso: no modo Pro, dispara entre {{840 ft|256 m}} e {{1100 ft|335 m}}, conforme a posição do corpo. Já o M2 avisa que, fora de uma posição estável, pode disparar acima da altitude prevista.",
+      "5": "**Ele só fica pronto depois que o avião sobe.** O CYPRES só funciona se você sair do avião acima de {{1500 ft|450 m}} ({{3000 ft|900 m}} no Tandem); o Vigil fica pronto a {{1000 ft|305 m}}, e o M2 a {{1475 ft|450 m}} ({{2950 ft|900 m}} no Tandem), sempre contados de onde ele foi ligado. Numa saída de emergência logo depois da decolagem, abaixo disso, o DAA não dispara.",
       "title": "3. Como ele decide"
     },
     "chart": {
@@ -1071,7 +1072,7 @@
           "noPull": "Você não comandou e ainda cai a {speed}, mais rápido que os {limit} do modo {mode}. A {altitude}, o cortador corta o loop e o reserva abre.",
           "partial": "O principal abriu mal e você cai a {speed}, mais rápido que os {limit} do modo {mode}. A {altitude}, ele dispara: o reserva sai com o principal ainda preso, e são dois velames. Ajuda, mas não é o plano: o procedimento de emergência é seu, e bem mais alto.",
           "lowPull": "Você comandou a {pull}, baixo demais. O principal ainda está abrindo quando você passa de {altitude} a {speed}: ele dispara, e saem os dois velames, perto do chão. Por isso se planeja o principal todo aberto uns {{1000 ft|300 m}} acima da altitude de disparo.",
-          "swoop": "Numa curva forte sob o principal, você desce a até {speed}, mais rápido que os {limit} do modo {mode}. A {altitude}, ele dispara: o reserva sai embaixo de um principal em curva, perto do chão. Quem faz curvas assim usa o modo Speed (CYPRES) ou Xtreme (Vigil)."
+          "swoop": "Numa curva forte sob o principal, você desce a até {speed}, mais rápido que os {limit} do modo {mode}. A {altitude}, ele dispara: o reserva sai embaixo de um principal em curva, perto do chão. Quem faz curvas assim usa o modo Speed (CYPRES), Xtreme (Vigil) ou Canopy Piloting (M2)."
         },
         "notFired": {
           "normal": "Sob um velame bom você cai a uns {speed}, bem mais devagar que os {limit} do modo {mode}. Ele não dispara.",
@@ -1088,38 +1089,44 @@
     },
     "modes": {
       "title": "4. Os modos",
-      "intro": "Cada modo é um par de números, altitude e velocidade de disparo, pensado para um tipo de salto. O CYPRES vem com um modo fixo, que você reconhece pela cor do botão: vermelho (Expert), amarelo (Student), azul (Tandem) ou vermelho escrito \"Speed\". O CYPRES de botão magenta (*changeable MODE*) e todo Vigil Cuatro deixam você escolher o modo.",
+      "intro": "Cada modo é um par de números, altitude e velocidade de disparo, pensado para um tipo de salto. O CYPRES vem com um modo fixo, que você reconhece pela cor do botão: vermelho (Expert), amarelo (Student), azul (Tandem) ou vermelho escrito \"Speed\". O CYPRES de botão magenta (*changeable MODE*), todo Vigil Cuatro e todo M2 Multi deixam você escolher o modo (no M2, chamado de *perfil*).",
       "table": {
-        "label": "Os modos do CYPRES 2 e do Vigil Cuatro",
-        "mode": "Modo",
+        "label": "Os modos do CYPRES 2, do Vigil Cuatro e do M2 Multi",
+        "for": "Para quem",
         "licensed": {
-          "name": "Expert (CYPRES) / Pro (Vigil)",
           "for": "Paraquedistas licenciados",
-          "cypres": "Abaixo de {{750 ft|225 m}}, a mais de {{35 m/s}}",
-          "vigil": "Abaixo de {{840-1100 ft|256-335 m}}, a mais de {{35 m/s}}"
+          "cypres": "**Expert:** abaixo de {{750 ft|225 m}}, a mais de {{35 m/s}}",
+          "vigil": "**Pro:** abaixo de {{840-1100 ft|256-335 m}}, a mais de {{35 m/s}}",
+          "m2": "**Professional:** abaixo de {{885 ft|270 m}}, a mais de {{35 m/s}}; não dispara abaixo de {{330 ft|100 m}}"
         },
         "student": {
-          "name": "Student",
           "for": "Alunos",
-          "cypres": "A mais de {{13 m/s}}: abaixo de {{750 ft|225 m}} em queda livre, ou de {{1000 ft|300 m}} mais devagar (um principal mal aberto, uma desconexão). Sob um velame bom, passa a {{20 m/s}}.",
-          "vigil": "Abaixo de {{1040-1300 ft|317-396 m}}, a mais de {{20 m/s}}"
+          "cypres": "**Student:** a mais de {{13 m/s}}: abaixo de {{750 ft|225 m}} em queda livre, ou de {{1000 ft|300 m}} mais devagar (um principal mal aberto, uma desconexão). Sob um velame bom, passa a {{20 m/s}}.",
+          "vigil": "**Student:** abaixo de {{1040-1300 ft|317-396 m}}, a mais de {{20 m/s}}",
+          "m2": "**Student:** abaixo de {{1100 ft|330 m}}, a mais de {{13 m/s}}; não dispara abaixo de {{195 ft|60 m}}"
+        },
+        "intermediate": {
+          "for": "Alunos depois dos 10 primeiros saltos, se o instrutor decidir",
+          "cypres": "—",
+          "vigil": "—",
+          "m2": "**Intermediate:** abaixo de {{1100 ft|330 m}}, a mais de {{20 m/s}}; não dispara abaixo de {{195 ft|60 m}}"
         },
         "tandem": {
-          "name": "Tandem",
           "for": "Salto duplo",
-          "cypres": "Abaixo de {{1900 ft|580 m}}, a mais de {{35 m/s}}",
-          "vigil": "Abaixo de {{2040-2300 ft|622-701 m}}, a mais de {{35 m/s}}"
+          "cypres": "**Tandem:** abaixo de {{1900 ft|580 m}}, a mais de {{35 m/s}}",
+          "vigil": "**Tandem:** abaixo de {{2040-2300 ft|622-701 m}}, a mais de {{35 m/s}}",
+          "m2": "**Tandem:** abaixo de {{2000 ft|610 m}}, a mais de {{35 m/s}}; não dispara abaixo de {{330 ft|100 m}}"
         },
         "canopy": {
-          "name": "Speed (CYPRES) / Xtreme (Vigil)",
           "for": "Pilotagem de alta performance (*swoop*)",
-          "cypres": "Abaixo de {{750 ft|225 m}}, a mais de {{46 m/s|102 mph}}; não dispara abaixo de {{330 ft|100 m}}",
-          "vigil": "Abaixo de {{840-1100 ft|256-335 m}}, a mais de {{43 m/s}}; não dispara abaixo de {{300 ft|91 m}}"
+          "cypres": "**Speed:** abaixo de {{750 ft|225 m}}, a mais de {{46 m/s|102 mph}}; não dispara abaixo de {{330 ft|100 m}}",
+          "vigil": "**Xtreme:** abaixo de {{840-1100 ft|256-335 m}}, a mais de {{43 m/s}}; não dispara abaixo de {{300 ft|91 m}}",
+          "m2": "**Canopy Piloting:** abaixo de {{885 ft|270 m}}, a mais de {{45 m/s}}; não dispara abaixo de {{490 ft|150 m}}"
         }
       },
-      "stops": "Nos outros modos, o CYPRES para de funcionar abaixo de {{130 ft|40 m}} e o Vigil abaixo de {{150 ft|46 m}}. As faixas do Vigil dependem da posição do corpo (seção 3).",
-      "student": "**O Student dispara mais fácil.** Com uma velocidade de disparo baixa, ele também dispara se você cair rápido demais para estar sob um velame bom, como com um principal mal aberto. No CYPRES, nesse caso, ele dispara mais alto, a {{1000 ft|300 m}}, para dar mais tempo. E, depois de 10 segundos sob um velame bom, entre {{2700 ft|800 m}} e {{1000 ft|300 m}}, a velocidade de disparo sobe para {{20 m/s}}, para não disparar numa curva.",
-      "speed": "**Speed e Xtreme** são para a pilotagem de alta performance (*swoop*): disparam só mais rápido e não disparam perto do chão. Em compensação, numa emergência de verdade, como uma desconexão baixa, podem demorar mais para disparar (manual do Vigil).",
+      "stops": "Onde a tabela não diz, o CYPRES para de funcionar abaixo de {{130 ft|40 m}} e o Vigil abaixo de {{150 ft|46 m}}. As faixas do Vigil dependem da posição do corpo (seção 3).",
+      "student": "**O Student dispara mais fácil.** Com uma velocidade de disparo baixa, ele também dispara se você cair rápido demais para estar sob um velame bom, como com um principal mal aberto. No CYPRES, nesse caso, ele dispara mais alto, a {{1000 ft|300 m}}, para dar mais tempo. E, depois de 10 segundos sob um velame bom, entre {{2700 ft|800 m}} e {{1000 ft|300 m}}, a velocidade de disparo sobe para {{20 m/s}}, para não disparar numa curva. No M2 Multi, o modo Intermediate, a mais de {{20 m/s}}, é o recomendado para alunos depois dos 10 primeiros saltos, se o instrutor decidir.",
+      "speed": "**Speed, Xtreme e Canopy Piloting** são para a pilotagem de alta performance (*swoop*): disparam só mais rápido e não disparam perto do chão. Em compensação, numa emergência de verdade, como uma desconexão baixa, podem demorar mais para disparar (manual do Vigil).",
       "check": "**Confira o modo a cada checagem.** O manual do CYPRES avisa que usar o modo errado pode ferir ou matar. Em 2021, a USPA registrou o caso de um paraquedista com 150 saltos que alugou um equipamento sem perceber que o DAA estava no modo Student: ele disparou numa espiral."
     },
     "use": {
@@ -1130,28 +1137,29 @@
       },
       "on": {
         "title": "Como ligar: quatro cliques",
-        "intro": "O CYPRES 2 e o Vigil Cuatro ligam do mesmo jeito, feito para não acontecer sem querer:",
+        "intro": "O CYPRES 2, o Vigil Cuatro e o M2 Multi ligam de um jeito parecido, feito para não acontecer sem querer:",
         "steps": {
           "1": "Clique uma vez no botão.",
-          "2": "A **luz vermelha** acende: clique de novo, na hora.",
-          "3": "Acendeu de novo: clique de novo, na hora.",
-          "4": "Acendeu de novo: clique de novo, na hora. São **quatro cliques**.",
+          "2": "Aparece o sinal (a **luz vermelha**; no M2, «GO-ON»): clique de novo, na hora.",
+          "3": "O sinal voltou: clique de novo, na hora.",
+          "4": "Voltou mais uma vez (no M2, aparece o perfil): clique de novo, na hora. São **quatro cliques**.",
           "5": "Ele faz um **autoteste** e mostra no display que está ligado."
         },
         "cypres": "O primeiro clique é curto; a luz acende mais ou menos 1 segundo depois. O autoteste leva uns 10 segundos, com uma contagem no display, e termina mostrando **0**: pronto por 14 horas.",
         "vigil": "O primeiro toque no botão laranja é mais longo (1 ou 2 segundos), até aparecer «Cuatro» e depois «Vigil». O autoteste mostra «BAT OK», «Cut OK» e «Ctrl OK» e termina mostrando o **modo** (PRO, STUDENT…): pronto por 14 horas.",
-        "missed": "Clicou cedo ou tarde demais? Ele ignora e continua desligado: é só começar de novo."
+        "missed": "Clicou cedo ou tarde demais? Ele ignora e continua desligado: é só começar de novo.",
+        "m2": "O botão é amarelo, e o toque é sempre curto. Depois do primeiro clique aparece «GO-ON»: clique enquanto ele aparece, duas vezes; aí aparece o perfil (Stu, Int, Pro, CPi ou TAn): clique para confirmar. Ele calibra e fica mostrando o **perfil**: pronto por 14 horas."
       },
       "check": {
         "title": "Na checagem: ligado e no modo certo",
-        "on": "Ligado: o display mostra um número (CYPRES) ou o modo (Vigil).",
+        "on": "Ligado: o display mostra um número (CYPRES) ou o modo (Vigil e M2).",
         "off": "Desligado: o display fica vazio, sem nada escrito.",
         "labels": {
           "light": "luz",
           "button": "botão",
           "display": "display"
         },
-        "text": "Na checagem das costas, de cima para baixo, o primeiro item é **\"DAA ligado e no modo certo\"** (USPA). **Display vazio, sem número nem modo, é DAA desligado: não salte assim.** Num DAA de modo variável, confira também o modo: no CYPRES, o número que aparece embaixo do modo gravado no display; no Vigil, o nome do modo."
+        "text": "Na checagem das costas, de cima para baixo, o primeiro item é **\"DAA ligado e no modo certo\"** (USPA). **Display vazio, sem número nem modo, é DAA desligado: não salte assim.** Num DAA de modo variável, confira também o modo: no CYPRES, o número que aparece embaixo do modo gravado no display; no Vigil e no M2, o nome do modo."
       },
       "reset": {
         "1": "você pousou fora, num terreno mais alto ou mais baixo que a área de salto: mais de {{30 ft|10 m}} de diferença no CYPRES, de {{90 ft|27.5 m}} no Vigil;",
@@ -1164,21 +1172,22 @@
       },
       "offset": {
         "title": "Pousar em outra altitude: o offset",
-        "text": "Se o avião decola de um lugar e você vai pousar em outro, mais alto ou mais baixo, o DAA precisa saber a diferença: é o *offset*, ajustado ao ligar. No CYPRES vai até {{3000 ft|1000 m}}, para cima ou para baixo, e vale só para o próximo salto. No Vigil vai até {{6000 ft|2000 m}}, em passos de {{150 ft|50 m}}, e fica gravado até você mudar. Peça ajuda ao seu instrutor ou a um rigger na primeira vez."
+        "text": "Se o avião decola de um lugar e você vai pousar em outro, mais alto ou mais baixo, o DAA precisa saber a diferença: é o *offset*, ajustado ao ligar. No CYPRES vai até {{3000 ft|1000 m}}, para cima ou para baixo, e vale só para o próximo salto. No Vigil vai até {{6000 ft|2000 m}}, em passos de {{150 ft|50 m}}, e fica gravado até você mudar. No M2, até {{2990 ft|999 m}}, só para o próximo salto. Peça ajuda ao seu instrutor ou a um rigger na primeira vez."
       },
       "plane": {
         "title": "Pousar com o avião",
-        "text": "Se o salto for cancelado e você descer no avião, **desligue o DAA** ([apostila do curso AFF](apostila-aff) da CBPq). No modo Student isso é ainda mais importante: um avião descendo rápido pode passar da velocidade de disparo. O manual do CYPRES pede para desligar o Student acima de {{1500 ft|450 m}}, ou que o avião desça devagar abaixo disso."
+        "text": "Se o salto for cancelado e você descer no avião, **desligue o DAA** ([apostila do curso AFF](apostila-aff) da CBPq). No modo Student isso é ainda mais importante: um avião descendo rápido pode passar da velocidade de disparo. O manual do CYPRES pede para desligar o Student acima de {{1500 ft|450 m}}, ou que o avião desça devagar abaixo disso; o do M2 pede para desligar sempre o Student e o Intermediate."
       },
       "off": {
         "title": "Como desligar",
-        "text": "Do mesmo jeito: quatro cliques, cada um logo depois da luz vermelha (o Vigil se despede com «Goodbye»). Se você não desligar, ele se desliga sozinho 14 horas depois de ligado; o fabricante do Vigil pede para desligar à mão no fim do dia, antes de sair da área de salto."
+        "text": "No CYPRES e no Vigil, do mesmo jeito que para ligar: quatro cliques, cada um logo depois da luz vermelha (o Vigil se despede com «Goodbye»). No M2, um clique e espere aparecer «GO-OFF»; clique enquanto ele aparece. Se você não desligar, os três se desligam sozinhos 14 horas depois de ligados; o fabricante do Vigil pede para desligar à mão no fim do dia, antes de sair da área de salto."
       },
       "service": {
         "1": "No Brasil, as manutenções do manual do fabricante são obrigatórias (CBPq, Art. 76).",
-        "2": "**CYPRES 2** fabricado a partir de 2017: manutenção opcional aos 5 e aos 10 anos, e vida útil de 15 anos e meio.",
-        "3": "**Vigil Cuatro**: troca obrigatória da bateria entre 8 e 12 anos depois da fabricação (nos instalados a partir de outubro de 2018), e vida útil de 20 anos.",
-        "4": "Depois de um disparo, o cortador é trocado e um rigger dobra o reserva de novo.",
+        "2": "**CYPRES 2** fabricado a partir de 2017: manutenção opcional aos 5 e aos 10 anos, e vida útil de 15 anos e meio; o cortador, 16 anos e meio.",
+        "3": "**Vigil Cuatro**: troca obrigatória da bateria entre 8 e 12 anos depois da fabricação (nas instaladas a partir de outubro de 2018; nas mais antigas, no máximo 10 anos), e vida útil de 20 anos, a mesma do cortador.",
+        "4": "**M2 Multi**: uma inspeção pelo menos a cada 12 meses, em geral feita pelo rigger na dobragem do reserva (a responsabilidade é sua). A bateria dura a vida toda (se falhar, só o fabricante troca). Vida útil de 15 anos e meio, ou umas 5.000 horas de voo (uns 15.000 saltos); o cortador, 16 anos.",
+        "5": "Depois de um disparo, o cortador é trocado e um rigger dobra o reserva de novo.",
         "title": "Manutenção e vida útil"
       }
     },
@@ -1190,31 +1199,32 @@
       },
       "canopy": {
         "title": "Pode disparar sob o principal aberto",
-        "text": "Numa curva forte perto do chão, dá para passar de {{35 m/s}}, e os modos Expert e Pro disparam. Em 2021, a USPA recebeu 8 relatos assim, todos de espirais abaixo da altitude de disparo. Quem faz pilotagem de alta performance usa Speed ou Xtreme."
+        "text": "Numa curva forte perto do chão, dá para passar de {{35 m/s}}, e os modos Expert, Pro e Professional disparam. Em 2021, a USPA recebeu 8 relatos assim, todos de espirais abaixo da altitude de disparo. Quem faz pilotagem de alta performance usa Speed, Xtreme ou Canopy Piloting."
       },
       "slow": {
         "title": "Às vezes ele não dispara",
-        "text": "Caindo devagar demais, como num giro chapado (*flat spin*) ou de wingsuit, você pode ficar abaixo da velocidade de disparo. E desligado, ele não faz nada."
+        "text": "Caindo devagar demais, como num giro chapado (*flat spin*) ou de wingsuit, você pode ficar abaixo da velocidade de disparo. E ele não faz nada se estiver desligado, ou se você sair do avião antes de ele ficar pronto (seção 3)."
       },
       "late": {
         "title": "Às vezes dispara tarde demais",
-        "text": "A USPA conta pelo menos nove acidentes fatais em que o DAA disparou na altitude prevista, mas o reserva não abriu a tempo. Por isso alguns paraquedistas sobem a altitude de disparo: o CYPRES 2 vai até {{1650 ft|495 m}}, em passos de {{100 ft|30 m}}, e o Vigil sobe com uma correção de altitude. Quem sobe também precisa abrir o principal mais alto."
+        "text": "A USPA conta pelo menos nove acidentes fatais em que o DAA disparou na altitude prevista, mas o reserva não abriu a tempo. Por isso alguns paraquedistas sobem a altitude de disparo: o CYPRES 2 e o M2 Multi sobem até {{900 ft|270 m}} a mais, em passos de {{100 ft|30 m}}, e o Vigil sobe com uma correção de altitude. Quem sobe também precisa abrir o principal mais alto."
       },
       "last": "**É a última linha de defesa, não a primeira.** A primeira é você: noção de altitude, comando na altitude certa e os procedimentos de emergência treinados. Revise os seus na [revisão de emergências do curso AFF](revisao-emergencias-aff) e com o seu instrutor."
     },
     "sources": {
       "1": "CBPq: [Código Esportivo 2025](https://old.cbpq.org.br/site/download/i/ged/documentos/2025/09/369.pdf), artigos 53, 76, 76-A, 104 e 218",
       "2": "CBPq: [Apostila do curso AFF](apostila-aff), páginas 18 e 39",
-      "3": "Airtec: [CYPRES 2 User's Guide (2025, em inglês)](https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf), seções 1, 2, 4, 6 e 14",
+      "3": "Airtec: [CYPRES 2 User's Guide (2025, em inglês)](https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf), seções 1, 2, 4, 6, 8 e 14",
       "4": "A.A.D.: [Vigil Cuatro User's Manual (US v2022.01, em inglês)](https://www.vigil.aero/_files/ugd/ac507a_8280b8209b27422ba54730e8efa91960.pdf), seções 1, 3, 4 e 5",
-      "5": "USPA: [Skydiver's Information Manual 2026 (em inglês)](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), seção 5-G, categoria D do ISP e saltos noturnos",
-      "6": "USPA: [resumo dos acidentes fatais de 2017 (em inglês)](https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary)",
-      "7": "USPA: [resumo dos acidentes fatais de 2025 (em inglês)](https://www.uspa.org/uspa-news/a-need-for-vigilance-the-2025-fatality-summary)",
-      "8": "USPA: [resumo dos incidentes não fatais de 2021 (em inglês)](https://www.uspa.org/about-uspa/uspa-news/the-2021-non-fatal-incident-summary)",
-      "9": "USPA: [resumo dos incidentes não fatais de 2022, parte 2 (em inglês)](https://www.uspa.org/the-2022-non-fatal-incident-summarypart-two-non-landing-incidents)",
-      "10": "USPA: [Should I consider adjusting the activation altitude of my AAD? (2018, em inglês)](https://www.uspa.org/Information/News/should-i-consider-adjusting-the-activation-altitude-of-my-automatic-activation-device)",
-      "11": "Airtec: [CYPRES saves (em inglês)](https://www.cypres.aero/blog/saves)",
-      "12": "A.A.D.: [Vigil, relatos de vidas salvas (em inglês)](https://www.vigil.aero/submit-life-saving-report)",
+      "5": "MarS: [M2 Multi User Manual (2017, em inglês)](https://www.m2aad.com/wp-content/uploads/2018/12/manual_m2_multi_en_10_17_09_web-1.pdf), seções 1, 3, 5, 9 e 10",
+      "6": "USPA: [Skydiver's Information Manual 2026 (em inglês)](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0), seção 5-G, categoria D do ISP e saltos noturnos",
+      "7": "USPA: [resumo dos acidentes fatais de 2017 (em inglês)](https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary)",
+      "8": "USPA: [resumo dos acidentes fatais de 2025 (em inglês)](https://www.uspa.org/uspa-news/a-need-for-vigilance-the-2025-fatality-summary)",
+      "9": "USPA: [resumo dos incidentes não fatais de 2021 (em inglês)](https://www.uspa.org/about-uspa/uspa-news/the-2021-non-fatal-incident-summary)",
+      "10": "USPA: [resumo dos incidentes não fatais de 2022, parte 2 (em inglês)](https://www.uspa.org/the-2022-non-fatal-incident-summarypart-two-non-landing-incidents)",
+      "11": "USPA: [Should I consider adjusting the activation altitude of my AAD? (2018, em inglês)](https://www.uspa.org/Information/News/should-i-consider-adjusting-the-activation-altitude-of-my-automatic-activation-device)",
+      "12": "Airtec: [CYPRES saves (em inglês)](https://www.cypres.aero/blog/saves)",
+      "13": "A.A.D.: [Vigil, relatos de vidas salvas (em inglês)](https://www.vigil.aero/submit-life-saving-report)",
       "title": "Fontes"
     },
     "disclaimer": "Este guia é educativo e não substitui o manual do fabricante do seu DAA, o seu instrutor nem um rigger habilitado."

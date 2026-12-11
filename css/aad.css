@@ -183,10 +183,9 @@
 .aad-replay:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .aad-units-chart{margin:.9rem 0 .6rem}
 
-/* 4. The modes: each mode's name, and under it who it's for; the cells hold sentences. */
+/* 4. The modes: who each row is for, then a column per brand, each cell starting with its mode's name. */
 .guide-main .aad-modes table{table-layout:fixed}
-.aad-modes thead th:first-child,.aad-modes tbody th{width:10.5rem}
-.aad-mode-for{display:block;margin-top:.15rem;font-weight:400;font-size:.88rem}
+.aad-modes thead th:first-child,.aad-modes tbody th{width:9rem}
 /* On a phone, a block per mode instead of a table to scroll sideways: its name, then each brand's line,
    named by the cell (data-label). The headers stay for screen readers. */
 @media (max-width:40rem){
@@ -208,6 +207,10 @@
   background:var(--ink);color:var(--panel);font-family:var(--display);font-weight:800;font-size:.95rem
 }
 .aad-clicks li span{padding-top:.15rem}
+/* Switching on, brand by brand: side by side when there's room. */
+.aad-brands{display:grid;gap:.8rem;margin:1rem 0}
+@media (min-width:40rem){.aad-brands{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.guide-main .aad-brands .guide-box{margin:0}
 .aad-display-states{display:flex;flex-wrap:wrap;gap:.8rem;margin:.6rem 0 1rem}
 .aad-display-states figure{margin:0;flex:1 1 14rem;display:grid;gap:.35rem;justify-items:center;padding:.7rem .6rem;background:var(--panel);border:1px solid var(--line);border-radius:.9rem}
 .aad-unit{display:block;height:6.5rem;width:auto;max-width:100%}

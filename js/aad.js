@@ -15,18 +15,22 @@ const altitude = (ft, m) => ({ kind: 'altitude', values: { ft: [].concat(ft), m:
 const speed = (ms, mph) => ({ kind: 'speed', values: { ms: [ms], ...(mph ? { mph: [mph] } : {}) } });
 
 /**
- * The modes, in the same four places for both brands: for licensed jumpers, students, tandem,
- * and high-performance canopy pilots. Each fires below `altitude` when falling faster than `speed`,
- * and stops working below `stops`.
+ * The modes of each brand, in the same places: for licensed jumpers, students, more advanced
+ * students (the M2 only), tandem, and high-performance canopy pilots (`slot`). Each fires below
+ * `altitude` when falling faster than `speed`, stops working below `stops`, and only works once
+ * the plane has climbed `arms` above where it was switched on.
+ * Sources: CYPRES 2 User's Guide (2025) §2.1–2.5 and §8.1; Vigil Cuatro User's Manual (US v2022.01)
+ * §3.1 and §3.3–3.4; M2 Multi User Manual (MarS, 2017) §3.2.
  */
 export const BRANDS = Object.freeze([
   {
     id: 'cypres',
     name: 'CYPRES 2',
     modes: [
-      { id: 'expert', name: 'Expert', altitude: altitude(750, 225), speed: speed(35), stops: altitude(130, 40) },
+      { id: 'expert', slot: 'licensed', name: 'Expert', altitude: altitude(750, 225), speed: speed(35), stops: altitude(130, 40), arms: altitude(1500, 450) },
       {
         id: 'student',
+        slot: 'student',
         name: 'Student',
         // In freefall at 750 ft; slower than freefall (a main that opened badly, a cutaway) at 1,000 ft.
         altitude: altitude(750, 225),
@@ -35,9 +39,10 @@ export const BRANDS = Object.freeze([
         // After more than 10 s under a good canopy (3 to 13 m/s) between 2,700 and 1,000 ft, it fires only above 20 m/s.
         canopy: { speed: speed(20), from: altitude(2700, 800), to: altitude(1000, 300), between: [3, 13], seconds: 10 },
         stops: altitude(130, 40),
+        arms: altitude(1500, 450),
       },
-      { id: 'tandem', name: 'Tandem', altitude: altitude(1900, 580), speed: speed(35), stops: altitude(130, 40) },
-      { id: 'speed', name: 'Speed', altitude: altitude(750, 225), speed: speed(46, 102), stops: altitude(330, 100) },
+      { id: 'tandem', slot: 'tandem', name: 'Tandem', altitude: altitude(1900, 580), speed: speed(35), stops: altitude(130, 40), arms: altitude(3000, 900) },
+      { id: 'speed', slot: 'canopy', name: 'Speed', altitude: altitude(750, 225), speed: speed(46, 102), stops: altitude(330, 100), arms: altitude(1500, 450) },
     ],
   },
   {
@@ -46,10 +51,22 @@ export const BRANDS = Object.freeze([
     // The Vigil fires at a measured altitude (the top of each range); face to earth its sensor sits in
     // the low pressure behind the body and reads up to 260 ft high, so it fires near the bottom (§3.4).
     modes: [
-      { id: 'pro', name: 'Pro', altitude: altitude([840, 1100], [256, 335]), speed: speed(35), stops: altitude(150, 46) },
-      { id: 'student', name: 'Student', altitude: altitude([1040, 1300], [317, 396]), speed: speed(20), stops: altitude(150, 46) },
-      { id: 'tandem', name: 'Tandem', altitude: altitude([2040, 2300], [622, 701]), speed: speed(35), stops: altitude(150, 46) },
-      { id: 'xtreme', name: 'Xtreme', altitude: altitude([840, 1100], [256, 335]), speed: speed(43), stops: altitude(300, 91) },
+      { id: 'pro', slot: 'licensed', name: 'Pro', altitude: altitude([840, 1100], [256, 335]), speed: speed(35), stops: altitude(150, 46), arms: altitude(1000, 305) },
+      { id: 'student', slot: 'student', name: 'Student', altitude: altitude([1040, 1300], [317, 396]), speed: speed(20), stops: altitude(150, 46), arms: altitude(1000, 305) },
+      { id: 'tandem', slot: 'tandem', name: 'Tandem', altitude: altitude([2040, 2300], [622, 701]), speed: speed(35), stops: altitude(150, 46), arms: altitude(1000, 305) },
+      { id: 'xtreme', slot: 'canopy', name: 'Xtreme', altitude: altitude([840, 1100], [256, 335]), speed: speed(43), stops: altitude(300, 91), arms: altitude(1000, 305) },
+    ],
+  },
+  {
+    id: 'm2',
+    name: 'M2 Multi',
+    // Its modes are "profiles", chosen in its SETUP menu. Intermediate is for students after their first ten jumps.
+    modes: [
+      { id: 'professional', slot: 'licensed', name: 'Professional', altitude: altitude(885, 270), speed: speed(35), stops: altitude(330, 100), arms: altitude(1475, 450) },
+      { id: 'student', slot: 'student', name: 'Student', altitude: altitude(1100, 330), speed: speed(13), stops: altitude(195, 60), arms: altitude(1475, 450) },
+      { id: 'intermediate', slot: 'intermediate', name: 'Intermediate', altitude: altitude(1100, 330), speed: speed(20), stops: altitude(195, 60), arms: altitude(1475, 450) },
+      { id: 'tandem', slot: 'tandem', name: 'Tandem', altitude: altitude(2000, 610), speed: speed(35), stops: altitude(330, 100), arms: altitude(2950, 900) },
+      { id: 'canopy', slot: 'canopy', name: 'Canopy Piloting', altitude: altitude(885, 270), speed: speed(45), stops: altitude(490, 150), arms: altitude(1475, 450) },
     ],
   },
 ]);
@@ -300,7 +317,7 @@ const SETTLED = Object.freeze({ canopy: MODEL.canopy + 2, reserve: MODEL.canopy 
  */
 export function mountChart(root, t) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const state = { brand: 'cypres', slot: 0, jump: 'noPull' };
+  const state = { brand: 'cypres', slot: 'licensed', jump: 'noPull' };
   const controls = el('div', 'aad-controls');
   const drawing = el('div', 'aad-plot');
   const legend = el('ul', 'aad-legend');
@@ -369,10 +386,11 @@ export function mountChart(root, t) {
   function build() {
     stop();
     const brand = brandById(state.brand);
-    const mode = brand.modes[state.slot];
+    // The same place in the new brand (an M2 Intermediate becomes a Student elsewhere).
+    const mode = brand.modes.find((m) => m.slot === state.slot) ?? brand.modes.find((m) => m.slot === 'student');
     controls.replaceChildren(
       choice('brand', BRANDS.map((b) => [b.id, b.name]), state.brand, (id) => pick({ brand: id })),
-      choice('mode', brand.modes.map((m, i) => [i, m.name]), state.slot, (i) => pick({ slot: i })),
+      choice('mode', brand.modes.map((m) => [m.slot, m.name]), mode.slot, (slot) => pick({ slot })),
       choice('jump', JUMPS.map((j) => [j, t(`aad.chart.jumps.${j}`)]), state.jump, (j) => pick({ jump: j })),
     );
 

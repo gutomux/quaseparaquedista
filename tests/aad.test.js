@@ -95,34 +95,56 @@ test('units: speeds worked out from m/s, altitudes as written, numbers in the re
 });
 
 test('AAD guide: the modes table says what the manuals say (the same numbers the chart uses)', () => {
-  const [pt, en] = LOCALES.map(messages);
-  const rows = [...html.matchAll(/<tr[^>]* data-modes="(\w+) (\w+)">[\s\S]*?aad\.modes\.table\.(\w+)\.cypres/g)].map((m) => [m[3], m[1], m[2]]);
-  assert.deepEqual(rows.map((r) => r[0]), ['licensed', 'student', 'tandem', 'canopy']);
-  for (const [row, cypresId, vigilId] of rows) {
-    for (const m of [pt, en]) {
-      const cell = (brand) => quantities(m.aad.modes.table[row][brand]);
-      const same = (q, expected, what) => assert.deepEqual(q.values, expected.values, `${row} ${what}`);
-      // Each cell: below the altitude, faster than the speed (then the special cases).
-      const cypres = mode('cypres', cypresId);
-      const [cAlt, cSpeed] = cypresId === 'student' ? [cell('cypres')[1], cell('cypres')[0]] : cell('cypres');
-      same(cAlt, cypres.altitude, 'CYPRES altitude');
-      same(cSpeed, cypres.speed, 'CYPRES speed');
-      if (cypresId === 'student') {
-        same(cell('cypres')[2], cypres.slower, 'CYPRES Student slower');
-        same(cell('cypres')[3], cypres.canopy.speed, 'CYPRES Student under canopy');
-      }
-      if (cypresId === 'speed') same(cell('cypres')[2], cypres.stops, 'CYPRES Speed stops');
-      const vigil = mode('vigil', vigilId);
-      same(cell('vigil')[0], vigil.altitude, 'Vigil altitude');
-      same(cell('vigil')[1], vigil.speed, 'Vigil speed');
-      if (vigilId === 'xtreme') same(cell('vigil')[2], vigil.stops, 'Vigil Xtreme stops');
+  const brands = ['cypres', 'vigil', 'm2'];
+  const rows = [...html.matchAll(/<tr[^>]* data-modes="([\w-]+) ([\w-]+) ([\w-]+)">[\s\S]*?aad\.modes\.table\.(\w+)\.for/g)].map((m) => [m[4], m.slice(1, 4)]);
+  assert.deepEqual(rows.map((r) => r[0]), ['licensed', 'student', 'intermediate', 'tandem', 'canopy']);
+  // Every mode of every brand has its cell, in the row of its place.
+  const listed = rows.flatMap(([, ids]) => ids.map((id, i) => `${brands[i]} ${id}`)).filter((name) => !name.endsWith(' -'));
+  assert.deepEqual(listed.sort(), BRANDS.flatMap((b) => b.modes.map((m) => `${b.id} ${m.id}`)).sort());
+  for (const locale of LOCALES) {
+    const table = messages(locale).aad.modes.table;
+    for (const [row, ids] of rows) {
+      ids.forEach((id, i) => {
+        const brand = brands[i];
+        const text = table[row][brand];
+        const where = `${locale} ${row} ${brand}`;
+        if (id === '-') {
+          assert.equal(text, '—', `${where}: no such mode`);
+          return;
+        }
+        const m = mode(brand, id);
+        assert.equal(m.slot, row, `${where}: in the row of its place`);
+        assert.ok(text.startsWith(`**${m.name}:**`), `${where}: starts with its name`);
+        // Below the altitude, faster than the speed (the CYPRES Student says the speed first), then where it stops.
+        const q = quantities(text);
+        const [alt, spd, ...rest] = m.slower ? [q[1], q[0], ...q.slice(2)] : q;
+        assert.deepEqual(alt.values, m.altitude.values, `${where}: altitude`);
+        assert.deepEqual(spd.values, m.speed.values, `${where}: speed`);
+        if (m.slower) {
+          assert.deepEqual(rest.map((r) => r.values), [m.slower.values, m.canopy.speed.values], `${where}: slower, and under a good canopy`);
+        } else if (rest.length) {
+          assert.deepEqual(rest.map((r) => r.values), [m.stops.values], `${where}: where it stops`);
+        }
+      });
     }
-  }
-  // The other modes stop at the same heights as in the model.
-  for (const m of [pt, en]) {
-    const [cypresStops, vigilStops] = quantities(m.aad.modes.stops);
+    // Where a cell doesn't say, the note does: the CYPRES and Vigil modes that stop at the brand's usual height.
+    const [cypresStops, vigilStops] = quantities(messages(locale).aad.modes.stops);
     assert.deepEqual(cypresStops.values, mode('cypres', 'expert').stops.values);
     assert.deepEqual(vigilStops.values, mode('vigil', 'pro').stops.values);
+  }
+});
+
+test('AAD guide: it only works once the plane has climbed, as each manual says', () => {
+  for (const locale of LOCALES) {
+    const arming = quantities(messages(locale).aad.how['5']).map((q) => q.values);
+    const expected = [mode('cypres', 'expert'), mode('cypres', 'tandem'), mode('vigil', 'pro'), mode('m2', 'professional'), mode('m2', 'tandem')].map((m) => m.arms.values);
+    assert.deepEqual(arming, expected, locale);
+  }
+  // One height per brand, and a higher one for Tandem.
+  for (const brand of BRANDS) {
+    const heights = new Set(brand.modes.filter((m) => m.slot !== 'tandem').map((m) => m.arms.values.ft[0]));
+    assert.equal(heights.size, 1, brand.id);
+    assert.ok(brand.modes.find((m) => m.slot === 'tandem').arms.values.ft[0] >= [...heights][0], brand.id);
   }
 });
 
@@ -139,10 +161,10 @@ test('AAD model: a normal jump never fires it, and a jumper who never pulls is c
   }
 });
 
-test('AAD model: only Student modes catch a main that opened badly, and only Speed and Xtreme let a hard turn through', () => {
+test('AAD model: only the modes for students catch a main that opened badly, and only Speed, Xtreme and Canopy Piloting let a hard turn through', () => {
   const fires = (jump) => BRANDS.flatMap((b) => b.modes.filter((m) => simulate(jump, b.id, m.id).fired).map((m) => `${b.id} ${m.id}`));
-  assert.deepEqual(fires('partial'), ['cypres student', 'vigil student']);
-  assert.deepEqual(fires('swoop'), ['cypres expert', 'cypres student', 'cypres tandem', 'vigil pro', 'vigil student', 'vigil tandem']);
+  assert.deepEqual(fires('partial'), ['cypres student', 'vigil student', 'm2 student', 'm2 intermediate']);
+  assert.deepEqual(fires('swoop'), ['cypres expert', 'cypres student', 'cypres tandem', 'vigil pro', 'vigil student', 'vigil tandem', 'm2 professional', 'm2 student', 'm2 intermediate', 'm2 tandem']);
   // The CYPRES Student fires higher when slower than freefall (1,000 ft), and the Vigil Student upright at the top of its range.
   assert.ok(Math.abs(simulate('partial', 'cypres', 'student').fired.h - 300) < 2);
   assert.ok(Math.abs(simulate('partial', 'vigil', 'student').fired.h - 396) < 2);
