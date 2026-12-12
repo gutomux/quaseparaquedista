@@ -1,9 +1,12 @@
 /**
- * Navigation simulator entry point: plan the pattern, fly it, read the report.
+ * Navigation simulator (the landing pattern simulator, in English) entry point: plan the pattern,
+ * fly it, read the report.
  *   plan:   paused at 3000 ft, the student picks the holding area, A, B and C from options;
  *           a wrong pick shows a hint, and the flight only starts when all four are right.
  *   flight: hold left/right to turn, hold the flare; real time, or 4× faster if the student picks it.
  *   report: after landing, what went well and what to work on, and a story image to share.
+ * The page's language picks the method (pattern.METHODS): the CBPq's in Portuguese, the USPA's in
+ * English (point A at 900 ft, the flare at about twice your height, distances in feet).
  * Each flight and its result (the story's rank) are counted in GoatCounter (js/analytics.js).
  */
 import { CONFIG } from '../config.js';
@@ -11,7 +14,7 @@ import { loadMessages, createTranslator } from '../i18n.js';
 import { currentLocale } from '../locale.js';
 import { applyTranslations } from '../view.js';
 import { mountSiteMenu, mountSiteFooter } from '../nav.js';
-import { patternPoints, planOptions, newRun, PLAN_STEPS } from './pattern.js';
+import { patternPoints, planOptions, newRun, methodFor, PLAN_STEPS } from './pattern.js';
 import { createFlight, step, setTurn, setFlare, setFast, timeScale } from './flight.js';
 import { buildReport } from './report.js';
 import { NavigationView } from './view.js';
@@ -46,6 +49,7 @@ async function init() {
   mountSiteMenu(document.querySelector('[data-site-nav]'), t);
   mountSiteFooter(t);
 
+  const method = methodFor(locale);
   const view = new NavigationView(document, t);
   const settings = { guides: loadSetting('guides', 'visible'), speed: loadSetting('speed', 'regular') };
   view.setSettings(settings);
@@ -67,14 +71,15 @@ async function init() {
     view.renderPlan({ run, points, placed: plan.placed, step: stepName, options: stepName ? plan.options : null });
   };
 
-  function startRun() {
-    run = newRun();
-    points = patternPoints(run.setaHeading);
+  /** A new run; `first` when the page has just opened (no scrolling to it then). */
+  function startRun(first = false) {
+    run = newRun(Math.random, method);
+    points = patternPoints(run.setaHeading, { method });
     plan = { stepIndex: 0, placed: {}, options: planOptions(points, PLAN_STEPS[0], run.setaHeading) };
     flight = null;
     report = null;
-    view.planMessage(t('navigation.plan.seta'), 'info');
-    view.showPhase('plan');
+    view.planMessage(`${t('navigation.plan.seta')} ${t('navigation.plan.windsock')}`, 'info');
+    view.showPhase('plan', { scroll: !first });
     renderPlan();
   }
 
@@ -85,14 +90,16 @@ async function init() {
     if (!option.correct) {
       view.planMessage(t(`navigation.plan.hints.${option.mistake}`), 'hint');
       view.markWrong(index);
+      view.revealFeedback();
       return;
     }
     plan.placed[stepName] = option.pos;
     plan.stepIndex += 1;
     const next = PLAN_STEPS[plan.stepIndex];
-    plan.options = next ? planOptions(points, next, run.setaHeading) : null;
+    plan.options = next ? planOptions(points, next, run.setaHeading, Math.random, plan.placed) : null;
     // Say why it's right, so the choice is understood and not just guessed.
     view.planMessage(t(`navigation.plan.why.${stepName}`), 'right', t('navigation.plan.right'));
+    view.revealFeedback();
     renderPlan();
   }
 
@@ -141,7 +148,7 @@ async function init() {
       last = null;
       if (!paused) requestAnimationFrame(frame);
     },
-    onAgain: startRun,
+    onAgain: () => startRun(),
     // The report as an Instagram story: drawn only when asked, from the flight just flown.
     onStory: () => {
       if (!report) return;
@@ -166,7 +173,7 @@ async function init() {
     },
   });
 
-  startRun();
+  startRun(true);
 }
 
 init().catch((error) => console.error(error));

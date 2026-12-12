@@ -4,7 +4,7 @@
  * Pure functions on a plain state object (no page), so a whole flight can be run in a test.
  * Units: meters on the ground (x east, y north, target at 0,0), altitude in feet, compass headings.
  */
-import { CANOPY, WIND_SPEED, FT, PATTERN, unit, distance, crosswindSpeed } from './pattern.js';
+import { CANOPY, WIND_SPEED, FT, PATTERN, METHODS, unit, distance, crosswindSpeed } from './pattern.js';
 
 /** How the canopy turns and flares. */
 export const FLIGHT = Object.freeze({
@@ -18,12 +18,14 @@ export const FLIGHT = Object.freeze({
 });
 
 /**
- * A new flight from the run's start.
+ * A new flight from the run's start, flown and graded by the run's method (CBPq if it has none).
  * @param {object} run From pattern.newRun().
  * @param {object} points From pattern.patternPoints().
  */
 export function createFlight(run, points) {
   return {
+    /** The method's altitudes, flare and distances (pattern.METHODS). */
+    method: run.method || METHODS.cbpq,
     x: run.start.x,
     y: run.start.y,
     altFt: run.start.altFt,
@@ -73,25 +75,30 @@ export const C_TURN = Object.freeze({ lowestFt: 250, radiusM: 60 });
 
 /**
  * Landing callouts (shown top right of the view), on final down to the flare:
- * each shown from its height (ft) down to the next one. A countdown runs into the flare.
+ * each shown from its height (ft) down to the next one. A countdown runs into the flare, and
+ * FLARE!!! comes a little early (2 ft above the on-time window), since reading it and reacting
+ * take a moment: at 10 ft for the CBPq, at 15 ft for the USPA, who start the flare higher.
  */
-export const CALLOUTS = Object.freeze([
-  { belowFt: 150, key: 'prepare' },
-  { belowFt: 100, key: 'armsUp' },
-  { belowFt: 70, key: 'wait' },
-  { belowFt: 49, text: '3', count: true },
-  { belowFt: 35, text: '2', count: true },
-  { belowFt: 21, text: '1', count: true },
-  // FLARE!!! a little early, at 10 ft: reading it and reacting take a moment.
-  { belowFt: 10, key: 'flare', flare: true },
-]);
+function buildCallouts(method) {
+  const [three, two, one] = method.flare.countdownFt;
+  return Object.freeze([
+    { belowFt: 150, key: 'prepare' },
+    { belowFt: 100, key: 'armsUp' },
+    { belowFt: 70, key: 'wait' },
+    { belowFt: three, text: '3', count: true },
+    { belowFt: two, text: '2', count: true },
+    { belowFt: one, text: '1', count: true },
+    { belowFt: method.flare.calloutFt, key: 'flare', flare: true },
+  ]);
+}
+const CALLOUTS = Object.fromEntries(Object.values(METHODS).map((m) => [m.id, buildCallouts(m)]));
 /** The callout for a height: the last one whose height has been reached, or null above 150 ft. */
-export function calloutFor(altFt) {
-  return CALLOUTS.filter((c) => altFt <= c.belowFt).pop() || null;
+export function calloutFor(altFt, method = METHODS.cbpq) {
+  return CALLOUTS[method.id].filter((c) => altFt <= c.belowFt).pop() || null;
 }
 
 /** The pattern starts at point A's altitude; from then on, a right turn is a mistake. */
-export const inPattern = (flight) => flight.altFt <= PATTERN.altitudesFt.A;
+export const inPattern = (flight) => flight.altFt <= flight.method.altitudesFt.A;
 
 /** Clock speed: real time, or faster if the student picked it. */
 export const timeScale = (flight) => (flight.fast ? FLIGHT.fastTimeScale : 1);
@@ -117,7 +124,8 @@ export function setTurn(flight, dir) {
 
 /**
  * Hold (true) or let go of (false) the flare, like holding both toggles down. It only works
- * while held: for a good landing, press at about 6–7 ft and hold until touchdown.
+ * while held: for a good landing, press in the method's window (about 6–7 ft for the CBPq,
+ * about twice your height for the USPA) and hold until touchdown.
  */
 export function setFlare(flight, on) {
   if (flight.landed || on === flight.flaring) return flight;
@@ -164,7 +172,7 @@ export function step(flight, dt, { canopy = CANOPY, wind = WIND_SPEED } = {}) {
 
   // Closest pass to each point while within its altitude window.
   for (const name of ['A', 'B', 'C']) {
-    const target = PATTERN.altitudesFt[name];
+    const target = flight.method.altitudesFt[name];
     if (Math.abs(flight.altFt - target) > PATTERN.toleranceFt) continue;
     const distM = distance(flight, flight.points[name]);
     const best = flight.passes[name];

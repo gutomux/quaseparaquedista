@@ -1,7 +1,8 @@
 /**
  * Entry point for the simple content pages (training materials, PDFs, videos):
  * detect the locale, fill in the text and the site menu, then the tabs, the boxes to tick, the 3-ring force calculator,
- * the units switches, the AAD guide's chart, the RSL guide's cutaways, and the PDF if the page has them.
+ * the units switches, the AAD guide's chart, the RSL guide's cutaways, and the PDF if the page has them
+ * (at the page a link asks for, e.g. apostila-aff#page=37).
  * The page names its title key with <body data-title-key="...">.
  */
 import { CONFIG } from './config.js';
@@ -62,10 +63,13 @@ async function init() {
     if (!(await loadLatestIssue(latest, locale))) document.querySelectorAll('[data-latest-only]').forEach((node) => { node.hidden = true; });
   }
 
+  // A link can ask for a page of the PDF (apostila-aff#page=37, the navigation chapter's pattern).
   const pdf = document.querySelector('[data-pdf]');
   if (pdf) {
-    const { mountPdfEmbed } = await import('./pdf-embed.js');
-    mountPdfEmbed(pdf, document.querySelector('h1').textContent);
+    const { mountPdfEmbed, pageFromHash, openAtPage } = await import('./pdf-embed.js');
+    const page = pageFromHash(location.hash);
+    mountPdfEmbed(pdf, document.querySelector('h1').textContent, page);
+    if (page) openAtPage(document, pdf, page, t('materials.pdfPage', { page }));
   }
 }
 

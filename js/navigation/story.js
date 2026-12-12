@@ -9,7 +9,7 @@
  * on a canvas, in the page's language. Nothing leaves the browser.
  */
 import { buildDropzone, PALETTE } from './dropzone.js';
-import { SETA, setaShape } from './view.js';
+import { SETA, setaShape, WINDSOCK, windsockShape } from './view.js';
 
 export const STORY = Object.freeze({ width: 1080, height: 1920 });
 
@@ -175,7 +175,7 @@ function centered(ctx, lines, y, lineHeight) {
  * The rank, big, in its tier color with a dark outline, centered in `band` (top and bottom,
  * px); then the distance just below it (not when wasted).
  */
-function drawRank(ctx, t, rank, distM, band) {
+function drawRank(ctx, t, rank, dist, band) {
   const { maxLines, size: biggest, minSize } = LAYOUT.rank;
   const { top, bottom } = band;
   const width = STORY.width - LAYOUT.side * 2;
@@ -206,7 +206,7 @@ function drawRank(ctx, t, rank, distM, band) {
   ctx.fillStyle = '#FFFFFF';
   ctx.shadowColor = 'rgba(17,19,23,.45)';
   ctx.shadowBlur = 14;
-  ctx.fillText(t('navigation.story.landed', { dist: distM.toLocaleString(t('meta.lang')) }), STORY.width / 2, bottom + 50, width);
+  ctx.fillText(t('navigation.story.landed', { dist: dist.toLocaleString(t('meta.lang')) }), STORY.width / 2, bottom + 50, width);
   ctx.shadowBlur = 0;
   ctx.shadowColor = 'transparent';
 }
@@ -262,12 +262,13 @@ function drawPhoto(ctx, image, card) {
   ctx.restore();
 }
 
-/** The pattern flown, from above (north up): ground, target, seta, points, track and landing. */
+/** The pattern flown, from above (north up): ground, target, seta (and the windsock if in view), points, track and landing. */
 function drawMap(ctx, { flight, run, report }, card) {
   const { x, y, size } = card;
-  // The seta's whole ring stays in view.
+  // The seta's whole ring stays in view; the windsock (by the runway) shows when it falls inside.
   const reach = SETA.length * SETA.ring;
   const ring = [-1, 1].flatMap((d) => [{ x: SETA.at.x + d * reach, y: SETA.at.y }, { x: SETA.at.x, y: SETA.at.y + d * reach }]);
+  const sock = windsockShape(WINDSOCK.at, flight.windHeading, WINDSOCK.mapLength);
   const frame = storyFrame(flight.track, flight.points, flight.landing, ring);
   const scale = size / (frame.half * 2);
   const px = (p) => x + size / 2 + (p.x - frame.cx) * scale;
@@ -298,7 +299,22 @@ function drawMap(ctx, { flight, run, report }, card) {
     ctx.fill();
   }
 
-  // The seta (the wind arrow on the ground) at its real size, as on the planning map, with its ring.
+  // The windsock, streaming downwind: orange and white stripes, and its pole.
+  ctx.lineWidth = 3;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = INK;
+  sock.bands.forEach((band, i) => {
+    ctx.fillStyle = WINDSOCK.colors[i % 2];
+    poly(band);
+    ctx.fill();
+    ctx.stroke();
+  });
+  ctx.fillStyle = INK;
+  ctx.beginPath();
+  ctx.arc(px(sock.pole), py(sock.pole), Math.max(sock.pole.r * scale, 4), 0, Math.PI * 2);
+  ctx.fill();
+
+  // The seta (the landing direction arrow on the ground) at its real size, with its ring.
   ctx.fillStyle = 'rgba(17,19,23,.25)';
   ctx.strokeStyle = '#FFFFFF';
   ctx.lineWidth = 6;
@@ -461,7 +477,7 @@ export async function drawStory({ flight, run, report, t }) {
   });
 
   const rankBottom = y + LAYOUT.rankH;
-  drawRank(ctx, t, content.rank, report.landing.distM, { top: y, bottom: rankBottom });
+  drawRank(ctx, t, content.rank, report.landing.dist, { top: y, bottom: rankBottom });
 
   // The card as big as fits between the rank (and its distance line) and the badges (at most 740 px).
   const rows = Math.ceil(content.badges.length / 2);

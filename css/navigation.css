@@ -1,10 +1,34 @@
 /* Navigation simulator. Colors come from styles.css; the scene's own colors are below. */
 .nav-main{max-width:52rem}
 .nav-main + footer{max-width:52rem}
+/* The intro's link (the method's tab on the materials page), styled like the guides' links. */
+.nav-main .intro a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.nav-main .intro a:hover{color:var(--accent-ink)}
+.nav-main .intro a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:.2rem}
 .nav-step{display:grid;gap:.75rem;margin-top:1rem}
 .nav-step[hidden]{display:none}
 .nav-step h2{margin:0;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.35rem}
 .nav-prompt{margin:0;font-weight:700;font-size:1.15rem}
+/* The plan: on phones one column, the answer right under the map, so a tap on the map shows its
+   result just below it (the question, the map and the answer fit on a small phone's screen). On
+   wider screens the map on the left with its legend, and the question, the answer and the buttons
+   beside it, all in view together. */
+#plan{grid-template-areas:"title" "prompt" "map" "feedback" "legend" "options" "start"}
+#plan > h2{grid-area:title}
+#plan-prompt{grid-area:prompt}
+#plan-map{grid-area:map}
+#plan .nav-legend{grid-area:legend}
+#plan-feedback{grid-area:feedback}
+#plan-options{grid-area:options}
+#start-flight{grid-area:start}
+@media (min-width:48rem){
+  #plan{
+    grid-template-columns:minmax(0,1fr) 17rem;column-gap:1.75rem;align-items:start;
+    grid-template-areas:"title title" "map prompt" "map feedback" "map options" "map start" "map ." "legend .";
+    grid-template-rows:auto auto auto auto auto 1fr auto
+  }
+  #plan-options{justify-content:flex-start}
+}
 
 /* The ground, seen from above (planning map and small map) */
 .nav-map,.nav-minimap{
@@ -14,6 +38,11 @@
 .nav-map svg,.nav-minimap svg{display:block;width:100%;height:100%}
 .nm-seta{fill:var(--seta);stroke:#111317;stroke-width:4;stroke-linejoin:round}
 .nm-seta-ring{fill:rgba(17,19,23,.22);stroke:var(--seta);stroke-width:7}
+/* The windsock: orange and white stripes with a dark edge, and a dark dot for its pole. */
+.nm-windsock polygon{stroke:#111317;stroke-width:5;stroke-linejoin:round}
+.nm-windsock .is-orange{fill:#FF6A13}
+.nm-windsock .is-white{fill:#FFFFFF}
+.nm-windsock-pole{fill:#111317;stroke:#FFFFFF;stroke-width:4}
 .nm-holding{fill:rgba(245,180,0,.18);stroke:var(--guide);stroke-width:10;stroke-dasharray:30 20}
 .nm-path{fill:none;stroke:var(--guide);stroke-width:12;stroke-dasharray:28 18;stroke-linejoin:round;paint-order:stroke;filter:drop-shadow(0 0 6px rgba(0,0,0,.65))}
 .nm-track{fill:none;stroke:#111317;stroke-width:14;stroke-linejoin:round;opacity:.65}
@@ -40,6 +69,7 @@
 .lg::before{content:"";display:inline-block;width:.9rem;height:.9rem;margin-right:.35rem;vertical-align:-.1em;border-radius:.2rem}
 .lg-you::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Cpath d='M0 -50 L36 40 L0 20 L-36 40 Z' fill='%23111317' stroke='white' stroke-width='10' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0}
 .lg-seta::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -60 120 120'%3E%3Ccircle r='55' fill='rgba(17,19,23,.35)' stroke='white' stroke-width='9'/%3E%3Cpath d='M0 -40 L30 0 L12 0 L12 38 L-12 38 L-12 0 L-30 0 Z' fill='white' stroke='%23111317' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0}
+.lg-windsock::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg stroke='%23111317' stroke-width='5' stroke-linejoin='round'%3E%3Cpath d='M10 38 L30 40.4 L30 79.6 L10 82 Z' fill='%23FF6A13'/%3E%3Cpath d='M30 40.4 L50 42.8 L50 77.2 L30 79.6 Z' fill='white'/%3E%3Cpath d='M50 42.8 L70 45.2 L70 74.8 L50 77.2 Z' fill='%23FF6A13'/%3E%3Cpath d='M70 45.2 L90 47.6 L90 72.4 L70 74.8 Z' fill='white'/%3E%3Cpath d='M90 47.6 L110 50 L110 70 L90 72.4 Z' fill='%23FF6A13'/%3E%3C/g%3E%3Ccircle cx='10' cy='60' r='8' fill='%23111317'/%3E%3C/svg%3E") center/contain no-repeat;border-radius:0}
 .lg-target::before{border-radius:50%;border:3px solid #D9342B}
 .lg-holding::before{border-radius:.15rem;border:2px dashed #F5B400;background:rgba(245,180,0,.18)}
 

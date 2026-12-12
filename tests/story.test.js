@@ -5,10 +5,10 @@ import { storyContent, storyFrame } from '../js/navigation/story.js';
 import { createTranslator } from '../js/i18n.js';
 
 const messages = (locale) => JSON.parse(readFileSync(new URL(`../i18n/${locale}.json`, import.meta.url), 'utf8'));
-const point = (name, reached) => ({ name, reached, distM: reached ? 10 : 60, altFt: 1000 });
+const point = (name, reached) => ({ name, reached, dist: reached ? 10 : 60, distM: reached ? 10 : 60, altFt: 1000 });
 const report = (over = {}) => ({
   points: [point('A', true), point('B', true), point('C', true)],
-  rightTurns: 0, lowTurns: 0, flare: 'good', landing: { distM: 3, grade: 'legendary' }, ...over,
+  unit: 'm', rightTurns: 0, lowTurns: 0, flare: 'good', landing: { dist: 3, distM: 3, grade: 'legendary' }, ...over,
 });
 
 test('story: a clean flight shows only good badges, and no sharp-turn badge', () => {
@@ -20,7 +20,7 @@ test('story: a clean flight shows only good badges, and no sharp-turn badge', ()
 test('story: serious mistakes are red badges, things to improve are not', () => {
   const { badges, causes } = storyContent(report({
     points: [point('A', true), point('B', false), point('C', true)],
-    rightTurns: 1, flare: 'high', landing: { distM: 34, grade: 'missed' },
+    rightTurns: 1, flare: 'high', landing: { dist: 34, distM: 34, grade: 'missed' },
   }));
   assert.deepEqual(badges.map((b) => [b.kind, b.key, b.params?.count]), [
     ['off', 'points.some', 2], ['alert', 'rightTurns', 1], ['off', 'flare.high', undefined],
@@ -40,7 +40,7 @@ test('story: when "wasted", what caused it moves to the top, out of the list', (
 });
 
 test('story: the rank follows the distance, in game tiers', () => {
-  const rank = (grade) => storyContent(report({ landing: { distM: 0, grade } })).rank;
+  const rank = (grade) => storyContent(report({ landing: { dist: 0, distM: 0, grade } })).rank;
   assert.deepEqual(['legendary', 'great', 'goal', 'missed'].map(rank), ['legendary', 'epic', 'rare', 'almost']);
 });
 

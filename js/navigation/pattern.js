@@ -1,14 +1,15 @@
 /**
- * The landing pattern as CBPq teaches it, worked out for a given seta direction.
+ * The landing pattern as CBPq (the Portuguese page) and the USPA (the English page) teach it,
+ * worked out for a given seta direction.
  *
  * Pure functions only (no page), so they can be tested. Positions are in meters on the ground,
  * x to the east and y to the north, with the target X at (0, 0). Headings are compass degrees
  * (0 = north, 90 = east).
  *
- * The seta points the landing direction, into the wind. The holding area is upwind, in the
- * direction the seta points. Every turn in the pattern is to the left:
- *   A (1000 ft) → downwind leg → B (600 ft) → left turn, base leg → C (300 ft) → left turn,
- *   final into the wind → X.
+ * The seta (the landing direction arrow) points the landing direction, into the wind. The holding
+ * area is upwind, in the direction the seta points. Every turn in the pattern is to the left:
+ *   A (1000 ft, 900 ft for the USPA) → downwind leg → B (600 ft) → left turn, base leg →
+ *   C (300 ft) → left turn, final into the wind → X.
  * The points come from the flight itself (canopy speed, glide ratio, wind), so a student who
  * flies the pattern perfectly passes over each point at its altitude and lands on X. The legs
  * always meet at 90°: across the wind (the base leg) the canopy corrects for the drift and holds
@@ -16,6 +17,44 @@
  */
 
 export const FT = 0.3048;
+
+/**
+ * How each school teaches it. The page follows its language: the CBPq's in Portuguese, the
+ * USPA's (Skydiver's Information Manual) in English.
+ *   altitudesFt: where each point is passed. The USPA's pattern-entry point (A) is at 900 ft.
+ *   flare: when it is on time (lowFt to highFt); the height of the flags around the target, the
+ *     cue to start it; and the heights of the FLARE!!! callout and its 3-2-1 countdown (see
+ *     flight.js). The CBPq flares at about a person's height (6 to 7 ft), the USPA starts at
+ *     about twice your height (about 11 ft).
+ *   distance: the report's unit ('m' or 'ft'), how close counts as reaching a point (reach), and
+ *     the landing grades, in that unit. 65 ft is the USPA's own figure for 20 m.
+ */
+export const METHODS = Object.freeze({
+  cbpq: Object.freeze({
+    id: 'cbpq',
+    altitudesFt: Object.freeze({ A: 1000, B: 600, C: 300 }),
+    flare: Object.freeze({ lowFt: 5, highFt: 8, flagFt: 8, calloutFt: 10, countdownFt: Object.freeze([49, 35, 21]) }),
+    distance: Object.freeze({ unit: 'm', reach: 30, legendary: 5, great: 10, goal: 20 }),
+  }),
+  uspa: Object.freeze({
+    id: 'uspa',
+    altitudesFt: Object.freeze({ A: 900, B: 600, C: 300 }),
+    flare: Object.freeze({ lowFt: 9, highFt: 13, flagFt: 12, calloutFt: 15, countdownFt: Object.freeze([54, 40, 26]) }),
+    distance: Object.freeze({ unit: 'ft', reach: 100, legendary: 16, great: 33, goal: 65 }),
+  }),
+});
+
+/** The method for a page's language: the CBPq's in Portuguese, the USPA's in English. */
+export const methodFor = (locale) => (locale === 'pt_BR' ? METHODS.cbpq : METHODS.uspa);
+
+/** A distance in meters, in the method's unit, rounded as the report shows it. */
+export const inUnit = (meters, method) => Math.round(method.distance.unit === 'ft' ? meters / FT : meters);
+
+/** How close to a point counts as reaching it, in meters (the pillars' radius in flight). */
+export const reachM = (method) => (method.distance.unit === 'ft' ? method.distance.reach * FT : method.distance.reach);
+
+/** True if a pass this many meters from a point reaches it, judged as the report shows it. */
+export const withinReach = (distM, method) => inUnit(distM, method) <= method.distance.reach;
 
 /** A typical student canopy, and the wind every run uses. */
 export const CANOPY = Object.freeze({
@@ -26,13 +65,10 @@ export const CANOPY = Object.freeze({
 });
 export const WIND_SPEED = 10 / 3.6; // 10 km/h, in m/s
 
-/** The pattern's rules. */
+/** The pattern's rules, the same for both methods. */
 export const PATTERN = Object.freeze({
-  altitudesFt: Object.freeze({ A: 1000, B: 600, C: 300 }),
-  /** A point counts as reached within this many feet of its altitude... */
+  /** A point counts as reached within this many feet of its altitude (and within the method's reach of it). */
   toleranceFt: 100,
-  /** ...and within this many meters of it, horizontally. */
-  reachM: 30,
   /**
    * The holding area: a rounded, irregular area on the seta's line, beyond the target in the
    * direction the seta points, its center this far upwind of point A. `across` is its width
@@ -51,7 +87,7 @@ export const PATTERN = Object.freeze({
 
 /**
  * The landing area: a square centered on the target, big enough that points A, B and C lie over
- * it for any seta (each at least PATTERN.reachM inside its edge).
+ * it for any seta and either method (each at least the reach inside its edge).
  */
 export const LANDING_AREA = Object.freeze({ halfSize: 490 });
 
@@ -77,15 +113,15 @@ export function headingTo(a, b) {
 }
 
 /**
- * Where everything is for a seta pointing at `setaHeading`.
+ * Where everything is for a seta pointing at `setaHeading`, with the method's altitudes.
  * @returns {{X, C, B, A, H, legs: {downwind: number, base: number, final: number}}}
  */
-export function patternPoints(setaHeading, { canopy = CANOPY, wind = WIND_SPEED } = {}) {
+export function patternPoints(setaHeading, { method = METHODS.cbpq, canopy = CANOPY, wind = WIND_SPEED } = {}) {
   const seta = unit(setaHeading);
   const left = unit(setaHeading - 90); // the side of the pattern, to the lander's left
   const sink = canopy.airspeed / canopy.glide; // m/s
   const seconds = (feet) => (feet * FT) / sink;
-  const { A: altA, B: altB, C: altC } = PATTERN.altitudesFt;
+  const { A: altA, B: altB, C: altC } = method.altitudesFt;
 
   const legs = {
     downwind: (canopy.airspeed + wind) * seconds(altA - altB), // the wind helps
@@ -176,14 +212,23 @@ function shuffle(list, random) {
 }
 
 /**
+ * A wrong option is left out when it would come closer than this (meters) to a point already
+ * placed, or to another option: on the planning map its numbered badge would cover the student's
+ * earlier choice. B's "wrong end" always would (it lands on A), so B offers three choices. It is
+ * more than a badge's and a pin's radius together at the planning map's widest zoom.
+ */
+export const OPTION_GAP_M = 250;
+
+/**
  * The options offered for one step: the right position and typical mistakes, shuffled.
  * Each wrong option names its mistake, so the page can show a hint that teaches.
+ * @param {object} [placed] The points already placed ({H, A, B}), which no wrong option may cover.
  * @returns {Array<{pos: {x: number, y: number}, correct: boolean, mistake: string|null}>}
  *   mistake: 'downwind' (the wrong end), 'rightSide' (a right-hand pattern), 'both', or
  *   for C, 'pastTarget' (final flown with the wind) or 'cRight', or for the holding area,
  *   'holdingSide' (not in the direction the seta points).
  */
-export function planOptions(points, step, setaHeading, random = Math.random) {
+export function planOptions(points, step, setaHeading, random = Math.random, placed = {}) {
   const p = points[step];
   let options;
   if (step === 'H') {
@@ -203,7 +248,7 @@ export function planOptions(points, step, setaHeading, random = Math.random) {
     options = [
       { pos: p, correct: true, mistake: null },
       { pos: { x: -p.x, y: -p.y }, correct: false, mistake: 'pastTarget' },
-      { pos: along(p, left, -points.legs.base * 0.8), correct: false, mistake: 'cRight' },
+      { pos: along(p, left, -points.legs.base), correct: false, mistake: 'cRight' },
     ];
   } else {
     options = [
@@ -213,7 +258,13 @@ export function planOptions(points, step, setaHeading, random = Math.random) {
       { pos: otherSide(otherEnd(p, setaHeading), setaHeading), correct: false, mistake: 'both' },
     ];
   }
-  return shuffle(options, random);
+  const taken = Object.values(placed);
+  const kept = [];
+  for (const o of options) {
+    if (!o.correct && [...taken, ...kept.map((k) => k.pos)].some((q) => distance(q, o.pos) < OPTION_GAP_M)) continue;
+    kept.push(o);
+  }
+  return shuffle(kept, random);
 }
 
 /* ---------- A new run ---------- */
@@ -229,18 +280,19 @@ export const START = Object.freeze({
  * A new run: the seta points one of 8 compass directions, and the student opens the canopy at 3000 ft close to
  * the holding area, with it ahead or to one side (never behind), at a different spot each time.
  * The student faces along one of the pattern's directions (each tap turns 90°, so they can line
- * up with every leg).
+ * up with every leg). The run keeps its method, so the flight and the report follow it too.
  */
-export function newRun(random = Math.random) {
+export function newRun(random = Math.random, method = METHODS.cbpq) {
   // The seta points one of 8 ways: N, NE, E, SE, S, SW, W or NW.
   const setaHeading = 45 * Math.floor(random() * 8);
-  const { H } = patternPoints(setaHeading);
+  const { H } = patternPoints(setaHeading, { method });
   const heading = (setaHeading + 90 * Math.floor(random() * 4)) % 360;
   const relative = START.bearings[Math.floor(random() * START.bearings.length)];
   const away = START.minM + random() * (START.maxM - START.minM);
   const toHolding = unit(heading + relative);
   return {
     setaHeading,
+    method,
     start: { x: H.x - toHolding.x * away, y: H.y - toHolding.y * away, altFt: 3000, heading },
   };
 }

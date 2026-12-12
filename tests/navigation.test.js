@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
   patternPoints, planOptions, newRun, PLAN_STEPS, PATTERN, START, HOLDING_WOBBLE, holdingShape, unit, distance, headingTo, outsideLanding, HOLDING_OPTION_ANGLES,
+  METHODS, methodFor, reachM, inUnit, FT, OPTION_GAP_M,
 } from '../js/navigation/pattern.js';
 import { createFlight, step, setTurn, setFlare, setFast, inPattern, timeScale, calloutFor } from '../js/navigation/flight.js';
 import { buildReport, landingGrade, flareGrade, patternRightTurns, lowTurns } from '../js/navigation/report.js';
@@ -16,13 +17,15 @@ function seeded(seed = 1) {
 }
 
 /**
- * Fly the pattern like a perfect student: start over A at 1000 ft heading downwind, hold a left
- * turn for 90° when reaching 600 ft (B) and 300 ft (C), flare at 7 ft.
+ * Fly the pattern like a perfect student: start over A at its altitude (1000 ft for the CBPq,
+ * 900 ft for the USPA) heading downwind, hold a left turn for 90° when reaching 600 ft (B) and
+ * 300 ft (C), flare in the middle of the method's window (6.5 ft for the CBPq, 11 ft for the USPA).
  */
-function flyPerfectPattern(setaHeading, leadFt = 0) {
-  const points = patternPoints(setaHeading);
-  const run = { setaHeading, start: { ...points.A, altFt: 1000, heading: (setaHeading + 180) % 360 } };
+function flyPerfectPattern(setaHeading, leadFt = 0, method = METHODS.cbpq) {
+  const points = patternPoints(setaHeading, { method });
+  const run = { setaHeading, method, start: { ...points.A, altFt: method.altitudesFt.A, heading: (setaHeading + 180) % 360 } };
   const flight = createFlight(run, points);
+  const flareFt = (method.flare.lowFt + method.flare.highFt) / 2;
   const turnsAt = [600 + leadFt, 300 + leadFt];
   let turned = 0; // degrees turned in the current held turn
   while (!flight.landed) {
@@ -36,7 +39,7 @@ function flyPerfectPattern(setaHeading, leadFt = 0) {
       turned = 0;
       setTurn(flight, -1);
     }
-    if (flight.altFt <= 7) setFlare(flight, true);
+    if (flight.altFt <= flareFt) setFlare(flight, true);
   }
   return { flight, points };
 }
@@ -208,9 +211,10 @@ test('report: landing and flare grades follow the agreed scale', () => {
 
 test('planning: one right option per step among 3-4, each wrong one naming its mistake', () => {
   const random = seeded(7);
-  for (let i = 0; i < 20; i += 1) {
-    const run = newRun(random);
-    const points = patternPoints(run.setaHeading);
+  for (let i = 0; i < 40; i += 1) {
+    const method = i % 2 ? METHODS.uspa : METHODS.cbpq;
+    const run = newRun(random, method);
+    const points = patternPoints(run.setaHeading, { method });
     for (const stepName of PLAN_STEPS) {
       const options = planOptions(points, stepName, run.setaHeading, random);
       assert.ok(options.length >= 3 && options.length <= 4);
@@ -305,22 +309,24 @@ test('every navigation text exists in every locale', () => {
   }
 });
 
-test('drop zone: points A, B and C (and X) lie over the landing area for every seta', () => {
+test('drop zone: points A, B and C (and X) lie over the landing area for every seta, in both methods', () => {
   const { landing } = buildDropzone();
-  const margin = PATTERN.reachM; // even a point missed by the full tolerance stays inside
-  for (let seta = 0; seta < 360; seta += 45) {
-    const p = patternPoints(seta);
-    for (const name of ['X', 'A', 'B', 'C']) {
-      const q = p[name];
-      assert.ok(q.x > landing.x0 + margin && q.x < landing.x1 - margin && q.y > landing.y0 + margin && q.y < landing.y1 - margin,
-        `seta ${seta}°: ${name} (${Math.round(q.x)}, ${Math.round(q.y)}) is outside the landing area`);
+  for (const method of Object.values(METHODS)) {
+    const margin = reachM(method); // even a point missed by the full reach stays inside
+    for (let seta = 0; seta < 360; seta += 45) {
+      const p = patternPoints(seta, { method });
+      for (const name of ['X', 'A', 'B', 'C']) {
+        const q = p[name];
+        assert.ok(q.x > landing.x0 + margin && q.x < landing.x1 - margin && q.y > landing.y0 + margin && q.y < landing.y1 - margin,
+          `${method.id}, seta ${seta}°: ${name} (${Math.round(q.x)}, ${Math.round(q.y)}) is outside the landing area`);
+      }
     }
   }
 });
 
 test('planning: no holding area offered covers the landing area (or the seta in it), for every seta', () => {
-  for (let seta = 0; seta < 360; seta += 45) {
-    const p = patternPoints(seta);
+  for (const method of Object.values(METHODS)) for (let seta = 0; seta < 360; seta += 45) {
+    const p = patternPoints(seta, { method });
     const radius = Math.hypot(p.H.x, p.H.y);
     for (const deg of HOLDING_OPTION_ANGLES) {
       const d = unit(seta + deg);
@@ -328,9 +334,12 @@ test('planning: no holding area offered covers the landing area (or the seta in 
       const closest = Math.min(...shape.map(outsideLanding));
       assert.ok(closest >= PATTERN.holdingClearanceM, `seta ${seta}°, option at ${deg}°: only ${Math.round(closest)} m from the landing area`);
     }
-    // And never needlessly far: at most about 300 m more than the usual offset beyond A.
-    const usual = p.A.x * unit(seta).x + p.A.y * unit(seta).y + PATTERN.holdingOffsetM;
-    assert.ok(radius - usual <= 310, `seta ${seta}°: holding area ${Math.round(radius - usual)} m further than usual`);
+    // And never needlessly far: at most about 300 m more than the usual offset beyond the CBPq's
+    // A. The USPA's A (900 ft) is closer in, but its holding area needs the same room, so it sits
+    // in the same place.
+    const cbpqA = patternPoints(seta, { method: METHODS.cbpq }).A;
+    const usual = cbpqA.x * unit(seta).x + cbpqA.y * unit(seta).y + PATTERN.holdingOffsetM;
+    assert.ok(radius - usual <= 320, `${method.id}, seta ${seta}°: holding area ${Math.round(radius - usual)} m further than usual`);
   }
 });
 
@@ -404,3 +413,225 @@ test('landing callouts: from 150 ft down to the flare, with a countdown', () => 
   assert.equal(at(7), 'flare');
   assert.equal(at(0), 'flare');
 });
+
+test('methods: the Portuguese page follows the CBPq, the English page the USPA', () => {
+  assert.equal(methodFor('pt_BR'), METHODS.cbpq);
+  assert.equal(methodFor('en_US'), METHODS.uspa);
+  assert.deepEqual({ ...METHODS.cbpq.altitudesFt }, { A: 1000, B: 600, C: 300 });
+  assert.deepEqual({ ...METHODS.uspa.altitudesFt }, { A: 900, B: 600, C: 300 }, 'the USPA pattern-entry point is at 900 ft');
+  assert.equal(METHODS.cbpq.distance.unit, 'm');
+  assert.equal(METHODS.uspa.distance.unit, 'ft');
+  // The same distances, in each unit: 30 m is about 100 ft, 20 m is the USPA's 65 ft.
+  assert.ok(Math.abs(reachM(METHODS.uspa) - reachM(METHODS.cbpq)) < 1);
+  assert.ok(Math.abs(METHODS.uspa.distance.goal * FT - METHODS.cbpq.distance.goal) < 0.5);
+  assert.equal(inUnit(20, METHODS.uspa), 66);
+  assert.equal(inUnit(20, METHODS.cbpq), 20);
+});
+
+test('pattern: from 900 ft the USPA downwind leg is shorter; base and final are the same', () => {
+  const cbpq = patternPoints(90, { method: METHODS.cbpq });
+  const uspa = patternPoints(90, { method: METHODS.uspa });
+  assert.ok(uspa.legs.downwind < cbpq.legs.downwind * 0.8);
+  assert.equal(uspa.legs.base, cbpq.legs.base);
+  assert.equal(uspa.legs.final, cbpq.legs.final);
+  assert.deepEqual(uspa.C, cbpq.C);
+  assert.deepEqual(uspa.B, cbpq.B);
+  const run = newRun(seeded(2), METHODS.uspa);
+  assert.equal(run.method, METHODS.uspa, 'a run keeps its method');
+  assert.equal(newRun(seeded(2)).method, METHODS.cbpq, 'the CBPq by default');
+});
+
+test('flight: a perfectly flown USPA pattern (from 900 ft, flaring at about twice your height) is clean', () => {
+  for (const seta of [0, 90, 213]) {
+    const { flight } = flyPerfectPattern(seta, 0, METHODS.uspa);
+    const report = buildReport(flight);
+    assert.equal(report.unit, 'ft');
+    assert.deepEqual(report.points.map((p) => p.targetFt), [900, 600, 300]);
+    for (const p of report.points) assert.ok(p.reached, `seta ${seta}: point ${p.name} reached (${p.dist} ft at ${p.altFt} ft)`);
+    assert.equal(report.flare, 'good');
+    assert.ok(report.landing.dist <= 65, `seta ${seta}: landed ${report.landing.dist} ft from X`);
+    assert.equal(report.landing.dist, inUnit(flight.landing.distM, METHODS.uspa), 'the distance in feet');
+    assert.equal(report.clean, true);
+  }
+});
+
+test('flight: in the USPA pattern, a right turn counts from 900 ft, not from 1000 ft', () => {
+  const points = patternPoints(0, { method: METHODS.uspa });
+  const flight = createFlight({ setaHeading: 0, method: METHODS.uspa, start: { x: 0, y: 900, altFt: 960, heading: 0 } }, points);
+  setTurn(flight, 1);
+  for (let i = 0; i < 30; i += 1) step(flight, 0.05); // 90° right, still above 900 ft
+  setTurn(flight, 0);
+  assert.ok(flight.altFt > 900);
+  assert.equal(inPattern(flight), false, 'above 900 ft: still the holding area');
+  while (!flight.landed) step(flight, 0.05);
+  assert.equal(buildReport(flight).rightTurns, 0);
+});
+
+test('report: the USPA grades distances in feet and the flare at about twice your height', () => {
+  const uspa = METHODS.uspa;
+  assert.equal(landingGrade(16, uspa), 'legendary');
+  assert.equal(landingGrade(17, uspa), 'great');
+  assert.equal(landingGrade(33, uspa), 'great');
+  assert.equal(landingGrade(65, uspa), 'goal');
+  assert.equal(landingGrade(66, uspa), 'missed');
+  assert.equal(flareGrade(11, false, uspa), 'good', 'twice the height of most people');
+  assert.equal(flareGrade(13, false, uspa), 'good');
+  assert.equal(flareGrade(14, false, uspa), 'high');
+  assert.equal(flareGrade(7, false, uspa), 'low', 'a person\'s height is late for the USPA');
+  assert.equal(flareGrade(7, false, METHODS.cbpq), 'good', 'and on time for the CBPq');
+});
+
+test('landing callouts: the USPA countdown runs into FLARE!!! at 15 ft', () => {
+  const at = (ft) => { const c = calloutFor(ft, METHODS.uspa); return c ? c.key ?? c.text : null; };
+  assert.equal(at(151), null);
+  assert.equal(at(150), 'prepare');
+  assert.equal(at(100), 'armsUp');
+  assert.equal(at(70), 'wait');
+  assert.equal(at(54), '3');
+  assert.equal(at(40), '2');
+  assert.equal(at(26), '1');
+  assert.equal(at(16), '1');
+  assert.equal(at(15), 'flare', 'two feet above the on-time window, to leave time to react');
+  assert.equal(15, METHODS.uspa.flare.highFt + 2);
+  assert.equal(METHODS.cbpq.flare.calloutFt, METHODS.cbpq.flare.highFt + 2);
+});
+
+test('texts: each language gives its own method\'s numbers', () => {
+  const nav = (locale) => JSON.parse(readFileSync(new URL(`../i18n/${locale}.json`, import.meta.url), 'utf8')).navigation;
+  const en = nav('en_US');
+  const pt = nav('pt_BR');
+  assert.match(en.plan.ask.A, /900 ft/);
+  assert.match(en.plan.why.A, /900 ft/);
+  assert.match(pt.plan.ask.A, /1\.000 pés/);
+  assert.match(en.report.far, /100 ft/);
+  assert.match(pt.report.far, /30 m/);
+  for (const key of ['goal', 'missed']) {
+    assert.match(en.report.landing[key], /65 ft/);
+    assert.match(pt.report.landing[key], /20 m/);
+  }
+  for (const text of [en.report.landing.great, en.report.reached, en.story.landed]) assert.match(text, /\{dist\} ft/);
+  for (const key of ['high', 'low', 'none']) {
+    assert.match(en.report.flare[key], new RegExp(`twice your height.*\\(${METHODS.uspa.flare.flagFt} ft\\)`));
+    assert.match(pt.report.flare[key], /6 a 7 pés/);
+  }
+  assert.match(en.flight.holdHint, new RegExp(`\\(${METHODS.uspa.flare.flagFt} ft\\)`));
+  assert.match(pt.flight.holdHint, new RegExp(`\\(${METHODS.cbpq.flare.flagFt} pés\\)`));
+  for (const n of [en, pt]) assert.ok(n.plan.windsock && n.plan.legend.windsock, 'the windsock has its texts');
+});
+
+test('windsock: outside the landing area, and on the planning map never over the seta, whatever the wind', async () => {
+  const { WINDSOCK, windsockShape, SETA, planScale } = await import('../js/navigation/view.js');
+  const { landing } = buildDropzone();
+  assert.ok(WINDSOCK.at.y < landing.y0, 'its pole stands south of the landing area, not in it');
+  for (const { method, seta, run, points } of worstZooms()) {
+    const { marks } = planScale(run, points);
+    const sock = windsockShape(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks);
+    const ring = SETA.length * SETA.ring * marks;
+    const closest = Math.min(...sock.bands.flat().map((q) => distance(q, SETA.at)), distance(sock.pole, SETA.at) - sock.pole.r);
+    assert.ok(closest > ring + 10, `${method.id} ${seta}°: the windsock comes ${Math.round(closest - ring)} m from the seta's ring`);
+  }
+  // It streams downwind: the opposite way from the seta.
+  const { bands } = windsockShape(WINDSOCK.at, 180, 50); // wind blowing south, seta pointing north
+  assert.ok(bands[bands.length - 1][1].y < WINDSOCK.at.y - 40, 'its tail is downwind of the pole');
+});
+
+test('intro: each language names its method and links to it', async () => {
+  const { parseRich } = await import('../js/view.js');
+  const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+  const intro = (locale) => JSON.parse(read(`i18n/${locale}.json`)).navigation.intro;
+  const links = (text) => parseRich(text).filter((p) => p.type === 'link').map((p) => p.href);
+  // English: the USPA SIM 2026 at its page 28, the Example Landing Pattern (opened on uspa.org,
+  // which doesn't let other sites show it), at the same address the guides cite.
+  const SIM = 'https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0';
+  assert.deepEqual(links(intro('en_US')), [`${SIM}#page=28`]);
+  assert.ok(read('i18n/en_US.json').includes(`(${SIM})`), 'the guides cite the SIM at this address too');
+  // Portuguese: the CBPq AFF handbook, at its page 37 (the pattern with points A, B and C).
+  assert.deepEqual(links(intro('pt_BR')), ['apostila-aff#page=37']);
+  assert.match(read('apostila-aff.html'), /data-pdf="https:\/\/old\.cbpq\.org\.br\/[^"]+\.pdf"/);
+  for (const locale of ['en_US', 'pt_BR']) assert.doesNotMatch(intro(locale), /clique no mapa|click the map/, `${locale}: nothing to click on the map`);
+  const html = readFileSync(new URL('../navigation.html', import.meta.url), 'utf8');
+  assert.match(html, /class="intro" data-i18n-rich="navigation.intro"/, 'the intro is rich text, so its link works');
+});
+
+test('windsock: in flight it can always be seen, and is its real size up close', async () => {
+  const { WINDSOCK, windsockScale } = await import('../js/navigation/view.js');
+  for (const width of [358, 832]) { // a phone's view and a computer's
+    const focal = width / (2 * Math.tan((70 * Math.PI) / 360));
+    const onScreen = (depth) => (focal * WINDSOCK.lengthM * windsockScale(depth, focal, width)) / depth;
+    for (const depth of [80, 300, 600, 1200, 2500]) {
+      assert.ok(onScreen(depth) >= Math.min(WINDSOCK.maxPx, Math.max(WINDSOCK.minPx, width * WINDSOCK.minScreen)) - 1e-9, `${width} px view, ${depth} m away: the sock is ${onScreen(depth).toFixed(1)} px`);
+      assert.ok(onScreen(depth) >= 24, 'at least 24 px long');
+    }
+    assert.equal(windsockScale(20, focal, width), 1, 'close up: its real size (a 3.6 m sock)');
+  }
+});
+
+test('planning: no option covers a point already placed, nor another option, for every seta', () => {
+  const random = seeded(23);
+  for (const method of Object.values(METHODS)) {
+    for (let seta = 0; seta < 360; seta += 45) {
+      const points = patternPoints(seta, { method });
+      const placed = {};
+      for (const stepName of PLAN_STEPS) {
+        const options = planOptions(points, stepName, seta, random, placed);
+        assert.equal(options.filter((o) => o.correct).length, 1, `${method.id} ${seta}° ${stepName}: one right option`);
+        assert.ok(options.length >= 3, `${method.id} ${seta}° ${stepName}: at least two wrong options`);
+        for (const o of options) {
+          for (const [name, q] of Object.entries(placed)) {
+            assert.ok(distance(o.pos, q) >= OPTION_GAP_M, `${method.id} ${seta}° ${stepName}: option ${o.mistake || 'right'} ${Math.round(distance(o.pos, q))} m from ${name}`);
+          }
+        }
+        placed[stepName] = points[stepName];
+      }
+    }
+  }
+  // B's "wrong end" would land on A, so B offers the right one, the right-hand side and both wrong.
+  const points = patternPoints(90, { method: METHODS.uspa });
+  const b = planOptions(points, 'B', 90, seeded(1), { H: points.H, A: points.A });
+  assert.deepEqual(b.map((o) => o.mistake).sort(), [null, 'both', 'rightSide'].sort());
+});
+
+test('planning map: no option badge, placed pin or holding area covers the seta or the windsock', async () => {
+  const { SETA, WINDSOCK, windsockShape, planScale, PLAN_SYMBOLS } = await import('../js/navigation/view.js');
+  const AREA_GAP_M = 25; // a holding area's dashed edge keeps a visible gap from both
+  for (const { method, seta, run, points } of worstZooms()) {
+    const { k, marks } = planScale(run, points);
+    const ring = SETA.length * SETA.ring * marks;
+    const sock = windsockShape(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks);
+    const sockPts = [...sock.bands.flat(), sock.pole];
+    const clear = (pos, radius, what) => {
+      assert.ok(distance(pos, SETA.at) - ring - radius > 0, `${method.id} ${seta}°: ${what} covers the seta`);
+      assert.ok(Math.min(...sockPts.map((q) => distance(pos, q))) - radius > 0, `${method.id} ${seta}°: ${what} covers the windsock`);
+    };
+    const placed = {};
+    for (const stepName of PLAN_STEPS) {
+      for (const o of planOptions(points, stepName, seta, seeded(3), placed)) {
+        if (stepName === 'H') {
+          for (const q of holdingShape(o.pos, headingTo(points.X, o.pos))) clear(q, AREA_GAP_M, 'a holding area');
+        } else clear(o.pos, PLAN_SYMBOLS.badge * k, `option ${o.mistake || 'right'} for ${stepName}`);
+      }
+      for (const name of Object.keys(placed)) {
+        if (name === 'H') for (const q of holdingShape(placed.H, seta)) clear(q, AREA_GAP_M, 'the holding area');
+        else clear(placed[name], PLAN_SYMBOLS.pin * k, `pin ${name}`);
+      }
+      placed[stepName] = points[stepName];
+    }
+  }
+});
+
+/**
+ * Every seta of both methods at the planning map's largest zoom for it (the canopy opening as far
+ * out as a run allows), where its symbols are biggest and most likely to touch.
+ */
+function worstZooms() {
+  const cases = [];
+  for (const method of Object.values(METHODS)) {
+    for (let seta = 0; seta < 360; seta += 45) {
+      const points = patternPoints(seta, { method });
+      const far = Math.hypot(points.H.x, points.H.y) + START.maxM;
+      const out = far / Math.hypot(points.H.x, points.H.y);
+      cases.push({ method, seta, points, run: { setaHeading: seta, method, start: { x: points.H.x * out, y: points.H.y * out, altFt: 3000, heading: 0 } } });
+    }
+  }
+  return cases;
+}

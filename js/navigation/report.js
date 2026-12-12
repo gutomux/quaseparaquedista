@@ -2,17 +2,10 @@
  * The report after landing: what went well and what to work on.
  * Pure function of the finished flight, so the grading can be tested.
  */
-import { PATTERN } from './pattern.js';
+import { METHODS, inUnit, withinReach } from './pattern.js';
 
-/** Landing distance grades, best first (meters from the target). */
-export const LANDING_GRADES = Object.freeze([
-  { grade: 'legendary', withinM: 5 },
-  { grade: 'great', withinM: 10 },
-  { grade: 'goal', withinM: 20 },
-]);
-
-/** The flare is on time between these heights above the ground (ft). */
-export const FLARE_WINDOW = Object.freeze({ lowFt: 5, highFt: 8 });
+/** Landing distance grades, best first; each method gives the distances, in its own unit. */
+export const LANDING_GRADES = Object.freeze(['legendary', 'great', 'goal']);
 
 /**
  * A right turn in the pattern is a mistake only when it really changes direction: at least this
@@ -62,46 +55,54 @@ export function lowTurns(turns) {
   return sumTurns(turns, { dir: null, key: 'lowDeg', ...LOW_TURN });
 }
 
-export function landingGrade(distM) {
-  return (LANDING_GRADES.find((g) => distM <= g.withinM) || { grade: 'missed' }).grade;
+/** The grade for a landing `dist` from the target, in the method's unit (meters for the CBPq, feet for the USPA). */
+export function landingGrade(dist, method = METHODS.cbpq) {
+  return LANDING_GRADES.find((grade) => dist <= method.distance[grade]) || 'missed';
 }
 
 /**
  * @param {number|null} flareAltFt Where the flare held at touchdown started.
  * @param {boolean} [released] A flare was held but let go before touchdown.
+ * @param {object} [method] Its flare window: 5 to 8 ft for the CBPq, 9 to 13 ft for the USPA.
  */
-export function flareGrade(flareAltFt, released = false) {
+export function flareGrade(flareAltFt, released = false, method = METHODS.cbpq) {
   if (flareAltFt === null || flareAltFt === undefined) return released ? 'released' : 'none';
-  if (flareAltFt > FLARE_WINDOW.highFt) return 'high';
-  if (flareAltFt < FLARE_WINDOW.lowFt) return 'low';
+  if (flareAltFt > method.flare.highFt) return 'high';
+  if (flareAltFt < method.flare.lowFt) return 'low';
   return 'good';
 }
 
 /**
- * @param {object} flight A landed flight from flight.js.
- * @returns {{points: Array<{name: string, targetFt: number, reached: boolean, distM: number|null, altFt: number|null}>,
- *   rightTurns: number, lowTurns: number, flare: string, flareAltFt: number|null, landing: {distM: number, grade: string}, clean: boolean}}
+ * @param {object} flight A landed flight from flight.js, graded by its method.
+ * @returns {{unit: string, points: Array<{name: string, targetFt: number, reached: boolean, dist: number|null, distM: number|null, altFt: number|null}>,
+ *   rightTurns: number, lowTurns: number, flare: string, flareAltFt: number|null, landing: {dist: number, distM: number, grade: string}, clean: boolean}}
+ *   unit: the method's distance unit ('m' or 'ft'); each `dist` is in it, rounded as shown (and
+ *   graded as shown), `distM` in meters.
  *   rightTurns: right turns in the pattern (small corrections don't count, see RIGHT_TURN).
  *   lowTurns: sharp turns started below 300 ft (see LOW_TURN).
  *   clean: every point reached, no right turn in the pattern, no sharp turn low, flare on time.
  */
 export function buildReport(flight) {
+  const { method } = flight;
   const points = ['A', 'B', 'C'].map((name) => {
     const pass = flight.passes[name];
     return {
       name,
-      targetFt: PATTERN.altitudesFt[name],
-      reached: Boolean(pass) && pass.distM <= PATTERN.reachM,
+      targetFt: method.altitudesFt[name],
+      reached: Boolean(pass) && withinReach(pass.distM, method),
+      dist: pass ? inUnit(pass.distM, method) : null,
       distM: pass ? Math.round(pass.distM) : null,
       altFt: pass ? Math.round(pass.altFt) : null,
     };
   });
   const rightTurns = patternRightTurns(flight.turns).length;
   const low = lowTurns(flight.turns).length;
-  const flare = flareGrade(flight.flareAltFt, flight.flareReleased);
+  const flare = flareGrade(flight.flareAltFt, flight.flareReleased, method);
   const distM = flight.landing ? flight.landing.distM : Infinity;
-  const landing = { distM: Math.round(distM), grade: landingGrade(distM) };
+  const dist = Number.isFinite(distM) ? inUnit(distM, method) : Infinity;
+  const landing = { dist, distM: Math.round(distM), grade: landingGrade(dist, method) };
   return {
+    unit: method.distance.unit,
     points,
     rightTurns,
     lowTurns: low,

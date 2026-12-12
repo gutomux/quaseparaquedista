@@ -45,6 +45,8 @@
 .mat-button:hover{border-color:var(--accent);color:var(--accent-ink)}
 .mat-button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .pdf-embed{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;overflow:hidden}
+/* Above the PDF when a link asked for one of its pages (apostila-aff#page=37). */
+.pdf-page-note{margin:0 0 .75rem;padding:.6rem .9rem;border-radius:.6rem;background:var(--mark);color:var(--ink);font-weight:700}
 .pdf-frame{display:block;width:100%;height:max(32rem,78vh);border:0;background:#fff}
 .pdf-hint{margin:.6rem 0 0;font-size:.88rem;color:var(--ink-soft)}
 .pdf-hint a{color:var(--ink);font-weight:700;text-decoration:none}

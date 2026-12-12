@@ -2,19 +2,19 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-12-12.1"></script>
+  <script src="js/page-lang.js?v=2026-12-12.2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Plan and fly the landing pattern to the target." data-i18n-attr="content: navigation.meta.description">
-  <title>Navigation simulator</title>
+  <title>Landing pattern simulator</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
   <link rel="canonical" href="https://quaseparaquedista.com.br/navigation">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Mono&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-12.1">
-  <link rel="stylesheet" href="css/navigation.css?v=2026-12-12.1">
-  <script type="module" src="js/navigation/main.js?v=2026-12-12.1"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-12.2">
+  <link rel="stylesheet" href="css/navigation.css?v=2026-12-12.2">
+  <script type="module" src="js/navigation/main.js?v=2026-12-12.2"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -22,30 +22,31 @@
   <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
   <main class="nav-main">
     <header class="page-top">
-      <h1 class="page-title"><span data-i18n="navigation.heading.line1">Navigation</span><br><span data-i18n="navigation.heading.line2">simulator</span></h1>
+      <h1 class="page-title"><span data-i18n="navigation.heading.line1">Landing pattern</span><br><span data-i18n="navigation.heading.line2">simulator</span></h1>
       <nav class="site-nav" data-site-nav></nav>
     </header>
-    <p class="intro" data-i18n="navigation.intro"></p>
+    <p class="intro" data-i18n-rich="navigation.intro"></p>
 
     <!-- 1. Plan: paused at 3000 ft, looking straight down. -->
     <section id="plan" class="nav-step" aria-labelledby="plan-title">
       <h2 id="plan-title" data-i18n="navigation.plan.title">Plan your pattern</h2>
       <p id="plan-prompt" class="nav-prompt" aria-live="polite"></p>
       <div id="plan-map" class="nav-map"></div>
+      <p id="plan-feedback" class="nav-feedback" aria-live="polite"></p>
       <p class="nav-legend">
         <span class="lg lg-you" data-i18n="navigation.plan.legend.you">You</span>
-        <span class="lg lg-seta" data-i18n="navigation.plan.legend.seta">Seta</span>
+        <span class="lg lg-seta" data-i18n="navigation.plan.legend.seta">Landing direction</span>
+        <span class="lg lg-windsock" data-i18n="navigation.plan.legend.windsock">Windsock</span>
         <span class="lg lg-target" data-i18n="navigation.plan.legend.target">Target</span>
         <span class="lg lg-holding" data-i18n="navigation.plan.legend.holding">Holding area</span>
       </p>
       <div id="plan-options" class="nav-options"></div>
-      <p id="plan-feedback" class="nav-feedback" aria-live="polite"></p>
-      <button id="start-flight" class="nav-primary" type="button" hidden data-i18n="navigation.plan.start">Start navigating</button>
+      <button id="start-flight" class="nav-primary" type="button" hidden data-i18n="navigation.plan.start">Start flying</button>
     </section>
 
     <!-- 2. Flight: looking forward and down, with a small map and the altimeter. -->
     <section id="flight" class="nav-step" aria-labelledby="flight-title" hidden>
-      <h2 id="flight-title" data-i18n="navigation.flight.title">Navigate to the target</h2>
+      <h2 id="flight-title" data-i18n="navigation.flight.title">Fly your pattern</h2>
       <div class="nav-stage">
         <canvas id="nav-view" class="nav-view" role="img" data-i18n-attr="aria-label: navigation.flight.sceneLabel"></canvas>
         <div id="nav-altimeter" class="nav-altimeter" role="img"></div>
@@ -97,7 +98,7 @@
     <details class="nav-settings">
       <summary data-i18n="navigation.settings.title">Settings</summary>
       <fieldset>
-        <legend data-i18n="navigation.settings.guides">Points A, B and C in flight</legend>
+        <legend data-i18n="navigation.settings.guides">Checkpoints A, B and C in flight</legend>
         <label><input type="radio" name="nav-guides" value="visible"> <span data-i18n="navigation.settings.visible">Visible</span></label>
         <label><input type="radio" name="nav-guides" value="hidden"> <span data-i18n="navigation.settings.hidden">Hidden</span></label>
       </fieldset>

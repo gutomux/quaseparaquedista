@@ -339,6 +339,7 @@
     },
     "source": "Fonte:",
     "openPdf": "Abrir no site da CBPq",
+    "pdfPage": "Página {page} do PDF. Se ele abrir no começo, role até ela.",
     "disclaimer": "Estes materiais são um apoio ao seu curso. Sempre tire suas dúvidas com um instrutor certificado.",
     "hint": "O PDF não apareceu?",
     "hintLink": "Abra no site da CBPq."
@@ -352,10 +353,11 @@
       "line1": "Simulador de",
       "line2": "navegação"
     },
-    "intro": "Você acabou de abrir o velame, fez o check visual e funcional (deu tudo certo, graças a Jah!), e aí você olha seu altímetro e está a 3.000 pés. Planeje a sua navegação e depois navegue até o pouso perto do alvo planejado. Use os dois botões para fazer curva ou clique no mapa para olhar ao redor.",
+    "intro": "Você acabou de abrir o velame, fez o check visual e funcional (deu tudo certo, graças a Jah!), e aí você olha seu altímetro e está a 3.000 pés. Planeje a sua navegação no mapa e depois navegue até o pouso perto do alvo planejado. O circuito segue o que a [CBPq](apostila-aff#page=37) ensina.",
     "plan": {
       "title": "1. Planeje o circuito",
       "seta": "A seta no chão aponta a direção do pouso, contra o vento.",
+      "windsock": "A biruta perto dela mostra o vento: ela aponta para onde o vento vai, ao contrário da seta.",
       "ask": {
         "H": "Onde fica a área de espera?",
         "A": "Onde fica o ponto A (1.000 pés)?",
@@ -375,7 +377,7 @@
         "downwind": "Ainda não. A seta aponta contra o vento: a área de espera e o começo do circuito ficam para o lado onde a seta aponta.",
         "rightSide": "Ainda não. Todas as curvas do circuito são para a esquerda: saindo da área de espera em direção ao ponto A, a linha de pouso fica sempre à sua esquerda, e o circuito à direita dela.",
         "both": "Ainda não. Esse ponto está no lado errado e na ponta errada. Siga a seta e lembre que as curvas são para a esquerda.",
-        "pastTarget": "Ainda não. Do ponto C você faz a reta final contra o vento até o alvo, então o ponto C fica antes do alvo, do lado de onde vem o vento.",
+        "pastTarget": "Ainda não. Do ponto C você faz a reta final contra o vento até o alvo, então o ponto C fica antes do alvo, do lado para onde vai o vento.",
         "cRight": "Ainda não. No ponto B você vira à esquerda, e o ponto C fica alinhado com o alvo, na reta final.",
         "holdingSide": "Ainda não. A área de espera fica na direção para onde a seta aponta, depois do alvo."
       },
@@ -385,7 +387,8 @@
         "you": "Você",
         "target": "Alvo",
         "holding": "Área de espera",
-        "seta": "Seta"
+        "seta": "Seta",
+        "windsock": "Biruta"
       },
       "mapLabel": "Mapa da área de pouso visto de cima, a 3.000 pés."
     },

@@ -28,9 +28,10 @@ function appendSegments(parent, segments) {
 /**
  * The formatting long texts may use (e.g. the travel guide): **bold**, *emphasis* and
  * [link text](address). An address is another site (https://…), a place on the page (#…) or
- * another page of this site by its name, with no ".html" (glossary, revisao-emergencias-aff#…).
+ * another page of this site by its name, with no ".html" (glossary, revisao-emergencias-aff#…,
+ * or apostila-aff#page=37 for a page of the PDF it shows).
  */
-const RICH = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(((?:https:\/\/|#)[^)\s]+|[a-z0-9-]+(?:#[\w-]+)?)\)/g;
+const RICH = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(((?:https:\/\/|#)[^)\s]+|[a-z0-9-]+(?:#[\w=-]+)?)\)/g;
 
 /**
  * Splits a text with that formatting into pieces.

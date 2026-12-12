@@ -4,7 +4,7 @@
  * It holds no rules: main.js asks pattern.js, flight.js and report.js and passes results in.
  * Text goes in with textContent only.
  */
-import { FT, PATTERN, unit, holdingShape, headingTo } from './pattern.js';
+import { FT, PATTERN, unit, holdingShape, headingTo, reachM, withinReach } from './pattern.js';
 import { calloutFor } from './flight.js';
 import { buildDropzone, PALETTE } from './dropzone.js';
 
@@ -21,17 +21,85 @@ const DZ = (() => {
   return dz;
 })();
 /**
- * The seta, the same in every view: a fixed spot inside the landing area, near its south-east
+ * The seta, the same in every view: a fixed spot inside the landing area, in its south-east
  * corner, as at real drop zones. Only its direction changes with the wind. A circle around it
- * (`ring`, its radius as a share of the seta's length) makes it easy to find.
+ * (`ring`, its radius as a share of the seta's length) makes it easy to find. The corner keeps it
+ * clear of the planning map's options and pins (and of the holding areas, just outside); a test
+ * checks it.
  */
-export const SETA = { at: { x: 420, y: -420 }, length: 67, ring: 0.75 };
+export const SETA = { at: { x: 450, y: -450 }, length: 67, ring: 0.75 };
 /** The circle around the seta on a map, under the arrow. */
 function appendSetaRing(root, scale = 1) {
   const c = SETA.at;
   root.append(svg('circle', { class: 'nm-seta-ring', cx: mx(c).toFixed(1), cy: my(c).toFixed(1), r: (SETA.length * SETA.ring * scale).toFixed(1) }));
 }
 const setaCenter = () => SETA.at;
+
+/**
+ * The windsock: a pole just south of the landing area (on its side of the runway), west of the
+ * seta, with an
+ * orange and white sock that streams downwind, so it points the opposite way from the seta. There
+ * it stays clear of the planning map's options, pins, holding areas and the seta's ring, whichever
+ * way the wind blows. In flight it is
+ * a 6 m pole with a 3.6 m sock, drawn bigger from afar so it can be seen (see windsockScale); on
+ * the maps a symbol `mapLength` meters long, bigger than life like the seta, so it reads from
+ * 3,000 ft. It stays clear of the seta's ring on the planning map, whichever way the wind blows.
+ */
+export const WINDSOCK = {
+  at: { x: 280, y: -530 }, poleM: 6, lengthM: 3.6, mouthM: 1.1, tailM: 0.5, bands: 5, mapLength: 54,
+  colors: ['#FF6A13', '#FFFFFF'], pole: '#4A4E54',
+  /** In flight, in 3D: the stripes' colors (r, g, b), faces around the cone, its tail's drop (share of its length), the sun's direction. */
+  rgb: [[255, 106, 19], [255, 255, 255]], ring: 14, sag: 0.12, sun: { x: -0.35, y: -0.45, e: 0.82 },
+  /**
+   * In flight its sock is never shorter on screen than this share of the view's width, between
+   * minPx and maxPx (24 px on a phone, 34 px on a computer).
+   */
+  minScreen: 0.04, minPx: 24, maxPx: 34,
+};
+
+/**
+ * How much bigger than life to draw the windsock in flight, `depth` meters ahead of the camera.
+ * At its real size it would be a pixel or two from the pattern (a phone's 70° view has far fewer
+ * pixels than an eye), so from afar it grows with the distance, keeping its sock
+ * WINDSOCK.minScreen of the view's width long, like a marker; close up it is its real size.
+ */
+export function windsockScale(depth, focal, viewWidth) {
+  const minPx = Math.min(WINDSOCK.maxPx, Math.max(WINDSOCK.minPx, viewWidth * WINDSOCK.minScreen));
+  return Math.max(1, (minPx * depth) / (focal * WINDSOCK.lengthM));
+}
+/**
+ * The windsock on a map: its `bands` stripes as quads from the pole downwind (the way the wind
+ * blows, `windHeading`), tapering, `length` meters long; then a dot for the pole.
+ * @returns {{bands: Array<Array<{x: number, y: number}>>, pole: {x: number, y: number, r: number}}}
+ */
+export function windsockShape(at, windHeading, length) {
+  const f = unit(windHeading);
+  const r = unit(windHeading + 90);
+  const half = (s) => (length * (0.36 - 0.18 * (s / length))) / 2; // the sock narrows to half its mouth
+  const pt = (s, w) => ({ x: at.x + f.x * s + r.x * w, y: at.y + f.y * s + r.y * w });
+  const bands = Array.from({ length: WINDSOCK.bands }, (_, i) => {
+    const s0 = (i / WINDSOCK.bands) * length;
+    const s1 = ((i + 1) / WINDSOCK.bands) * length;
+    return [pt(s0, half(s0)), pt(s1, half(s1)), pt(s1, -half(s1)), pt(s0, -half(s0))];
+  });
+  return { bands, pole: { ...at, r: length * 0.11 } };
+}
+/** Draw the windsock symbol into a map's SVG. */
+function appendWindsock(root, windHeading, scale = 1) {
+  const { bands, pole } = windsockShape(WINDSOCK.at, windHeading, WINDSOCK.mapLength * scale);
+  const g = svg('g', { class: 'nm-windsock' });
+  bands.forEach((band, i) => g.append(svg('polygon', { class: i % 2 ? 'is-white' : 'is-orange', points: toPoints(band) })));
+  g.append(svg('circle', { class: 'nm-windsock-pole', cx: mx(pole).toFixed(1), cy: my(pole).toFixed(1), r: pole.r.toFixed(1) }));
+  root.append(g);
+}
+/**
+ * On the planning map the seta and the windsock are drawn bigger than on the ground, growing with
+ * the zoom like the target, so they can be read on a phone; no bigger, so that no option badge,
+ * pin or holding area ever covers them.
+ */
+const PLAN_MARKS = 1.1;
+/** The planning map's numbered option badges and placed pins: their radius, in meters per unit of zoom. */
+export const PLAN_SYMBOLS = Object.freeze({ badge: 70 * 1.25, pin: 46 * 1.2 });
 
 /** Draw the drop zone into a map's SVG, skipping what's outside the view. */
 function appendDropzone(root, range) {
@@ -54,28 +122,29 @@ const TARGET = { gravel: 12, center: 4 };
 const EYE_ABOVE_FEET_M = 1.6;
 /**
  * The pillars marking points A, B and C in flight: colors (as r,g,b), yellow until reached, then
- * green; each pillar's height (ft), and the band to enter it through, the ideal height to pass the
- * point at (ft).
+ * green; each pillar's top, and the band to enter it through (the ideal height to pass the point
+ * at), in feet from the point's altitude in the flight's method: for the CBPq, A's pillar is
+ * 1,300 ft tall with its band at 950–1,050 ft.
  */
 const PILLAR = {
   todo: '245,180,0',
   done: '63,191,116',
-  A: { topFt: 1300, entryFt: [950, 1050] },
-  B: { topFt: 800, entryFt: [550, 650] },
-  C: { topFt: 500, entryFt: [280, 380] },
+  A: { topFt: 300, entryFt: [-50, 50] },
+  B: { topFt: 200, entryFt: [-50, 50] },
+  C: { topFt: 200, entryFt: [-20, 80] },
 };
 /**
- * Four flags around the target, 8 ft tall: the flare reference. When their tops are level with
- * the student's feet, the canopy is at flare height. They stand 90° apart, on the diagonals of the
- * landing direction (45° off it), so none is ever on the final approach, whatever the seta.
- * Their cloth streams downwind.
+ * Four flags around the target: the flare reference, as tall as the method's flare cue (8 ft for
+ * the CBPq, 12 ft for the USPA). When their tops are level with the student's feet, it's time to
+ * flare. They stand 90° apart, on the diagonals of the landing direction (45° off it), so none is
+ * ever on the final approach, whatever the seta. Their cloth streams downwind.
  */
-const FLAG = { radiusM: 16, heightFt: 8, cloth: '#FF6A13', pole: '#F2F2EC' };
-/** The four flags for a seta direction. */
-function flagsFor(setaHeading) {
+const FLAG = { radiusM: 16, cloth: '#FF6A13', pole: '#F2F2EC' };
+/** The four flags for a seta direction, `heightFt` tall. */
+function flagsFor(setaHeading, heightFt) {
   return [45, 135, 225, 315].map((deg) => {
     const d = unit(setaHeading + deg);
-    return { ...FLAG, at: { x: d.x * FLAG.radiusM, y: d.y * FLAG.radiusM } };
+    return { ...FLAG, heightFt, at: { x: d.x * FLAG.radiusM, y: d.y * FLAG.radiusM } };
   });
 }
 /** Convex hull of screen points (monotone chain), for the outline of a pillar. */
@@ -108,6 +177,15 @@ function mapRange(run, points) {
   const far = Math.max(Math.hypot(run.start.x, run.start.y), Math.hypot(points.H.x, points.H.y) + 180);
   return Math.ceil((far + 160) / 50) * 50;
 }
+/**
+ * The planning map's scale: its half-size (`range`, meters), how much its symbols grow with the
+ * zoom (`k`), and how much bigger than on the ground the seta and the windsock are (`marks`).
+ */
+export function planScale(run, points) {
+  const range = mapRange(run, points);
+  const k = range / 1000; // symbol size grows with the zoom, so they stay readable on a phone
+  return { range, k, marks: PLAN_MARKS * k };
+}
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -132,6 +210,8 @@ export function setaShape(at, heading, length = 70) {
   const l = length / 2;
   return [pt(l, 0), pt(l * 0.2, l * 0.5), pt(l * 0.2, l * 0.18), pt(-l, l * 0.18), pt(-l, -l * 0.18), pt(l * 0.2, -l * 0.18), pt(l * 0.2, -l * 0.5)];
 }
+/** Keep a number and its unit on one line ("300 ft", "20 m", "8 pés"). */
+export const keepUnits = (text) => text.replace(/(\d) (ft|m|pés)\b/g, '$1\u00a0$2');
 const circle = (c, radius, n = 28) => Array.from({ length: n }, (_, i) => {
   const a = (i / n) * Math.PI * 2;
   return { x: c.x + Math.cos(a) * radius, y: c.y + Math.sin(a) * radius };
@@ -281,10 +361,19 @@ export class NavigationView {
     this.root.querySelectorAll('[name="nav-guides"]').forEach((i) => { i.checked = i.value === guides; });
   }
 
-  showPhase(phase) {
+  /**
+   * Show one step. Unless `scroll` is false (the page just opened), bring the new step's top to
+   * the top of the screen when it isn't all in view: the flight's view and its buttons, the
+   * report from its first line, the next plan from its question.
+   */
+  showPhase(phase, { scroll = true } = {}) {
     this.planSection.hidden = phase !== 'plan';
     this.flightSection.hidden = phase !== 'flight';
     this.reportSection.hidden = phase !== 'report';
+    const shown = { plan: this.planSection, flight: this.flightSection, report: this.reportSection }[phase];
+    if (!scroll || !shown) return;
+    const box = shown.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > window.innerHeight) shown.scrollIntoView({ block: 'start' });
   }
 
   /* ---------- Planning ---------- */
@@ -294,14 +383,14 @@ export class NavigationView {
    * @param {object} s { run, points, placed: {H?, A?, B?, C?}, step: string|null, options: Array|null }
    */
   renderPlan({ run, points, placed, step, options }) {
-    const MAP_RANGE = mapRange(run, points);
-    const k = MAP_RANGE / 1000; // symbol size grows with the zoom, so they stay readable on a phone
+    const { range: MAP_RANGE, k, marks } = planScale(run, points);
     const root = svg('svg', { viewBox: `${-MAP_RANGE} ${-MAP_RANGE} ${MAP_RANGE * 2} ${MAP_RANGE * 2}`, role: 'img' });
     root.setAttribute('aria-label', this.t('navigation.plan.mapLabel'));
     appendDropzone(root, MAP_RANGE);
     appendTarget(root, k);
-    appendSetaRing(root);
-    root.append(svg('polygon', { class: 'nm-seta', points: toPoints(setaShape(setaCenter(run.setaHeading), run.setaHeading, SETA.length)) }));
+    appendWindsock(root, (run.setaHeading + 180) % 360, marks);
+    appendSetaRing(root, marks);
+    root.append(svg('polygon', { class: 'nm-seta', points: toPoints(setaShape(setaCenter(run.setaHeading), run.setaHeading, SETA.length * marks)) }));
 
     // What the student has already placed.
     if (placed.H) root.append(svg('polygon', { class: 'nm-holding', points: toPoints(holdingShape(placed.H, run.setaHeading)) }));
@@ -322,7 +411,7 @@ export class NavigationView {
       options.forEach((o, i) => {
         const g = svg('g', { class: region ? 'nm-option is-region' : 'nm-option', 'data-option': i });
         if (region) g.append(svg('polygon', { class: 'nm-region', points: toPoints(holdingShape(o.pos, headingTo(points.X, o.pos))) }));
-        const badge = svg('g', { transform: `translate(${mx(o.pos)} ${my(o.pos)}) scale(${k * 1.25})` });
+        const badge = svg('g', { transform: `translate(${mx(o.pos)} ${my(o.pos)}) scale(${(k * PLAN_SYMBOLS.badge) / 70})` });
         badge.append(svg('circle', { r: 70 }));
         const label = svg('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
         label.textContent = String(i + 1);
@@ -334,7 +423,7 @@ export class NavigationView {
     this.planMap.replaceChildren(root);
 
     // Prompt and option buttons (the same choices, for keyboards and screen readers).
-    this.planPrompt.textContent = step ? this.t(`navigation.plan.ask.${step}`) : this.t('navigation.plan.ready');
+    this.planPrompt.textContent = keepUnits(step ? this.t(`navigation.plan.ask.${step}`) : this.t('navigation.plan.ready'));
     const buttons = (options || []).map((_, i) => {
       const b = el('button', 'nav-option', this.t('navigation.plan.option', { n: i + 1 }));
       b.type = 'button';
@@ -343,11 +432,24 @@ export class NavigationView {
     });
     this.planOptionsBox.replaceChildren(...buttons);
     this.planOptionsBox.hidden = !options;
-    this.startButton.hidden = Boolean(step);
+    const complete = !step;
+    const revealed = complete && this.startButton.hidden;
+    this.startButton.hidden = !complete;
+    if (revealed) this.revealStart();
+  }
+
+  /**
+   * The plan is complete: bring the start button into view (on a short phone screen it is below
+   * the fold, under the map and the last answer's explanation) and move the focus to it.
+   */
+  revealStart() {
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.startButton.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    this.startButton.focus({ preventScroll: true });
   }
 
   pin(root, p, letter, className, scale = 1) {
-    const g = svg('g', { class: className, transform: `translate(${mx(p)} ${my(p)}) scale(${scale * 1.2})` });
+    const g = svg('g', { class: className, transform: `translate(${mx(p)} ${my(p)}) scale(${(scale * PLAN_SYMBOLS.pin) / 46})` });
     g.append(svg('circle', { r: letter ? 46 : 22 }));
     if (letter) {
       const text = svg('text', { 'text-anchor': 'middle', 'dominant-baseline': 'central' });
@@ -355,6 +457,16 @@ export class NavigationView {
       g.append(text);
     }
     root.append(g);
+  }
+
+  /**
+   * After a pick, bring its answer into view if it is below the fold (on a small phone, under a
+   * map that fills the screen).
+   */
+  revealFeedback() {
+    if (this.planFeedback.getBoundingClientRect().bottom <= window.innerHeight) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.planFeedback.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
   }
 
   /** Mark a wrong pick in red, on the map and on its button, until the step changes. */
@@ -372,7 +484,7 @@ export class NavigationView {
       strong.textContent = lead;
       this.planFeedback.append(strong, ' ');
     }
-    this.planFeedback.append(text);
+    this.planFeedback.append(keepUnits(text));
     this.planFeedback.dataset.kind = kind || '';
   }
 
@@ -399,7 +511,7 @@ export class NavigationView {
     this.drawMiniMap(flight, run, guides);
     this.drawAltimeter(flight.altFt);
     this.fastBadge.hidden = !fast;
-    this.showCallout(flight.landed ? null : calloutFor(flight.altFt));
+    this.showCallout(flight.landed ? null : calloutFor(flight.altFt, flight.method));
   }
 
   /** Show a landing callout (or none), changing the page only when it changes. */
@@ -513,10 +625,16 @@ export class NavigationView {
       const dist = Math.hypot(dx, dy);
       if (dist < reach && dx * fwd.x + dy * fwd.y > -60) standing.push({ kind: 'building', obj: b, dist });
     }
-    for (const flag of flagsFor(run.setaHeading)) {
+    for (const flag of flagsFor(run.setaHeading, flight.method.flare.flagFt)) {
       const dx = flag.at.x - flight.x;
       const dy = flag.at.y - flight.y;
       if (dx * fwd.x + dy * fwd.y > -5) standing.push({ kind: 'flag', obj: flag, dist: Math.hypot(dx, dy) });
+    }
+    {
+      const dx = WINDSOCK.at.x - flight.x;
+      const dy = WINDSOCK.at.y - flight.y;
+      const dist = Math.hypot(dx, dy);
+      if (dx * fwd.x + dy * fwd.y > -10 && dist < reach) standing.push({ kind: 'windsock', obj: WINDSOCK, dist });
     }
     fill(polygon(circle({ x: 0, y: 0 }, TARGET.gravel)), PALETTE.gravel);
     fill(polygon(circle({ x: 0, y: 0 }, TARGET.center, 14)), PALETTE.target);
@@ -543,6 +661,10 @@ export class NavigationView {
     standing.sort((a, b) => b.dist - a.dist);
     const eye = { x: flight.x, y: flight.y };
     for (const { kind, obj } of standing) {
+      if (kind === 'windsock') {
+        this.drawWindsock(ctx, flight, { camera, project, near, focal });
+        continue;
+      }
       if (kind === 'flag') {
         const top = obj.heightFt * FT;
         const base = camera(obj.at);
@@ -635,10 +757,11 @@ export class NavigationView {
         .sort((a, b) => b.dist - a.dist);
       for (const { name, at, dist } of pillars) {
         const pass = flight.passes[name];
-        const rgb = pass && pass.distM <= PATTERN.reachM ? PILLAR.done : PILLAR.todo;
-        const r = PATTERN.reachM;
-        const topM = PILLAR[name].topFt * FT;
-        const [lowM, highM] = PILLAR[name].entryFt.map((ft) => ft * FT);
+        const rgb = pass && withinReach(pass.distM, flight.method) ? PILLAR.done : PILLAR.todo;
+        const r = reachM(flight.method);
+        const altFt = flight.method.altitudesFt[name];
+        const topM = (altFt + PILLAR[name].topFt) * FT;
+        const [lowM, highM] = PILLAR[name].entryFt.map((ft) => (altFt + ft) * FT);
         const ringAt = (e) => polygon(circle(at, r, 28).map((q) => ({ ...q, e })));
         fill(ringAt(0), `rgba(${rgb},.45)`);
         // The body, and the entry band filled more strongly: each the outline of the cylinder
@@ -676,6 +799,100 @@ export class NavigationView {
     }
 
     this.drawFirstPerson(ctx, w, h, flight, look, { pitchDeg: (pitch * 180) / Math.PI, focal, cy });
+  }
+
+  /**
+   * The windsock in flight, in 3D like the buildings: the pole, then the sock, a cone of cloth
+   * hanging from a hoop at the top of the pole and streaming downwind, sagging a little toward its
+   * tail, in orange and white stripes. The cone is built from rings around its axis and drawn face
+   * by face, farthest first, lit by the sun (WINDSOCK.sun); its inside, seen through the mouth or
+   * the tail, is darker. All of it as big as windsockScale says.
+   */
+  drawWindsock(ctx, flight, { camera, project, near, focal }) {
+    const ws = WINDSOCK;
+    const base = camera(ws.at);
+    if (base.z < near) return;
+    const k = windsockScale(base.z, focal, this.canvas.clientWidth);
+    // From afar the pole grows less than the sock, so the sock stays the part that shows.
+    const poleM = ws.poleM * k ** 0.85;
+    const lengthM = ws.lengthM * k;
+    const mouthR = (ws.mouthM * k) / 2;
+    const tailR = (ws.tailM * k) / 2;
+    const top = camera({ ...ws.at, e: poleM });
+    if (top.z < near) return;
+
+    // The pole, up to the bottom of the hoop.
+    const b = project(base);
+    const t = project(top);
+    ctx.strokeStyle = ws.pole;
+    ctx.lineWidth = Math.max(2, (focal * 0.12 * k) / base.z);
+    ctx.lineCap = 'butt';
+    ctx.beginPath();
+    ctx.moveTo(b.x, b.y);
+    ctx.lineTo(t.x, t.y);
+    ctx.stroke();
+
+    // The sock: rings around its axis, from the hoop (resting on the pole) to the tail, two per
+    // stripe so the sag curves smoothly.
+    const d = unit(flight.windHeading);
+    const side = { x: -d.y, y: d.x };
+    const steps = ws.bands * 2;
+    const rings = Array.from({ length: steps + 1 }, (_, j) => {
+      const f = j / steps;
+      const r = mouthR + (tailR - mouthR) * f;
+      const c = { x: ws.at.x + d.x * f * lengthM, y: ws.at.y + d.y * f * lengthM, e: poleM + mouthR - ws.sag * lengthM * f * f };
+      return Array.from({ length: ws.ring }, (_, i) => {
+        const a = (i / ws.ring) * Math.PI * 2;
+        return { x: c.x + side.x * Math.cos(a) * r, y: c.y + side.y * Math.cos(a) * r, e: c.e + Math.sin(a) * r };
+      });
+    });
+
+    // Faces between rings, each with its stripe's color, lit by how its outward side faces the
+    // sun, or darker when the camera sees its inside.
+    const eye = { x: flight.x, y: flight.y, e: flight.altFt * FT + EYE_ABOVE_FEET_M };
+    const sunLen = Math.hypot(ws.sun.x, ws.sun.y, ws.sun.e);
+    const sun = { x: ws.sun.x / sunLen, y: ws.sun.y / sunLen, e: ws.sun.e / sunLen };
+    const faces = [];
+    for (let j = 0; j < steps; j += 1) {
+      const rgb = ws.rgb[Math.floor(j / 2) % 2];
+      for (let i = 0; i < ws.ring; i += 1) {
+        const quad = [rings[j][i], rings[j][(i + 1) % ws.ring], rings[j + 1][(i + 1) % ws.ring], rings[j + 1][i]];
+        const cam = quad.map(camera);
+        if (cam.some((c) => c.z < near)) continue;
+        const a = ((i + 0.5) / ws.ring) * Math.PI * 2;
+        const n = { x: side.x * Math.cos(a), y: side.y * Math.cos(a), e: Math.sin(a) };
+        const mid = quad.reduce((m, q) => ({ x: m.x + q.x / 4, y: m.y + q.y / 4, e: m.e + q.e / 4 }), { x: 0, y: 0, e: 0 });
+        const outside = n.x * (eye.x - mid.x) + n.y * (eye.y - mid.y) + n.e * (eye.e - mid.e) > 0;
+        const lit = n.x * sun.x + n.y * sun.y + n.e * sun.e;
+        const light = outside ? 0.8 + 0.2 * Math.max(0, lit) : 0.62 + 0.12 * Math.max(0, -lit);
+        const color = `rgb(${rgb.map((v) => Math.round(v * light)).join(',')})`;
+        faces.push({ pts: cam.map(project), z: cam.reduce((s, c) => s + c.z, 0) / 4, color });
+      }
+    }
+    faces.sort((p, q) => q.z - p.z);
+    ctx.lineJoin = 'round';
+    for (const face of faces) {
+      ctx.beginPath();
+      face.pts.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+      ctx.closePath();
+      ctx.fillStyle = face.color;
+      ctx.fill();
+      // A hairline of the same color closes the seams between faces.
+      ctx.strokeStyle = face.color;
+      ctx.lineWidth = 0.6;
+      ctx.stroke();
+    }
+
+    // The hoop at the mouth: a dark ring.
+    const hoop = rings[0].map(camera);
+    if (hoop.every((c) => c.z >= near)) {
+      ctx.beginPath();
+      hoop.map(project).forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+      ctx.closePath();
+      ctx.strokeStyle = ws.pole;
+      ctx.lineWidth = Math.max(1, (focal * 0.06 * k) / base.z);
+      ctx.stroke();
+    }
   }
 
   /**
@@ -775,6 +992,7 @@ export class NavigationView {
       root.setAttribute('aria-label', this.t('navigation.flight.mapLabel'));
       appendDropzone(root, MINI_RANGE);
       appendTarget(root, 1.6);
+      appendWindsock(root, flight.windHeading, 1.5);
       appendSetaRing(root, 1.5);
       root.append(svg('polygon', { class: 'nm-seta', points: toPoints(setaShape(setaCenter(run.setaHeading), run.setaHeading, SETA.length * 1.5)) }));
       if (guides) {
@@ -798,7 +1016,7 @@ export class NavigationView {
    * the altitude in small numbers below it.
    */
   drawAltimeter(altFt) {
-    // To the nearest 10 ft, or the exact foot near the ground (where the flare happens at 6–7 ft).
+    // To the nearest 10 ft, or the exact foot near the ground (where the flare happens).
     const ft = Math.max(0, altFt < 100 ? Math.round(altFt) : Math.round(altFt / 10) * 10);
     this.altimeter.dataset.mode = 'analog';
     this.altimeter.setAttribute('aria-label', `${this.t('navigation.flight.altimeter')}: ${ft} ${this.t('navigation.flight.feet')}`);
@@ -867,7 +1085,7 @@ export class NavigationView {
   /* ---------- Report ---------- */
 
   renderReport(report) {
-    const t = (k, p) => this.t(`navigation.report.${k}`, p);
+    const t = (k, p) => keepUnits(this.t(`navigation.report.${k}`, p));
     const n = (v) => (v === null || v === undefined ? v : v.toLocaleString(this.t('meta.lang'))); // 1.010 and 6,5 in Portuguese
     const item = (ok, text, alert = false) => {
       const li = el('li', ok ? 'is-ok' : alert ? 'is-off is-alert' : 'is-off');
@@ -878,14 +1096,14 @@ export class NavigationView {
     const rows = report.points.map((p) => {
       const label = t('point', { name: p.name, target: n(p.targetFt) });
       let detail;
-      if (p.distM === null) detail = t('notNear', { low: n(p.targetFt - PATTERN.toleranceFt), high: n(p.targetFt + PATTERN.toleranceFt) });
-      else detail = t(p.reached ? 'reached' : 'far', { dist: n(p.distM), alt: n(p.altFt) });
+      if (p.dist === null) detail = t('notNear', { low: n(p.targetFt - PATTERN.toleranceFt), high: n(p.targetFt + PATTERN.toleranceFt) });
+      else detail = t(p.reached ? 'reached' : 'far', { dist: n(p.dist), alt: n(p.altFt) });
       return item(p.reached, `${label}: ${detail}`);
     });
     rows.push(item(report.rightTurns === 0, report.rightTurns === 0 ? t('rightTurns.zero') : t('rightTurns', { count: report.rightTurns }), report.rightTurns > 0));
     rows.push(item(report.lowTurns === 0, report.lowTurns === 0 ? t('lowTurns.zero') : t('lowTurns', { count: report.lowTurns }), report.lowTurns > 0));
     rows.push(item(report.flare === 'good', t(`flare.${report.flare}`, { alt: n(report.flareAltFt) }), report.flare === 'released'));
-    rows.push(item(report.landing.grade !== 'missed', t(`landing.${report.landing.grade}`, { dist: n(report.landing.distM) })));
+    rows.push(item(report.landing.grade !== 'missed', t(`landing.${report.landing.grade}`, { dist: n(report.landing.dist) })));
     this.reportList.replaceChildren(...rows);
 
     const notes = [];

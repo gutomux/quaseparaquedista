@@ -201,7 +201,7 @@
         "text": "To go from almost to skydiver, you have to fall just right."
       },
       "navigation": {
-        "name": "Navigation simulator",
+        "name": "Landing pattern simulator",
         "text": "Can't steer your own life? Fine. But learn to fly your canopy safely (for Jah's sake)!"
       },
       "materials": {
@@ -339,58 +339,61 @@
     },
     "source": "Source:",
     "openPdf": "Open on the CBPq site",
+    "pdfPage": "Page {page} of the PDF. If it opens at the start, scroll down to it.",
     "disclaimer": "These materials support your course. Always take your questions to a certified instructor.",
     "hint": "PDF not showing?",
     "hintLink": "Open it on the CBPq site."
   },
   "navigation": {
     "meta": {
-      "title": "Navigation simulator",
-      "description": "Plan and fly the landing pattern: holding area, points A, B and C, and landing on target."
+      "title": "Landing pattern simulator",
+      "description": "Plan and fly your landing pattern: holding area, downwind, base and final, and a landing on target."
     },
     "heading": {
-      "line1": "Navigation",
+      "line1": "Landing pattern",
       "line2": "simulator"
     },
-    "intro": "You have just opened your canopy and have checked that it is properly inflated, in a rectangular shape and controllable. You look at your altimeter and you can see you are at 3,000 ft. Plan your navigation, then fly it down to a landing close to the target you planned. Use the two buttons to turn, or click the map to look around.",
+    "intro": "Your canopy is open and your canopy check went well: it's there, it's square and it's steerable. Your altimeter reads 3,000 ft. Plan your landing pattern on the map, then fly it and land as close to the target as you can. The pattern follows the [USPA Skydiver's Information Manual](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0#page=28).",
     "plan": {
       "title": "1. Plan your pattern",
-      "seta": "The seta on the ground points the landing direction, into the wind.",
+      "seta": "The arrow on the ground shows the landing direction: you land flying the way it points, into the wind.",
+      "windsock": "The windsock near it shows the wind: it streams the way the wind blows, so it points the opposite way from the arrow.",
       "ask": {
         "H": "Where is the holding area?",
-        "A": "Where is point A (1,000 ft)?",
-        "B": "Where is point B (600 ft)?",
-        "C": "Where is point C (300 ft)?"
+        "A": "Where is your pattern-entry point (A, 900 ft)?",
+        "B": "Where is your base checkpoint (B, 600 ft)?",
+        "C": "Where is your final checkpoint (C, 300 ft)?"
       },
       "choose": "Tap one of the numbered options on the map.",
       "option": "Option {n}",
       "right": "Correct!",
       "why": {
-        "H": "The holding area is in the direction the seta points, beyond the target, on the side the wind comes from. That way, even as the wind carries you, you reach point A with height to spare.",
-        "A": "Point A is where the pattern starts, and we should pass over it at 1,000 ft. To reach point A (from the holding area), and to go from A to B, we always fly with a tailwind (the wind behind us).",
-        "B": "Point B (600 ft) is the second point of the pattern, still on the right of the landing line. There you turn left toward point C, and fly with a crosswind.",
-        "C": "Point C (300 ft) is on the landing line, before the target. There you make the last left turn and fly the final approach into the wind to the target."
+        "H": "The holding area is upwind of the landing area: in the direction the landing arrow points, beyond the target. That way, even as the wind carries you, you reach your pattern-entry point (A) with altitude to spare.",
+        "A": "A is your pattern-entry point, where your downwind leg starts: pass over it at 900 ft. From the holding area to A, and on the downwind leg from A to B, you fly with the wind at your back.",
+        "B": "B (600 ft) is your base checkpoint, at the end of the downwind leg, with the target still on your left. There you turn left onto base leg (also called the crosswind leg) and fly across the wind toward C.",
+        "C": "C (300 ft) is your final checkpoint, downwind of the target and lined up with it. There you make your last left turn and fly final approach into the wind to the target."
       },
       "hints": {
-        "downwind": "Not yet. The seta points into the wind: the holding area and the start of the pattern are on the side the seta points to.",
-        "rightSide": "Not yet. Every turn in the pattern is to the left: leaving the holding area toward point A, the landing line is always on your left, and the pattern on its right.",
-        "both": "Not yet. That point is on the wrong side and at the wrong end. Follow the seta, and remember the turns are to the left.",
-        "pastTarget": "Not yet. From point C you fly the final into the wind to the target, so point C is before the target, on the side the wind comes from.",
-        "cRight": "Not yet. At point B you turn left, and point C lines up with the target, on the final approach.",
-        "holdingSide": "Not yet. The holding area is in the direction the seta points, beyond the target."
+        "downwind": "Not yet. The landing arrow points into the wind: the holding area and the start of the pattern are upwind, on the side the arrow points to.",
+        "rightSide": "Not yet. This is a left-hand pattern: every turn is to the left. From the holding area to A and down the downwind leg, keep the target on your left.",
+        "both": "Not yet. That point is on the wrong side and at the wrong end. The pattern starts upwind, where the landing arrow points, and every turn is to the left.",
+        "pastTarget": "Not yet. From C you fly final approach into the wind to the target, so C is short of the target, on its downwind side.",
+        "cRight": "Not yet. At B you turn left onto base leg, and C lines up with the target, for final approach.",
+        "holdingSide": "Not yet. The holding area is upwind: in the direction the landing arrow points, beyond the target."
       },
       "ready": "Plan complete and correct! Time to fly it.",
-      "start": "Start navigating",
+      "start": "Start flying",
       "legend": {
         "you": "You",
         "target": "Target",
         "holding": "Holding area",
-        "seta": "Seta"
+        "seta": "Landing direction",
+        "windsock": "Windsock"
       },
       "mapLabel": "Top-down map of the landing area, seen from 3,000 ft."
     },
     "flight": {
-      "title": "2. Navigate to the target",
+      "title": "2. Fly your pattern",
       "left": "Left",
       "right": "Right",
       "flare": "Flare",
@@ -405,53 +408,53 @@
       "speedFast": "Faster (4×)",
       "altimeter": "Altimeter",
       "feet": "ft",
-      "holdHint": "Hold Left or Right to turn; let go to fly straight. Hold Flare from when the top of the flags around the target (8 ft) is level with your feet until touchdown. Drag the view to look around.",
+      "holdHint": "Hold Left or Right to turn; let go to fly straight. Hold Flare from about twice your height, when the tops of the flags around the target (12 ft) are level with your feet, until you touch down. Drag the view to look around.",
       "lookAhead": "Look ahead",
       "callouts": {
-        "prepare": "Prepare for landing",
-        "armsUp": "Arms up",
+        "prepare": "Prepare to land",
+        "armsUp": "Toggles up",
         "wait": "Wait...",
         "flare": "FLARE!!!"
       }
     },
     "settings": {
       "title": "Settings",
-      "guides": "Points A, B and C in flight",
+      "guides": "Checkpoints A, B and C in flight",
       "visible": "Visible",
       "hidden": "Hidden"
     },
     "report": {
       "title": "3. Landing report",
-      "point": "Point {name} ({target} ft)",
-      "reached": "you passed {dist} m from it, at {alt} ft.",
-      "far": "you passed {dist} m from it, at {alt} ft. The goal is within 30 m of the point.",
-      "notNear": "you weren't near it at the right height (between {low} and {high} ft).",
+      "point": "Checkpoint {name} ({target} ft)",
+      "reached": "you passed {dist} ft from it, at {alt} ft.",
+      "far": "you passed {dist} ft from it, at {alt} ft. The goal is within 100 ft of the checkpoint.",
+      "notNear": "you weren't near it at the right altitude (between {low} and {high} ft).",
       "rightTurns": {
         "zero": "Only left turns during the pattern. Great!",
-        "one": "{count} 90° right turn after point A. In the pattern, every turn is to the left (small corrections to the right are fine).",
-        "other": "{count} 90° right turns after point A. In the pattern, every turn is to the left (small corrections to the right are fine)."
+        "one": "{count} 90° right turn after your pattern-entry point (A). This is a left-hand pattern: every turn is to the left (small corrections to the right are fine).",
+        "other": "{count} 90° right turns after your pattern-entry point (A). This is a left-hand pattern: every turn is to the left (small corrections to the right are fine)."
       },
       "lowTurns": {
-        "zero": "No sharp turns below 300 ft. Great!",
-        "one": "{count} sharp turn below 300 ft. A turn close to the ground makes the canopy dive and speed up, and takes away your ability to flare well, greatly increasing the risk of an accident on landing. Below 300 ft, only small corrections.",
-        "other": "{count} sharp turns below 300 ft. A turn close to the ground makes the canopy dive and speed up, and takes away your ability to flare well, greatly increasing the risk of an accident on landing. Below 300 ft, only small corrections."
+        "zero": "No low turns (sharp turns below 300 ft). Great!",
+        "one": "{count} low turn (a sharp turn below 300 ft). A turn close to the ground makes the canopy dive and speed up, and takes away your ability to flare well, greatly increasing the risk of an accident on landing. Below 300 ft, make only small corrections.",
+        "other": "{count} low turns (sharp turns below 300 ft). A turn close to the ground makes the canopy dive and speed up, and takes away your ability to flare well, greatly increasing the risk of an accident on landing. Below 300 ft, make only small corrections."
       },
       "flare": {
         "good": "Flare on time, at {alt} ft.",
-        "high": "Flare too early, at {alt} ft. Flare at about 6 to 7 ft (roughly a person's height), when the top of the flags around the target is level with your feet.",
-        "low": "Flare too late, at {alt} ft. Flare at about 6 to 7 ft (roughly a person's height), when the top of the flags around the target is level with your feet.",
-        "none": "You didn't flare. Remember to flare at about 6 to 7 ft (roughly a person's height), when the top of the flags around the target is level with your feet.",
-        "released": "You let go of the flare before touching down. Remember that once you start the flare, you hold it until you touch the ground (even if you started it higher)."
+        "high": "Flare too early, at {alt} ft. Start your flare at about twice your height, when the tops of the flags around the target (12 ft) are level with your feet.",
+        "low": "Flare too late, at {alt} ft. Start your flare at about twice your height, when the tops of the flags around the target (12 ft) are level with your feet.",
+        "none": "You didn't flare. Remember to start your flare at about twice your height, when the tops of the flags around the target (12 ft) are level with your feet.",
+        "released": "You let go of the flare before touching down. Once you start the flare, hold it all the way down until you touch the ground (even if you started it higher)."
       },
       "landing": {
-        "legendary": "Legendary! You landed {dist} m from the target.",
-        "great": "Great landing: {dist} m from the target.",
-        "goal": "Good landing: {dist} m from the target, within the 20 m goal.",
-        "missed": "You landed {dist} m from the target. The goal is within 20 m."
+        "legendary": "Legendary! You landed {dist} ft from the target.",
+        "great": "Great landing: {dist} ft from the target.",
+        "goal": "Good landing: {dist} ft from the target, within the 65 ft goal.",
+        "missed": "You landed {dist} ft from the target. The goal is within 65 ft."
       },
       "praise": "Even with things to improve, you landed close to the target. Well done!",
-      "clean": "A perfect pattern: every point, left turns only, and the flare on time!",
-      "tip": "Tip: start each turn a little before the point, and let go once you line up with the next leg.",
+      "clean": "A perfect pattern: every checkpoint, left turns only, and the flare on time!",
+      "tip": "Tip: start each turn a little before the checkpoint, and let go once you line up with the next leg.",
       "again": "Fly again"
     },
     "story": {
@@ -464,7 +467,7 @@
       "close": "Close",
       "hint": "On a phone, tap Share and pick Instagram › Story. If it isn't there, download the image and add it to your story from your gallery.",
       "shareFailed": "Couldn't share from here. Download the image and add it to your story from your gallery.",
-      "mode": "Navigation simulator",
+      "mode": "Landing pattern simulator",
       "rank": {
         "legendary": "Legendary!",
         "epic": "Epic!",
@@ -472,13 +475,13 @@
         "almost": "Almost!",
         "wasted": "Wasted!"
       },
-      "landed": "Landed {dist} m from the target.",
+      "landed": "Landed {dist} ft from the target.",
       "badges": {
         "points": {
-          "all": "Hit points A, B and C",
+          "all": "Hit all 3 checkpoints",
           "some": {
-            "one": "Hit {count} of 3 points",
-            "other": "Hit {count} of 3 points"
+            "one": "Hit {count} of 3 checkpoints",
+            "other": "Hit {count} of 3 checkpoints"
           }
         },
         "rightTurns": {
@@ -487,8 +490,8 @@
           "other": "{count} right turns in the pattern"
         },
         "lowTurns": {
-          "one": "{count} sharp turn below 300 ft",
-          "other": "{count} sharp turns below 300 ft"
+          "one": "{count} low turn (below 300 ft)",
+          "other": "{count} low turns (below 300 ft)"
         },
         "flare": {
           "good": "Flare right on time",
@@ -500,7 +503,7 @@
       },
       "site": "quaseparaquedista.com.br"
     },
-    "disclaimer": "This tool supports your canopy navigation course, and it is quite simplified. ALWAYS follow the briefing and the guidance of your drop zone instructor."
+    "disclaimer": "This tool supports your canopy training, and it is quite simplified. Your instructor may adjust the shape of the pattern, the altitudes or the landmarks for the day's conditions and your drop zone: ALWAYS follow their briefing and guidance."
   },
   "about": {
     "meta": {
