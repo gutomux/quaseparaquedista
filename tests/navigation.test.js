@@ -516,18 +516,23 @@ test('texts: each language gives its own method\'s numbers', () => {
   }
   assert.match(en.flight.holdHint, new RegExp(`\\(${METHODS.uspa.flare.flagFt} ft\\)`));
   assert.match(pt.flight.holdHint, new RegExp(`\\(${METHODS.cbpq.flare.flagFt} pés\\)`));
-  for (const n of [en, pt]) assert.ok(n.plan.windsock && n.plan.legend.windsock, 'the windsock has its texts');
+  for (const n of [en, pt]) assert.ok(n.plan.info && n.plan.legend.windsock, 'the windsock has its texts');
+  // English students check the windsock (US drop zones rarely use a landing arrow), so the English
+  // plan leads with it; the Portuguese leads with the seta, as the CBPq teaches.
+  assert.match(en.plan.info, /^The wind blows into the windsock/);
+  for (const key of ['downwind', 'both', 'holdingSide']) assert.match(en.plan.hints[key], /windsock/, `en hint ${key}`);
+  assert.match(pt.plan.info, /^A seta no chão/);
 });
 
 test('windsock: outside the landing area, and on the planning map never over the seta, whatever the wind', async () => {
-  const { WINDSOCK, windsockShape, SETA, planScale } = await import('../js/navigation/view.js');
+  const { WINDSOCK, windsockShape, windsockIcon, SETA, planScale } = await import('../js/navigation/view.js');
   const { landing } = buildDropzone();
   assert.ok(WINDSOCK.at.y < landing.y0, 'its pole stands south of the landing area, not in it');
   for (const { method, seta, run, points } of worstZooms()) {
     const { marks } = planScale(run, points);
-    const sock = windsockShape(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks);
+    const icon = windsockIcon(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks);
     const ring = SETA.length * SETA.ring * marks;
-    const closest = Math.min(...sock.bands.flat().map((q) => distance(q, SETA.at)), distance(sock.pole, SETA.at) - sock.pole.r);
+    const closest = Math.min(...icon.outline.map((q) => distance(q, SETA.at)));
     assert.ok(closest > ring + 10, `${method.id} ${seta}°: the windsock comes ${Math.round(closest - ring)} m from the seta's ring`);
   }
   // It streams downwind: the opposite way from the seta.
@@ -592,13 +597,12 @@ test('planning: no option covers a point already placed, nor another option, for
 });
 
 test('planning map: no option badge, placed pin or holding area covers the seta or the windsock', async () => {
-  const { SETA, WINDSOCK, windsockShape, planScale, PLAN_SYMBOLS } = await import('../js/navigation/view.js');
+  const { SETA, WINDSOCK, windsockIcon, planScale, PLAN_SYMBOLS } = await import('../js/navigation/view.js');
   const AREA_GAP_M = 25; // a holding area's dashed edge keeps a visible gap from both
   for (const { method, seta, run, points } of worstZooms()) {
     const { k, marks } = planScale(run, points);
     const ring = SETA.length * SETA.ring * marks;
-    const sock = windsockShape(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks);
-    const sockPts = [...sock.bands.flat(), sock.pole];
+    const sockPts = windsockIcon(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks).outline;
     const clear = (pos, radius, what) => {
       assert.ok(distance(pos, SETA.at) - ring - radius > 0, `${method.id} ${seta}°: ${what} covers the seta`);
       assert.ok(Math.min(...sockPts.map((q) => distance(pos, q))) - radius > 0, `${method.id} ${seta}°: ${what} covers the windsock`);
@@ -635,3 +639,28 @@ function worstZooms() {
   }
   return cases;
 }
+
+test('windsock: on the maps it stands on its spot, its pole up the map and the sock at the top, streaming downwind', async () => {
+  const { WINDSOCK, windsockIcon } = await import('../js/navigation/view.js');
+  const across = windsockIcon(WINDSOCK.at, 270, 70); // wind blowing west, across the map
+  assert.deepEqual(across.base, WINDSOCK.at);
+  assert.ok(Math.abs(across.top.x - WINDSOCK.at.x) < 1e-9, 'a wind across the map: the pole stands straight up');
+  assert.ok(Math.abs(across.top.y - (WINDSOCK.at.y + 70 * WINDSOCK.mapPole)) < 1e-9);
+  const tail = across.bands[across.bands.length - 1];
+  assert.ok(tail[1].x < across.top.x - 60, 'the sock streams from the top of the pole, downwind (west)');
+  // A wind up or down the map: the pole leans, so the sock (straight up or down from its top)
+  // never covers it.
+  const inside = (q, poly) => poly.reduce((hit, a, i) => {
+    const b = poly[(i + 1) % poly.length];
+    return (a.y > q.y) !== (b.y > q.y) && q.x < ((b.x - a.x) * (q.y - a.y)) / (b.y - a.y) + a.x ? !hit : hit;
+  }, false);
+  for (const wind of [0, 180]) {
+    const icon = windsockIcon(WINDSOCK.at, wind, 70);
+    assert.ok(icon.top.x > WINDSOCK.at.x + 20, `wind ${wind}°: the pole leans`);
+    // (its very top is under the sock's mouth, which hangs from it)
+    for (const f of [0.15, 0.3, 0.45, 0.6]) {
+      const q = { x: WINDSOCK.at.x + (icon.top.x - WINDSOCK.at.x) * f, y: WINDSOCK.at.y + (icon.top.y - WINDSOCK.at.y) * f };
+      assert.ok(!icon.bands.some((band) => inside(q, band)), `wind ${wind}°: the pole shows at ${f * 100}% of its height`);
+    }
+  }
+});

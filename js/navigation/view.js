@@ -36,17 +36,16 @@ function appendSetaRing(root, scale = 1) {
 const setaCenter = () => SETA.at;
 
 /**
- * The windsock: a pole just south of the landing area (on its side of the runway), west of the
- * seta, with an
- * orange and white sock that streams downwind, so it points the opposite way from the seta. There
- * it stays clear of the planning map's options, pins, holding areas and the seta's ring, whichever
- * way the wind blows. In flight it is
- * a 6 m pole with a 3.6 m sock, drawn bigger from afar so it can be seen (see windsockScale); on
- * the maps a symbol `mapLength` meters long, bigger than life like the seta, so it reads from
- * 3,000 ft. It stays clear of the seta's ring on the planning map, whichever way the wind blows.
+ * The windsock: a pole between the runway and the landing area, south-west of the seta, with an
+ * orange and white sock that streams downwind, so it points the opposite way from the seta. In
+ * flight it is a 6 m pole with a 3.6 m sock, drawn bigger from afar so it can be seen (see
+ * windsockScale); on the maps an icon standing on its spot (see windsockIcon), its sock
+ * `mapLength` meters long and its pole `mapPole` times that, bigger than life like the seta, so it
+ * reads from 3,000 ft. There it stays clear of the planning map's options, pins, holding areas and
+ * the seta's ring, whichever way the wind blows.
  */
 export const WINDSOCK = {
-  at: { x: 280, y: -530 }, poleM: 6, lengthM: 3.6, mouthM: 1.1, tailM: 0.5, bands: 5, mapLength: 54,
+  at: { x: 290, y: -630 }, poleM: 6, lengthM: 3.6, mouthM: 1.1, tailM: 0.5, bands: 5, mapLength: 70, mapPole: 1, mapTilt: 30,
   colors: ['#FF6A13', '#FFFFFF'], pole: '#4A4E54',
   /** In flight, in 3D: the stripes' colors (r, g, b), faces around the cone, its tail's drop (share of its length), the sun's direction. */
   rgb: [[255, 106, 19], [255, 255, 255]], ring: 14, sag: 0.12, sun: { x: -0.35, y: -0.45, e: 0.82 },
@@ -84,12 +83,34 @@ export function windsockShape(at, windHeading, length) {
   });
   return { bands, pole: { ...at, r: length * 0.11 } };
 }
-/** Draw the windsock symbol into a map's SVG. */
+/**
+ * The windsock as a map icon, the way a map seen from above shows a standing object: on its spot,
+ * its pole rising up the map, the sock streaming downwind from the pole's top, `length` meters
+ * long. When the wind blows up or down the map, the pole leans (up to WINDSOCK.mapTilt degrees,
+ * for a wind straight up or down; upright for a wind across), away from the side the sock points
+ * to (to the right for a wind straight up or down), so the sock never hides it.
+ * @returns {{base, top, hoop, bands, outline}} hoop: where the sock hangs (the pole's top);
+ *   outline: the points the icon covers, for spacing checks.
+ */
+export function windsockIcon(base, windHeading, length) {
+  const w = (windHeading * Math.PI) / 180;
+  const lean = Math.sin(w) > 1e-9 ? -1 : 1; // away from a sock pointing right; right otherwise
+  const tilt = (lean * WINDSOCK.mapTilt * Math.abs(Math.cos(w)) * Math.PI) / 180;
+  const poleLength = length * WINDSOCK.mapPole;
+  const top = { x: base.x + Math.sin(tilt) * poleLength, y: base.y + Math.cos(tilt) * poleLength };
+  const { bands } = windsockShape(top, windHeading, length);
+  const pole = Array.from({ length: 6 }, (_, i) => ({ x: base.x + ((top.x - base.x) * i) / 5, y: base.y + ((top.y - base.y) * i) / 5 }));
+  return { base, top, hoop: top, bands, outline: [...pole, ...bands.flat()] };
+}
+/** Draw the windsock icon into a map's SVG: its shadow on the ground, the pole, the sock and its hoop. */
 function appendWindsock(root, windHeading, scale = 1) {
-  const { bands, pole } = windsockShape(WINDSOCK.at, windHeading, WINDSOCK.mapLength * scale);
+  const length = WINDSOCK.mapLength * scale;
+  const { base, top, hoop, bands } = windsockIcon(WINDSOCK.at, windHeading, length);
   const g = svg('g', { class: 'nm-windsock' });
+  g.append(svg('ellipse', { class: 'nm-windsock-base', cx: mx(base).toFixed(1), cy: my(base).toFixed(1), rx: (length * 0.2).toFixed(1), ry: (length * 0.08).toFixed(1) }));
+  g.append(svg('polyline', { class: 'nm-windsock-pole', points: toPoints([base, top, hoop]), 'stroke-width': (length * 0.1).toFixed(1) }));
   bands.forEach((band, i) => g.append(svg('polygon', { class: i % 2 ? 'is-white' : 'is-orange', points: toPoints(band) })));
-  g.append(svg('circle', { class: 'nm-windsock-pole', cx: mx(pole).toFixed(1), cy: my(pole).toFixed(1), r: pole.r.toFixed(1) }));
+  g.append(svg('circle', { class: 'nm-windsock-hoop', cx: mx(hoop).toFixed(1), cy: my(hoop).toFixed(1), r: (length * 0.08).toFixed(1) }));
   root.append(g);
 }
 /**
@@ -97,7 +118,7 @@ function appendWindsock(root, windHeading, scale = 1) {
  * the zoom like the target, so they can be read on a phone; no bigger, so that no option badge,
  * pin or holding area ever covers them.
  */
-const PLAN_MARKS = 1.1;
+const PLAN_MARKS = 1;
 /** The planning map's numbered option badges and placed pins: their radius, in meters per unit of zoom. */
 export const PLAN_SYMBOLS = Object.freeze({ badge: 70 * 1.25, pin: 46 * 1.2 });
 

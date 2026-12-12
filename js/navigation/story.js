@@ -9,7 +9,7 @@
  * on a canvas, in the page's language. Nothing leaves the browser.
  */
 import { buildDropzone, PALETTE } from './dropzone.js';
-import { SETA, setaShape, WINDSOCK, windsockShape } from './view.js';
+import { SETA, setaShape, WINDSOCK, windsockIcon } from './view.js';
 
 export const STORY = Object.freeze({ width: 1080, height: 1920 });
 
@@ -268,7 +268,7 @@ function drawMap(ctx, { flight, run, report }, card) {
   // The seta's whole ring stays in view; the windsock (by the runway) shows when it falls inside.
   const reach = SETA.length * SETA.ring;
   const ring = [-1, 1].flatMap((d) => [{ x: SETA.at.x + d * reach, y: SETA.at.y }, { x: SETA.at.x, y: SETA.at.y + d * reach }]);
-  const sock = windsockShape(WINDSOCK.at, flight.windHeading, WINDSOCK.mapLength);
+  const sock = windsockIcon(WINDSOCK.at, flight.windHeading, WINDSOCK.mapLength);
   const frame = storyFrame(flight.track, flight.points, flight.landing, ring);
   const scale = size / (frame.half * 2);
   const px = (p) => x + size / 2 + (p.x - frame.cx) * scale;
@@ -299,7 +299,17 @@ function drawMap(ctx, { flight, run, report }, card) {
     ctx.fill();
   }
 
-  // The windsock, streaming downwind: orange and white stripes, and its pole.
+  // The windsock standing on its spot: its pole rising up the map, the sock streaming downwind
+  // from the top in orange and white stripes.
+  ctx.strokeStyle = '#2E3238';
+  ctx.lineCap = 'round';
+  ctx.lineWidth = Math.max(WINDSOCK.mapLength * 0.1 * scale, 4);
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(px(sock.base), py(sock.base));
+  ctx.lineTo(px(sock.top), py(sock.top));
+  ctx.lineTo(px(sock.hoop), py(sock.hoop));
+  ctx.stroke();
   ctx.lineWidth = 3;
   ctx.lineJoin = 'round';
   ctx.strokeStyle = INK;
@@ -311,7 +321,7 @@ function drawMap(ctx, { flight, run, report }, card) {
   });
   ctx.fillStyle = INK;
   ctx.beginPath();
-  ctx.arc(px(sock.pole), py(sock.pole), Math.max(sock.pole.r * scale, 4), 0, Math.PI * 2);
+  ctx.arc(px(sock.hoop), py(sock.hoop), Math.max(WINDSOCK.mapLength * 0.08 * scale, 4), 0, Math.PI * 2);
   ctx.fill();
 
   // The seta (the landing direction arrow on the ground) at its real size, with its ring.

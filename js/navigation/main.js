@@ -78,7 +78,7 @@ async function init() {
     plan = { stepIndex: 0, placed: {}, options: planOptions(points, PLAN_STEPS[0], run.setaHeading) };
     flight = null;
     report = null;
-    view.planMessage(`${t('navigation.plan.seta')} ${t('navigation.plan.windsock')}`, 'info');
+    view.planMessage(t('navigation.plan.info'), 'info');
     view.showPhase('plan', { scroll: !first });
     renderPlan();
   }

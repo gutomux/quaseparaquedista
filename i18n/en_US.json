@@ -356,8 +356,7 @@
     "intro": "Your canopy is open and your canopy check went well: it's there, it's square and it's steerable. Your altimeter reads 3,000 ft. Plan your landing pattern on the map, then fly it and land as close to the target as you can. The pattern follows the [USPA Skydiver's Information Manual](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0#page=28).",
     "plan": {
       "title": "1. Plan your pattern",
-      "seta": "The arrow on the ground shows the landing direction: you land flying the way it points, into the wind.",
-      "windsock": "The windsock near it shows the wind: it streams the way the wind blows, so it points the opposite way from the arrow.",
+      "info": "The wind blows into the windsock's wide mouth, so the sock points downwind, the way the wind blows. You land into the wind: flying the opposite way it points. The arrow on the ground shows that landing direction too.",
       "ask": {
         "H": "Where is the holding area?",
         "A": "Where is your pattern-entry point (A, 900 ft)?",
@@ -368,18 +367,18 @@
       "option": "Option {n}",
       "right": "Correct!",
       "why": {
-        "H": "The holding area is upwind of the landing area: in the direction the landing arrow points, beyond the target. That way, even as the wind carries you, you reach your pattern-entry point (A) with altitude to spare.",
+        "H": "The holding area is upwind of the landing area: on the side the wind comes from, opposite to where the windsock points, beyond the target. That way, even as the wind carries you, you reach your pattern-entry point (A) with altitude to spare.",
         "A": "A is your pattern-entry point, where your downwind leg starts: pass over it at 900 ft. From the holding area to A, and on the downwind leg from A to B, you fly with the wind at your back.",
         "B": "B (600 ft) is your base checkpoint, at the end of the downwind leg, with the target still on your left. There you turn left onto base leg (also called the crosswind leg) and fly across the wind toward C.",
         "C": "C (300 ft) is your final checkpoint, downwind of the target and lined up with it. There you make your last left turn and fly final approach into the wind to the target."
       },
       "hints": {
-        "downwind": "Not yet. The landing arrow points into the wind: the holding area and the start of the pattern are upwind, on the side the arrow points to.",
+        "downwind": "Not yet. The windsock points downwind: the holding area and the start of the pattern are upwind, on the other side, where the wind comes from.",
         "rightSide": "Not yet. This is a left-hand pattern: every turn is to the left. From the holding area to A and down the downwind leg, keep the target on your left.",
-        "both": "Not yet. That point is on the wrong side and at the wrong end. The pattern starts upwind, where the landing arrow points, and every turn is to the left.",
+        "both": "Not yet. That point is on the wrong side and at the wrong end. The pattern starts upwind (opposite to where the windsock points), and every turn is to the left.",
         "pastTarget": "Not yet. From C you fly final approach into the wind to the target, so C is short of the target, on its downwind side.",
         "cRight": "Not yet. At B you turn left onto base leg, and C lines up with the target, for final approach.",
-        "holdingSide": "Not yet. The holding area is upwind: in the direction the landing arrow points, beyond the target."
+        "holdingSide": "Not yet. The holding area is upwind: opposite to where the windsock points, beyond the target."
       },
       "ready": "Plan complete and correct! Time to fly it.",
       "start": "Start flying",
