@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf } from '../scripts/build-pages.mjs';
+import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf, modules } from '../scripts/build-pages.mjs';
 import { createTranslator } from '../js/i18n.js';
 import { LOCALES, PAGES, ENGLISH_NAMES, localHref, pagePath, pageOfSlug, alternateHref, localeOfLang } from '../js/routes.js';
 import { MENU } from '../js/nav.js';
@@ -148,4 +148,23 @@ test('glossary A to Z: every entry is in the page, under its letter, in each lan
   }
   // The other language's name is there when it differs (a Portuguese reader finds "Canopy" under Velame).
   assert.match(read('glossary.html'), /<a href="#term-canopy">Velame<\/a> <span class="az-other" lang="en-US">Canopy<\/span>/);
+});
+
+test('every page loads all of its scripts at its own version (the import map), so they always belong together', () => {
+  assert.ok(modules().includes('nav.js') && modules().includes('navigation/main.js'), 'scripts in folders too');
+  assert.ok(!modules().some((f) => f.startsWith('vendor/') || f === 'page-lang.js'), 'not the pinned libraries, nor the plain early script');
+  const versions = new Set();
+  for (const [file, html] of build()) {
+    if (!file.endsWith('.html')) continue;
+    const root = file.startsWith('en/') ? '../' : './';
+    const main = html.match(/<script type="module" src="[^"]*\?v=([^"]+)"><\/script>/);
+    const map = html.match(/<script type="importmap">(.*)<\/script>/);
+    assert.ok(main && map, `${file} has its main script and its import map`);
+    assert.ok(html.indexOf(map[0]) < html.indexOf(main[0]), `${file}: the map comes before the script it serves`);
+    assert.deepEqual(JSON.parse(map[1]).imports, Object.fromEntries(modules().map((f) => [`${root}js/${f}`, `${root}js/${f}?v=${main[1]}`])), file);
+    // Styles and the early script carry the same version as the scripts.
+    for (const [, v] of html.matchAll(/(?:href|src)="(?!https?:)[^"]*\.(?:css|js)\?v=([^"]+)"/g)) assert.equal(v, main[1], `${file}: one version per page`);
+    versions.add(main[1]);
+  }
+  assert.equal(versions.size, 1, 'every page is at the same version');
 });

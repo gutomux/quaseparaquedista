@@ -13,7 +13,7 @@
  * its links pointing at English pages and its styles, scripts and images found one folder up.
  * It also writes, on every page: its language, its title and description, its own address
  * (canonical), its twin in the other language (hreflang), a plain list of the site's pages for
- * readers without scripts, and sitemap.xml. On the glossary page it also writes every entry,
+ * readers without scripts, the page's scripts at its version (see importMap), and sitemap.xml. On the glossary page it also writes every entry,
  * from A to Z, from data/glossary.json: run it after changing an entry too.
  *
  * Run it after changing a page or a text file. Running it twice changes nothing more, and a
@@ -256,7 +256,36 @@ export function renderPage(html, page, t) {
     .map(([lang, href]) => `  <link rel="alternate" hreflang="${lang}" href="${href}">\n`).join('');
   out = out.replace(/^[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/gm, '');
   if (!/<link rel="canonical" href="[^"]*">\n/.test(out)) throw new Error(`${page}.html: needs a <link rel="canonical"> on its own line.`);
-  return out.replace(/(<link rel="canonical" href="[^"]*">\n)/, `$1${twins}`);
+  out = out.replace(/(<link rel="canonical" href="[^"]*">\n)/, `$1${twins}`);
+
+  // The import map, right before the page's main script (it must come before any module). Written afresh each time.
+  out = out.replace(/^[ \t]*<script type="importmap">.*<\/script>\n/gm, '');
+  const main = out.match(/^([ \t]*)<script type="module" src="[^"]*\?v=([^"]+)"><\/script>\n/m);
+  if (!main) throw new Error(`${page}.html: its main script needs a version, on its own line: <script type="module" src="js/….js?v=…"></script>`);
+  return out.replace(main[0], `${main[1]}${importMap(main[2], locale)}\n${main[0]}`);
+}
+
+let moduleList = null;
+/** Every script the pages' own scripts can import: all of js/ but the pinned libraries and the plain early script. */
+export function modules() {
+  moduleList ??= readdirSync(new URL('js/', ROOT), { recursive: true }).map((f) => String(f).replace(/\\/g, '/'))
+    .filter((f) => f.endsWith('.js') && !f.startsWith('vendor/') && f !== 'page-lang.js').sort();
+  return moduleList;
+}
+
+/**
+ * The page's import map: every script, at the page's version (js/nav.js → js/nav.js?v=…).
+ *
+ * A page names its main script with a version, but that script imports others by plain name,
+ * and browsers keep each file for up to 10 minutes. Without this, a visitor who was on the site
+ * just before an update could run a new script with an old one it imports, kept from before:
+ * if their exports no longer match, the page's whole script stops (seen on 2026-12-13, when
+ * the tools stopped loading for returning visitors). With it, a page loads all of its scripts
+ * at its own version, so they always belong together. Browsers without import maps ignore it.
+ */
+export function importMap(version, locale) {
+  const root = rootPrefix(locale) || './';
+  return `<script type="importmap">${JSON.stringify({ imports: Object.fromEntries(modules().map((f) => [`${root}js/${f}`, `${root}js/${f}?v=${version}`])) })}</script>`;
 }
 
 /** sitemap.xml: every page in every language, each naming its twins. */
