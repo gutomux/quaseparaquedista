@@ -9,7 +9,7 @@
  * on a canvas, in the page's language. Nothing leaves the browser.
  */
 import { buildDropzone, PALETTE } from './dropzone.js';
-import { SETA, setaShape, WINDSOCK, windsockIcon } from './view.js';
+import { SETA, setaShape, setaTop, WINDSOCK, windsockIcon } from './view.js';
 
 export const STORY = Object.freeze({ width: 1080, height: 1920 });
 
@@ -265,11 +265,9 @@ function drawPhoto(ctx, image, card) {
 /** The pattern flown, from above (north up): ground, target, seta (and the windsock if in view), points, track and landing. */
 function drawMap(ctx, { flight, run, report }, card) {
   const { x, y, size } = card;
-  // The seta's whole ring stays in view; the windsock (by the runway) shows when it falls inside.
-  const reach = SETA.length * SETA.ring;
-  const ring = [-1, 1].flatMap((d) => [{ x: SETA.at.x + d * reach, y: SETA.at.y }, { x: SETA.at.x, y: SETA.at.y + d * reach }]);
+  // The whole seta stays in view; the windsock shows when it falls inside.
   const sock = windsockIcon(WINDSOCK.at, flight.windHeading, WINDSOCK.mapLength);
-  const frame = storyFrame(flight.track, flight.points, flight.landing, ring);
+  const frame = storyFrame(flight.track, flight.points, flight.landing, setaShape(SETA.at, run.setaHeading, SETA.length));
   const scale = size / (frame.half * 2);
   const px = (p) => x + size / 2 + (p.x - frame.cx) * scale;
   const py = (p) => y + size / 2 - (p.y - frame.cy) * scale;
@@ -324,20 +322,19 @@ function drawMap(ctx, { flight, run, report }, card) {
   ctx.arc(px(sock.hoop), py(sock.hoop), Math.max(WINDSOCK.mapLength * 0.08 * scale, 4), 0, Math.PI * 2);
   ctx.fill();
 
-  // The seta (the landing direction arrow on the ground) at its real size, with its ring.
-  ctx.fillStyle = 'rgba(17,19,23,.25)';
-  ctx.strokeStyle = '#FFFFFF';
-  ctx.lineWidth = 6;
-  ctx.beginPath();
-  ctx.arc(px(SETA.at), py(SETA.at), reach * scale, 0, Math.PI * 2);
+  // The seta (the landing direction arrow on the ground) at its real size, seen from above: white,
+  // its tail end (where the fin stands) orange, and one dark edge around it.
+  const top = setaTop(SETA.at, run.setaHeading, SETA.length);
+  ctx.fillStyle = SETA.head;
+  poly(top.white);
   ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = SETA.tail;
+  poly(top.orange);
+  ctx.fill();
   ctx.strokeStyle = INK;
   ctx.lineWidth = 4;
   ctx.lineJoin = 'round';
   poly(setaShape(SETA.at, run.setaHeading, SETA.length));
-  ctx.fill();
   ctx.stroke();
 
   // The target.

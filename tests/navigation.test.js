@@ -525,15 +525,15 @@ test('texts: each language gives its own method\'s numbers', () => {
 });
 
 test('windsock: outside the landing area, and on the planning map never over the seta, whatever the wind', async () => {
-  const { WINDSOCK, windsockShape, windsockIcon, SETA, planScale } = await import('../js/navigation/view.js');
+  const { WINDSOCK, windsockShape, windsockIcon, planScale } = await import('../js/navigation/view.js');
   const { landing } = buildDropzone();
   assert.ok(WINDSOCK.at.y < landing.y0, 'its pole stands south of the landing area, not in it');
   for (const { method, seta, run, points } of worstZooms()) {
     const { marks } = planScale(run, points);
     const icon = windsockIcon(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks);
-    const ring = SETA.length * SETA.ring * marks;
-    const closest = Math.min(...icon.outline.map((q) => distance(q, SETA.at)));
-    assert.ok(closest > ring + 10, `${method.id} ${seta}°: the windsock comes ${Math.round(closest - ring)} m from the seta's ring`);
+    const shapes = await setaOnPlanMap(seta, marks);
+    const closest = Math.min(...icon.outline.map((q) => toShapes(q, shapes)));
+    assert.ok(closest > 10, `${method.id} ${seta}°: the windsock comes ${Math.round(closest)} m from the seta`);
   }
   // It streams downwind: the opposite way from the seta.
   const { bands } = windsockShape(WINDSOCK.at, 180, 50); // wind blowing south, seta pointing north
@@ -601,10 +601,10 @@ test('planning map: no option badge, placed pin or holding area covers the seta 
   const AREA_GAP_M = 25; // a holding area's dashed edge keeps a visible gap from both
   for (const { method, seta, run, points } of worstZooms()) {
     const { k, marks } = planScale(run, points);
-    const ring = SETA.length * SETA.ring * marks;
+    const shapes = await setaOnPlanMap(seta, marks);
     const sockPts = windsockIcon(WINDSOCK.at, (seta + 180) % 360, WINDSOCK.mapLength * marks).outline;
     const clear = (pos, radius, what) => {
-      assert.ok(distance(pos, SETA.at) - ring - radius > 0, `${method.id} ${seta}°: ${what} covers the seta`);
+      assert.ok(toShapes(pos, shapes) - radius > 0, `${method.id} ${seta}°: ${what} covers the seta`);
       assert.ok(Math.min(...sockPts.map((q) => distance(pos, q))) - radius > 0, `${method.id} ${seta}°: ${what} covers the windsock`);
     };
     const placed = {};
@@ -664,3 +664,46 @@ test('windsock: on the maps it stands on its spot, its pole up the map and the s
     }
   }
 });
+
+test("seta: like Boituva's, a white arrow with an orange fin on its tail end, and no circle around it", async () => {
+  const { SETA, setaShape, setaFin, setaTop } = await import('../js/navigation/view.js');
+  assert.equal(SETA.head, '#FFFFFF');
+  assert.equal(SETA.tail, '#FF6A13');
+  assert.equal(SETA.ring, undefined, 'no circle around it');
+  assert.ok(SETA.bodyHeight > 0, 'in flight, a low box');
+  // Pointing north, its middle at (0, 0), 100 m long: the fin is a panel on the tail end, from 30 m
+  // behind the middle to the tail, about as tall as it is long, not a triangle: a flat top, a
+  // vertical back edge and its front top corner cut off.
+  const { front, tail, height } = setaFin({ x: 0, y: 0 }, 0, 100);
+  assert.ok(Math.abs(front.y + 30) < 1e-9 && Math.abs(tail.y + 50) < 1e-9, 'from 30 m behind the middle to the tail end');
+  assert.ok(Math.abs(height - 22) < 1e-9 && height / (front.y - tail.y) > 0.9 && height / (front.y - tail.y) < 1.3, 'about as tall as it is long');
+  assert.equal(SETA.finShape.length, 5, 'five corners, not three');
+  assert.ok(SETA.finShape.some(([u, v]) => u === 1 && v === 1) && SETA.finShape.some(([u, v]) => u === 1 && v === 0), 'a vertical back edge, the full height');
+  assert.ok(SETA.finShape.filter(([, v]) => v === 1).length === 2, 'a flat top');
+  assert.equal(Math.min(...setaShape({ x: 0, y: 0 }, 0, 100).map((q) => q.y)), tail.y, "the fin's tail is the arrow's end");
+  // Seen from above (the maps): white, orange from where the fin starts to the tail.
+  const { white, orange } = setaTop({ x: 0, y: 0 }, 0, 100);
+  assert.ok(white.every((q) => q.y >= front.y - 1e-9), 'white ahead of the fin');
+  assert.ok(orange.every((q) => q.y <= front.y + 1e-9) && Math.min(...orange.map((q) => q.y)) === tail.y, 'orange from the fin to the tail');
+});
+
+/** The seta as the planning map draws it, at its zoom (the orange tail end lies inside it). */
+async function setaOnPlanMap(seta, marks) {
+  const { SETA, setaShape } = await import('../js/navigation/view.js');
+  return [setaShape(SETA.at, seta, SETA.length * SETA.mapScale * marks)];
+}
+
+/** How far a point is from the nearest of some polygons' edges (0 inside one). */
+function toShapes(p, shapes) {
+  const inside = (poly) => poly.reduce((hit, a, i) => {
+    const b = poly[(i + 1) % poly.length];
+    return (a.y > p.y) !== (b.y > p.y) && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x ? !hit : hit;
+  }, false);
+  const toSegment = (a, b) => {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(p.x - (a.x + dx * t), p.y - (a.y + dy * t));
+  };
+  return Math.min(...shapes.map((poly) => (inside(poly) ? 0 : Math.min(...poly.map((a, i) => toSegment(a, poly[(i + 1) % poly.length]))))));
+}

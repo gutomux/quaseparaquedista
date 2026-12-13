@@ -22,18 +22,57 @@ const DZ = (() => {
 })();
 /**
  * The seta, the same in every view: a fixed spot inside the landing area, in its south-east
- * corner, as at real drop zones. Only its direction changes with the wind. A circle around it
- * (`ring`, its radius as a share of the seta's length) makes it easy to find. The corner keeps it
- * clear of the planning map's options and pins (and of the holding areas, just outside); a test
- * checks it.
+ * corner, as at real drop zones. Only its direction changes with the wind. Like the seta at
+ * Boituva, it is a long, low box (`bodyHeight` times its length, light grey sides, its top white and
+ * orange under the fin) shaped
+ * as an arrow, turning on a pole in its middle, with an orange fin standing on its tail end, which
+ * keeps it pointing into the wind like a weathervane: a flat panel from `finStart` of the way from
+ * the middle to the tail, back to the tail, `finHeight` times the arrow's length tall (about as tall
+ * as it is long), its front top corner cut off (`finShape`: its corners, from the fin's front to
+ * the tail and from the box's top to the fin's top).
+ * Seen from above, on the maps, it is a white arrow whose tail end, where the fin stands, is
+ * orange; it is drawn `mapScale` times longer than on the ground, with no circle around it. The
+ * corner keeps it clear of the planning map's options and pins (and of the holding areas, just
+ * outside); a test checks it.
  */
-export const SETA = { at: { x: 450, y: -450 }, length: 67, ring: 0.75 };
-/** The circle around the seta on a map, under the arrow. */
-function appendSetaRing(root, scale = 1) {
-  const c = SETA.at;
-  root.append(svg('circle', { class: 'nm-seta-ring', cx: mx(c).toFixed(1), cy: my(c).toFixed(1), r: (SETA.length * SETA.ring * scale).toFixed(1) }));
+export const SETA = {
+  at: { x: 450, y: -450 }, length: 67, mapScale: 1.5, finStart: 0.6, finHeight: 0.22, bodyHeight: 0.035,
+  finShape: [[0, 0], [1, 0], [1, 1], [0.35, 1], [0, 0.45]], finShade: '#C9480F',
+  head: '#FFFFFF', tail: '#FF6A13', side: '#C9CED6',
+};
+/** The seta's fin on the ground: its front and tail ends on the arrow's axis, and its height at the tail. */
+export function setaFin(at, heading, length) {
+  const back = unit(heading + 180);
+  const half = length / 2;
+  const along = (s) => ({ x: at.x + back.x * s, y: at.y + back.y * s });
+  return { front: along(half * SETA.finStart), tail: along(half), height: length * SETA.finHeight };
 }
-const setaCenter = () => SETA.at;
+/**
+ * The seta seen from above: white, and orange on its tail end, where the fin stands (from the
+ * fin's front to the tail).
+ * @returns {{white: Array<{x, y}>, orange: Array<{x, y}>}}
+ */
+export function setaTop(at, heading, length) {
+  const [tip, wingL, innerL, tailL, tailR, innerR, wingR] = setaShape(at, heading, length);
+  // The shaft's sides run from 0.2 half-lengths ahead of the middle to 1 behind it; the fin starts
+  // `finStart` half-lengths behind the middle.
+  const t = (0.2 + SETA.finStart) / 1.2;
+  const cut = (a, b) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+  const finL = cut(innerL, tailL);
+  const finR = cut(innerR, tailR);
+  return { white: [tip, wingL, innerL, finL, finR, innerR, wingR], orange: [finL, tailL, tailR, finR] };
+}
+/** The seta on a map: white, its tail end orange, and one dark edge around the arrow. */
+function appendSeta(root, heading, length) {
+  const { white, orange } = setaTop(SETA.at, heading, length);
+  const g = svg('g', { class: 'nm-seta' });
+  g.append(
+    svg('polygon', { class: 'nm-seta-white', points: toPoints(white) }),
+    svg('polygon', { class: 'nm-seta-orange', points: toPoints(orange) }),
+    svg('polygon', { class: 'nm-seta-edge', points: toPoints(setaShape(SETA.at, heading, length)) }),
+  );
+  root.append(g);
+}
 
 /**
  * The windsock: a pole between the runway and the landing area, south-west of the seta, with an
@@ -119,6 +158,18 @@ function appendWindsock(root, windHeading, scale = 1) {
  * pin or holding area ever covers them.
  */
 const PLAN_MARKS = 1;
+/**
+ * The student on the maps: a blue location dot (a white ring around a blue dot, in a soft halo),
+ * sizes in meters per unit of zoom; in flight, a cone `cone` meters long and `coneDeg` to each side
+ * shows where the canopy faces.
+ */
+const YOU = { color: '#1D6FE0', halo: 80, ring: 40, dot: 28, cone: 190, coneDeg: 32 };
+function youDot(at, scale) {
+  const g = svg('g', { class: 'nm-you' });
+  const c = (cls, r) => svg('circle', { class: cls, cx: mx(at).toFixed(1), cy: my(at).toFixed(1), r: (r * scale).toFixed(1) });
+  g.append(c('nm-you-halo', YOU.halo), c('nm-you-ring', YOU.ring), c('nm-you-dot', YOU.dot));
+  return g;
+}
 /** The planning map's numbered option badges and placed pins: their radius, in meters per unit of zoom. */
 export const PLAN_SYMBOLS = Object.freeze({ badge: 70 * 1.25, pin: 46 * 1.2 });
 
@@ -410,8 +461,7 @@ export class NavigationView {
     appendDropzone(root, MAP_RANGE);
     appendTarget(root, k);
     appendWindsock(root, (run.setaHeading + 180) % 360, marks);
-    appendSetaRing(root, marks);
-    root.append(svg('polygon', { class: 'nm-seta', points: toPoints(setaShape(setaCenter(run.setaHeading), run.setaHeading, SETA.length * marks)) }));
+    appendSeta(root, run.setaHeading, SETA.length * SETA.mapScale * marks);
 
     // What the student has already placed.
     if (placed.H) root.append(svg('polygon', { class: 'nm-holding', points: toPoints(holdingShape(placed.H, run.setaHeading)) }));
@@ -420,10 +470,9 @@ export class NavigationView {
     if (path.length > 1) root.append(svg('polyline', { class: 'nm-path', points: toPoints(path) }));
     for (const key of order) this.pin(root, placed[key], key === 'H' ? '' : key, 'nm-pin is-placed', k);
 
-    // The student, where the canopy opened.
-    const you = svg('g', { class: 'nm-you', transform: `translate(${mx(run.start)} ${my(run.start)}) rotate(${run.start.heading}) scale(${k * 1.4})` });
-    you.append(svg('path', { d: 'M0 -55 L34 30 L0 14 L-34 30 Z' }));
-    root.append(you);
+    // The student, where the canopy opened: a blue location dot, like a phone map's, with nothing
+    // that points (an arrow here was easy to read as the wind or the landing direction).
+    root.append(youDot(run.start, k));
 
     // The options for the current step.
     if (options) {
@@ -657,18 +706,14 @@ export class NavigationView {
       const dist = Math.hypot(dx, dy);
       if (dx * fwd.x + dy * fwd.y > -10 && dist < reach) standing.push({ kind: 'windsock', obj: WINDSOCK, dist });
     }
+    {
+      const dx = SETA.at.x - flight.x;
+      const dy = SETA.at.y - flight.y;
+      const dist = Math.hypot(dx, dy);
+      if (dx * fwd.x + dy * fwd.y > -SETA.length && dist < reach) standing.push({ kind: 'seta', obj: SETA, dist });
+    }
     fill(polygon(circle({ x: 0, y: 0 }, TARGET.gravel)), PALETTE.gravel);
     fill(polygon(circle({ x: 0, y: 0 }, TARGET.center, 14)), PALETTE.target);
-    // The circle around the seta: a slightly darker disc with a white edge, then the arrow.
-    const ring = polygon(circle(SETA.at, SETA.length * SETA.ring, 40));
-    fill(ring, 'rgba(17,19,23,.22)');
-    if (ring.length > 2) {
-      const d = Math.max(1, Math.hypot(SETA.at.x - flight.x, SETA.at.y - flight.y, height));
-      ctx.lineWidth = Math.max(1.5, (focal * 3) / d);
-      ctx.strokeStyle = color('--nav-seta');
-      ctx.stroke();
-    }
-    fill(polygon(setaShape(setaCenter(run.setaHeading), run.setaHeading, SETA.length)), color('--nav-seta'));
 
     // Haze toward the horizon, like looking through miles of air.
     const haze = ctx.createLinearGradient(0, horizon, 0, horizon + (h - horizon) * 0.45);
@@ -684,6 +729,10 @@ export class NavigationView {
     for (const { kind, obj } of standing) {
       if (kind === 'windsock') {
         this.drawWindsock(ctx, flight, { camera, project, near, focal });
+        continue;
+      }
+      if (kind === 'seta') {
+        this.drawSeta(run.setaHeading, eye, { polygon, fill, ctx });
         continue;
       }
       if (kind === 'flag') {
@@ -820,6 +869,47 @@ export class NavigationView {
     }
 
     this.drawFirstPerson(ctx, w, h, flight, look, { pitchDeg: (pitch * 180) / Math.PI, focal, cy });
+  }
+
+  /**
+   * The seta in flight, like the real one: a long, low box shaped as an arrow (its sides facing
+   * you, light grey, the walls facing east or west a little darker, as on the buildings), its top
+   * white and orange under the fin, then its orange fin standing on the tail end, rising at 45° to its full height at the
+   * tail.
+   */
+  drawSeta(heading, eye, { polygon, fill, ctx }) {
+    const outline = setaShape(SETA.at, heading, SETA.length);
+    const h = SETA.length * SETA.bodyHeight;
+    // The outline's turning sense picks each wall's outward side.
+    const area = outline.reduce((sum, a, i) => { const b = outline[(i + 1) % outline.length]; return sum + a.x * b.y - b.x * a.y; }, 0);
+    const walls = outline.map((a, i) => {
+      const b = outline[(i + 1) % outline.length];
+      const out = area < 0 ? { x: -(b.y - a.y), y: b.x - a.x } : { x: b.y - a.y, y: -(b.x - a.x) };
+      return { a, b, out, d: Math.hypot((a.x + b.x) / 2 - eye.x, (a.y + b.y) / 2 - eye.y) };
+    }).filter((w) => w.out.x * (eye.x - w.a.x) + w.out.y * (eye.y - w.a.y) > 0).sort((p, q) => q.d - p.d);
+    for (const { a, b, out } of walls) {
+      const wall = polygon([a, b, { ...b, e: h }, { ...a, e: h }]);
+      fill(wall, SETA.side);
+      if (Math.abs(out.x) > Math.abs(out.y)) fill(wall, 'rgba(0,0,0,.15)');
+    }
+    // Its top: white, and orange under the fin, as seen from above on the maps.
+    const top = setaTop(SETA.at, heading, SETA.length);
+    fill(polygon(top.white.map((q) => ({ ...q, e: h }))), SETA.head);
+    fill(polygon(top.orange.map((q) => ({ ...q, e: h }))), SETA.tail);
+    // The fin: a flat orange panel on the tail end, its front top corner cut off; the side you see is
+    // darker when the sun is on the other side.
+    const { front, tail, height } = setaFin(SETA.at, heading, SETA.length);
+    const corner = ([u, v]) => ({ x: front.x + (tail.x - front.x) * u, y: front.y + (tail.y - front.y) * u, e: h + height * v });
+    const fin = polygon(SETA.finShape.map(corner));
+    const across = unit(heading + 90);
+    const seen = Math.sign(across.x * (eye.x - front.x) + across.y * (eye.y - front.y)) || 1;
+    const sunLit = seen * (across.x * WINDSOCK.sun.x + across.y * WINDSOCK.sun.y) > 0;
+    fill(fin, sunLit ? SETA.tail : SETA.finShade);
+    if (fin.length > 2) {
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(0,0,0,.35)';
+      ctx.stroke();
+    }
   }
 
   /**
@@ -1014,21 +1104,31 @@ export class NavigationView {
       appendDropzone(root, MINI_RANGE);
       appendTarget(root, 1.6);
       appendWindsock(root, flight.windHeading, 1.5);
-      appendSetaRing(root, 1.5);
-      root.append(svg('polygon', { class: 'nm-seta', points: toPoints(setaShape(setaCenter(run.setaHeading), run.setaHeading, SETA.length * 1.5)) }));
+      appendSeta(root, run.setaHeading, SETA.length * SETA.mapScale * 1.5);
       if (guides) {
         const p = flight.points;
         root.append(svg('polygon', { class: 'nm-holding', points: toPoints(holdingShape(p.H, run.setaHeading)) }));
         root.append(svg('polyline', { class: 'nm-path', points: toPoints([p.A, p.B, p.C, p.X]) }));
       }
       this.miniTrack = svg('polyline', { class: 'nm-track' });
+      // The student: the same blue dot as on the planning map, with a cone fading ahead of it for
+      // where the canopy faces (it turns with the heading below).
+      const defs = svg('defs');
+      const fade = svg('radialGradient', { id: 'nm-you-cone', cx: 0, cy: 0, r: YOU.cone, gradientUnits: 'userSpaceOnUse' });
+      fade.append(svg('stop', { offset: 0, 'stop-color': YOU.color, 'stop-opacity': 0.6 }), svg('stop', { offset: 1, 'stop-color': YOU.color, 'stop-opacity': 0 }));
+      defs.append(fade);
+      const spread = (YOU.coneDeg * Math.PI) / 180;
+      const sx = (YOU.cone * Math.sin(spread)).toFixed(1);
+      const sy = (-YOU.cone * Math.cos(spread)).toFixed(1);
+      this.miniHeading = svg('path', { class: 'nm-you-cone', d: `M0 0 L-${sx} ${sy} A${YOU.cone} ${YOU.cone} 0 0 1 ${sx} ${sy} Z`, fill: 'url(#nm-you-cone)' });
       this.miniYou = svg('g', { class: 'nm-you' });
-      this.miniYou.append(svg('path', { d: 'M0 -80 L50 45 L0 22 L-50 45 Z' }));
-      root.append(this.miniTrack, this.miniYou);
+      this.miniYou.append(this.miniHeading, ...youDot({ x: 0, y: 0 }, 1.6).children);
+      root.append(defs, this.miniTrack, this.miniYou);
       this.miniMap.replaceChildren(root);
     }
     this.miniTrack.setAttribute('points', toPoints([...flight.track, flight]));
-    this.miniYou.setAttribute('transform', `translate(${mx(flight).toFixed(1)} ${my(flight).toFixed(1)}) rotate(${flight.heading.toFixed(1)})`);
+    this.miniYou.setAttribute('transform', `translate(${mx(flight).toFixed(1)} ${my(flight).toFixed(1)})`);
+    this.miniHeading.setAttribute('transform', `rotate(${flight.heading.toFixed(1)})`);
   }
 
   /**
