@@ -1,24 +1,195 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  Every page of the site, for search engines (robots.txt points here), under the address the site's
-  own links use: the welcome page is the site's root, the others have no ".html". A test checks that
-  it lists exactly the site's pages: add a new page here when you add it to the site.
--->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://quaseparaquedista.com.br/</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/glossary</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/wingload</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/freefall</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/navigation</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/equipamento</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/materiais-instrucao</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/apostila-aff</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/revisao-emergencias-aff</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/aff-videos</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/uspa-update</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/traveling</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/tres-argolas</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/aad</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/rsl-skyhook</loc></url>
-  <url><loc>https://quaseparaquedista.com.br/sobre</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://quaseparaquedista.com.br/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/glossary</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/glossary"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/glossary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/glossary"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/glossary</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/glossary"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/glossary"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/glossary"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/wingload</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/wingload"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/wing-loading"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/wing-loading"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/wing-loading</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/wingload"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/wing-loading"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/wing-loading"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/freefall</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/freefall"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/freefall-simulator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/freefall-simulator"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/freefall-simulator</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/freefall"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/freefall-simulator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/freefall-simulator"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/navigation</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/navigation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/landing-pattern-simulator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/landing-pattern-simulator"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/landing-pattern-simulator</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/navigation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/landing-pattern-simulator"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/landing-pattern-simulator"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/equipamento</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/equipamento"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/skydiving-gear-3d"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/skydiving-gear-3d"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/skydiving-gear-3d</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/equipamento"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/skydiving-gear-3d"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/skydiving-gear-3d"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/materiais-instrucao</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/materiais-instrucao"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/training-materials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/training-materials"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/training-materials</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/materiais-instrucao"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/training-materials"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/training-materials"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/apostila-aff</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/apostila-aff"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aff-handbook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aff-handbook"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/aff-handbook</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/apostila-aff"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aff-handbook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aff-handbook"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/revisao-emergencias-aff</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/revisao-emergencias-aff"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aff-emergency-review"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aff-emergency-review"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/aff-emergency-review</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/revisao-emergencias-aff"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aff-emergency-review"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aff-emergency-review"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/aff-videos</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/aff-videos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aff-videos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aff-videos"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/aff-videos</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/aff-videos"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aff-videos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aff-videos"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/uspa-update</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/uspa-update"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/uspa-skydiver-update"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/uspa-skydiver-update"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/uspa-skydiver-update</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/uspa-update"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/uspa-skydiver-update"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/uspa-skydiver-update"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/traveling</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/traveling"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/flying-with-a-parachute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/flying-with-a-parachute"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/flying-with-a-parachute</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/traveling"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/flying-with-a-parachute"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/flying-with-a-parachute"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/tres-argolas</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/tres-argolas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/3-ring-release-system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/3-ring-release-system"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/3-ring-release-system</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/tres-argolas"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/3-ring-release-system"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/3-ring-release-system"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/aad</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/aad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aad"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/aad</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/aad"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aad"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/rsl-skyhook</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/rsl-skyhook"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/rsl-skyhook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/rsl-skyhook"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/rsl-skyhook</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/rsl-skyhook"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/rsl-skyhook"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/rsl-skyhook"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/sobre</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/about"/>
+  </url>
+  <url>
+    <loc>https://quaseparaquedista.com.br/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/about"/>
+  </url>
 </urlset>

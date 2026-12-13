@@ -9,6 +9,7 @@
 
 import { shareLink } from './share.js';
 import { QUANTITY, parseQuantity, formatQuantity, currentUnits } from './units.js';
+import { localHref } from './routes.js';
 
 /** Small helper to create an element with a class and optional text. */
 function el(tag, className, text) {
@@ -29,7 +30,8 @@ function appendSegments(parent, segments) {
  * The formatting long texts may use (e.g. the travel guide): **bold**, *emphasis* and
  * [link text](address). An address is another site (https://…), a place on the page (#…) or
  * another page of this site by its name, with no ".html" (glossary, revisao-emergencias-aff#…,
- * or apostila-aff#page=37 for a page of the PDF it shows).
+ * or apostila-aff#page=37 for a page of the PDF it shows). Pages go by their Portuguese name in
+ * every language's texts; the link is written for the page's language (see js/routes.js).
  */
 const RICH = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(((?:https:\/\/|#)[^)\s]+|[a-z0-9-]+(?:#[\w=-]+)?)\)/g;
 
@@ -84,7 +86,7 @@ export function renderRich(node, text, t) {
       return emphasis;
     }
     const link = el('a', '', part);
-    link.href = href;
+    link.setAttribute('href', localHref(href, t.locale));
     if (href.startsWith('https://')) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';

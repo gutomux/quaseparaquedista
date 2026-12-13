@@ -36,7 +36,7 @@ test('menu: every page in the menu exists, and every page is reachable from it',
 test('every page has the same top: the title, then the menu, and no old back links', () => {
   for (const page of files) {
     const html = readFileSync(new URL(page, ROOT), 'utf8');
-    assert.match(html, /<header class="page-top">\s*<h1 class="page-title[^"]*"[^>]*>[\s\S]*?<\/h1>\s*<nav class="site-nav" data-site-nav><\/nav>\s*<\/header>/, `${page} has the shared title and menu row`);
+    assert.match(html, /<header class="page-top">\s*<h1 class="page-title[^"]*"[^>]*>[\s\S]*?<\/h1>\s*<nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden>(?:<li><a href="[^"]+"[^>]*>[^<]+<\/a><\/li>)+<\/ul><\/nav>\s*<\/header>/, `${page} has the shared title and menu row`);
     assert.ok(!html.includes('back-home'), `${page} has no separate back link`);
   }
 });

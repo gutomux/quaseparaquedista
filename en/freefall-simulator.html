@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-US" data-page="freefall" data-alternate="../freefall">
+<head>
+  <meta charset="utf-8">
+  <script src="../js/page-lang.js?v=2026-12-13.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="See how body position changes a skydiver's flight in freefall." data-i18n-attr="content: freefall.meta.description">
+  <title>Freefall Simulator</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="canonical" href="https://quaseparaquedista.com.br/en/freefall-simulator">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/freefall">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/freefall-simulator">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/freefall-simulator">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="../css/styles.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="../css/freefall.css?v=2026-12-13.1">
+  <script type="module" src="../js/freefall/main.js?v=2026-12-13.1"></script>
+  <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
+  <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-title-key="freefall.meta.title">
+  <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
+  <main class="ff-main">
+    <header class="page-top">
+      <h1 class="page-title"><span data-i18n="freefall.heading.line1">Freefall</span><br><span data-i18n="freefall.heading.line2">simulator</span></h1>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Home</a></li><li><a href="glossary">Skydiving glossary</a></li><li><a href="wing-loading">Wing load</a></li><li><a href="freefall-simulator">Freefall simulator</a></li><li><a href="landing-pattern-simulator">Landing pattern simulator</a></li><li><a href="skydiving-gear-3d">3D gear</a></li><li><a href="training-materials">Training materials</a></li><li><a href="flying-with-a-parachute">Traveling with your rig</a></li><li><a href="3-ring-release-system">3-ring release system</a></li><li><a href="aad">AAD</a></li><li><a href="rsl-skyhook">RSL &amp; Skyhook</a></li><li><a href="about">About us</a></li><li><a href="../freefall" lang="pt-BR" hreflang="pt-BR">Português</a></li></ul></nav>
+    </header>
+    <p class="intro" data-i18n="freefall.intro">The skydiver below is you in freefall. How do you want them to fly? Choose wisely.</p>
+
+    <!-- Scene and buttons side by side on wide screens; on phones the scene stays on screen above the buttons. -->
+    <div class="ff-layout">
+      <div class="ff-stage">
+        <div class="ff-scene-box">
+          <div id="scene" class="ff-scene"></div>
+          <div id="motion-note" class="ff-motion-note" hidden>
+            <p data-i18n="freefall.motionNote.text">The animation is paused because your system asks for less motion on screen.</p>
+            <button id="motion-start" class="ff-action" type="button" data-i18n="freefall.motionNote.start">Start animation</button>
+          </div>
+          <!-- First visit: what to try first. -->
+          <div id="ff-tip" class="ff-tip" hidden>
+            <p><strong data-i18n="freefall.tip.label">Tip:</strong> <span id="ff-tip-text"></span></p>
+            <button id="ff-tip-try" class="ff-action" type="button" data-i18n="freefall.tip.try">Try it</button>
+            <button id="ff-tip-close" class="ff-tip-close" type="button" data-i18n-attr="aria-label: freefall.tip.close; title: freefall.tip.close" aria-label="Close tip" title="Close tip">✕</button>
+          </div>
+        </div>
+        <div class="ff-readout">
+          <p><span class="ff-readout-label" data-i18n="freefall.status.label">Movement</span> <strong id="movement"></strong></p>
+        </div>
+        <!-- Phones and tablets: the latest change explained, right under the scene and stuck to the top
+             with it while the buttons scroll. Wide screens show the full caption instead. -->
+        <div id="ff-strip" class="ff-strip" aria-live="polite"></div>
+      </div>
+
+      <div class="ff-panel">
+        <div id="controls" class="ff-controls"></div>
+        <!-- Same look as the position groups above (built by view.js), for the simulation itself. -->
+        <fieldset class="ff-group ff-sim-group">
+          <legend data-i18n="freefall.groups.simulation">Controls</legend>
+          <button id="reset" class="ff-toggle" type="button" data-i18n="freefall.reset">Neutral position</button>
+          <button id="pause" class="ff-toggle" type="button" aria-pressed="false" data-i18n="freefall.pause">Pause</button>
+        </fieldset>
+      </div>
+
+      <!-- Wide screens: everything that's on, explained, with notes on combinations (under the scene). -->
+      <div class="ff-caption" id="caption" aria-live="polite"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p class="disclaimer" role="note" data-i18n="freefall.disclaimer">This animation is a learning aid to help you understand how freefall works. Trust your instructor, and always take your questions to them.</p>
+  </footer>
+
+  <noscript><p class="noscript">This simulator needs JavaScript. / Este simulador precisa de JavaScript para funcionar.</p></noscript>
+</body>
+</html>

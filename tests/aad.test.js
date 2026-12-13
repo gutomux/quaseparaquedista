@@ -239,7 +239,9 @@ test('AAD guide: every "On this page" link goes to its section, and every source
 test('AAD guide: the drawings in the page are the ones the script draws', async () => {
   const { drawings, render } = await import('../scripts/draw-aad.mjs');
   for (const name of Object.keys(drawings())) assert.match(html, new RegExp(`<!-- drawing:${name} -->`), name);
-  assert.ok(html === render(html), 'run "node scripts/draw-aad.mjs" to update the drawings in aad.html');
+  // The page holds the drawings with their Portuguese labels written in (scripts/build-pages.mjs).
+  const { fillSource } = await import('../scripts/build-pages.mjs');
+  assert.ok(html === fillSource(render(html), 'aad'), 'run "node scripts/draw-aad.mjs" to update the drawings in aad.html');
   // Their labels are texts in both languages.
   const labels = [...Object.values(drawings()).join('').matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(labels.length >= 9);

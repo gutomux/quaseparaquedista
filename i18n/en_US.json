@@ -26,6 +26,10 @@
     },
     "suggestThis": "Suggest “{query}” for the glossary."
   },
+  "index": {
+    "title": "All terms, A to Z",
+    "letters": "Jump to a letter"
+  },
   "examples": {
     "label": "Try",
     "items": [

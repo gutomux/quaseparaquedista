@@ -61,7 +61,9 @@ test('3-ring guide: the slow-motion video, and every "On this page" link goes to
 test('3-ring guide: the drawings in the page are the ones the script draws', async () => {
   const { drawings, render } = await import('../scripts/draw-tres-argolas.mjs');
   for (const name of Object.keys(drawings())) assert.match(html, new RegExp(`<!-- drawing:${name} -->`), name);
-  assert.ok(html === render(html), 'run "node scripts/draw-tres-argolas.mjs" to update the drawings in tres-argolas.html');
+  // The page holds the drawings with their Portuguese labels written in (scripts/build-pages.mjs).
+  const { fillSource } = await import('../scripts/build-pages.mjs');
+  assert.ok(html === fillSource(render(html), 'tres-argolas'), 'run "node scripts/draw-tres-argolas.mjs" to update the drawings in tres-argolas.html');
 });
 
 test('3-ring guide drawings: each ring rests on the next one with its webbing through it, and the grommet sits inside the small ring', async () => {

@@ -101,7 +101,28 @@ mark{background:var(--mark);color:inherit;border-radius:.2rem;padding:0 .05em}
   border-radius:999px;padding:.3rem .85rem;cursor:pointer
 }
 .chip:hover,.chip:focus-visible{border-color:var(--ink);outline:none}
-#result{margin-top:1.25rem}
+/* The glossary from A to Z, below the search (written by npm run build). */
+.az{margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.az h2{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(1.35rem,4.5vw,1.8rem);line-height:1.1;margin:0 0 1rem;text-wrap:balance}
+.az-letters{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.5rem}
+.az-letters a{
+  display:inline-flex;align-items:center;justify-content:center;min-width:2.5rem;min-height:2.5rem;padding:0 .4rem;
+  font-weight:700;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:.7rem
+}
+.az-letters a:hover{border-color:var(--ink)}
+.az-letters a:focus-visible,.az dt a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.az-group h3{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.5rem;margin:1.75rem 0 .5rem;padding-bottom:.25rem;border-bottom:2px solid var(--line);scroll-margin-top:5rem}
+.az dl{margin:0}
+.az-entry{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.az-entry:last-child{border-bottom:0}
+.az dt{font-weight:700;overflow-wrap:anywhere}
+.az dt a{color:var(--ink);text-underline-offset:.2em}
+.az-stands{font-weight:400}
+.az-stands::before{content:"· ";color:var(--ink-soft)}
+.az-other{font-weight:400;font-style:italic;color:var(--ink-soft)}
+.az-other::before{content:"· ";font-style:normal}
+.az dd{margin:.2rem 0 0;color:var(--ink-soft);max-width:40rem}
+#result{margin-top:1.25rem;scroll-margin-top:5rem}
 #result:empty{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:1.25rem;padding:1.6rem 1.6rem 1.4rem;box-shadow:var(--shadow)}
 .card .kind{display:inline-block;margin:0 0 .6rem}
@@ -327,13 +348,27 @@ footer:has(+ .feedback:not([hidden])){padding-bottom:1.5rem}
 .site-lang{margin-top:.25rem;padding:.6rem .9rem .5rem;border-top:1px solid var(--line)}
 .site-lang-group{display:flex;align-items:center;gap:.5rem}
 .site-lang-label{flex:1;font-size:.9rem;color:var(--ink-soft)}
-.site-lang-option{
+.site-lang-option,.site-menu a.site-lang-option{
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 .6rem;text-decoration:none;
   font:inherit;font-size:.9rem;font-weight:700;min-width:3rem;min-height:2.5rem;cursor:pointer;
   color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:999px
 }
 .site-lang-option:hover{border-color:var(--ink)}
 .site-lang-option:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.site-lang-option[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.site-lang-option[aria-current="true"],.site-menu a.site-lang-option[aria-current="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink);cursor:default}
+/* "Read this page in English": a note floating at the bottom of the screen (see offerLanguage in js/nav.js). */
+.lang-offer{
+  position:fixed;z-index:9;left:50%;bottom:calc(.9rem + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+  display:flex;align-items:center;gap:.25rem;max-width:calc(100vw - 1.5rem);padding:.3rem .35rem .3rem 1rem;
+  background:var(--ink);color:var(--panel);border-radius:999px;box-shadow:0 12px 30px -12px rgba(10,37,64,.6)
+}
+.lang-offer-link{color:inherit;font-weight:700;font-size:.95rem;white-space:nowrap;text-underline-offset:.2em;padding:.45rem 0}
+.lang-offer-close{
+  font:inherit;font-size:1.3rem;line-height:1;width:2.5rem;height:2.5rem;cursor:pointer;
+  color:inherit;background:transparent;border:0;border-radius:999px
+}
+.lang-offer-close:hover{background:rgba(255,255,255,.16)}
+.lang-offer-link:focus-visible,.lang-offer-close:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .site-menu-name{font-weight:700;font-size:1.05rem}
 /* Groups: a small spaced title over their items, with a thin line above each group. */
 .site-menu-group{margin-top:.35rem;padding-top:.35rem;border-top:1px solid var(--line)}

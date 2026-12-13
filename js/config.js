@@ -2,13 +2,13 @@
  * App-wide settings. Change values here instead of inside the logic or view.
  */
 export const CONFIG = Object.freeze({
-  /** Path to the glossary data, relative to the pages. */
-  dataUrl: './data/glossary.json',
+  /** The glossary data. Found from this file, so pages in any folder (en/…) reach it. */
+  dataUrl: new URL('../data/glossary.json', import.meta.url).href,
   /** Folder with one interface-text file per locale, e.g. i18n/pt_BR.json. */
-  i18nPath: './i18n',
-  /** Locales the app ships with. The first match with the browser wins. */
+  i18nPath: new URL('../i18n', import.meta.url).href,
+  /** Locales the app ships with: each has its own pages (see js/routes.js). */
   supportedLocales: ['en_US', 'pt_BR'],
-  /** Used when the browser language is not supported, and as the data fallback. */
+  /** Used when a page doesn't say its language, and as the data fallback. */
   defaultLocale: 'en_US',
   /** Maximum number of suggestions shown under the search bar. */
   maxSuggestions: 8,

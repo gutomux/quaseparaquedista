@@ -60,7 +60,7 @@ test('travel guide: every box to tick is a real checkbox with its text as label,
   assert.deepEqual(lists.map((m) => m[1]), ['docs', 'trip']);
   const ids = [];
   for (const [, name, body] of lists) {
-    const boxes = [...body.matchAll(/<label class="guide-tick"><input type="checkbox" id="([\w-]+)"><span data-i18n(?:-rich)?="[^"]+"><\/span><\/label>/g)].map((m) => m[1]);
+    const boxes = [...body.matchAll(/<label class="guide-tick"><input type="checkbox" id="([\w-]+)"><span data-i18n(?:-rich)?="[^"]+">.+?<\/span><\/label>/g)].map((m) => m[1]);
     assert.equal(boxes.length, (body.match(/<li>/g) || []).length, `${name}: one box per item`);
     ids.push(...boxes);
     assert.match(html, new RegExp(`data-checklist-reset="${name}"`), `${name} has its "untick all" button`);

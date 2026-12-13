@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-US" data-page="equipamento" data-alternate="../equipamento">
+<head>
+  <meta charset="utf-8">
+  <script src="../js/page-lang.js?v=2026-12-13.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Turn a complete skydiving rig in 3D, see the name of every part, and open the flaps to check the pins, like in the gear check before a jump." data-i18n-attr="content: gear3d.meta.description">
+  <title>Skydiving gear in 3D</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="canonical" href="https://quaseparaquedista.com.br/en/skydiving-gear-3d">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/equipamento">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/skydiving-gear-3d">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/skydiving-gear-3d">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="../css/styles.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="../css/gear3d.css?v=2026-12-13.1">
+  <!-- The 3D library (scripts/build-three.mjs) starts downloading while the page's texts load. -->
+  <link rel="modulepreload" href="../js/vendor/three-0.187.0.min.js">
+  <script type="module" src="../js/gear3d/main.js?v=2026-12-13.1"></script>
+  <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
+  <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-title-key="gear3d.meta.title">
+  <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
+  <main class="g3-main">
+    <header class="page-top">
+      <h1 class="page-title" data-i18n="gear3d.heading">Skydiving gear in 3D</h1>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Home</a></li><li><a href="glossary">Skydiving glossary</a></li><li><a href="wing-loading">Wing load</a></li><li><a href="freefall-simulator">Freefall simulator</a></li><li><a href="landing-pattern-simulator">Landing pattern simulator</a></li><li><a href="skydiving-gear-3d">3D gear</a></li><li><a href="training-materials">Training materials</a></li><li><a href="flying-with-a-parachute">Traveling with your rig</a></li><li><a href="3-ring-release-system">3-ring release system</a></li><li><a href="aad">AAD</a></li><li><a href="rsl-skyhook">RSL &amp; Skyhook</a></li><li><a href="about">About us</a></li><li><a href="../equipamento" lang="pt-BR" hreflang="pt-BR">Português</a></li></ul></nav>
+    </header>
+    <p class="intro" data-i18n="gear3d.intro">Turn the rig any way you like. Hover over or tap a part to see its name, and open the flaps to see what is under them, like in the gear check before a jump.</p>
+
+    <!-- js/gear3d/: the 3D view (viewer.js, model.js), the parts dropdown and the info panel (main.js, parts.js). -->
+    <section class="g3" data-gear3d aria-labelledby="g3-title">
+      <h2 id="g3-title" class="sr" data-i18n="gear3d.viewer.title">The rig in 3D</h2>
+      <div class="g3-stage" data-stage>
+        <div class="g3-view" data-view>
+          <div class="g3-labels" data-labels aria-hidden="true"></div>
+          <p class="g3-status" data-status data-i18n="gear3d.viewer.loading">Loading the rig in 3D…</p>
+          <div class="g3-corner">
+            <button type="button" class="g3-icon" data-action="reset" data-needs-3d disabled data-i18n-attr="aria-label: gear3d.viewer.reset; title: gear3d.viewer.reset" aria-label="Start over" title="Start over">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5v4.2h4.2"/></svg>
+            </button>
+            <button type="button" class="g3-icon" data-action="fullscreen" aria-pressed="false" data-i18n-attr="aria-label: gear3d.viewer.fullscreen; title: gear3d.viewer.fullscreen" aria-label="Full screen" title="Full screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+          </div>
+          <!-- On phones and tablets, and in full screen, the chosen part's explanation: a card over the bottom of the view, where the eye already is (main.js). -->
+          <div class="g3-card" data-card aria-live="polite" hidden></div>
+        </div>
+        <div class="g3-toolbar">
+          <div class="g3-views" role="group" data-i18n-attr="aria-label: gear3d.viewer.views" aria-label="Views">
+            <button type="button" data-view-name="back" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.back">Back</button>
+            <button type="button" data-view-name="front" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.front">Front</button>
+            <button type="button" data-view-name="side" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.side">Side</button>
+            <button type="button" data-view-name="top" data-needs-3d disabled data-i18n="gear3d.viewer.viewNames.top">Top</button>
+          </div>
+          <div class="g3-switches">
+            <label class="g3-switch"><input type="checkbox" data-switch="names" data-needs-3d disabled><span data-i18n="gear3d.viewer.switches.names">Names</span></label>
+            <label class="g3-switch"><input type="checkbox" data-switch="jumper" checked data-needs-3d disabled><span data-i18n="gear3d.viewer.switches.jumper">Jumper</span></label>
+          </div>
+        </div>
+        <p class="g3-hint" data-i18n="gear3d.viewer.hint">Drag to turn, pinch or use the mouse wheel to zoom, and use two fingers to move. Tap a flap twice to open it.</p>
+      </div>
+
+      <div class="g3-side">
+        <!-- Every part in one dropdown, by group (main.js adds them from parts.js), above the panel that explains the chosen one on wide screens. -->
+        <div class="g3-parts">
+          <h2 class="g3-parts-title"><label for="g3-part" data-i18n="gear3d.list.title">Parts of the rig</label></h2>
+          <div class="g3-select">
+            <select id="g3-part" data-part-select>
+              <option value="" data-i18n="gear3d.list.choose">Choose a part</option>
+            </select>
+          </div>
+        </div>
+        <div class="g3-info" data-info aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="g3-refs" aria-labelledby="g3-refs-title">
+      <h2 id="g3-refs-title" data-i18n="gear3d.references.title">References</h2>
+      <ul>
+        <li data-i18n-rich="gear3d.references.cbpq">CBPq: <a href="aff-handbook">AFF Handbook</a>, PDF pages 18 and 19 (the parts of the rig) and 21 (the canopy), in Portuguese</li>
+        <li data-i18n-rich="gear3d.references.uspa">USPA: <a href="https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&amp;portalid=0" target="_blank" rel="noopener noreferrer">Skydiver's Information Manual<span class="sr"> (opens in a new tab)</span></a>, PDF page 16, "Basics of a Rig"</li>
+        <li data-i18n-rich="gear3d.references.upt">UPT: <a href="https://uptvector-store.mmstudio.si/en/configurator/vectorse/" target="_blank" rel="noopener noreferrer">Vector SE 3D configurator<span class="sr"> (opens in a new tab)</span></a>, the student rig the model's shape is based on</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer" role="note" data-i18n="gear3d.disclaimer">A simplified model of a student rig: details change from one manufacturer to another. This guide is educational and does not replace your rig manufacturer's manual, your instructor or a certified rigger.</p>
+  </footer>
+</body>
+</html>

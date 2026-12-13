@@ -1,41 +1,42 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="pt-BR" data-page="glossary" data-alternate="en/glossary">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-12-12.4"></script>
+  <script src="js/page-lang.js?v=2026-12-13.1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Search skydiving acronyms and terms in English or Portuguese." data-i18n-attr="content: meta.description">
-  <title>Skydiving Glossary</title>
+  <meta name="description" content="Pesquise siglas e termos de paraquedismo em português ou inglês, de AAD a carga alar." data-i18n-attr="content: meta.description">
+  <title>Glossário de Paraquedismo</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
   <link rel="canonical" href="https://quaseparaquedista.com.br/glossary">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/glossary">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/glossary">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/glossary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-12.4">
-  <script type="module" src="js/main.js?v=2026-12-12.4"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-13.1">
+  <script type="module" src="js/main.js?v=2026-12-13.1"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body data-title-key="meta.title">
   <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
   <main>
     <header class="page-top">
-      <h1 class="page-title"><span data-i18n="heading.line1">Skydiving</span><br><span data-i18n="heading.line2">glossary</span></h1>
-      <nav class="site-nav" data-site-nav></nav>
+      <h1 class="page-title"><span data-i18n="heading.line1">Glossário de</span><br><span data-i18n="heading.line2">paraquedismo</span></h1>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Início</a></li><li><a href="glossary">Glossário de paraquedismo</a></li><li><a href="wingload">Carga alar</a></li><li><a href="freefall">Simulador de queda livre</a></li><li><a href="navigation">Simulador de navegação</a></li><li><a href="equipamento">Equipamento em 3D</a></li><li><a href="materiais-instrucao">Materiais de instrução</a></li><li><a href="traveling">Viajar com paraquedas</a></li><li><a href="tres-argolas">Sistemas de 3 argolas</a></li><li><a href="aad">DAA</a></li><li><a href="rsl-skyhook">RSL e Skyhook</a></li><li><a href="sobre">Sobre nós</a></li><li><a href="en/glossary" lang="en-US" hreflang="en-US">English</a></li></ul></nav>
     </header>
-    <p class="intro" id="intro" data-i18n="intro"></p>
+    <p class="intro" id="intro" data-i18n="intro">É só digitar qualquer sigla ou termo de paraquedismo que… voilà! vai aparecer mais rápido que o tempo de queda livre (em pt-br ou ingrêis, você escolhe).</p>
 
     <div class="search">
       <div class="field">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
-        <label class="sr" for="q" data-i18n="search.label">Search the glossary</label>
-        <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-               role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list"
-               aria-describedby="intro" data-i18n-attr="placeholder: search.placeholder">
-        <button id="clear" type="button" data-i18n="search.clear">Clear</button>
+        <label class="sr" for="q" data-i18n="search.label">Pesquisar no glossário</label>
+        <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-describedby="intro" data-i18n-attr="placeholder: search.placeholder" placeholder="Digite uma sigla ou termo">
+        <button id="clear" type="button" data-i18n="search.clear">Limpar</button>
       </div>
-      <ul id="list" role="listbox" hidden data-i18n-attr="aria-label: search.suggestionsLabel"></ul>
+      <ul id="list" role="listbox" hidden data-i18n-attr="aria-label: search.suggestionsLabel" aria-label="Sugestões"></ul>
     </div>
     <!-- Shown when a search finds nothing, with a link to suggest the term. -->
     <div id="no-match" class="no-match" hidden></div>
@@ -45,11 +46,379 @@
 
     <div class="try" id="try"></div>
 
+    <!-- Every entry, A to Z, so each one is in the page for readers and search engines.
+         Written from data/glossary.json by "npm run build" (scripts/build-pages.mjs): never by hand.
+         A term opens its card above, like a search result (its link is the entry's address). -->
+    <section class="az" aria-labelledby="az-title">
+      <h2 id="az-title" data-i18n="index.title">Todos os termos, de A a Z</h2>
+      <div data-glossary-index>
+<nav class="az-letters" aria-label="Ir para a letra"><a href="#az-a">A</a><a href="#az-b">B</a><a href="#az-c">C</a><a href="#az-d">D</a><a href="#az-e">E</a><a href="#az-f">F</a><a href="#az-g">G</a><a href="#az-h">H</a><a href="#az-i">I</a><a href="#az-j">J</a><a href="#az-l">L</a><a href="#az-m">M</a><a href="#az-n">N</a><a href="#az-o">O</a><a href="#az-p">P</a><a href="#az-q">Q</a><a href="#az-r">R</a><a href="#az-s">S</a><a href="#az-t">T</a><a href="#az-u">U</a><a href="#az-v">V</a><a href="#az-w">W</a><a href="#az-z">Z</a></nav>
+<section class="az-group"><h3 id="az-a">A</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-hard-opening">Abertura forte</a> <span class="az-other" lang="en-US">Hard opening</span></dt><dd>Abertura do velame anormalmente brusca, que pode machucar o paraquedista.</dd></div>
+<div class="az-entry"><dt><a href="#term-premature-opening">Abertura prematura</a> <span class="az-other" lang="en-US">Premature opening</span></dt><dd>Quando o paraquedas abre antes da hora. Se isso acontecer na aeronave com a porta fechada: recolher e abraçar a parte exposta, afastar-se da porta, desligar o DAA e pousar com o avião. Se acontecer com a porta aberta e alguma parte do paraquedas sair pela porta, saltar imediatamente.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-aff">AFF</a> <span class="az-stands">Accelerated Freefall (queda livre acelerada)</span></dt><dd>O curso AFF (Accelerated Free Fall) ou Queda Livre Acelerada é a formação indicada para quem deseja aprender a saltar de paraquedas com mais autonomia. A sigla vem de Accelerated Freefall, ou queda livre acelerada, um método de ensino usado para preparar o aluno para realizar saltos com o próprio equipamento.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-aff-i-affi">AFF-I / AFFI</a> <span class="az-stands">AFF Instructor (instrutor de AFF)</span></dt><dd>Credencial da USPA para ensinar e saltar com alunos de AFF.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-agl">AGL</a> <span class="az-stands">Above Ground Level (acima do nível do solo)</span></dt><dd>Altitude medida a partir da área de pouso; o padrão para altitudes no paraquedismo.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ai">AI</a> <span class="az-stands">Aluno em Instrução</span></dt><dd>Significa 'Aluno em Instrução'. É a primeira categoria atribuída ao paraquedista. Similar às categorias da CNH, o paraquedismo tem várias categorias, que vão mudando ao longo do tempo, conforme o paraquedista vai evoluindo.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-aic">AIC</a> <span class="az-stands">Advanced Instructor Course (curso avançado de instrutor)</span></dt><dd>Antecessor histórico do curso de examinador da USPA.</dd></div>
+<div class="az-entry"><dt><a href="#term-altimeter">Altímetro</a> <span class="az-other" lang="en-US">Altimeter</span></dt><dd>Instrumento que mostra a altitude; usado no pulso ou no peito (visual) ou no capacete (sonoro).</dd></div>
+<div class="az-entry"><dt><a href="#term-audible-altimeter">Altímetro sonoro</a> <span class="az-other" lang="en-US">Audible altimeter</span></dt><dd>Aparelho no capacete que apita em altitudes programadas.</dd></div>
+<div class="az-entry"><dt><a href="#term-opening-altitude">Altitude de abertura</a> <span class="az-other" lang="en-US">Opening altitude</span></dt><dd>Altura planejada para comandar (abrir) o paraquedas. Durante o AFF, a altura planejada para os alunos é de 6.000 pés</dd></div>
+<div class="az-entry"><dt><a href="#term-decision-altitude">Altitude de decisão</a> <span class="az-other" lang="en-US">Decision altitude</span></dt><dd>Altitude até a qual o paraquedista precisa decidir entre fazer cutaway ou abrir o reserva.</dd></div>
+<div class="az-entry"><dt><a href="#term-firing-altitude">Altitude de disparo</a> <span class="az-other" lang="en-US">Firing altitude</span></dt><dd>Altitude em que o AAD aciona o reserva.</dd></div>
+<div class="az-entry"><dt><a href="#term-tandem-student-skydiver">Aluno de salto duplo</a> <span class="az-other" lang="en-US">Tandem student-skydiver</span></dt><dd>Pessoa sem licença num salto duplo de treinamento rumo à licença.</dd></div>
+<div class="az-entry"><dt><a href="#term-student">Aluno em instrução</a> <span class="az-other" lang="en-US">Student</span></dt><dd>Paraquedista ainda sob supervisão dos instrutores, até obter a Categoria A (CBPq) ou a licença A (USPA).</dd></div>
+<div class="az-entry"><dt><a href="#term-angle-flying">Angle</a> <span class="az-other" lang="en-US">Angle flying</span></dt><dd>Modalidade de freefly em trajetória diagonal inclinada, com deslocamento horizontal.</dd></div>
+<div class="az-entry"><dt><a href="#term-abnormality">Anormalidade</a> <span class="az-other" lang="en-US">Abnormality</span></dt><dd>Quando o velame tem sustentação, mas tem algo anormal no check Visual. Podemos conviver com ela ou não, a certeza vem com o resultado do check funcional. Por exemplo, células das pontas murchas, pilotinho passando na frente do bordo de ataque do velame, etc.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-apt">APT</a> <span class="az-stands">Altitude, Position, Traffic (altitude, posição, tráfego)</span></dt><dd>Rotina de checagem sob velame: altitude, posição sobre o solo e velames próximos.</dd></div>
+<div class="az-entry"><dt><a href="#term-holding-area">Área de espera</a> <span class="az-other" lang="en-US">Holding area</span></dt><dd>Área a favor do vento do alvo (no "positivo"), onde o paraquedista aguarda até cerca de 1.100 pés antes de entrar no circuito; o vento tende a levá-lo para a área de pouso.</dd></div>
+<div class="az-entry"><dt><a href="#term-drop-zone">Área de salto</a> <span class="az-other" lang="en-US">Drop zone</span></dt><dd>O centro de paraquedismo; também a área-alvo de pouso (DZ).</dd></div>
+<div class="az-entry"><dt><a href="#term-harness">Arnês</a> <span class="az-other" lang="en-US">Harness</span></dt><dd>Fitas que prendem o paraquedista ao equipamento.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-asl">ASL</a> <span class="az-stands">Accelerated Static Line (linha estática acelerada)</span></dt><dd>Método de aluno com linha estática usado no Brasil, alternativo ao AFF.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-atc">ATC</a> <span class="az-stands">Air Traffic Control (controle de tráfego aéreo)</span></dt><dd>Controladores que liberam a aeronave para o lançamento dos paraquedistas.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-b">B</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-back-loop">Back looping</a> <span class="az-other" lang="en-US">Back loop</span></dt><dd>Cambalhota para trás: levar os braços à frente, empurrar o vento relativo, trazer os joelhos ao peito e jogar a cabeça para trás; ao ver o solo, selar.</dd></div>
+<div class="az-entry"><dt><a href="#term-back-slide">Back slide</a></dt><dd>Deslocamento para trás em queda livre, esticando os braços para a frente e/ou encolhendo as pernas.</dd></div>
+<div class="az-entry"><dt><a href="#term-backfly">Backfly</a></dt><dd>Voar estável de costas, olhando para o céu. Na CBPq, "dorso" é cair de costas para o solo.</dd></div>
+<div class="az-entry"><dt><a href="#term-bag-lock">Bag lock</a></dt><dd>Pane de alta velocidade: linhas estendidas, mas o velame não sai da bolsa. Faça o procedimento de emergência.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-base">BASE</a> <span class="az-stands">Building, Antenna, Span, Earth (prédio, antena, vão, terra)</span></dt><dd>Saltos a partir de objetos fixos; ligado ao paraquedismo, mas uma atividade à parte.</dd></div>
+<div class="az-entry"><dt><a href="#term-base">Base</a></dt><dd>Pessoa ou grupo de referência sobre o qual os outros montam a formação.</dd></div>
+<div class="az-entry"><dt><a href="#term-toggles">Batoques</a> <span class="az-other" lang="en-US">Toggles</span></dt><dd>Punhos nas linhas direcionais usados para fazer curvas, frear e fazer o flare.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bbf">BBF</a> <span class="az-stands">Basic Body Flight (voo corporal básico)</span></dt><dd>Programa da CBPq que prepara o paraquedista para saltar com outras pessoas; faz parte dos requisitos da Categoria A.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bcf">BCF</a> <span class="az-stands">Basic Canopy Flight (pilotagem básica de velame)</span></dt><dd>Curso de sobrevivência e controle de velame da CBPq, obrigatório para passar da Categoria A para a B.</dd></div>
+<div class="az-entry"><dt><a href="#term-belly-flying">Belly</a> <span class="az-other" lang="en-US">Belly flying</span></dt><dd>Cair de barriga para a terra; a primeira posição que o aluno aprende.</dd></div>
+<div class="az-entry"><dt><a href="#term-biplane">Biplano</a> <span class="az-other" lang="en-US">Biplane</span></dt><dd>Dois velames inflados, um na frente do outro: soltar os batoques do velame da frente, navegar com pequenas correções, não fazer flare e preparar o rolamento.</dd></div>
+<div class="az-entry"><dt><a href="#term-windsock">Biruta</a> <span class="az-other" lang="en-US">Windsock</span></dt><dd>Cone de tecido que indica a direção e a intensidade do vento na área de pouso. Se ela divergir da seta, siga a seta.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-boc">BOC</a> <span class="az-stands">Bottom of Container (fundo do container)</span></dt><dd>Posição padrão do bolso do extrator de mão (hand deploy).</dd></div>
+<div class="az-entry"><dt><a href="#term-deployment-bag-d-bag">Bolsa</a> <span class="az-other" lang="en-US">Deployment bag (D-bag)</span></dt><dd>Saco que guarda o velame dobrado e controla a sequência de abertura.</dd></div>
+<div class="az-entry"><dt><a href="#term-boogie">Boogie</a></dt><dd>Evento ou festival de paraquedismo, geralmente com aeronaves e organizadores especiais.</dd></div>
+<div class="az-entry"><dt><a href="#term-leading-edge">Bordo de ataque</a> <span class="az-other" lang="en-US">Leading edge</span></dt><dd>Borda da frente do velame, onde as células recebem o ar.</dd></div>
+<div class="az-entry"><dt><a href="#term-trailing-edge">Bordo de fuga</a> <span class="az-other" lang="en-US">Trailing edge</span></dt><dd>Borda de trás do velame, puxada pelas linhas direcionais nas curvas e no flare.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bpa">BPA</a> <span class="az-stands">British Parachute Association (associação britânica de paraquedismo)</span></dt><dd>Antigo nome da British Skydiving, entidade que rege o esporte no Reino Unido.</dd></div>
+<div class="az-entry"><dt><a href="#term-breakoff">Breakoff</a></dt><dd>Altitude e sinal combinados em que o grupo se separa e faz tracking antes de abrir.</dd></div>
+<div class="az-entry"><dt><a href="#term-bridle">Bridle</a></dt><dd>Fita que liga o extrator ao bag e ao velame.</dd></div>
+<div class="az-entry"><dt><a href="#term-briefing">Briefing</a></dt><dd>Preparação antes do salto: check list, objetivos, treinamento adicional e repetição da sequência, etc.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bsr">BSR</a> <span class="az-stands">Basic Safety Requirements (requisitos básicos de segurança)</span></dt><dd>Regras de segurança obrigatórias da USPA, publicadas no SIM.</dd></div>
+<div class="az-entry"><dt><a href="#term-burble">Burble</a></dt><dd>Esteira de ar turbulento e de baixa pressão atrás do corpo em queda; pode prender o pilotinho ("pilotinho no vácuo").</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-c">C</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-c-i">C/I</a> <span class="az-stands">Coach / Instructor (coach / instrutor)</span></dt><dd>Campo de rubrica nas fichas de treinamento da USPA.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-c-p">C/P</a> <span class="az-stands">Clear and Pull (liberar e comandar)</span></dt><dd>Primeiro salto em que o aluno comanda sozinho, sem contato com o instrutor.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-c1-c2">C1 / C2</a> <span class="az-stands">Coach rating course codes (códigos do curso de coach)</span></dt><dd>Identificação do material e das avaliações do curso de coach da USPA.</dd></div>
+<div class="az-entry"><dt><a href="#term-logbook">Caderneta de saltos</a> <span class="az-other" lang="en-US">Logbook</span></dt><dd>Registro de cada salto, assinado como comprovante para licenças e credenciais.</dd></div>
+<div class="az-entry"><dt><a href="#term-packing-data-card">Caderneta do reserva</a> <span class="az-other" lang="en-US">Packing data card</span></dt><dd>Cartão encontrado em um bolso do container do paraquedas, que mostra várias informações: Dobragens do reserva (histórico de dobragens, mostrando quando e por quem ele foi dobrado pela última vez). Também podemos encontrar informações sobre o DAA, número de série do container, qual a cor do reserva, etc.</dd></div>
+<div class="az-entry"><dt><a href="#term-camera-flyer">Cameraman</a> <span class="az-other" lang="en-US">Camera flyer</span></dt><dd>Paraquedista que salta com equipamento de foto ou vídeo.</dd></div>
+<div class="az-entry"><dt><a href="#term-tumble">Capotar</a> <span class="az-other" lang="en-US">Tumble</span></dt><dd>O ato de perder a estabilidade durante a queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#term-wing-loading">Carga alar</a> <span class="az-other" lang="en-US">Wing load</span></dt><dd>É a relação do peso total do paraquedista (peso corporal + peso do equipamento) com a área total do velame (paraquedas). A CBPq define limites por categoria, mostrados na tabela abaixo. Pode ser calculada assim:</dd></div>
+<div class="az-entry"><dt><a href="#term-cascade">Cascata</a> <span class="az-other" lang="en-US">Cascade</span></dt><dd>Ponto em que várias linhas de suspensão se juntam em uma antes de chegar ao tirante.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cat-cat-a-h">CAT (Cat-A…H)</a> <span class="az-stands">Category (categoria)</span></dt><dd>Uma das oito etapas de progressão do aluno no ISP da USPA, de A a H. Não confundir com as categorias da CBPq (AI, A, B, C e D).</dd></div>
+<div class="az-entry"><dt><a href="#term-cbpq-category">Categoria</a> <span class="az-other" lang="en-US">CBPq category</span></dt><dd>Nível do paraquedista na CBPq: AI, A (25 saltos), B (50), C (200) e D (500), com exigências de tempo de queda livre, precisão de pouso e treinamentos.</dd></div>
+<div class="az-entry"><dt><a href="#term-a-license">Categoria A</a> <span class="az-other" lang="en-US">A license</span></dt><dd>Primeira de uma série de quatro categorias (A, B, C e D) que classificam o paraquedista do ponto de vista técnico em relação a sua experiência no esporte. Onde 'A' é a primeira licença como atleta e 'D' é a categoria que demonstra a maior experiência como atleta. (Lembrando que a categoria que vem antes, 'AI', é para alunos em instrução).</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cbpq">CBPq</a> <span class="az-stands">Confederação Brasileira de Paraquedismo</span></dt><dd>Entidade que rege o paraquedismo esportivo no Brasil; emite licenças e categorias e publica o Código Esportivo.</dd></div>
+<div class="az-entry"><dt><a href="#term-end-cell-closure">Células fechadas</a> <span class="az-other" lang="en-US">End cell closure</span></dt><dd>Células que não inflam após a abertura. Até duas: anormalidade, faça o check funcional. Mais de duas (menos de 7 infladas): pane de baixa velocidade.</dd></div>
+<div class="az-entry"><dt><a href="#term-dead-center">Centro do alvo</a> <span class="az-other" lang="en-US">Dead center</span></dt><dd>Centro exato de um alvo de precisão.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cep">CEP</a> <span class="az-stands">Canopy-Flight Emergency Procedure (procedimento de emergência sob velame)</span></dt><dd>Respostas planejadas a problemas sob velame, como colisões ou obstáculos.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cf">CF</a> <span class="az-stands">Canopy Formation (trabalho relativo de velames – TRV)</span></dt><dd>Modalidade em que os paraquedistas se acoplam com os velames abertos.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cg">CG</a> <span class="az-stands">Center of Gravity (centro de gravidade)</span></dt><dd>Ponto de equilíbrio da aeronave, que influencia a ordem de embarque. Na queda livre, também o centro de gravidade do corpo, que se projeta para baixo ao selar.</dd></div>
+<div class="az-entry"><dt><a href="#term-cigar">Charuto</a> <span class="az-other" lang="en-US">Cigar</span></dt><dd>Pane de alta velocidade: linhas estendidas, velame fora da bolsa, com formato irregular e sem sustentação.</dd></div>
+<div class="az-entry"><dt><a href="#term-gear-check">Checagem de equipamento</a> <span class="az-other" lang="en-US">Gear check</span></dt><dd>Inspeção do equipamento do paraquedista antes do embarque e antes da saída.</dd></div>
+<div class="az-entry"><dt><a href="#term-pin-check">Checagem de pinos</a> <span class="az-other" lang="en-US">Pin check</span></dt><dd>Verificar se os pinos do paraquedas principal e reserva estão encaixados corretamente, e o loop em bom estado.</dd></div>
+<div class="az-entry"><dt><a href="#term-controllability-check">Check funcional</a> <span class="az-other" lang="en-US">Controllability check</span></dt><dd>Após o check visual: puxar os batoques até o fim (flare) por 5 s e soltar devagar em dois tempos; depois, curva de 90° à esquerda e à direita, sempre olhando antes.</dd></div>
+<div class="az-entry"><dt><a href="#term-checklist">Check list</a> <span class="az-other" lang="en-US">Checklist</span></dt><dd>Revisão obrigatória antes do primeiro salto do dia: salto, segurança, procedimentos de emergência e navegação.</dd></div>
+<div class="az-entry"><dt><a href="#term-canopy-check">Check visual</a> <span class="az-other" lang="en-US">Canopy check</span></dt><dd>Logo após a abertura (contagem "mil e um, mil e dois, mil e três"): velame retangular com células infladas, linhas esticadas e desembaraçadas, slider baixo e batoques presos.</dd></div>
+<div class="az-entry"><dt><a href="#term-chop">Chop</a></dt><dd>Gíria para cutaway.</dd></div>
+<div class="az-entry"><dt><a href="#term-landing-pattern">Circuito de pouso</a> <span class="az-other" lang="en-US">Landing pattern</span></dt><dd>Na CBPq, entrar abaixo de 1.000 pés com o alvo à esquerda: ponto A (cerca de 1.000 pés), ponto B (600), ponto C (300) e final. A seta indica a direção de pouso.</dd></div>
+<div class="az-entry"><dt><a href="#term-circle-of-awareness">Círculo de conscientização</a> <span class="az-other" lang="en-US">Circle of awareness</span></dt><dd>Na CBPq, sequência logo após a saída: referência avião, altímetro, posição, check MS2, check MS1 e referência no horizonte (COA).</dd></div>
+<div class="az-entry"><dt><a href="#term-clear-and-pull">Clear and pull</a></dt><dd>Primeiro comando do aluno sem nenhuma assistência (C/P).</dd></div>
+<div class="az-entry"><dt><a href="#term-climbout">Climbout</a></dt><dd>Sair do banco e ir até a porta ou posição de saída antes de deixar a aeronave.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-coa">COA</a> <span class="az-stands">Circle of Awareness (círculo de conscientização)</span></dt><dd>Na CBPq, sequência logo após a saída: referência avião, altímetro, posição, check MS2, check MS1 e referência no horizonte.</dd></div>
+<div class="az-entry"><dt><a href="#term-coach">Coach</a></dt><dd>Credencial da USPA que permite ensinar e saltar com alunos a partir da Categoria E.</dd></div>
+<div class="az-entry"><dt><a href="#term-canopy-collision">Colisão de velames</a> <span class="az-other" lang="en-US">Canopy collision</span></dt><dd>Contato entre velames ou corpos de dois paraquedistas sob velame. Na CBPq: em rota de colisão, curva de 90° à direita; se inevitável, posição de impacto e avaliar se houve entrelaçamento.</dd></div>
+<div class="az-entry"><dt><a href="#term-deployment">Comando</a> <span class="az-other" lang="en-US">Deployment</span></dt><dd>Acionar a abertura do paraquedas: sinalizar, pegar o punho, puxar e lançar o pilotinho. Na CBPq, "comandar" é o verbo usado para abrir o paraquedas.</dd></div>
+<div class="az-entry"><dt><a href="#term-low-pull">Comando baixo</a> <span class="az-other" lang="en-US">Low pull</span></dt><dd>Abrir abaixo da altitude planejada; uma infração de segurança.</dd></div>
+<div class="az-entry"><dt><a href="#term-safety-and-training-advisor">Consultor de segurança e treinamento</a> <span class="az-other" lang="en-US">Safety &amp; Training Advisor</span></dt><dd>Representante de segurança nomeado pela USPA numa DZ (S&amp;TA).</dd></div>
+<div class="az-entry"><dt><a href="#term-container">Container</a></dt><dd>Parte do equipamento que guarda o principal e o reserva dobrados.</dd></div>
+<div class="az-entry"><dt><a href="#term-upwind">Contra o vento</a> <span class="az-other" lang="en-US">Upwind</span></dt><dd>Direção de onde o vento vem; normalmente se pousa contra o vento.</dd></div>
+<div class="az-entry"><dt><a href="#term-pull-up-cord">Cordão de fechamento</a> <span class="az-other" lang="en-US">Pull-up cord</span></dt><dd>Cordão usado para puxar o loop pelos ilhoses ao dobrar.</dd></div>
+<div class="az-entry"><dt><a href="#term-crabbing">Crabbing</a></dt><dd>Voar o velame em ângulo com o vento para seguir uma linha sobre o solo.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-crw">CRW</a> <span class="az-stands">Canopy Relative Work (trabalho relativo de velame)</span></dt><dd>Nome antigo do voo em formação de velames (CF); no Brasil também chamado de TRV.</dd></div>
+<div class="az-entry"><dt><a href="#term-canopy-course">Curso de velame</a> <span class="az-other" lang="en-US">Canopy course</span></dt><dd>Treinamento formal de pilotagem de velame além do nível de aluno.</dd></div>
+<div class="az-entry"><dt><a href="#term-ground-school">Curso teórico</a> <span class="az-other" lang="en-US">Ground school</span></dt><dd>Treinamento em sala de aula ou online para alunos de paraquedismo.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cypres">CYPRES</a> <span class="az-stands">Cybernetic Parachute Release System</span></dt><dd>Marca de AAD muito usada, fabricada pela Airtec.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-d">D</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-aad">DAA</a> <span class="az-stands">DAA: Dispositivo de Abertura Automática - do reserva</span> <span class="az-other" lang="en-US">AAD</span></dt><dd>Dispositivo que abre o reserva sozinho: lê a pressão e a velocidade de queda e, abaixo de uma altura-limite em alta velocidade, corta o loop de fechamento do reserva. Deve ser ligado no solo, no local e no dia do salto. Ex.: Vigil, Cypres, FXC, Astra.</dd></div>
+<div class="az-entry"><dt><a href="#term-debriefing">Debriefing</a></dt><dd>Revisão completa do salto com os MS, com vídeo quando possível, e anotações na caderneta e na ficha de progressão.</dd></div>
+<div class="az-entry"><dt><a href="#term-load">Decolagem</a> <span class="az-other" lang="en-US">Load</span></dt><dd>Uma aeronave cheia de paraquedistas; também um grupo no manifesto.</dd></div>
+<div class="az-entry"><dt><a href="#term-delta">Delta</a></dt><dd>Posição de barriga com a cabeça baixa e os braços para trás, usada para mergulhar e ganhar velocidade.</dd></div>
+<div class="az-entry"><dt><a href="#term-drift">Deriva</a> <span class="az-other" lang="en-US">Drift</span></dt><dd>Distância horizontal em que o vento leva o paraquedista, em queda livre ou sob velame.</dd></div>
+<div class="az-entry"><dt><a href="#term-cutaway">Desconexão</a> <span class="az-other" lang="en-US">Cutaway</span></dt><dd>Soltar o velame principal em pane puxando o punho vermelho (punho de desconexão), que libera os tirantes pelo sistema 3 argolas.</dd></div>
+<div class="az-entry"><dt><a href="#term-de-arch">Desselar</a> <span class="az-other" lang="en-US">De-arch</span></dt><dd>Projetar o CG para cima e/ou empurrar o vento relativo para baixo com os membros; o corpo fica instável e tende a virar de dorso.</dd></div>
+<div class="az-entry"><dt><a href="#term-dirt-dive">Dirt dive</a></dt><dd>Ensaiar no chão o salto em grupo planejado antes de embarcar.</dd></div>
+<div class="az-entry"><dt><a href="#term-dive-flow">Dive flow</a></dt><dd>Sequência planejada de ações de um salto, ensaiada em solo.</dd></div>
+<div class="az-entry"><dt><a href="#term-diver">Diver</a></dt><dd>Seguindo a lógica do  floater, diver é a função do paraquedista que sai por último da aeronave e mergulha para a formação.</dd></div>
+<div class="az-entry"><dt><a href="#term-packer">Dobrador</a> <span class="az-other" lang="en-US">Packer</span></dt><dd>Pessoa que dobra o paraquedas depois de cada salto. Geralmente se refere a dobrador de paraquedas principal. O paraquedas reserva exige um dobrador certificado.</dd></div>
+<div class="az-entry"><dt><a href="#term-dock">Dock</a></dt><dd>Fazer a pegada em outro paraquedista para entrar na formação.</dd></div>
+<div class="az-entry"><dt><a href="#term-twin-canopies">Dois velames abertos</a> <span class="az-other" lang="en-US">Twin canopies</span></dt><dd>Principal e reserva abertos ao mesmo tempo. A CBPq classifica em biplano, side by side e downplane: manter a calma, identificar os velames e desativar o RSL.</dd></div>
+<div class="az-entry"><dt><a href="#term-downplane">Downplane</a></dt><dd>Dois velames abertos apontando para o solo: desconectar imediatamente.</dd></div>
+<div class="az-entry"><dt><a href="#term-drogue">Drogue</a></dt><dd>Pequeno paraquedas aberto no salto duplo para reduzir a velocidade de queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-dz">DZ</a> <span class="az-stands">Drop Zone (área de salto)</span></dt><dd>O centro de paraquedismo ou a própria área de pouso.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-dzm">DZM</a> <span class="az-stands">Drop Zone Manager (gerente da área de salto)</span></dt><dd>Responsável pela operação do dia a dia da DZ.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-dzo">DZO</a> <span class="az-stands">Drop Zone Owner / Operator (dono / operador da área de salto)</span></dt><dd>Pessoa que administra o centro de paraquedismo.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-e">E</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-rig">Equipamento</a> <span class="az-other" lang="en-US">Rig</span></dt><dd>Sistema completo: arnês, container, principal, reserva e AAD.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-erc">ERC</a> <span class="az-stands">Examiner Rating Course (curso de examinador)</span></dt><dd>Curso da USPA que certifica examinadores.</dd></div>
+<div class="az-entry"><dt><a href="#term-stability">Estabilidade</a> <span class="az-other" lang="en-US">Stability</span></dt><dd>Posição corporal controlada e estável em queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#term-stall">Estol</a> <span class="az-other" lang="en-US">Stall</span></dt><dd>Perda de sustentação por freio prolongado (na CBPq, mais de cerca de 3 s, conforme o velame; velames student não estolam).</dd></div>
+<div class="az-entry"><dt><a href="#term-examiner">Examinador</a> <span class="az-other" lang="en-US">Examiner</span></dt><dd>Nível mais alto de credencial de instrução da USPA; conduz os cursos de credencial.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-f">F</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-faa">FAA</a> <span class="az-stands">Federal Aviation Administration</span></dt><dd>Autoridade de aviação dos EUA; o paraquedismo segue a FAR Parte 105.</dd></div>
+<div class="az-entry"><dt><a href="#term-knife">Faca</a> <span class="az-other" lang="en-US">Knife</span></dt><dd>Forma curta de faca de gancho.</dd></div>
+<div class="az-entry"><dt><a href="#term-hook-knife">Faca de gancho</a> <span class="az-other" lang="en-US">Hook knife</span></dt><dd>Pequena lâmina carregada para cortar linhas em caso de enrosco.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-fai">FAI</a> <span class="az-stands">Fédération Aéronautique Internationale</span></dt><dd>Federação mundial de esportes aéreos; homologa recordes e campeonatos mundiais.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-far">FAR</a> <span class="az-stands">Federal Aviation Regulation (regulamento federal de aviação)</span></dt><dd>Regras de aviação dos EUA; a Parte 105 trata de operações de paraquedismo.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-faz">FAZ</a> <span class="az-stands">Final-Approach Zone (zona de aproximação final)</span></dt><dd>Área de segurança perto de um alvo (ex.: o coach) usada ao treinar aproximações em queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#term-horseshoe">Ferradura</a> <span class="az-other" lang="en-US">Horseshoe</span></dt><dd>Pane em que parte do sistema sai mas continua presa ao paraquedista, formando um U.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ff">FF</a> <span class="az-stands">Freefly</span></dt><dd>Queda livre em pé, de cabeça para baixo e em outras posições fora do belly.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-fjc">FJC</a> <span class="az-stands">First-Jump Course (curso de primeiro salto)</span></dt><dd>Treinamento em solo que prepara o aluno para o primeiro salto.</dd></div>
+<div class="az-entry"><dt><a href="#term-flare">Flare</a></dt><dd>Abaixar os dois batedores (ou tirantes) perto do solo para reduzir a descida e a velocidade no pouso.</dd></div>
+<div class="az-entry"><dt><a href="#term-floater">Floater</a></dt><dd>Paraquedista que sai antes da base e voa até a formação; também uma posição de saída por fora.</dd></div>
+<div class="az-entry"><dt><a href="#term-formation-skydiving">Formação em queda livre</a> <span class="az-other" lang="en-US">Formation skydiving</span></dt><dd>Voo em grupo de barriga para a terra para montar figuras ou sequências (FS).</dd></div>
+<div class="az-entry"><dt><a href="#term-freefly">Freefly</a></dt><dd>Voar em qualquer posição, incluindo em pé, de cabeça para baixo e transições (FF).</dd></div>
+<div class="az-entry"><dt><a href="#term-deep-brakes">Freio profundo</a> <span class="az-other" lang="en-US">Deep brakes</span></dt><dd>Batedores bem abaixados, desacelerando o velame perto do estol.</dd></div>
+<div class="az-entry"><dt><a href="#term-brakes">Freios</a> <span class="az-other" lang="en-US">Brakes</span></dt><dd>Posição dos batoques que desacelera o velame. Meio freio: batoques na altura do ombro; freio total: totalmente puxados. Também a posição em que os batoques ficam presos antes da abertura.</dd></div>
+<div class="az-entry"><dt><a href="#term-front-loop">Front looping</a> <span class="az-other" lang="en-US">Front loop</span></dt><dd>Cambalhota para a frente: esticar as pernas, dobrar o tronco com os braços junto ao corpo; ao ver o solo, selar.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-fs">FS</a> <span class="az-stands">Formation Skydiving (formação em queda livre – FQL / TR)</span></dt><dd>Formações em grupo de barriga para a terra; antes chamado de RW, no Brasil TR.</dd></div>
+<div class="az-entry"><dt><a href="#term-funnel">Funil</a> <span class="az-other" lang="en-US">Funnel</span></dt><dd>Formação que desmancha por uma pegada ruim ou por instabilidade.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-g">G</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-gps">GPS</a> <span class="az-stands">Global Positioning System</span></dt><dd>Navegação por satélite usada para achar o spot e o ponto de saída.</dd></div>
+<div class="az-entry"><dt><a href="#term-grips">Grips</a></dt><dd>Contato físico durante o salto; também as saliências do macacão feitas para facilitar essa pegada.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-h">H</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-haalr">HAALR</a> <span class="az-stands">Heading, Altitude, Arch, Legs, Relax (proa, altitude, arch, pernas, relaxar)</span></dt><dd>Sequência de autochecagem do aluno em queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#term-hand-deploy-pilot-chute">Hand deploy</a> <span class="az-other" lang="en-US">Hand-deploy pilot chute</span></dt><dd>Sistema de abertura em que o paraquedista puxa o pilotinho do bolso no BOC e o lança ao vento. Na CBPq, a transição para hand deploy é requisito da Categoria A.</dd></div>
+<div class="az-entry"><dt><a href="#term-hard-deck">Hard deck</a></dt><dd>Altitude mínima para uma ação planejada; o hard deck de cutaway é a altitude mais baixa para desconectar.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-hd">HD</a> <span class="az-stands">Head Down (de cabeça para baixo)</span></dt><dd>Posição de freefly caindo de cabeça em direção ao solo.</dd></div>
+<div class="az-entry"><dt><a href="#term-hybrid">Híbrido</a> <span class="az-other" lang="en-US">Hybrid</span></dt><dd>Formação que mistura posições de barriga e de freefly.</dd></div>
+<div class="az-entry"><dt><a href="#term-hook-turn">Hook turn</a></dt><dd>Curva de velame baixa e fechada em direção ao solo; uma das principais causas de lesões no pouso.</dd></div>
+<div class="az-entry"><dt><a href="#term-hop-and-pop">Hop and pop</a></dt><dd>Saída seguida de abertura em poucos segundos, com pouca ou nenhuma queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#term-hover">Hover</a></dt><dd>Cair numa coluna imaginária de ar, sem deslocamento horizontal.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-hp">HP</a> <span class="az-stands">High Performance (alta performance)</span></dt><dd>Tipo de velame ou estilo de pouso focado em velocidade e swoop.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-hu">HU</a> <span class="az-stands">Head Up (em pé)</span></dt><dd>Posição de freefly sentado ou em pé no fluxo de ar.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-i">I</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-iad">IAD</a> <span class="az-stands">Instructor-Assisted Deployment (abertura assistida pelo instrutor)</span></dt><dd>Método de aluno em que o instrutor lança o extrator no momento da saída.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-iaw">IAW</a> <span class="az-stands">In Accordance With (de acordo com)</span></dt><dd>Expressão comum nos textos de regulamento da USPA.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-icc">ICC</a> <span class="az-stands">Instructor Certification Course (curso de certificação de instrutor)</span></dt><dd>Curso histórico de instrutor da USPA, lançado em 1970.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-im-safe">IM SAFE</a> <span class="az-stands">Illness, Medication, Stress, Alcohol, Fatigue, Emotion/Eating (doença, medicação, estresse, álcool, fadiga, emoção/alimentação)</span></dt><dd>Checklist pessoal de aptidão para saltar, herdado da aviação.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-irm">IRM</a> <span class="az-stands">Instructional Rating Manual (manual de credenciais de instrução)</span></dt><dd>Manual da USPA para instrutores e candidatos a credenciais.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-isp">ISP</a> <span class="az-stands">Integrated Student Program (programa integrado do aluno)</span></dt><dd>Currículo de aluno da USPA que leva à licença A.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-j">J</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-jcc">JCC</a> <span class="az-stands">Jumpmaster Certification Course (curso de certificação de jumpmaster)</span></dt><dd>Curso histórico da USPA, lançado em 1970.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-jm">JM</a> <span class="az-stands">Jumpmaster (mestre de salto)</span></dt><dd>Responsável pelos paraquedistas a bordo; título de credencial antigo.</dd></div>
+<div class="az-entry"><dt><a href="#term-jump-run">Jump run</a></dt><dd>Trajetória reta da aeronave sobre o ponto de saída durante as saídas.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-l">L</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-b-license">Licença B</a> <span class="az-other" lang="en-US">B license</span></dt><dd>Segunda licença da USPA; exige 50 saltos. Na CBPq, a Categoria B exige 50 saltos, 40 min de queda livre e 15 pousos a até 20 m do alvo.</dd></div>
+<div class="az-entry"><dt><a href="#term-c-license">Licença C</a> <span class="az-other" lang="en-US">C license</span></dt><dd>Terceira licença da USPA; exige 200 saltos. Na CBPq, a Categoria C exige 200 saltos, 2 h de queda livre e 10 pousos a até 10 m do alvo.</dd></div>
+<div class="az-entry"><dt><a href="#term-d-license">Licença D</a> <span class="az-other" lang="en-US">D license</span></dt><dd>Licença mais alta da USPA; exige 500 saltos. Na CBPq, a Categoria D exige 500 saltos e 6 h de queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#term-wind-limits">Limites de vento</a> <span class="az-other" lang="en-US">Wind limits</span></dt><dd>Vento máximo no solo. CBPq: AI 10 nós (22 km/h), A 12 nós (26 km/h), B 14 nós (30 km/h), C 18 nós (33 km/h); acima de 20 nós (37 km/h) toda atividade é suspensa.</dd></div>
+<div class="az-entry"><dt><a href="#term-line-over">Line over</a></dt><dd>Pane em que uma linha passa por cima do velame, deformando-o.</dd></div>
+<div class="az-entry"><dt><a href="#term-static-line">Linha estática</a> <span class="az-other" lang="en-US">Static line</span></dt><dd>Fita da aeronave ao paraquedas que o abre na saída (SL).</dd></div>
+<div class="az-entry"><dt><a href="#term-suspension-lines">Linhas de suspensão</a> <span class="az-other" lang="en-US">Suspension lines</span></dt><dd>Linhas que ligam o velame aos tirantes.</dd></div>
+<div class="az-entry"><dt><a href="#term-steering-lines">Linhas direcionais</a> <span class="az-other" lang="en-US">Steering lines</span></dt><dd>Linhas que vão dos batedores ao bordo de fuga do velame.</dd></div>
+<div class="az-entry"><dt><a href="#term-organizer">Load Organizer</a> <span class="az-other" lang="en-US">Organizer</span></dt><dd>Paraquedista credenciado experiente que planeja e lidera saltos em grupo.</dd></div>
+<div class="az-entry"><dt><a href="#term-lock-on">Lock on</a></dt><dd>Aluno olhando para o instrutor ou alvo para confirmar que está pronto.</dd></div>
+<div class="az-entry"><dt><a href="#term-closing-loop">Loop de fechamento</a> <span class="az-other" lang="en-US">Closing loop</span></dt><dd>Pequena alça de cordão que mantém as abas do container fechadas em volta do pino.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-lpu">LPU</a> <span class="az-stands">Life Preserver Unit (colete flutuador)</span></dt><dd>Equipamento de flutuação inflável; use sempre que saltar perto do mar, rios ou lagos e acione antes do pouso na água.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-lz">LZ</a> <span class="az-stands">Landing Zone (área de pouso)</span></dt><dd>Área designada para o pouso.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-m">M</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-jumpsuit">Macacão</a> <span class="az-other" lang="en-US">Jumpsuit</span></dt><dd>Roupa usada para proteção e para ajustar a velocidade de queda; tem grips para trabalho em formação.</dd></div>
+<div class="az-entry"><dt><a href="#term-manifest">Manifesto</a> <span class="az-other" lang="en-US">Manifest</span></dt><dd>Setor responsável por organizar os paraquedistas nas decolagens; Controle de decolagens, checagem de documentação e organização administrativa e financeira.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-mard">MARD</a> <span class="az-stands">Main-Assisted Reserve Deployment (abertura do reserva assistida pelo principal)</span></dt><dd>Dispositivo (ex.: Skyhook) que usa o principal desconectado para extrair o reserva.</dd></div>
+<div class="az-entry"><dt><a href="#term-jumpmaster">Mestre de salto</a> <span class="az-other" lang="en-US">Jumpmaster</span></dt><dd>Na CBPq, instrutor habilitado a saltar com alunos de AFF (MS1 e MS2). Também quem supervisiona os paraquedistas a bordo.</dd></div>
+<div class="az-entry"><dt><a href="#term-mockup">Mockup</a></dt><dd>Réplica da aeronave em solo, usado no treinamento de alunos e também para praticar a saída da aeronave, de paraquedistas que vão saltar em grupos.</dd></div>
+<div class="az-entry"><dt><a href="#term-forward-movement">Movimento à frente</a> <span class="az-other" lang="en-US">Forward movement</span></dt><dd>Deslocamento horizontal controlado para aproximações curtas: manter a box e esticar totalmente as pernas.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ms">MS</a> <span class="az-stands">Mestre de Salto</span></dt><dd>Instrutor que salta com o aluno de AFF; MS1 fica à direita e MS2 à esquerda.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-msl">MSL</a> <span class="az-stands">Mean Sea Level (nível médio do mar)</span></dt><dd>Altitude medida a partir do nível do mar; usada por pilotos e pelo controle de tráfego.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-n">N</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-aff-levels">Níveis do AFF</a> <span class="az-other" lang="en-US">AFF levels</span></dt><dd>O curso AFF da CBPq tem sete níveis (I a VII), da saída gripada com dois MS à saída de mergulho solo com looping e track; o Nível VIII é o Space Program.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-notam">NOTAM</a> <span class="az-stands">Notice to Air Missions (aviso aos aeronavegantes)</span></dt><dd>Aviso oficial que informa operações de paraquedismo ativas.</dd></div>
+<div class="az-entry"><dt><a href="#term-rookie">Novato</a> <span class="az-other" lang="en-US">Rookie</span></dt><dd>Paraquedista com pouca experiência; no Brasil, também "manicaca".</dd></div>
+<div class="az-entry"><dt><a href="#acronym-npjra">NPJRA</a> <span class="az-stands">National Parachute Jumpers-Riggers Association</span></dt><dd>Entidade pioneira do paraquedismo nos EUA, antecessora da USPA.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-o">O</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-exit-order">Ordem de saída</a> <span class="az-other" lang="en-US">Exit order</span></dt><dd>Sequência em que os grupos deixam a aeronave, conforme a velocidade de queda e a modalidade.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-p">P</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-malfunction">Pane</a> <span class="az-other" lang="en-US">Malfunction</span></dt><dd>Quando o velame não gera sustentação 5 segundos após o comando, não passa no check Visual ou não passa no check Funcional. Ex.: Pane de Alta velocidade: quando o velame não gera sustentação em 5 segundos. Pane de Baixa Velocidade: quando o velame tem sustentação, mas não passa no check Visual ou no check Funcional.</dd></div>
+<div class="az-entry"><dt><a href="#term-high-speed-malfunction">Pane de alta velocidade</a> <span class="az-other" lang="en-US">High-speed malfunction</span></dt><dd>Quando não há sustentação 3 segundos após o comando do paraquedas principal. Exemplos: 'Bag lock', 'Charuto', 'Streamer'. Resolvemos realizando o Procedimento de Emergência.</dd></div>
+<div class="az-entry"><dt><a href="#term-low-speed-malfunction">Pane de baixa velocidade</a> <span class="az-other" lang="en-US">Low-speed malfunction</span></dt><dd>Velame aberto que não passa no check visual ou funcional (mas tem sustentação): formato não retangular, mais de duas células fechadas, linha rompida, rasgo ou twist abaixo de 2.500 pés.</dd></div>
+<div class="az-entry"><dt><a href="#term-tandem-student-passenger">Passageiro de salto duplo</a> <span class="az-other" lang="en-US">Tandem student-passenger</span></dt><dd>Pessoa sem licença num salto duplo de experiência.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-pc">PC</a> <span class="az-stands">Pilot Chute (pilotinho / extrator)</span></dt><dd>Pequeno paraquedas que extrai o principal ou o reserva.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-pca">PCA</a> <span class="az-stands">Parachute Club of America</span></dt><dd>Nome anterior da organização que se tornou a USPA.</dd></div>
+<div class="az-entry"><dt><a href="#term-harness-hold">Pegada no arnês</a> <span class="az-other" lang="en-US">Harness-hold</span></dt><dd>Técnica de AFF em que os mestres de salto seguram (gripam) o aluno na saída e na queda livre nos primeiros níveis.</dd></div>
+<div class="az-entry"><dt><a href="#term-crosswind-leg">Perna base</a> <span class="az-other" lang="en-US">Crosswind leg</span></dt><dd>Trecho do circuito voado perpendicular ao vento, entre a perna do vento e a final.</dd></div>
+<div class="az-entry"><dt><a href="#term-downwind-leg">Perna do vento</a> <span class="az-other" lang="en-US">Downwind leg</span></dt><dd>Trecho do circuito voado a favor do vento, paralelo à direção de pouso.</dd></div>
+<div class="az-entry"><dt><a href="#term-exit-weight">Peso de saída</a> <span class="az-other" lang="en-US">Exit weight</span></dt><dd>Peso total do paraquedista com o equipamento; usado para calcular a carga alar.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-pic">PIC</a> <span class="az-stands">Parachutist in Command / Pilot in Command (paraquedista em comando / piloto em comando)</span></dt><dd>Instrutor de salto duplo responsável pelo salto; ou o piloto da aeronave.</dd></div>
+<div class="az-entry"><dt><a href="#term-pilot-chute-in-tow">Pilot chute in tow</a></dt><dd>Pane de alta velocidade: o pilotinho saiu, mas o container continua fechado. Faça o procedimento de emergência.</dd></div>
+<div class="az-entry"><dt><a href="#term-pilot-chute-hesitation">Pilotinho no vácuo</a> <span class="az-other" lang="en-US">Pilot chute hesitation</span></dt><dd>Pilotinho preso no vácuo (geralmente quando ele paira acima do corpo do paraquedista), sem inflar ou sem extrair a bolsa. Pane de alta velocidade.</dd></div>
+<div class="az-entry"><dt><a href="#term-closing-pin">Pino de fechamento</a> <span class="az-other" lang="en-US">Closing pin</span></dt><dd>Pino metálico que passa pelo loop para manter o container fechado.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-plf">PLF</a> <span class="az-stands">Parachute Landing Fall (rolamento de pouso em 5 pontos)</span></dt><dd>Técnica de rolamento que distribui o impacto do pouso pelo corpo.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-plp">PLP</a> <span class="az-stands">Projected Landing Point (ponto de pouso projetado)</span></dt><dd>Ponto no solo onde o velame vai pousar se nada mudar.</dd></div>
+<div class="az-entry"><dt><a href="#term-opening-point">Ponto de abertura</a> <span class="az-other" lang="en-US">Opening point</span></dt><dd>Ponto sobre o solo onde o paraquedista pretende comandar(abrir) o paraquedas.</dd></div>
+<div class="az-entry"><dt><a href="#term-stall-point">Ponto de estol</a> <span class="az-other" lang="en-US">Stall point</span></dt><dd>Posição dos batedores em que o velame começa a estolar; identificada em altitude segura.</dd></div>
+<div class="az-entry"><dt><a href="#term-projected-landing-point">Ponto de pouso projetado</a> <span class="az-other" lang="en-US">Projected landing point</span></dt><dd>Onde o velame vai pousar se for voado em linha reta (PLP).</dd></div>
+<div class="az-entry"><dt><a href="#term-box-position">Posição box</a> <span class="az-other" lang="en-US">Box position</span></dt><dd>Posição básica de queda livre: corpo selado, cabeça erguida, pernas abertas na largura dos ombros, braços a 90° do tronco, antebraços a 90° dos braços e joelhos dobrados a cerca de 45°.</dd></div>
+<div class="az-entry"><dt><a href="#term-brace-position">Posição preparatória</a> <span class="az-other" lang="en-US">Landing brace position</span></dt><dd>Posição para pouso em emergência: batoques na altura do peito, queixo no peito, cotovelos junto ao tronco, joelhos e tornozelos juntos, pernas levemente flexionadas, pronto para o pouso em 5 pontos.</dd></div>
+<div class="az-entry"><dt><a href="#term-off-landing">Pouso fora</a> <span class="az-other" lang="en-US">Off-landing</span></dt><dd>Quando o paraquedista pousa fora da área de pouso designada.</dd></div>
+<div class="az-entry"><dt><a href="#term-out-landing">Pouso fora da área</a> <span class="az-other" lang="en-US">Out landing</span></dt><dd>O mesmo que pouso fora. Quando o paraquedista pousa fora da área de pouso designada.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ppct">PPCT</a> <span class="az-stands">Practice Pilot-Chute Throw (simulação de comando)</span></dt><dd>Na CBPq, o "toca e volta": levar a mão direita ao punho compensando com a esquerda e voltar à posição, sempre olhando a referência.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-prcp">PRCP</a> <span class="az-stands">Practice Ripcord Pull (treino de puxada do punho)</span></dt><dd>Movimento ensaiado até um punho do tipo ripcord.</dd></div>
+<div class="az-entry"><dt><a href="#term-accuracy">Precisão</a> <span class="az-other" lang="en-US">Accuracy</span></dt><dd>Modalidade e habilidade de pousar num alvo exato; em competição se usa um pequeno disco no centro.</dd></div>
+<div class="az-entry"><dt><a href="#term-landing-priorities">Prioridades de pouso</a> <span class="az-other" lang="en-US">Landing priorities</span></dt><dd>Regras em ordem para o pouso: pousar em área livre, fazer o flare corretamente e executar o PLF.</dd></div>
+<div class="az-entry"><dt><a href="#term-heading">Proa</a> <span class="az-other" lang="en-US">Heading</span></dt><dd>Direção para onde o paraquedista está virado ou voando; manter a proa é uma habilidade básica.</dd></div>
+<div class="az-entry"><dt><a href="#term-emergency-procedures">Procedimento de emergência</a> <span class="az-other" lang="en-US">Emergency procedures</span></dt><dd>Na CBPq: olhar o punho vermelho, pegá-lo com as duas mãos, olhar o punho de metal, puxar o vermelho até o fim, puxar o de metal e selar.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ps">PS</a> <span class="az-stands">Ponto de Saída</span></dt><dd>Ponto sobre o solo onde os paraquedistas deixam a aeronave.</dd></div>
+<div class="az-entry"><dt><a href="#term-ripcord">Punho de abertura</a> <span class="az-other" lang="en-US">Ripcord</span></dt><dd>Punho e cabo que liberam um extrator com mola.</dd></div>
+<div class="az-entry"><dt><a href="#term-reserve-handle">Punho de acionamento do reserva</a> <span class="az-other" lang="en-US">Reserve handle</span></dt><dd>Punho de metal (geralmente à esquerda) que abre o reserva. No PE, é puxado com as duas mãos até o fim.</dd></div>
+<div class="az-entry"><dt><a href="#term-cutaway-handle">Punho de desconexão</a> <span class="az-other" lang="en-US">Cutaway handle</span></dt><dd>Punho vermelho, normalmente à direita, que solta o principal pelo sistema 3 argolas. No PE, é pego com as duas mãos.</dd></div>
+<div class="az-entry"><dt><a href="#term-hard-pull">Punho duro</a> <span class="az-other" lang="en-US">Hard pull</span></dt><dd>Punho preso ou difícil de puxar. Na CBPq: selar, tentar mais uma vez e, se não sair, fazer o procedimento de emergência (pane de alta velocidade).</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-q">Q</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-ql">QL</a> <span class="az-stands">Queda Livre</span></dt><dd>Parte do salto antes da abertura do paraquedas.</dd></div>
+<div class="az-entry"><dt><a href="#term-freefall">Queda livre</a> <span class="az-other" lang="en-US">Freefall</span></dt><dd>Parte do salto antes de o paraquedas abrir.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-r">R</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-radio">Rádio</a></dt><dd>Rádio de mão, como um walkie-talkie, que o aluno leva num bolso do capacete, com a antena para fora. Por ele, um instrutor no chão orienta a navegação e o pouso. Obrigatório para alunos.</dd></div>
+<div class="az-entry"><dt><a href="#term-glide-ratio">Razão de planeio</a> <span class="az-other" lang="en-US">Glide ratio</span></dt><dd>Distância horizontal percorrida para cada unidade de altura perdida sob velame.</dd></div>
+<div class="az-entry"><dt><a href="#term-currency">Readaptação</a> <span class="az-other" lang="en-US">Currency</span></dt><dd>Estar saltando com regularidade. Na CBPq, aluno com mais de 30 dias sem saltar faz readaptação no solo e saltos de readaptação; após 180 dias, refaz o curso.</dd></div>
+<div class="az-entry"><dt><a href="#term-five-second-rule">Regra dos 5 segundos</a> <span class="az-other" lang="en-US">Five-second rule</span></dt><dd>A partir do Nível III, se estiver sozinho e instável, tente recuperar a estabilidade por 5 s na posição X; se não conseguir, comande imediatamente. Comandar é mais importante do que ficar estável.</dd></div>
+<div class="az-entry"><dt><a href="#term-reserve">Reserva</a> <span class="az-other" lang="en-US">Reserve</span></dt><dd>Velame de emergência, dobrado por um rigger.</dd></div>
+<div class="az-entry"><dt><a href="#term-final-approach">Reta de pouso</a> <span class="az-other" lang="en-US">Final approach</span></dt><dd>Última perna do circuito, a partir do ponto C (cerca de 300 pés): vento de nariz, somente pequenas correções e braços altos até a hora de fazer o flare.</dd></div>
+<div class="az-entry"><dt><a href="#term-rigger">Rigger</a></dt><dd>Pessoa certificada que dobra reservas e faz reparos no equipamento.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-rsl">RSL</a> <span class="az-stands">Reserve Static Line (RSL / Stevens)</span></dt><dd>Fita com mosquetão presa ao tirante que, após a desconexão completa, puxa o pino do reserva e inicia a abertura. É desativada em alguns procedimentos, como pouso na água e dois velames abertos.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-rta">RTA</a> <span class="az-stands">Responsável Técnico da Atividade (ou da Área)</span></dt><dd>Responsável pela segurança da operação de salto; pode suspender a atividade a qualquer momento.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-rw">RW</a> <span class="az-stands">Relative Work (trabalho relativo)</span></dt><dd>Nome antigo da formação em queda livre (FS); no Brasil, TR.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-s">S</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-s-and-ta">S&amp;TA</a> <span class="az-stands">Safety &amp; Training Advisor (consultor de segurança e treinamento)</span></dt><dd>Representante de segurança nomeado pela USPA em uma área de salto.</dd></div>
+<div class="az-entry"><dt><a href="#term-exit">Saída</a> <span class="az-other" lang="en-US">Exit</span></dt><dd>Deixar a aeronave; também a técnica usada (posicionada, em mergulho, em conjunto).</dd></div>
+<div class="az-entry"><dt><a href="#term-assisted-exit">Saída assistida</a> <span class="az-other" lang="en-US">Assisted exit</span></dt><dd>Saída em que um instrutor segura ou ajuda o aluno a deixar a aeronave.</dd></div>
+<div class="az-entry"><dt><a href="#term-dive-exit">Saída de mergulho</a> <span class="az-other" lang="en-US">Dive exit</span></dt><dd>Deixar a aeronave mergulhando de frente para o vento relativo; objetivo do Nível VII do AFF.</dd></div>
+<div class="az-entry"><dt><a href="#term-linked-exit">Saída em conjunto</a> <span class="az-other" lang="en-US">Linked exit</span></dt><dd>Saída em que os paraquedistas se seguram pelas pegadas ao deixar a aeronave.</dd></div>
+<div class="az-entry"><dt><a href="#term-poised-exit">Saída posicionada</a> <span class="az-other" lang="en-US">Poised exit</span></dt><dd>Saída a partir de uma posição estável e definida na porta.</dd></div>
+<div class="az-entry"><dt><a href="#term-demo-jump">Salto de demonstração</a> <span class="az-other" lang="en-US">Demo jump</span></dt><dd>Salto de exibição em local como estádio ou evento.</dd></div>
+<div class="az-entry"><dt><a href="#term-tandem">Salto duplo</a> <span class="az-other" lang="en-US">Tandem</span></dt><dd>Salto em que o aluno vai preso a um instrutor sob um único velame grande.</dd></div>
+<div class="az-entry"><dt><a href="#term-discovery-flight">Salto duplo de experiência</a> <span class="az-other" lang="en-US">Discovery flight</span></dt><dd>Salto duplo feito só pela experiência, sem treinamento formal.</dd></div>
+<div class="az-entry"><dt><a href="#term-night-jump">Salto noturno</a> <span class="az-other" lang="en-US">Night jump</span></dt><dd>Salto feito entre o pôr e o nascer do sol; exige luzes e treinamento extra.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-scs">SCS</a> <span class="az-stands">Start-Coast-Stop (iniciar, deixar girar, parar)</span></dt><dd>Técnica para controlar giros em queda livre: iniciar, deixar o giro correr e parar.</dd></div>
+<div class="az-entry"><dt><a href="#term-arch">Selar</a> <span class="az-other" lang="en-US">Arch</span></dt><dd>Projetar o quadril (CG) para a frente e arquear as costas, o que dá estabilidade. Na CBPq, "selar" é a primeira resposta a qualquer perda de estabilidade.</dd></div>
+<div class="az-entry"><dt><a href="#term-separation">Separação</a> <span class="az-other" lang="en-US">Separation</span></dt><dd>Distância horizontal mantida entre paraquedistas ou grupos em queda livre e sob velame.</dd></div>
+<div class="az-entry"><dt><a href="#term-exit-separation">Separação de saída</a> <span class="az-other" lang="en-US">Exit separation</span></dt><dd>Tempo ou distância entre a saída dos grupos, para que abram bem afastados.</dd></div>
+<div class="az-entry"><dt><a href="#term-landing-arrow">Seta de pouso</a> <span class="az-other" lang="en-US">Landing arrow</span></dt><dd>Marcação no solo que indica a direção de pouso do dia; havendo divergência com a biruta, siga a seta.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-shagg">SHAGG</a> <span class="az-stands">Shoes, Helmet, Altimeter, Goggles, Gloves (tênis, capacete, altímetro, óculos, luvas)</span></dt><dd>Checagem do equipamento pessoal antes de embarcar.</dd></div>
+<div class="az-entry"><dt><a href="#term-side-by-side">Side by side</a></dt><dd>Dois velames inflados lado a lado: manter os batoques presos, segurar na junção em X e voar até o pouso; se entrarem em downplane, desconectar.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-sim">SIM</a> <span class="az-stands">Skydiver's Information Manual (manual de informações do paraquedista)</span></dt><dd>Manual principal da USPA, com os BSRs e o ISP.</dd></div>
+<div class="az-entry"><dt><a href="#term-wave-off">Sinalizar</a> <span class="az-other" lang="en-US">Wave off</span></dt><dd>Sinal com os braços antes de comandar, avisando que vai abrir. No AFF da CBPq, feito a 6.000 pés abrindo e fechando os antebraços.</dd></div>
+<div class="az-entry"><dt><a href="#term-three-ring-release">Sistema 3 argolas</a> <span class="az-other" lang="en-US">Three-ring release</span></dt><dd>A argola maior fica no equipamento e as duas menores no tirante; o cabo de desconexão prende a menor por um loop. Ao puxar o punho vermelho, as argolas se soltam e o principal é desconectado.</dd></div>
+<div class="az-entry"><dt><a href="#term-sit-flying">Sit fly</a> <span class="az-other" lang="en-US">Sit flying</span></dt><dd>Posição de freefly sentado, em pé no fluxo.</dd></div>
+<div class="az-entry"><dt><a href="#term-skyhook">Skyhook</a></dt><dd>Marca de sistema MARD que usa o principal para extrair o reserva.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-sl">SL</a> <span class="az-stands">Static Line (linha estática)</span></dt><dd>Método de aluno em que uma fita presa à aeronave abre o paraquedas.</dd></div>
+<div class="az-entry"><dt><a href="#term-slider">Slider</a></dt><dd>Painel retangular de tecido nas linhas que desacelera a abertura do velame.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-sop">SOP</a> <span class="az-stands">Standard Operating Procedure (procedimento operacional padrão)</span></dt><dd>Procedimento escrito, comum em operações militares ou de DZ.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-space">SPACE</a> <span class="az-stands">Skydivers, Planes, Airport, Clouds, Exit light (paraquedistas, aviões, aeroporto, nuvens, luz de saída)</span></dt><dd>O que checar ao liberar o espaço aéreo antes da saída.</dd></div>
+<div class="az-entry"><dt><a href="#term-space-program">Space Program</a></dt><dd>Fase pós-graduação da CBPq (Nível VIII): saltos solo, BBF, curso de dobragem e treinamento de velame até a Categoria A.</dd></div>
+<div class="az-entry"><dt><a href="#term-spot">Spot</a></dt><dd>Escolher o ponto de saída para que os paraquedistas alcancem a área de pouso.</dd></div>
+<div class="az-entry"><dt><a href="#term-streamer">Streamer</a></dt><dd>Pane de alta velocidade: linhas estendidas ou torcidas, velame fora da bolsa sem sustentação e slider muito alto, junto ao velame.</dd></div>
+<div class="az-entry"><dt><a href="#term-sweet-spot">Sweet spot</a></dt><dd>Posição dos batedores que dá o melhor planeio ou a menor razão de descida daquele velame.</dd></div>
+<div class="az-entry"><dt><a href="#term-swoop">Swoop</a></dt><dd>Pouso em alta velocidade que transforma a energia do mergulho num longo planeio rente ao solo.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-t">T</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-ti-tm">TI / TM</a> <span class="az-stands">Tandem Instructor / Tandem Master (instrutor de salto duplo)</span></dt><dd>Paraquedista credenciado que pilota o equipamento de salto duplo.</dd></div>
+<div class="az-entry"><dt><a href="#term-chest-strap">Tirante de peito</a> <span class="az-other" lang="en-US">Chest strap</span></dt><dd>Tira do arnês que cruza o peito; ajusta a resposta do velame e mantém o arnês no lugar.</dd></div>
+<div class="az-entry"><dt><a href="#term-front-riser">Tirante dianteiro</a> <span class="az-other" lang="en-US">Front riser</span></dt><dd>Fitas da frente que ligam o velame ao arnês; puxá-las faz o velame mergulhar.</dd></div>
+<div class="az-entry"><dt><a href="#term-rear-riser">Tirante traseiro</a> <span class="az-other" lang="en-US">Rear riser</span></dt><dd>Fitas de trás do velame; podem ser usadas para direcionar ou fazer flare se os batedores falharem.</dd></div>
+<div class="az-entry"><dt><a href="#term-risers">Tirantes</a> <span class="az-other" lang="en-US">Risers</span></dt><dd>Fitas que ligam as linhas de suspensão ao arnês.</dd></div>
+<div class="az-entry"><dt><a href="#term-leg-straps">Tirantes de perna</a> <span class="az-other" lang="en-US">Leg straps</span></dt><dd>Tiras do arnês em volta das coxas.</dd></div>
+<div class="az-entry"><dt><a href="#term-barrel-roll">Touneau</a> <span class="az-other" lang="en-US">Barrel roll</span></dt><dd>Giro de 360° sobre o eixo longitudinal do corpo, passando pelo dorso e voltando à box.</dd></div>
+<div class="az-entry"><dt><a href="#term-relative-work">Trabalho relativo</a> <span class="az-other" lang="en-US">Relative work</span></dt><dd>Nome antigo da formação em queda livre (RW).</dd></div>
+<div class="az-entry"><dt><a href="#term-tracking">Tracking</a></dt><dd>Posição de grande deslocamento horizontal, usada para separar antes do comando: braços retos para trás a cerca de 45° e pernas esticadas. A CBPq chama de track / delta.</dd></div>
+<div class="az-entry"><dt><a href="#term-crossover">Transição de método</a> <span class="az-other" lang="en-US">Crossover</span></dt><dd>Aluno que troca de um método de treinamento (ex.: salto duplo) para outro (ex.: AFF).</dd></div>
+<div class="az-entry"><dt><a href="#acronym-tso">TSO</a> <span class="az-stands">Technical Standard Order (norma técnica padrão)</span></dt><dd>Padrão de certificação da FAA para componentes de paraquedas.</dd></div>
+<div class="az-entry"><dt><a href="#term-tunnel">Túnel</a> <span class="az-other" lang="en-US">Tunnel</span></dt><dd>Túnel de vento vertical usado para treinar queda livre.</dd></div>
+<div class="az-entry"><dt><a href="#term-wind-tunnel">Túnel de vento</a> <span class="az-other" lang="en-US">Wind tunnel</span></dt><dd>O mesmo que túnel.</dd></div>
+<div class="az-entry"><dt><a href="#term-turbulence">Turbulência</a> <span class="az-other" lang="en-US">Turbulence</span></dt><dd>Ar irregular que pode fechar ou perturbar o velame, principalmente perto de obstáculos.</dd></div>
+<div class="az-entry"><dt><a href="#term-line-twists">Twist</a> <span class="az-other" lang="en-US">Line twists</span></dt><dd>Linhas torcidas após a abertura. Na CBPq é anormalidade especial: separar os tirantes e pedalar no sentido contrário, sem puxar os batoques, até 2.500 pés; abaixo disso, é pane: faça o PE.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-u">U</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-uspa">USPA</a> <span class="az-stands">United States Parachute Association (associação de paraquedismo dos EUA)</span></dt><dd>Associação de membros do paraquedismo nos EUA.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-v">V</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-canopy">Velame</a> <span class="az-other" lang="en-US">Canopy</span></dt><dd>É o paraquedas propriamente dito, a asa do paraquedas, o tecido que se infla e gera sustentação para o paraquedista. O velame principal é usado normalmente; o reserva, em emergências.</dd></div>
+<div class="az-entry"><dt><a href="#term-crossbraced-wing">Velame crossbraced</a> <span class="az-other" lang="en-US">Crossbraced wing</span></dt><dd>Velame de alta performance com nervuras diagonais internas, que deixam a asa mais rígida e rápida.</dd></div>
+<div class="az-entry"><dt><a href="#term-elliptical-canopy">Velame elíptico</a> <span class="az-other" lang="en-US">Elliptical canopy</span></dt><dd>Asa com planta afunilada; mais rápida e responsiva que um velame retangular.</dd></div>
+<div class="az-entry"><dt><a href="#term-main-canopy">Velame principal</a> <span class="az-other" lang="en-US">Main canopy</span></dt><dd>O paraquedas usado em saltos normais.</dd></div>
+<div class="az-entry"><dt><a href="#term-subterminal-velocity">Velocidade subterminal</a> <span class="az-other" lang="en-US">Subterminal velocity</span></dt><dd>Primeiros cerca de 12 s de queda livre, em que o paraquedista ainda acelera; os primeiros 1.000 pés levam cerca de 15 s.</dd></div>
+<div class="az-entry"><dt><a href="#term-terminal-velocity">Velocidade terminal</a> <span class="az-other" lang="en-US">Terminal velocity</span></dt><dd>Velocidade máxima estável em queda livre, cerca de 200 km/h de barriga. É atingida após uns 12 s; a partir daí, cada 1.000 pés leva cerca de 5 s.</dd></div>
+<div class="az-entry"><dt><a href="#term-tailwind">Vento de cauda</a> <span class="az-other" lang="en-US">Tailwind</span></dt><dd>A favor do vento, ou seja, de costas para ele.</dd></div>
+<div class="az-entry"><dt><a href="#term-headwind">Vento de nariz</a> <span class="az-other" lang="en-US">Headwind</span></dt><dd>Estar de frente para o vento, "contra o vento"; o pouso é feito com vento de nariz.</dd></div>
+<div class="az-entry"><dt><a href="#term-crosswind">Vento de través</a> <span class="az-other" lang="en-US">Crosswind</span></dt><dd>Vento vindo de uma das laterais. Podemos corrigir derivando para o lado que vem o vento. O deslocamento lateral do velame é chamado de drift.</dd></div>
+<div class="az-entry"><dt><a href="#term-relative-wind">Vento relativo</a> <span class="az-other" lang="en-US">Relative wind</span></dt><dd>Deslocamento de ar criado por um corpo em movimento. Na saída, o aluno deve cair de frente para o vento relativo, e não necessariamente para o solo.</dd></div>
+<div class="az-entry"><dt><a href="#term-winds-aloft">Ventos em altitude</a> <span class="az-other" lang="en-US">Winds aloft</span></dt><dd>Velocidade e direção do vento em altitude, usadas para planejar o spot.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-vfs">VFS</a> <span class="az-stands">Vertical Formation Skydiving (formação vertical)</span></dt><dd>Modalidade competitiva de formações em freefly.</dd></div>
+<div class="az-entry"><dt><a href="#term-no-contact">Voar slot</a> <span class="az-other" lang="en-US">No contact</span></dt><dd>Em queda livre, permanecer próximo de outro paraquedista, porém sem contato físico.</dd></div>
+<div class="az-entry"><dt><a href="#term-full-flight">Voo pleno</a> <span class="az-other" lang="en-US">Full flight</span></dt><dd>Velame voando com os batedores totalmente em cima; a maior velocidade estável.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-vr">VR</a> <span class="az-stands">Virtual Reality (realidade virtual)</span></dt><dd>Simuladores de velame usados no treinamento. Atenção: no Brasil, VR também é a sigla de vento relativo.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-w">W</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-wingsuit">Wingsuit</a></dt><dd>Macacão com asas de tecido que gera sustentação para voo horizontal (WS).</dd></div>
+<div class="az-entry"><dt><a href="#acronym-woop">WOOP</a> <span class="az-stands">Wish, Outcome, Obstacle, Plan (desejo, resultado, obstáculo, plano)</span></dt><dd>Método de definição de metas usado na instrução.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ws">WS</a> <span class="az-stands">Wingsuit</span></dt><dd>Macacão com asas de tecido para voo horizontal.</dd></div>
+<div class="az-entry"><dt><a href="#term-wuffo">Wuffo</a></dt><dd>Gíria para quem não é paraquedista (de "What do you jump for?").</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-z">Z</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-zone">Zona</a> <span class="az-other" lang="en-US">Zone</span></dt><dd>A área de pouso ou a DZ; também o setor que cada um ocupa num salto em grupo.</dd></div>
+</dl></section>
+</div>
+    </section>
+
     <p class="sr" id="status" aria-live="polite"></p>
   </main>
 
   <footer>
-    <p class="disclaimer" role="note" data-i18n="disclaimer"></p>
+    <p class="disclaimer" role="note" data-i18n="disclaimer">Lembrando que esse glossário é só uma ferramenta complementar. Sempre tire suas dúvidas com um instrutor certificado.</p>
   </footer>
 
   <aside class="feedback" hidden>
@@ -57,10 +426,10 @@
     <a id="feedback" class="feedback-link" href="#" target="_blank" rel="noopener noreferrer">
       <span class="feedback-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
       <span class="feedback-text">
-        <span class="feedback-hint" data-i18n="feedback.hint">Missing a term or spotted a mistake?</span>
-        <span class="feedback-cta"><span data-i18n="feedback.button">Suggest an entry or correction</span>&#8288;<span class="feedback-arrow" aria-hidden="true">→</span></span>
+        <span class="feedback-hint" data-i18n="feedback.hint">Achou que falta algum termo ou encontrou um erro? Clique no botão e dê seus pitacos.</span>
+        <span class="feedback-cta"><span data-i18n="feedback.button">Sugerir um termo ou correção</span>&#8288;<span class="feedback-arrow" aria-hidden="true">→</span></span>
       </span>
-      <span class="sr" data-i18n="feedback.newTab">(opens in a new tab)</span>
+      <span class="sr" data-i18n="feedback.newTab">(abre em uma nova aba)</span>
     </a>
   </aside>
 

@@ -737,5 +737,7 @@ export function render(html, all = drawings()) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const html = await readFile(PAGE, 'utf8');
   await writeFile(PAGE, render(html));
-  console.log('Drawings written to tres-argolas.html');
+  // The drawings' labels are texts: write them in, and the English copy of the page.
+  (await import('./build-pages.mjs')).writeAll();
+  console.log('Drawings written to tres-argolas.html and its English copy');
 }

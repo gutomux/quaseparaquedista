@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en-US" data-page="aad" data-alternate="../aad">
+<head>
+  <meta charset="utf-8">
+  <script src="../js/page-lang.js?v=2026-12-13.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="What an AAD (CYPRES, Vigil, M2) is, why it saves lives, how it decides to open the reserve, each brand's modes, and how to switch it on, check it and switch it off." data-i18n-attr="content: aad.meta.description">
+  <title>AAD (automatic activation device)</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="canonical" href="https://quaseparaquedista.com.br/en/aad">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/aad">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aad">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aad">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="../css/styles.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="../css/guide.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="../css/aad.css?v=2026-12-13.1">
+  <script type="module" src="../js/page.js?v=2026-12-13.1"></script>
+  <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
+  <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-title-key="aad.meta.title">
+  <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes).
+       data-i18n-rich texts may have **bold**, *emphasis*, [links](https://… or a page name) and
+       altitudes and speeds such as {{750 ft|225 m}} or {{35 m/s}}, shown in the units the reader picks (js/units.js). -->
+  <main class="guide-main aad-main">
+    <header class="page-top">
+      <h1 class="page-title" data-i18n="aad.heading">AAD (automatic activation device)</h1>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Home</a></li><li><a href="glossary">Skydiving glossary</a></li><li><a href="wing-loading">Wing load</a></li><li><a href="freefall-simulator">Freefall simulator</a></li><li><a href="landing-pattern-simulator">Landing pattern simulator</a></li><li><a href="skydiving-gear-3d">3D gear</a></li><li><a href="training-materials">Training materials</a></li><li><a href="flying-with-a-parachute">Traveling with your rig</a></li><li><a href="3-ring-release-system">3-ring release system</a></li><li><a href="aad">AAD</a></li><li><a href="rsl-skyhook">RSL &amp; Skyhook</a></li><li><a href="about">About us</a></li><li><a href="../aad" lang="pt-BR" hreflang="pt-BR">Português</a></li></ul></nav>
+    </header>
+    <p class="intro" data-i18n="aad.intro">A small computer, a cutter and the reserve's closing loop. If you are still in freefall at a low altitude, for whatever reason, this is what opens your reserve. Here you'll see how it decides, its modes, how to switch it on and off, and what the numbers say about the lives it saves.</p>
+
+    <div class="guide-box guide-summary">
+      <p class="guide-box-title" data-i18n="aad.summary.title">Quick summary</p>
+      <ul>
+        <li data-i18n-rich="aad.summary.1">The AAD <strong>opens the reserve by itself</strong> if you are still falling fast at a low altitude: it cuts the reserve's closing loop.</li>
+        <li data-i18n-rich="aad.summary.2">In Brazil it is <strong>mandatory for every category</strong>, switched on and serviced on schedule (CBPq).</li>
+        <li data-i18n-rich="aad.summary.3"><strong>Switch it on on the ground</strong>, at the drop zone, on the day you jump, never in the plane. In the gear check, make sure it's <strong>on and in the right mode</strong>.</li>
+        <li data-i18n-rich="aad.summary.4">It is only a backup: <strong>pulling at the right altitude is always your job</strong>.</li>
+      </ul>
+    </div>
+
+    <nav class="guide-box guide-toc" data-i18n-attr="aria-label: aad.toc.title" aria-label="On this page">
+      <p class="guide-box-title" data-i18n="aad.toc.title" aria-hidden="true">On this page</p>
+      <ol>
+        <li><a href="#o-que-e" data-i18n="aad.toc.what">What it is</a></li>
+        <li><a href="#por-que" data-i18n="aad.toc.why">Why it matters</a></li>
+        <li><a href="#como-funciona" data-i18n="aad.toc.how">How it decides</a></li>
+        <li><a href="#modos" data-i18n="aad.toc.modes">The modes</a></li>
+        <li><a href="#como-usar" data-i18n="aad.toc.use">How to use it</a></li>
+        <li><a href="#limites" data-i18n="aad.toc.limits">What it can't do</a></li>
+        <li><a href="#fontes" data-i18n="aad.toc.sources">Sources</a></li>
+      </ol>
+    </nav>
+
+    <!-- js/units.js: altitudes in feet or meters, speeds in km/h, mph or m/s, for the whole page (remembered on the device). -->
+    <div class="guide-units-bar">
+      <p class="guide-units-title" data-i18n="units.switch.title">Units on this page</p>
+      <div class="guide-units" data-units-switch="aad-units"></div>
+    </div>
+
+    <section id="o-que-e" aria-labelledby="o-que-e-title">
+      <h2 id="o-que-e-title" data-i18n="aad.what.title">1. What it is</h2>
+      <p data-i18n-rich="aad.what.1">The <strong>AAD</strong> (automatic activation device; in Portuguese, <em>DAA</em>) is a small computer installed in the reserve's part of the container. It measures the air pressure all the time, and from it knows how high you are and how fast you are falling.</p>
+      <p data-i18n-rich="aad.what.2">If you are still falling fast at a low altitude, it <strong>cuts the reserve's closing loop</strong>. The flaps come free, and the spring-loaded pilot chute jumps out and pulls the reserve. It's the same path as when you pull the reserve handle, except that instead of pulling the pin out of the loop, the AAD cuts the loop.</p>
+      <p data-i18n="aad.what.parts.intro">It has three parts:</p>
+      <dl class="aad-parts">
+        <div><dt data-i18n="aad.what.parts.control.name">Control unit</dt><dd data-i18n-rich="aad.what.parts.control.text">The display and the button, at the top of the container, where you switch the AAD on and off and check it. <a href="skydiving-gear-3d#aad">See it on the 3D gear</a>.</dd></div>
+        <div><dt data-i18n="aad.what.parts.processing.name">Processing unit</dt><dd data-i18n-rich="aad.what.parts.processing.text">The computer, the pressure sensor and the battery, in a small box hidden inside the reserve's part.</dd></div>
+        <div><dt data-i18n="aad.what.parts.cutter.name">Cutter</dt><dd data-i18n-rich="aad.what.parts.cutter.text">A small cylinder the reserve's closing loop runs through. When the AAD fires, a blade inside it cuts the loop.</dd></div>
+      </dl>
+      <!-- Drawings generated by scripts/draw-aad.mjs (between the drawing:… markers). -->
+      <ol class="aad-cut-steps">
+        <li>
+          <figure>
+<!-- drawing:cut-1 -->
+<svg class="aad-cut" viewBox="0 8 280 190" aria-hidden="true"><path class="a-tray" d="M23 66V191H117V66"/><rect class="a-bag" x="31" y="124" width="78" height="62" rx="6"/><path class="a-bag-fold" d="M37 140H103M37 154H103M37 168H103"/><circle class="a-grommet" cx="70" cy="124" r="3.2"/><path class="a-spring" d="M44 122L96 118.8L44 115.5L96 112.3L44 109L96 105.8L44 102.5L96 99.3L44 96"/><rect class="a-cap" x="36" y="88" width="68" height="8" rx="3"/><path class="a-loop-o" d="M70 188V76"/><path class="a-loop-b" d="M70 188V76"/><rect class="a-cutter" x="62" y="74" width="16" height="11" rx="2.5"/><path class="a-cutter-h" d="M65 76.5H75"/><path class="a-flap" d="M23 66C40 62 58 64 76 70"/><path class="a-flap" d="M117 66C100 62 82 64 64 70"/><circle class="a-grommet" cx="70" cy="68.5" r="3"/><path class="a-loop-o" d="M70 76V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-loop-b" d="M70 76V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-pin-o" d="M58 54H92"/><path class="a-pin" d="M58 54H92"/><circle class="a-pin-ring" cx="96.5" cy="54" r="4.5"/><path class="a-leader" d="M137 46L88 54"/><circle class="a-dot" cx="88" cy="54" r="2"/><text class="a-label" x="142" y="50" data-i18n="aad.what.cut.labels.pin">pin</text><path class="a-leader" d="M137 66L108 64.5"/><circle class="a-dot" cx="108" cy="64.5" r="2"/><text class="a-label" x="142" y="70" data-i18n="aad.what.cut.labels.flaps">flaps</text><path class="a-leader" d="M137 84L78 80"/><circle class="a-dot" cx="78" cy="80" r="2"/><text class="a-label" x="142" y="88" data-i18n="aad.what.cut.labels.cutter">cutter</text><path class="a-leader" d="M137 102L100 92"/><circle class="a-dot" cx="100" cy="92" r="2"/><text class="a-label" x="142" y="106" data-i18n="aad.what.cut.labels.pc">spring pilot chute</text><path class="a-leader" d="M137 144L71.5 150"/><circle class="a-dot" cx="71.5" cy="150" r="2"/><text class="a-label" x="142" y="148" data-i18n="aad.what.cut.labels.loop">closing loop</text><path class="a-leader" d="M137 172L103 172"/><circle class="a-dot" cx="103" cy="172" r="2"/><text class="a-label" x="142" y="176" data-i18n="aad.what.cut.labels.reserve">reserve (in its bag)</text></svg>
+<!-- /drawing:cut-1 -->
+            <figcaption data-i18n-rich="aad.what.cut.1"><strong>Closed:</strong> the pin goes through the loop, and the loop holds the flaps.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+<!-- drawing:cut-2 -->
+<svg class="aad-cut" viewBox="0 8 140 190" aria-hidden="true"><path class="a-tray" d="M23 66V191H117V66"/><rect class="a-bag" x="31" y="124" width="78" height="62" rx="6"/><path class="a-bag-fold" d="M37 140H103M37 154H103M37 168H103"/><circle class="a-grommet" cx="70" cy="124" r="3.2"/><path class="a-spring" d="M44 122L96 118.8L44 115.5L96 112.3L44 109L96 105.8L44 102.5L96 99.3L44 96"/><rect class="a-cap" x="36" y="88" width="68" height="8" rx="3"/><path class="a-loop-o" d="M70 188V88"/><path class="a-loop-b" d="M70 188V88"/><rect class="a-cutter" x="62" y="74" width="16" height="11" rx="2.5"/><path class="a-cutter-h" d="M65 76.5H75"/><path class="a-flap" d="M23 66C40 62 58 64 76 70"/><path class="a-flap" d="M117 66C100 62 82 64 64 70"/><circle class="a-grommet" cx="70" cy="68.5" r="3"/><path class="a-loop-o" d="M70 71V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-loop-b" d="M70 71V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-pin-o" d="M58 54H92"/><path class="a-pin" d="M58 54H92"/><circle class="a-pin-ring" cx="96.5" cy="54" r="4.5"/><path class="a-burst" d="M70 66.5L71.9 74.9L79.2 70.3L74.6 77.6L83 79.5L74.6 81.4L79.2 88.7L71.9 84.1L70 92.5L68.1 84.1L60.8 88.7L65.4 81.4L57 79.5L65.4 77.6L60.8 70.3L68.1 74.9Z"/></svg>
+<!-- /drawing:cut-2 -->
+            <figcaption data-i18n-rich="aad.what.cut.2"><strong>The AAD fires:</strong> the cutter cuts the loop.</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+<!-- drawing:cut-3 -->
+<svg class="aad-cut" viewBox="0 8 140 190" aria-hidden="true"><path class="a-tray" d="M23 66V191H117V66"/><rect class="a-bag" x="31" y="124" width="78" height="62" rx="6"/><path class="a-bag-fold" d="M37 140H103M37 154H103M37 168H103"/><circle class="a-grommet" cx="70" cy="124" r="3.2"/><path class="a-loop-o" d="M70 188V116"/><path class="a-loop-b" d="M70 188V116"/><path class="a-bridle" d="M70 48C68 72 73 96 70 121"/><path class="a-spring" d="M56 48L84 45L56 42L84 39L56 36"/><path class="a-pc" d="M42 40C44 12 96 12 98 40C90 36 80 35 70 35C60 35 50 36 42 40Z"/><path class="a-pc-mesh" d="M48 37L70 48M58 35.5L70 48M70 35L70 48M82 35.5L70 48M92 37L70 48"/><path class="a-flap" d="M23 66C18 50 13 38 6 27"/><path class="a-flap" d="M117 66C122 50 127 38 134 27"/><path class="a-arrow" d="M112 58C116 44 114 30 106 20"/><path class="a-arrow-head" d="M106 20L106.6 30.3L114.4 26.1Z"/></svg>
+<!-- /drawing:cut-3 -->
+            <figcaption data-i18n-rich="aad.what.cut.3"><strong>The flaps come free</strong> and the spring pilot chute jumps out, pulling the reserve.</figcaption>
+          </figure>
+        </li>
+      </ol>
+      <p class="guide-note aad-drawing-note" data-i18n="aad.what.cut.note">Schematic drawings of the reserve's part of the container, cut through and seen from behind. Where the cutter sits changes from one container to another.</p>
+      <p data-i18n-rich="aad.what.brands">The most used brands are <strong>CYPRES</strong>, by Airtec (Germany), around since 1991, and <strong>Vigil</strong>, by A.A.D. (Belgium). There is also the <strong>M2</strong>, by MarS (Czech Republic). The numbers on this page are those of the current models: CYPRES 2, Vigil Cuatro and M2 Multi.</p>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="aad.what.backup"><strong>It is only a backup.</strong> It is there for when something goes badly wrong: you lose track of your altitude, lose stability and can't pull, or are knocked out in a collision. Pulling at the right altitude and doing your emergency procedures is always your job.</p>
+      </div>
+    </section>
+
+    <section id="por-que" aria-labelledby="por-que-title">
+      <h2 id="por-que-title" data-i18n="aad.why.title">2. Why it matters</h2>
+      <p data-i18n-rich="aad.why.1">Not opening the parachute, or opening it too late, used to be one of the biggest causes of death in skydiving. The numbers below are from <strong>USPA</strong>, the United States Parachute Association, which publishes a summary of the country's accidents every year.</p>
+      <!-- Shares of all US skydiving deaths (USPA); a test checks the bars match the numbers in the texts. -->
+      <figure class="guide-box aad-then-now">
+        <figcaption class="guide-box-title" data-i18n="aad.why.chart.title">Share of US skydiving deaths caused by not opening the parachute</figcaption>
+        <div class="aad-bar" data-share="40">
+          <span class="aad-bar-years" data-i18n="aad.why.chart.then.years">1983 to 1987</span>
+          <span class="aad-bar-track" aria-hidden="true"><i style="width:40%"></i></span>
+          <span class="aad-bar-value" data-i18n="aad.why.chart.then.value">40%</span>
+          <span class="aad-bar-what" data-i18n="aad.why.chart.then.what">didn't open, or opened too late</span>
+        </div>
+        <div class="aad-bar" data-share="4.9">
+          <span class="aad-bar-years" data-i18n="aad.why.chart.now.years">2006 to 2025</span>
+          <span class="aad-bar-track" aria-hidden="true"><i style="width:4.9%"></i></span>
+          <span class="aad-bar-value" data-i18n="aad.why.chart.now.value">4.9%</span>
+          <span class="aad-bar-what" data-i18n="aad.why.chart.now.what">didn't open any parachute</span>
+        </div>
+        <p class="guide-note" data-i18n="aad.why.chart.note">Source: USPA, fatality summaries for 2017 (1983 to 1987) and 2025 (2006 to 2025). The older number also counts those who opened too late.</p>
+      </figure>
+      <p data-i18n-rich="aad.why.2">According to USPA, what brought that number down were <strong>reliable AADs</strong> and <strong>higher opening altitudes</strong>. Before 2025, the last US death from not opening a parachute was in 2015.</p>
+      <div class="guide-box guide-ok">
+        <p data-i18n-rich="aad.why.saves"><strong>Who it saves.</strong> In 2022, USPA received 26 reports of AADs firing, and in 14 of them it likely saved the jumper's life. Most of them (79%) were students or A-licensed jumpers who lost stability and didn't open. Two were experienced jumpers (D license) who were knocked out: one hit the plane, the other collided with someone in freefall. In 2021, according to USPA, it saved at least 10 lives.</p>
+      </div>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="aad.why.y2025"><strong>2025, the warning.</strong> In 2025, 3 of the 16 skydiving deaths in the US were jumpers who didn't open any parachute. One had no AAD. Another had one, but its display showed only a black square: either the AAD broke on impact, or it was never switched on. In the third, the AAD fired, but the reserve pilot chute only came out on impact. According to USPA, three of the year's deaths might have ended differently with a properly working AAD.</p>
+      </div>
+      <div class="guide-box">
+        <p data-i18n-rich="aad.why.brazil"><strong>In Brazil, it is mandatory.</strong> The CBPq's Sporting Code requires the AAD switched on and serviced as its maker's manual says, for every category (Art. 76). The only exception is swoop training with high-performance canopies, from <span class="qty" data-qty="5000 ft|1524 m">5,000 ft</span> at most. Student rigs need an AAD made for that use (Art. 104), and tandem rigs an AAD installed as its maker's manual says and within its service life (Art. 218). And if the AAD fires through negligence, lack of skill or recklessness, the jumper is suspended for 30 days and goes through the procedures again with an instructor named by the CBPq (Art. 76-A).</p>
+      </div>
+      <p class="guide-note" data-i18n-rich="aad.why.makers">The makers also count the lives saved worldwide: more than 5,400 with CYPRES since 1991, according to Airtec, and 625 with Vigil, according to A.A.D.</p>
+    </section>
+
+    <section id="como-funciona" aria-labelledby="como-funciona-title">
+      <h2 id="como-funciona-title" data-i18n="aad.how.title">3. How it decides</h2>
+      <p data-i18n-rich="aad.how.1">Switched on on the ground, the AAD takes the air pressure there as <strong>zero</strong>. From the pressure, it knows your <strong>altitude</strong> above that zero; from how fast the pressure changes, your <strong>speed of fall</strong>. In flight, the Vigil and the M2 work this out 8 times a second.</p>
+      <p data-i18n-rich="aad.how.2">It fires when <strong>two things happen at once</strong>: you are <strong>below its activation altitude</strong> and falling <strong>faster than its activation speed</strong>. In the CYPRES's Expert mode, that's below <span class="qty" data-qty="750 ft|225 m">750 ft</span>, faster than <span class="qty" data-qty="35 m/s">126 km/h</span>. In freefall, face to earth, you fall at about <span class="qty" data-qty="50 m/s">180 km/h</span>; under a good canopy, far slower, and it doesn't fire.</p>
+      <p data-i18n-rich="aad.how.3">Close to the ground it stops working, because opening the reserve there would be too late: the CYPRES below about <span class="qty" data-qty="130 ft|40 m">130 ft</span>, the Vigil below <span class="qty" data-qty="150 ft|46 m">150 ft</span> and the M2 below <span class="qty" data-qty="195 ft|60 m">195 ft</span> to <span class="qty" data-qty="330 ft|100 m">330 ft</span>, depending on the mode (higher in the high-performance canopy modes).</p>
+      <p data-i18n-rich="aad.how.4">Face to earth, the AAD sits in the low pressure behind your body and can read an altitude higher than the real one: up to <span class="qty" data-qty="260 ft|79 m">260 ft</span>, according to Vigil's maker. The Vigil makes up for it: in Pro mode, it fires between <span class="qty" data-qty="840 ft|256 m">840 ft</span> and <span class="qty" data-qty="1100 ft|335 m">1,100 ft</span>, depending on your body position. The M2, for its part, warns that out of a stable body position it may fire above its stated altitude.</p>
+      <p data-i18n-rich="aad.how.5"><strong>It's only ready once the plane has climbed.</strong> A CYPRES only works if you leave the plane above <span class="qty" data-qty="1500 ft|450 m">1,500 ft</span> (<span class="qty" data-qty="3000 ft|900 m">3,000 ft</span> for Tandem); a Vigil is ready at <span class="qty" data-qty="1000 ft|305 m">1,000 ft</span>, and an M2 at <span class="qty" data-qty="1475 ft|450 m">1,475 ft</span> (<span class="qty" data-qty="2950 ft|900 m">2,950 ft</span> for Tandem), always counted from where it was switched on. On an emergency exit right after takeoff, below that, the AAD won't fire.</p>
+
+      <!-- js/aad.js: the activation zone of the chosen brand and mode, and a jump flown across it. -->
+      <div class="guide-box aad-lab">
+        <h3 data-i18n="aad.chart.title">Try it: does it fire or not?</h3>
+        <p class="guide-note" data-i18n-rich="aad.chart.intro">Pick a brand, a mode and a jump. The jump runs from the left (<span class="qty" data-qty="3000 ft|914 m">3,000 ft</span>) to the right (the ground), and the line is higher the faster you fall. The red box is where the AAD fires: low and fast at the same time.</p>
+        <div class="aad-chart" data-aad-chart></div>
+        <div class="guide-units aad-units-chart" data-units-switch="aad-chart-units"></div>
+        <p class="guide-note" data-i18n-rich="aad.chart.model">A simplified model: freefall face to earth at about <span class="qty" data-qty="50 m/s">180 km/h</span> (CYPRES manual), the pull at <span class="qty" data-qty="5500 ft|1676 m">5,500 ft</span> as in the AFF course, and typical speeds for the rest. The CYPRES manual doesn't say from what speed Student mode counts as freefall; on the chart, that change is gradual.</p>
+      </div>
+    </section>
+
+    <section id="modos" aria-labelledby="modos-title">
+      <h2 id="modos-title" data-i18n="aad.modes.title">4. The modes</h2>
+      <p data-i18n-rich="aad.modes.intro">Each mode is a pair of numbers, activation altitude and activation speed, made for one kind of jump. A CYPRES comes in one mode, which you can tell by its button's color: red (Expert), yellow (Student), blue (Tandem) or red marked "Speed". The CYPRES with a magenta button (<em>changeable MODE</em>), every Vigil Cuatro and every M2 Multi let you choose the mode (on the M2, called a <em>profile</em>).</p>
+      <!-- The numbers in these texts are checked against BRANDS in js/aad.js (tests/aad.test.js). -->
+      <div class="guide-table aad-modes" tabindex="0" role="region" data-i18n-attr="aria-label: aad.modes.table.label" aria-label="The modes of the CYPRES 2, the Vigil Cuatro and the M2 Multi">
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader" scope="col" data-i18n="aad.modes.table.for">For</th><th role="columnheader" scope="col">CYPRES 2</th><th role="columnheader" scope="col">Vigil Cuatro</th><th role="columnheader" scope="col">M2 Multi</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row" data-modes="expert pro professional"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.licensed.for">Licensed jumpers</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.licensed.cypres"><strong>Expert:</strong> below <span class="qty" data-qty="750 ft|225 m">750 ft</span>, faster than <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.licensed.vigil"><strong>Pro:</strong> below <span class="qty" data-qty="840-1100 ft|256-335 m">840⁠–⁠1,100 ft</span>, faster than <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.licensed.m2"><strong>Professional:</strong> below <span class="qty" data-qty="885 ft|270 m">885 ft</span>, faster than <span class="qty" data-qty="35 m/s">126 km/h</span>; doesn't fire below <span class="qty" data-qty="330 ft|100 m">330 ft</span></td></tr>
+            <tr role="row" data-modes="student student student"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.student.for">Students</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.student.cypres"><strong>Student:</strong> faster than <span class="qty" data-qty="13 m/s">47 km/h</span>: below <span class="qty" data-qty="750 ft|225 m">750 ft</span> in freefall, or <span class="qty" data-qty="1000 ft|300 m">1,000 ft</span> when slower (a main that opened badly, a cutaway). Under a good canopy, it moves to <span class="qty" data-qty="20 m/s">72 km/h</span>.</td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.student.vigil"><strong>Student:</strong> below <span class="qty" data-qty="1040-1300 ft|317-396 m">1,040⁠–⁠1,300 ft</span>, faster than <span class="qty" data-qty="20 m/s">72 km/h</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.student.m2"><strong>Student:</strong> below <span class="qty" data-qty="1100 ft|330 m">1,100 ft</span>, faster than <span class="qty" data-qty="13 m/s">47 km/h</span>; doesn't fire below <span class="qty" data-qty="195 ft|60 m">195 ft</span></td></tr>
+            <tr role="row" data-modes="- - intermediate"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.intermediate.for">Students after their first ten jumps, if their instructor decides so</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.intermediate.cypres">—</td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.intermediate.vigil">—</td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.intermediate.m2"><strong>Intermediate:</strong> below <span class="qty" data-qty="1100 ft|330 m">1,100 ft</span>, faster than <span class="qty" data-qty="20 m/s">72 km/h</span>; doesn't fire below <span class="qty" data-qty="195 ft|60 m">195 ft</span></td></tr>
+            <tr role="row" data-modes="tandem tandem tandem"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.tandem.for">Tandem jumps</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.tandem.cypres"><strong>Tandem:</strong> below <span class="qty" data-qty="1900 ft|580 m">1,900 ft</span>, faster than <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.tandem.vigil"><strong>Tandem:</strong> below <span class="qty" data-qty="2040-2300 ft|622-701 m">2,040⁠–⁠2,300 ft</span>, faster than <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.tandem.m2"><strong>Tandem:</strong> below <span class="qty" data-qty="2000 ft|610 m">2,000 ft</span>, faster than <span class="qty" data-qty="35 m/s">126 km/h</span>; doesn't fire below <span class="qty" data-qty="330 ft|100 m">330 ft</span></td></tr>
+            <tr role="row" data-modes="speed xtreme canopy"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.canopy.for">High-performance canopy piloting (<em>swoop</em>)</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.canopy.cypres"><strong>Speed:</strong> below <span class="qty" data-qty="750 ft|225 m">750 ft</span>, faster than <span class="qty" data-qty="46 m/s|102 mph">166 km/h</span>; doesn't fire below <span class="qty" data-qty="330 ft|100 m">330 ft</span></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.canopy.vigil"><strong>Xtreme:</strong> below <span class="qty" data-qty="840-1100 ft|256-335 m">840⁠–⁠1,100 ft</span>, faster than <span class="qty" data-qty="43 m/s">155 km/h</span>; doesn't fire below <span class="qty" data-qty="300 ft|91 m">300 ft</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.canopy.m2"><strong>Canopy Piloting:</strong> below <span class="qty" data-qty="885 ft|270 m">885 ft</span>, faster than <span class="qty" data-qty="45 m/s">162 km/h</span>; doesn't fire below <span class="qty" data-qty="490 ft|150 m">490 ft</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="guide-note" data-i18n-rich="aad.modes.stops">Where the table doesn't say, the CYPRES stops working below <span class="qty" data-qty="130 ft|40 m">130 ft</span> and the Vigil below <span class="qty" data-qty="150 ft|46 m">150 ft</span>. The Vigil's ranges depend on body position (section 3).</p>
+      <div class="aad-boxes">
+        <div class="guide-box"><p data-i18n-rich="aad.modes.student"><strong>Student fires more easily.</strong> With a low activation speed, it also fires if you fall too fast to be under a good canopy, as with a main that opened badly. In that case the CYPRES fires higher, at <span class="qty" data-qty="1000 ft|300 m">1,000 ft</span>, to give more time. And after 10 seconds under a good canopy between <span class="qty" data-qty="2700 ft|800 m">2,700 ft</span> and <span class="qty" data-qty="1000 ft|300 m">1,000 ft</span>, its activation speed rises to <span class="qty" data-qty="20 m/s">72 km/h</span>, so it won't fire in a turn. On the M2 Multi, Intermediate mode, faster than <span class="qty" data-qty="20 m/s">72 km/h</span>, is the one recommended for students after their first ten jumps, if their instructor decides so.</p></div>
+        <div class="guide-box"><p data-i18n-rich="aad.modes.speed"><strong>Speed, Xtreme and Canopy Piloting</strong> are for high-performance canopy piloting (<em>swoop</em>): they fire only at higher speeds and not close to the ground. On the other hand, in a real emergency, such as a low cutaway, they may take longer to fire (Vigil manual).</p></div>
+      </div>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="aad.modes.check"><strong>Check the mode at every gear check.</strong> The CYPRES manual warns that the wrong mode can injure or kill. In 2021, USPA recorded a jumper with 150 jumps who rented a rig without noticing its AAD was in Student mode: it fired in a spiral.</p>
+      </div>
+    </section>
+
+    <section id="como-usar" aria-labelledby="como-usar-title">
+      <h2 id="como-usar-title" data-i18n="aad.use.title">5. How to use it</h2>
+
+      <h3 data-i18n="aad.use.when.title">When to switch it on</h3>
+      <p data-i18n-rich="aad.use.when.text"><strong>On the ground, where the plane takes off, on the day you jump.</strong> The best moment is just before putting the rig on. <strong>Never switch it on in the plane</strong>: it takes the pressure where it was switched on as zero. Once on, it works for 14 hours, enough for a day of jumping.</p>
+
+      <h3 data-i18n="aad.use.on.title">Switching it on: four clicks</h3>
+      <p data-i18n="aad.use.on.intro">The CYPRES 2, the Vigil Cuatro and the M2 Multi switch on in much the same way, made so it can't happen by accident:</p>
+      <ol class="aad-clicks">
+        <li><span data-i18n-rich="aad.use.on.steps.1">Click the button once.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.2">The signal appears (the <strong>red light</strong>; on the M2, «GO-ON»): click again, right away.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.3">It's back: click again, right away.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.4">It's back once more (on the M2, the profile appears): click again, right away. That's <strong>four clicks</strong>.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.5">It runs a <strong>self-test</strong> and shows on its display that it's on.</span></li>
+      </ol>
+      <div class="aad-brands">
+        <div class="guide-box"><p class="guide-box-title">CYPRES 2</p><p data-i18n-rich="aad.use.on.cypres">The first click is short; the light comes on about 1 second later. The self-test takes about 10 seconds, with a countdown on the display, and ends showing <strong>0</strong>: ready for 14 hours.</p></div>
+        <div class="guide-box"><p class="guide-box-title">Vigil Cuatro</p><p data-i18n-rich="aad.use.on.vigil">The first press on the orange button is longer (1 or 2 seconds), until «Cuatro» and then «Vigil» appear. The self-test shows «BAT OK», «Cut OK» and «Ctrl OK» and ends showing the <strong>mode</strong> (PRO, STUDENT…): ready for 14 hours.</p></div>
+        <div class="guide-box"><p class="guide-box-title">M2 Multi</p><p data-i18n-rich="aad.use.on.m2">The button is yellow, and every press is short. After the first click, «GO-ON» appears: click while it shows, twice; then the profile appears (Stu, Int, Pro, CPi or TAn): click to confirm it. It calibrates and keeps showing the <strong>profile</strong>: ready for 14 hours.</p></div>
+      </div>
+      <p data-i18n-rich="aad.use.on.missed">Clicked too early or too late? It ignores it and stays off: just start again.</p>
+
+      <h3 data-i18n="aad.use.check.title">In the gear check: on and in the right mode</h3>
+      <div class="aad-display-states">
+        <figure>
+<!-- drawing:unit-on -->
+<svg class="aad-unit" viewBox="0 0 214 84" aria-hidden="true"><rect class="u-body" x="10" y="14" width="124" height="56" rx="10"/><rect class="u-lcd-on" x="22" y="26" width="62" height="32" rx="3"/><text class="u-digit" x="53" y="50" text-anchor="middle">0</text><circle class="u-led" cx="97" cy="24" r="3"/><circle class="u-button" cx="112" cy="44" r="13"/><path class="u-button-h" d="M104 38A10 10 0 0 1 118 35"/><path class="a-leader" d="M145 18L97 24"/><circle class="a-dot" cx="97" cy="24" r="2"/><text class="a-label" x="150" y="22" data-i18n="aad.use.check.labels.light">light</text><path class="a-leader" d="M145 42L118 50"/><circle class="a-dot" cx="118" cy="50" r="2"/><text class="a-label" x="150" y="46" data-i18n="aad.use.check.labels.button">button</text><path class="a-leader" d="M145 66L80 56"/><circle class="a-dot" cx="80" cy="56" r="2"/><text class="a-label" x="150" y="70" data-i18n="aad.use.check.labels.display">display</text></svg>
+<!-- /drawing:unit-on -->
+          <figcaption data-i18n="aad.use.check.on">On: the display shows a number (CYPRES) or the mode (Vigil and M2).</figcaption>
+        </figure>
+        <figure>
+<!-- drawing:unit-off -->
+<svg class="aad-unit" viewBox="0 0 144 84" aria-hidden="true"><rect class="u-body" x="10" y="14" width="124" height="56" rx="10"/><rect class="u-lcd-off" x="22" y="26" width="62" height="32" rx="3"/><circle class="u-led" cx="97" cy="24" r="3"/><circle class="u-button" cx="112" cy="44" r="13"/><path class="u-button-h" d="M104 38A10 10 0 0 1 118 35"/></svg>
+<!-- /drawing:unit-off -->
+          <figcaption data-i18n="aad.use.check.off">Off: the display is empty, nothing on it.</figcaption>
+        </figure>
+      </div>
+      <p data-i18n-rich="aad.use.check.text">When someone checks your back, top to bottom, the first item is <strong>"AAD on and set to correct mode"</strong> (USPA). <strong>An empty display, with no number or mode, means the AAD is off: don't jump like that.</strong> On a changeable-mode AAD, check the mode too: on a CYPRES, the digit under the engraved mode on the display; on a Vigil or an M2, the mode's name.</p>
+
+      <h3 data-i18n="aad.use.reset.title">When to switch it off and on again</h3>
+      <p data-i18n="aad.use.reset.intro">Switching it off and on again makes the AAD take its zero again. Do it before the next jump if:</p>
+      <ul>
+        <li data-i18n-rich="aad.use.reset.1">you landed off, on ground higher or lower than the drop zone: more than <span class="qty" data-qty="30 ft|10 m">30 ft</span> of difference for a CYPRES, <span class="qty" data-qty="90 ft|27.5 m">90 ft</span> for a Vigil;</li>
+        <li data-i18n-rich="aad.use.reset.2">the rig left the drop zone, by car or on foot, and came back. Switch a Vigil off <strong>before</strong> traveling in a closed vehicle;</li>
+        <li data-i18n-rich="aad.use.reset.3">the flight, from takeoff to landing, took more than an hour and a half (CYPRES);</li>
+        <li data-i18n-rich="aad.use.reset.4">you're about to make a night jump, so its 14 hours cover the jump (USPA);</li>
+        <li data-i18n-rich="aad.use.reset.5">you're in doubt.</li>
+      </ul>
+
+      <h3 data-i18n="aad.use.offset.title">Landing somewhere higher or lower: the offset</h3>
+      <p data-i18n-rich="aad.use.offset.text">If the plane takes off from one place and you'll land at another, higher or lower, the AAD needs to know the difference: that's the <em>offset</em>, set when you switch it on. On a CYPRES it goes up to <span class="qty" data-qty="3000 ft|1000 m">3,000 ft</span>, up or down, and counts for the next jump only. On a Vigil it goes up to <span class="qty" data-qty="6000 ft|2000 m">6,000 ft</span>, in steps of <span class="qty" data-qty="150 ft|50 m">150 ft</span>, and stays set until you change it. On an M2, up to <span class="qty" data-qty="2990 ft|999 m">2,990 ft</span>, for the next jump only. Ask your instructor or a rigger for help the first time.</p>
+
+      <h3 data-i18n="aad.use.plane.title">Landing with the plane</h3>
+      <p data-i18n-rich="aad.use.plane.text">If the jump is called off and you come down in the plane, <strong>switch the AAD off</strong> (CBPq's <a href="aff-handbook">AFF course handbook</a>). In Student mode this matters even more: a plane descending fast can go past its activation speed. The CYPRES manual says to switch a Student off above <span class="qty" data-qty="1500 ft|450 m">1,500 ft</span>, or have the plane descend slowly below that; the M2's says to always switch off Student and Intermediate.</p>
+
+      <h3 data-i18n="aad.use.off.title">Switching it off</h3>
+      <p data-i18n-rich="aad.use.off.text">On the CYPRES and the Vigil, the same way as switching on: four clicks, each right after the red light (the Vigil says «Goodbye»). On the M2, click once and wait for «GO-OFF»; click while it shows. If you don't switch it off, all three switch themselves off 14 hours after they were switched on; Vigil's maker asks you to switch it off by hand at the end of the day, before leaving the drop zone.</p>
+
+      <h3 data-i18n="aad.use.service.title">Service and service life</h3>
+      <ul>
+        <li data-i18n-rich="aad.use.service.1">In Brazil, the services in the maker's manual are mandatory (CBPq, Art. 76).</li>
+        <li data-i18n-rich="aad.use.service.2"><strong>CYPRES 2</strong> made from 2017 on: optional service at 5 and 10 years, and a service life of 15.5 years; the cutter, 16.5 years.</li>
+        <li data-i18n-rich="aad.use.service.3"><strong>Vigil Cuatro</strong>: a mandatory battery change between 8 and 12 years after it was made (for batteries installed from October 2018 on; older ones, within 10 years at most), and a service life of 20 years, the same as its cutter.</li>
+        <li data-i18n-rich="aad.use.service.4"><strong>M2 Multi</strong>: an inspection at least every 12 months, usually done by the rigger when packing the reserve (it's your responsibility). The battery lasts its whole life (if it fails, only the maker replaces it). A service life of 15.5 years, or about 5,000 flight hours (about 15,000 jumps); the cutter, 16 years.</li>
+        <li data-i18n-rich="aad.use.service.5">After it fires, the cutter is replaced and a rigger packs the reserve again.</li>
+      </ul>
+    </section>
+
+    <section id="limites" aria-labelledby="limites-title">
+      <h2 id="limites-title" data-i18n="aad.limits.title">6. What it can't do</h2>
+      <div class="aad-boxes">
+        <div class="guide-box"><h3 data-i18n="aad.limits.low.title">It's no license to open low</h3><p data-i18n-rich="aad.limits.low.text">Plan to have the main <strong>fully open about <span class="qty" data-qty="1000 ft|300 m">1,000 ft</span> above the activation altitude</strong> (Airtec and Vigil). With a low pull, the AAD may fire while the main is still opening, and then there are two canopies out, close to the ground (USPA).</p></div>
+        <div class="guide-box"><h3 data-i18n="aad.limits.canopy.title">It can fire under an open main</h3><p data-i18n-rich="aad.limits.canopy.text">In a hard turn close to the ground you can go faster than <span class="qty" data-qty="35 m/s">126 km/h</span>, and Expert, Pro and Professional modes fire. In 2021, USPA received 8 reports like that, all of them spirals below the activation altitude. High-performance canopy pilots use Speed, Xtreme or Canopy Piloting.</p></div>
+        <div class="guide-box"><h3 data-i18n="aad.limits.slow.title">Sometimes it doesn't fire</h3><p data-i18n-rich="aad.limits.slow.text">Falling too slowly, as in a flat spin or in a wingsuit, you may stay below its activation speed. And it does nothing if it's switched off, or if you leave the plane before it's ready (section 3).</p></div>
+        <div class="guide-box"><h3 data-i18n="aad.limits.late.title">Sometimes it fires too late</h3><p data-i18n-rich="aad.limits.late.text">USPA counts at least nine fatal accidents in which the AAD fired at its designed altitude but the reserve didn't open in time. That's why some jumpers raise the activation altitude: a CYPRES 2 and an M2 Multi go up to <span class="qty" data-qty="900 ft|270 m">900 ft</span> higher, in steps of <span class="qty" data-qty="100 ft|30 m">100 ft</span>, and a Vigil goes up with an altitude correction. Raise it, and you also need to open your main higher.</p></div>
+      </div>
+      <div class="guide-box guide-warn">
+        <p data-i18n-rich="aad.limits.last"><strong>It's the last line of defense, not the first.</strong> The first is you: altitude awareness, pulling at the right altitude and well-practiced emergency procedures. Review yours in the <a href="aff-emergency-review">AFF emergency review</a> and with your instructor.</p>
+      </div>
+    </section>
+
+    <section id="fontes" aria-labelledby="fontes-title">
+      <h2 id="fontes-title" data-i18n="aad.sources.title">Sources</h2>
+      <ul class="guide-sources">
+        <li data-i18n-rich="aad.sources.1">CBPq: <a href="https://old.cbpq.org.br/site/download/i/ged/documentos/2025/09/369.pdf" target="_blank" rel="noopener noreferrer">Código Esportivo 2025<span class="sr"> (opens in a new tab)</span></a> (the sporting code, in Portuguese), articles 53, 76, 76-A, 104 and 218</li>
+        <li data-i18n-rich="aad.sources.2">CBPq: <a href="aff-handbook">AFF course handbook</a>, pages 18 and 39</li>
+        <li data-i18n-rich="aad.sources.3">Airtec: <a href="https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf" target="_blank" rel="noopener noreferrer">CYPRES 2 User's Guide (2025)<span class="sr"> (opens in a new tab)</span></a>, sections 1, 2, 4, 6, 8 and 14</li>
+        <li data-i18n-rich="aad.sources.4">A.A.D.: <a href="https://www.vigil.aero/_files/ugd/ac507a_8280b8209b27422ba54730e8efa91960.pdf" target="_blank" rel="noopener noreferrer">Vigil Cuatro User's Manual (US v2022.01)<span class="sr"> (opens in a new tab)</span></a>, sections 1, 3, 4 and 5</li>
+        <li data-i18n-rich="aad.sources.5">MarS: <a href="https://www.m2aad.com/wp-content/uploads/2018/12/manual_m2_multi_en_10_17_09_web-1.pdf" target="_blank" rel="noopener noreferrer">M2 Multi User Manual (2017)<span class="sr"> (opens in a new tab)</span></a>, sections 1, 3, 5, 9 and 10</li>
+        <li data-i18n-rich="aad.sources.6">USPA: <a href="https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&amp;portalid=0" target="_blank" rel="noopener noreferrer">Skydiver's Information Manual 2026<span class="sr"> (opens in a new tab)</span></a>, section 4-3 G, ISP category D and night jumps</li>
+        <li data-i18n-rich="aad.sources.7">USPA: <a href="https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary" target="_blank" rel="noopener noreferrer">the 2017 fatality summary<span class="sr"> (opens in a new tab)</span></a></li>
+        <li data-i18n-rich="aad.sources.8">USPA: <a href="https://www.uspa.org/uspa-news/a-need-for-vigilance-the-2025-fatality-summary" target="_blank" rel="noopener noreferrer">the 2025 fatality summary<span class="sr"> (opens in a new tab)</span></a></li>
+        <li data-i18n-rich="aad.sources.9">USPA: <a href="https://www.uspa.org/about-uspa/uspa-news/the-2021-non-fatal-incident-summary" target="_blank" rel="noopener noreferrer">the 2021 non-fatal incident summary<span class="sr"> (opens in a new tab)</span></a></li>
+        <li data-i18n-rich="aad.sources.10">USPA: <a href="https://www.uspa.org/the-2022-non-fatal-incident-summarypart-two-non-landing-incidents" target="_blank" rel="noopener noreferrer">the 2022 non-fatal incident summary, part two<span class="sr"> (opens in a new tab)</span></a></li>
+        <li data-i18n-rich="aad.sources.11">USPA: <a href="https://www.uspa.org/Information/News/should-i-consider-adjusting-the-activation-altitude-of-my-automatic-activation-device" target="_blank" rel="noopener noreferrer">Should I consider adjusting the activation altitude of my AAD? (2018)<span class="sr"> (opens in a new tab)</span></a></li>
+        <li data-i18n-rich="aad.sources.12">Airtec: <a href="https://www.cypres.aero/blog/saves" target="_blank" rel="noopener noreferrer">CYPRES saves<span class="sr"> (opens in a new tab)</span></a></li>
+        <li data-i18n-rich="aad.sources.13">A.A.D.: <a href="https://www.vigil.aero/submit-life-saving-report" target="_blank" rel="noopener noreferrer">Vigil life saving reports<span class="sr"> (opens in a new tab)</span></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="disclaimer" role="note" data-i18n="aad.disclaimer">This guide is educational and does not replace your AAD maker's manual, your instructor or a certified rigger.</p>
+  </footer>
+</body>
+</html>

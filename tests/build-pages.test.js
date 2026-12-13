@@ -1,0 +1,151 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf } from '../scripts/build-pages.mjs';
+import { createTranslator } from '../js/i18n.js';
+import { LOCALES, PAGES, ENGLISH_NAMES, localHref, pagePath, pageOfSlug, alternateHref, localeOfLang } from '../js/routes.js';
+import { MENU } from '../js/nav.js';
+
+const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+const t = (locale) => createTranslator(JSON.parse(read(`i18n/${locale}.json`)), locale);
+const SAMPLE = `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta name="description" content="" data-i18n-attr="content: about.meta.description">
+  <title>old</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="canonical" href="https://quaseparaquedista.com.br/sobre">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+  <script type="module" src="js/page.js?v=1"></script>
+</head>
+<body data-title-key="about.meta.title">
+  <!-- <p data-i18n="about.intro"> in a comment is left alone -->
+  <nav class="site-nav" data-site-nav></nav>
+  <h1 data-i18n="about.heading">stale text</h1>
+  <p data-i18n-rich="travel.summary.1"></p>
+  <a href="glossary#term-canopy">x</a> <a href="./">home</a> <a href="#top">top</a> <a href="https://example.org/">out</a>
+  <img src="images/a.jpg" alt="" data-i18n-attr="alt: about.photoAlt">
+  <svg viewBox="0 0 1 1"><title data-i18n="about.heading"></title><path d="M0 0"/></svg>
+</body>
+</html>
+`;
+
+test('pages: every page has an English name, and names lead back to their page', () => {
+  for (const page of PAGES) {
+    assert.match(ENGLISH_NAMES[page], page === 'index' ? /^$/ : /^[a-z0-9]+(-[a-z0-9]+)*$/, page);
+    for (const locale of Object.keys(LOCALES)) assert.equal(pageOfSlug(pagePath(page, locale).replace(LOCALES[locale].folder, ''), locale), page);
+  }
+  assert.equal(new Set(Object.values(ENGLISH_NAMES)).size, PAGES.length, 'no two pages share an English name');
+  for (const { href, pages = [] } of MENU) for (const page of [href === './' ? 'index' : href, ...pages]) assert.ok(PAGES.includes(page), `${page} is in the menu, so it needs a name in js/routes.js`);
+  assert.equal(localeOfLang('pt-BR'), 'pt_BR');
+  assert.equal(localeOfLang('fr'), null);
+});
+
+test('links: written for the page\'s language, keeping the place they point at', () => {
+  assert.equal(localHref('sobre', 'pt_BR'), 'sobre');
+  assert.equal(localHref('sobre', 'en_US'), 'about');
+  assert.equal(localHref('apostila-aff#page=37', 'en_US'), 'aff-handbook#page=37');
+  assert.equal(localHref('./', 'en_US'), './');
+  assert.equal(localHref('#diferenca', 'en_US'), '#diferenca', 'a place on the same page');
+  assert.equal(localHref('https://uspa.org/', 'en_US'), 'https://uspa.org/');
+  // From a page to its twin, and back.
+  assert.equal(alternateHref('sobre', 'pt_BR', 'en_US'), 'en/about');
+  assert.equal(alternateHref('sobre', 'en_US', 'pt_BR'), '../sobre');
+  assert.equal(alternateHref('index', 'pt_BR', 'en_US'), 'en/');
+  assert.equal(alternateHref('index', 'en_US', 'pt_BR'), '../');
+  assert.equal(alternateHref('sobre', 'pt_BR', 'pt_BR'), 'sobre');
+});
+
+test('page builder: reads tags, skipping comments and scripts', () => {
+  const found = tags('<!-- <b> --><p class="a" hidden>x</p><script>if (a<b) "<i>"</script><br/>');
+  assert.deepEqual(found.map((tag) => (tag.close ? '/' : '') + tag.name), ['p', '/p', 'script', '/script', 'br']);
+  assert.deepEqual(found[0].attrs, [{ name: 'class', value: 'a' }, { name: 'hidden', value: null }]);
+});
+
+test('page builder: the Portuguese page gets its texts, language, title, address and twins', () => {
+  const pt = renderPage(SAMPLE, 'sobre', t('pt_BR'));
+  assert.match(pt, /<html lang="pt-BR" data-page="sobre" data-alternate="en\/about">/);
+  assert.match(pt, /<title>Sobre nós<\/title>/);
+  assert.match(pt, /<meta name="description" content="Quem faz o QuaseParaquedista[^"]+" data-i18n-attr=/);
+  assert.match(pt, /<h1 data-i18n="about\.heading">Sobre nós<\/h1>/, 'old text is replaced');
+  assert.match(pt, /<title data-i18n="about\.heading">Sobre nós<\/title><path d="M0 0"\/>/, 'a drawing\'s title is a text; untouched tags keep their "/>"');
+  assert.match(pt, /<!-- <p data-i18n="about\.intro"> in a comment is left alone -->/);
+  assert.match(pt, /<link rel="canonical" href="https:\/\/quaseparaquedista\.com\.br\/sobre">\n {2}<link rel="alternate" hreflang="pt" href="https:\/\/quaseparaquedista\.com\.br\/sobre">\n {2}<link rel="alternate" hreflang="en" href="https:\/\/quaseparaquedista\.com\.br\/en\/about">\n {2}<link rel="alternate" hreflang="x-default" href="https:\/\/quaseparaquedista\.com\.br\/en\/about">\n/);
+  assert.match(pt, /<nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="\.\/">Início<\/a><\/li>.*<li><a href="en\/about" lang="en-US" hreflang="en-US">English<\/a><\/li><\/ul><\/nav>/);
+  assert.match(pt, /href="css\/styles\.css\?v=1"/, 'addresses at the root stay as they are');
+  // Writing it again changes nothing.
+  assert.equal(renderPage(pt, 'sobre', t('pt_BR')), pt);
+});
+
+test('page builder: the English page gets English texts, English links and its files one folder up', () => {
+  const en = renderPage(renderPage(SAMPLE, 'sobre', t('pt_BR')), 'sobre', t('en_US'));
+  assert.match(en, /<html lang="en-US" data-page="sobre" data-alternate="\.\.\/sobre">/);
+  assert.match(en, /<title>About us<\/title>/);
+  assert.match(en, /<h1 data-i18n="about\.heading">About us<\/h1>/);
+  assert.match(en, /<link rel="canonical" href="https:\/\/quaseparaquedista\.com\.br\/en\/about">/);
+  assert.match(en, /<link rel="icon" href="\.\.\/favicon\.svg">/);
+  assert.match(en, /<link rel="stylesheet" href="\.\.\/css\/styles\.css\?v=1">/);
+  assert.match(en, /<script type="module" src="\.\.\/js\/page\.js\?v=1">/);
+  assert.match(en, /<img src="\.\.\/images\/a\.jpg" alt="Augusto and Kethlyn[^"]+"/);
+  assert.match(en, /<a href="glossary#term-canopy">x<\/a> <a href="\.\/">home<\/a> <a href="#top">top<\/a> <a href="https:\/\/example\.org\/">out<\/a>/);
+  assert.match(en, /<li><a href="about">About us<\/a><\/li><li><a href="\.\.\/sobre" lang="pt-BR" hreflang="pt-BR">Português<\/a><\/li>/);
+  assert.equal((en.match(/rel="alternate"/g) || []).length, 3, 'twins are written once');
+});
+
+test('page builder: formatted texts become the same HTML the page script builds', () => {
+  const fake = Object.assign((key) => ({ 'feedback.newTab': '(new tab)', 'meta.lang': 'en-US', 'units.ft': 'ft' }[key] ?? key), { locale: 'en_US' });
+  assert.equal(richHtml('a **b** *c* <d> & e', fake), 'a <strong>b</strong> <em>c</em> &lt;d&gt; &amp; e');
+  assert.equal(richHtml('[x](sobre) [y](#here) [z](https://a.org/?a=1&b=2)', fake), '<a href="about">x</a> <a href="#here">y</a> <a href="https://a.org/?a=1&amp;b=2" target="_blank" rel="noopener noreferrer">z<span class="sr"> (new tab)</span></a>');
+  assert.match(richHtml('at {{750 ft|225 m}}', fake), /^at <span class="qty" data-qty="750 ft\|225 m">750 ft<\/span>$/);
+});
+
+test('pages are up to date: each holds its texts, and has its English copy (run "npm run build")', () => {
+  const { stale, extra } = outOfDate();
+  assert.deepEqual(stale, [], 'out of date: run "npm run build"');
+  assert.deepEqual(extra, [], 'pages under en/ that no page writes: run "npm run build"');
+});
+
+test('built pages: no text is left empty, and no English page points at a Portuguese one', () => {
+  for (const [path, html] of build()) {
+    if (!path.endsWith('.html')) continue;
+    const all = tags(html);
+    all.forEach((tag, i) => {
+      const key = tag.attrs.find((a) => a.name === 'data-i18n' || a.name === 'data-i18n-rich');
+      if (!key || tag.close) return;
+      assert.ok(html.slice(tag.end, all[i + 1].start).trim() || all[i + 1].name !== tag.name, `${path}: ${key.value} has its text`);
+    });
+    if (!path.startsWith('en/')) continue;
+    for (const tag of all.filter((x) => x.name === 'a' && !x.close)) {
+      const href = tag.attrs.find((a) => a.name === 'href')?.value ?? '';
+      const name = href.split('#')[0];
+      if (/^(https?:|#|$)/.test(href) || name === './') continue;
+      // The one link out of en/ is the language link to the page's twin.
+      if (name.startsWith('../')) { assert.ok(tag.attrs.some((a) => a.name === 'hreflang'), `${path}: ${href}`); continue; }
+      assert.ok(Object.values(ENGLISH_NAMES).includes(name), `${path}: "${href}" is an English page`);
+    }
+  }
+});
+
+test('glossary A to Z: every entry is in the page, under its letter, in each language', () => {
+  assert.equal(letterOf('Área de pouso'), 'A', 'accents don\'t make a letter of their own');
+  assert.equal(letterOf('3-ring'), '#');
+  const glossary = JSON.parse(read('data/glossary.json'));
+  for (const [locale, file] of [['pt_BR', 'glossary.html'], ['en_US', 'en/glossary.html']]) {
+    const html = read(file);
+    const list = glossaryIndexHtml(glossary, t(locale));
+    assert.ok(html.includes(`<div data-glossary-index>${list}</div>`), `${file} holds the list (run "npm run build")`);
+    const linked = [...list.matchAll(/<dt><a href="#([^"]+)">([^<]+)<\/a>/g)].map((m) => [decodeURIComponent(m[1]), m[2]]);
+    assert.deepEqual(linked.map(([id]) => id).sort(), glossary.entries.map((e) => e.id).sort(), `${locale}: every entry once, linked by its address`);
+    for (const [id, term] of linked) assert.equal(term.replace(/&amp;/g, '&'), glossary.entries.find((e) => e.id === id).translations[locale].term, id);
+    // Each letter link has its heading, and each heading's entries start with that letter, in order.
+    const letters = [...list.matchAll(/<a href="#(az-[a-z0])">/g)].map((m) => m[1]);
+    assert.deepEqual([...list.matchAll(/<h3 id="(az-[a-z0])">/g)].map((m) => m[1]), letters);
+    assert.deepEqual(letters, [...letters].sort((a, b) => (a === 'az-0') - (b === 'az-0') || a.localeCompare(b)));
+    for (const group of list.split('<section class="az-group">').slice(1)) {
+      const letter = group.match(/<h3 id="az-[a-z0]">(.)<\/h3>/)[1];
+      for (const [, term] of group.matchAll(/<dt><a href="[^"]+">([^<]+)<\/a>/g)) assert.equal(letterOf(term), letter, term);
+    }
+  }
+  // The other language's name is there when it differs (a Portuguese reader finds "Canopy" under Velame).
+  assert.match(read('glossary.html'), /<a href="#term-canopy">Velame<\/a> <span class="az-other" lang="en-US">Canopy<\/span>/);
+});

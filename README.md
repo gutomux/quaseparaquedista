@@ -5,7 +5,7 @@ Free skydiving tools for people who have never jumped, students and experienced 
 - **Every page** has the same navigation, built from `MENU` in `js/nav.js`: on a phone, a ☰ menu at the top right with names only (no descriptions), a yellow icon per item, Início on top and four titled groups (Ferramentas, Cantinho de Estudo, Guias, Sobre Nós), the page you are on highlighted with "Você está aqui", the page behind dimmed, and a PT | EN switch at the end (on a screen shorter than the menu, it ends at the bottom edge and scrolls inside); on a computer (56rem and wider), a top bar fixed while scrolling, with the site name (goes home), Ferramentas ▾ (a dropdown with the five tools), Cantinho de Estudo, Guias, Sobre Nós and PT | EN. The language choice is remembered on the device. The material pages show a "QuaseParaquedista › Materiais de instrução ›" trail above their title.
 - **Every page** ends with the same site footer (`mountSiteFooter` in `js/nav.js`, like the menu): the name, buttons for About us, the suggestion form and Instagram, and "Feito por paraquedistas, para paraquedistas." Above it, each page keeps its own disclaimer, a quiet ⚠ note.
 - **Welcome page** (`index.html`): cards linking to each tool right below the welcome text (a test checks that every tool in the menu has one, in the menu's order), then who the site is for (each card linking to the tool that fits) and the disclaimer.
-- **Glossary** (`glossary.html`): a searchable glossary of skydiving terms and acronyms.
+- **Glossary** (`glossary.html`): a searchable glossary of skydiving terms and acronyms. Below the search, every entry is listed from A to Z with its definition (and its name in the other language), so each one is in the page for readers and for search engines; a term opens its card. `npm run build` writes that list from `data/glossary.json`, so run it after changing an entry.
 - **Wing load** (`wingload.html`, from the menu and the welcome page): the "Carga alar" definition (read from its glossary entry), the calculator and the CBPq limits table, the same pieces as the glossary entry, which keeps its own calculator; the page has no link to the glossary. Script: `js/wingload.js`.
 - **Freefall simulator** (`freefall.html`): how body position changes a jumper's flight.
 - **Navigation simulator** (`navigation.html`, "Landing pattern simulator" in English): plan and fly the landing pattern (holding area, points A, B and C, final approach), the CBPq's on the Portuguese page and the USPA's on the English page, with left/right taps and the flare, then get a landing report. The report can be shared as an Instagram story: a preview of a 1080 × 1920 image styled like a game's results screen (a sky photo, `images/instagram/backgroundImage-web.jpg`, a smaller copy of `backgroundImage.png`; at the top the address and "Simulador de navegação" in white Space Mono, then a blank line; a rank in its tier color, Lendário ≤ 5 m, Épico ≤ 10 m, Raro ≤ 20 m, Quase! beyond, with the distance under it; the pattern flown from above; and badges. A sharp turn below 300 ft or letting go of the flare makes it "Morridinha de leve pra sempre!" whatever the distance: the mistake shows in red above the rank, the rank is white, and the picture `images/instagram/morridinhadeleve.jpeg` replaces the map), then Share (the phone's share menu, where Instagram is) or Download.
@@ -36,13 +36,15 @@ The look follows the @quaseparaquedista Instagram posts: real sky photos, wide t
 
 ## How languages work
 
-- **Interface language is detected automatically** from the browser (`navigator.languages`). Portuguese browsers (pt-BR, pt-PT, pt) get pt_BR; everything else gets en_US.
+- **Each language has its own pages.** The Portuguese site is at the root (`/glossary`, `/sobre`) and the English site under `/en/`, with English page names (`/en/glossary`, `/en/about`; the names are in `js/routes.js`). A page says its language itself and already holds its texts, so Google, link previews and slow phones read each one as it is. Google reads pages as an English browser, so a page that changed language with the browser was only ever seen in English.
+- **Nobody is moved by their browser's language.** A visitor whose browser prefers the site's other language gets a small note at the bottom of the screen ("Read this page in English" / "Ler esta página em português"), once. The PT | EN switch in the menu is a link to the same page in the other language; following it (or the note) is remembered on the device, and from then on a link to the other language's page opens in the chosen one (`js/page-lang.js`).
+- **The pages at the root are the ones you edit; the pages under `en/` are written by a script.** After changing a page or a text file, run `npm run build` (see "Publishing a change").
 - **Search always covers both languages.** A Portuguese reader can type "canopy" and an English reader can type "velame"; both find the same entry.
 - **Suggestions show both languages**, the reader's first, each marked with a country flag: "Velame 🇧🇷 | Canopy 🇺🇸". Windows, which has no flag emoji, shows the locale codes instead: "Velame (pt_BR) | Canopy (en_US)". The result card is shown in the reader's language.
 - Portuguese names follow Brazilian drop zone jargon (velame, pane, batedores, barrigueira, decolagem) and keep English where Brazilian jumpers use it (cutaway, flare, tracking, slider).
 - Accents are optional when searching: "circulo de atencao" finds "Círculo de atenção".
 
-To test the other language, change your browser's preferred language, or in Chrome DevTools open **More tools → Sensors** and set **Location → Locale**.
+To see the other language, open its page (`/en/…`) or use the PT | EN switch. To see the note that offers the other language, use a private window (nothing remembered) with the browser's preferred language set to the other one.
 
 ## Project structure
 
@@ -51,10 +53,13 @@ index.html            Welcome page: intro, tool menu, Instagram link, feedback
 css/home.css          Styles for the welcome page
 js/home.js            Welcome page entry point: text, feedback link, menu, carousel
 js/nav.js             The site menu (☰ at the top right of every page): list of pages, Home first
-js/locale.js          Which language to show: the menu choice (saved on the device) or the browser's
+js/locale.js          Which language a page is in (it says so itself), and the visitor's choice from the menu
+js/routes.js          Where each page lives in each language: its English name, links between pages, twins
+scripts/build-pages.mjs  Writes the texts into every page and the English copies under en/ (npm run build)
+en/                   The English pages, written by that script: never edit them by hand
 js/carousel.js        Welcome page photo carousel (changes every 6 seconds)
 images/carousel/      Carousel photos (1.jpg, 2.jpg, 3.jpg), from the Instagram post
-glossary.html         Glossary page markup only; text comes from i18n files via data-i18n attributes
+glossary.html         Glossary page; its texts come from the i18n files (data-i18n attributes), written in by npm run build
 css/styles.css        Shared styling for all pages, with light and dark themes
 data/glossary.json    All glossary entries, with one translation block per locale
 i18n/en_US.json       Interface text in English
@@ -62,8 +67,9 @@ i18n/pt_BR.json       Interface text in Brazilian Portuguese
 js/config.js          Settings: paths, supported locales, default locale, limits
 js/i18n.js            Locale detection, loading interface text, translating keys
 js/analytics.js       Visitor counter events (GoatCounter): navigation flights and results
-js/page-lang.js       Loaded first on every page: sets the page language and stops browser translation
-                      when the page is already in the visitor's language (keep its list in sync with config.js)
+js/page-lang.js       Loaded first on every page: takes a visitor who chose the other language to that page,
+                      and stops browser translation when the page is already in the visitor's language
+                      (keep its list in sync with config.js)
 js/data.js            Loads, validates and localizes glossary.json
 js/search.js          Search logic across all locales: pure functions, no DOM
 js/view.js            View: all DOM rendering and event listening
@@ -136,7 +142,7 @@ js/pdf-embed.js       Frames a PDF from its original site: directly where the br
                       there, links to the same PDF too, and a note above it names the page (Google's
                       viewer ignores pages and starts at the beginning)
 tests/                Unit tests for search, data validation, i18n and the simulator
-sitemap.xml           Every page, for search engines (see "Search engines")
+sitemap.xml           Every page in both languages, for search engines; written by npm run build (see "Search engines")
 favicon.svg           The site icon (tabs, bookmarks, Google's results), with favicon-192.png and favicon.ico
 robots.txt            Points search engines to the sitemap; keeps the developer files out of search
 ```
@@ -185,9 +191,9 @@ The math lives in `js/calculators.js` (tested in `tests/calculators.test.js`), t
 
 ## Editing interface text
 
-Change the wording in `i18n/en_US.json` or `i18n/pt_BR.json`. Both files must have the same keys. Text can use `{placeholders}`, and counts use `one` / `other` forms, which are picked with `Intl.PluralRules`.
+Change the wording in `i18n/en_US.json` or `i18n/pt_BR.json`, then run `npm run build`, which writes the new texts into the pages. Both files must have the same keys. Text can use `{placeholders}`, and counts use `one` / `other` forms, which are picked with `Intl.PluralRules`.
 
-Long texts shown with `data-i18n-rich` (the guides) can also use **bold** as `**text**`, *emphasis* as `*text*` and links as `[link text](https://…)`. Links to other sites open in a new tab. A link can also go to a place on the page (`#section`) or to another page of the site by its name, with no `.html` (`[revisão de emergências](revisao-emergencias-aff)`), which opens in the same tab. Nothing else becomes a link. Texts shown with plain `data-i18n` show those characters as they are.
+Long texts shown with `data-i18n-rich` (the guides) can also use **bold** as `**text**`, *emphasis* as `*text*` and links as `[link text](https://…)`. Links to other sites open in a new tab. A link can also go to a place on the page (`#section`) or to another page of the site by its Portuguese name, with no `.html` (`[revisão de emergências](revisao-emergencias-aff)`, in the English texts too: the link is written to the English page), which opens in the same tab. Nothing else becomes a link. Texts shown with plain `data-i18n` show those characters as they are.
 
 Altitudes and speeds in rich texts are written between double braces, with the numbers as the source gives them (no thousands separator, a point for decimals): `{{750 ft|225 m}}` (an altitude, in feet and meters, both as the manual says them), `{{840-1100 ft|256-335 m}}` (a range), `{{35 m/s}}` (a speed; km/h and mph are worked out) or `{{46 m/s|102 mph}}` (with the manual's own mph). The page shows them in the reader's units, and a page's units switch (the AAD and RSL guides have one) rewrites them all at once (`js/units.js`; `data-units-kinds="altitude"` on a switch shows only altitudes). A test checks every altitude and speed on those guides is written this way.
 
@@ -195,7 +201,7 @@ Altitudes and speeds in rich texts are written between double braces, with the n
 
 1. Copy `i18n/en_US.json` to `i18n/<locale>.json` (for example `es_ES.json`) and translate it. Add the new language name under `languages` in every i18n file.
 2. Add a `<locale>` block to every entry in `data/glossary.json`.
-3. Add the locale to `supportedLocales` in `js/config.js` and to `LOCALES` / `SUPPORTED` in the tests.
+3. Add the locale to `supportedLocales` in `js/config.js`, to `SUPPORTED` in `js/page-lang.js`, to `LANGUAGES` in `js/nav.js` and to `LOCALES` in `js/routes.js` (its folder, and each page's name in it), and to `LOCALES` / `SUPPORTED` in the tests.
 4. Run `npm test`; it lists any entry or key that is missing.
 
 ## Freefall simulator
@@ -258,7 +264,11 @@ To connect your form, paste its link into `feedbackFormUrl` in `js/config.js` (u
 
 ## Publishing a change
 
-GitHub Pages lets browsers keep each file for up to 10 minutes. Without care, a visitor can get a new page with an old stylesheet, which breaks the layout. To prevent that, every page links its stylesheets and main script with a version, for example `css/home.css?v=2026-10-02`. **When you change any CSS or JavaScript, update that version in all three HTML pages** (search for `?v=`), so browsers fetch the new files.
+GitHub Pages lets browsers keep each file for up to 10 minutes. Without care, a visitor can get a new page with an old stylesheet, which breaks the layout. To prevent that, every page links its stylesheets and main script with a version, for example `css/home.css?v=2026-10-02`. **When you change any CSS or JavaScript, update that version in every HTML page at the root** (search for `?v=`), so browsers fetch the new files.
+
+**After changing a page or a text file, run `npm run build`.** It writes each page's texts into the page itself (Portuguese, at the root), writes its English copy under `en/`, and writes `sitemap.xml`. Running it twice changes nothing more. A test fails while a page is out of date, so a commit can't go out with stale pages. The scripts that draw into a page (`scripts/draw-*.mjs`) run it themselves.
+
+**To add a page:** create it at the root with its Portuguese name, give its `<body>` a `data-title-key` (the text key of its title) and a `<link rel="canonical">`, add its English name to `ENGLISH_NAMES` in `js/routes.js`, add it to `MENU` in `js/nav.js` if it belongs in the menu, and run `npm run build`.
 
 ## Running locally
 
@@ -300,7 +310,7 @@ The checks read the addresses from the HTML pages, and the PDFs linked from text
 
 ## Search engines
 
-`sitemap.xml` lists every page of the site under the address its own links use (`https://quaseparaquedista.com.br/` for the welcome page, the others without `.html`). `robots.txt` points search engines to it and keeps out the files only developers use (`README.md`, `package.json`, `tests/`, `scripts/`, `docs/`); the scripts, styles, texts and data the pages load stay open, since Google needs them to show the pages. A test checks that the sitemap lists exactly the site's pages, so when you add a page, add it to `sitemap.xml` too. Each page also names that same address as its canonical one (`<link rel="canonical">`, checked by a test), so Google shows the https address even where it first found the site through an old `http://` link; GitHub Pages already sends `http://` and `www.` to it. After publishing a new sitemap, you can ask Google to read it in [Google Search Console](https://search.google.com/search-console) (Sitemaps); otherwise it finds it through `robots.txt`.
+`sitemap.xml` lists every page of the site in both languages, under the address its own links use (`https://quaseparaquedista.com.br/` and `/en/` for the welcome pages, the others without `.html`), and each page names its twin in the other language there and in its own `<head>` (`hreflang`: `pt`, `en`, and `x-default` → English for readers of any other language), which is how Google knows to show the Portuguese page to Portuguese readers and the English one to the rest. `npm run build` writes all of it. `robots.txt` points search engines to it and keeps out the files only developers use (`README.md`, `package.json`, `tests/`, `scripts/`, `docs/`); the scripts, styles, texts and data the pages load stay open, since Google needs them to show the pages. Tests check that the sitemap lists exactly the site's pages and that every page names its twins. Each page also names its own address as its canonical one (`<link rel="canonical">`, checked by a test), so Google shows the https address even where it first found the site through an old `http://` link; GitHub Pages already sends `http://` and `www.` to it. After publishing a new sitemap, you can ask Google to read it in [Google Search Console](https://search.google.com/search-console) (Sitemaps); otherwise it finds it through `robots.txt`.
 
 The site icon, a parachute, is a file every page links (`favicon.svg`, and `favicon-192.png` for browsers without SVG icons), so Google can show it next to the site in its results: it can't use an icon written into the page itself. Google takes an SVG or a square image whose side is a multiple of 48 px; `favicon.ico` (16, 32 and 48 px) is where browsers and other sites look by default. A test checks every page links them. Google updates the icon when it next reads the welcome page.
 

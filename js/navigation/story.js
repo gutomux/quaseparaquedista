@@ -516,12 +516,12 @@ function drawHeader(ctx, t) {
 }
 
 /** The picture shown for "Morridinha de leve pra sempre!", in place of the map. */
-const WASTED_IMAGE = 'images/instagram/morridinhadeleve.jpeg';
+const WASTED_IMAGE = new URL('../../images/instagram/morridinhadeleve.jpeg', import.meta.url).href;
 /**
  * The story's background: a sky photo at the story's size (a smaller JPEG copy of
  * images/instagram/backgroundImage.png). If it doesn't load, the drawn sky stands in.
  */
-const BACKGROUND_IMAGE = 'images/instagram/backgroundImage-web.jpg';
+const BACKGROUND_IMAGE = new URL('../../images/instagram/backgroundImage-web.jpg', import.meta.url).href;
 
 async function drawBackground(ctx) {
   try {

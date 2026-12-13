@@ -49,8 +49,18 @@ async function init() {
       config: CONFIG,
       router: hashRouter(),
     });
-    // Back and Forward move between opened entries.
-    window.addEventListener('popstate', () => controller.openFromRoute(hashRouter().current()));
+    // Back and Forward, and a term picked in the A to Z list (its link is the entry's address),
+    // which also brings the card into view. A letter of that list (#az-a) is a place on the page, not an entry.
+    window.addEventListener('popstate', () => {
+      const id = hashRouter().current();
+      if (id?.startsWith('az-')) return;
+      controller.openFromRoute(id);
+    });
+    document.querySelector('[data-glossary-index]')?.addEventListener('click', (e) => {
+      if (!e.target.closest('dt a')) return;
+      // After the address changes and the card is drawn.
+      setTimeout(() => document.querySelector('#result').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }), 0);
+    });
     controller.start();
     mountSiteMenu(document.querySelector('[data-site-nav]'), t);
     mountSiteFooter(t);

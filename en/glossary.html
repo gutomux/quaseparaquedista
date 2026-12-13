@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-US" data-page="glossary" data-alternate="../glossary">
+<head>
+  <meta charset="utf-8">
+  <script src="../js/page-lang.js?v=2026-12-13.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Search skydiving acronyms and terms in English or Portuguese, from AAD to wing loading." data-i18n-attr="content: meta.description">
+  <title>Skydiving Glossary</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="canonical" href="https://quaseparaquedista.com.br/en/glossary">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/glossary">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/glossary">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/glossary">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="../css/styles.css?v=2026-12-13.1">
+  <script type="module" src="../js/main.js?v=2026-12-13.1"></script>
+  <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
+  <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-title-key="meta.title">
+  <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
+  <main>
+    <header class="page-top">
+      <h1 class="page-title"><span data-i18n="heading.line1">Skydiving</span><br><span data-i18n="heading.line2">glossary</span></h1>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Home</a></li><li><a href="glossary">Skydiving glossary</a></li><li><a href="wing-loading">Wing load</a></li><li><a href="freefall-simulator">Freefall simulator</a></li><li><a href="landing-pattern-simulator">Landing pattern simulator</a></li><li><a href="skydiving-gear-3d">3D gear</a></li><li><a href="training-materials">Training materials</a></li><li><a href="flying-with-a-parachute">Traveling with your rig</a></li><li><a href="3-ring-release-system">3-ring release system</a></li><li><a href="aad">AAD</a></li><li><a href="rsl-skyhook">RSL &amp; Skyhook</a></li><li><a href="about">About us</a></li><li><a href="../glossary" lang="pt-BR" hreflang="pt-BR">Português</a></li></ul></nav>
+    </header>
+    <p class="intro" id="intro" data-i18n="intro">Just type any skydiving acronym or term and… voilà! It shows up faster than a freefall (in English or pt-br, you choose).</p>
+
+    <div class="search">
+      <div class="field">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
+        <label class="sr" for="q" data-i18n="search.label">Search the glossary</label>
+        <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" aria-describedby="intro" data-i18n-attr="placeholder: search.placeholder" placeholder="Type an acronym or term">
+        <button id="clear" type="button" data-i18n="search.clear">Clear</button>
+      </div>
+      <ul id="list" role="listbox" hidden data-i18n-attr="aria-label: search.suggestionsLabel" aria-label="Suggestions"></ul>
+    </div>
+    <!-- Shown when a search finds nothing, with a link to suggest the term. -->
+    <div id="no-match" class="no-match" hidden></div>
+
+    <!-- Right under the search bar, so a result pushes everything below it down. -->
+    <section id="result" aria-live="polite"></section>
+
+    <div class="try" id="try"></div>
+
+    <!-- Every entry, A to Z, so each one is in the page for readers and search engines.
+         Written from data/glossary.json by "npm run build" (scripts/build-pages.mjs): never by hand.
+         A term opens its card above, like a search result (its link is the entry's address). -->
+    <section class="az" aria-labelledby="az-title">
+      <h2 id="az-title" data-i18n="index.title">All terms, A to Z</h2>
+      <div data-glossary-index>
+<nav class="az-letters" aria-label="Jump to a letter"><a href="#az-a">A</a><a href="#az-b">B</a><a href="#az-c">C</a><a href="#az-d">D</a><a href="#az-e">E</a><a href="#az-f">F</a><a href="#az-g">G</a><a href="#az-h">H</a><a href="#az-i">I</a><a href="#az-j">J</a><a href="#az-k">K</a><a href="#az-l">L</a><a href="#az-m">M</a><a href="#az-n">N</a><a href="#az-o">O</a><a href="#az-p">P</a><a href="#az-q">Q</a><a href="#az-r">R</a><a href="#az-s">S</a><a href="#az-t">T</a><a href="#az-u">U</a><a href="#az-v">V</a><a href="#az-w">W</a><a href="#az-z">Z</a></nav>
+<section class="az-group"><h3 id="az-a">A</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-a-license">A license</a> <span class="az-other" lang="pt-BR">Categoria A</span></dt><dd>First USPA skydiving license, earned after completing the ISP and at least 25 jumps.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-aad">AAD</a> <span class="az-stands">Automatic Activation Device</span> <span class="az-other" lang="pt-BR">DAA</span></dt><dd>Electronic unit that fires the reserve if the jumper is still falling fast at a set altitude.</dd></div>
+<div class="az-entry"><dt><a href="#term-abnormality">Abnormality</a> <span class="az-other" lang="pt-BR">Anormalidade</span></dt><dd>CBPq term for a canopy problem you can fix or live with, such as a high slider, up to two closed cells or a loose toggle, as long as the canopy passes the controllability check.</dd></div>
+<div class="az-entry"><dt><a href="#term-accuracy">Accuracy</a> <span class="az-other" lang="pt-BR">Precisão</span></dt><dd>Discipline and skill of landing on a precise target; competition uses a small dead-center pad.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-aff">AFF</a> <span class="az-stands">Accelerated Freefall</span></dt><dd>Student method with freefall from the first jump, held by one or two instructors.</dd></div>
+<div class="az-entry"><dt><a href="#term-aff-levels">AFF levels</a> <span class="az-other" lang="pt-BR">Níveis do AFF</span></dt><dd>The CBPq AFF course has seven levels (I to VII), from exits held by two jumpmasters to solo dive exits, loops and tracking; Level VIII is the Space Program.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-aff-i-affi">AFF-I / AFFI</a> <span class="az-stands">AFF Instructor</span></dt><dd>USPA rating to teach and jump with AFF students.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-agl">AGL</a> <span class="az-stands">Above Ground Level</span></dt><dd>Altitude measured from the landing area; the default for skydiving altitudes.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ai">AI</a> <span class="az-stands">Aluno em Instrução (student in training)</span></dt><dd>CBPq category for student skydivers, until they reach Category A.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-aic">AIC</a> <span class="az-stands">Advanced Instructor Course</span></dt><dd>Historical predecessor of the USPA Examiner Rating Course.</dd></div>
+<div class="az-entry"><dt><a href="#term-altimeter">Altimeter</a> <span class="az-other" lang="pt-BR">Altímetro</span></dt><dd>Instrument showing altitude; worn on the wrist or chest (visual) or in the helmet (audible).</dd></div>
+<div class="az-entry"><dt><a href="#term-angle-flying">Angle flying</a> <span class="az-other" lang="pt-BR">Angle</span></dt><dd>Freefly discipline flying on a steep diagonal path, with horizontal movement.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-apt">APT</a> <span class="az-stands">Altitude, Position, Traffic</span></dt><dd>Canopy-check routine: check altitude, position over the ground, and nearby canopy traffic.</dd></div>
+<div class="az-entry"><dt><a href="#term-arch">Arch</a> <span class="az-other" lang="pt-BR">Selar</span></dt><dd>Belly-to-earth body position with hips forward and back curved, giving stability.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-asl">ASL</a> <span class="az-stands">Accelerated Static Line</span></dt><dd>Static-line student program used in Brazil as an alternative to AFF.</dd></div>
+<div class="az-entry"><dt><a href="#term-assisted-exit">Assisted exit</a> <span class="az-other" lang="pt-BR">Saída assistida</span></dt><dd>Exit in which an instructor holds or assists the student leaving the aircraft.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-atc">ATC</a> <span class="az-stands">Air Traffic Control</span></dt><dd>FAA controllers who clear jump aircraft to drop jumpers.</dd></div>
+<div class="az-entry"><dt><a href="#term-audible-altimeter">Audible altimeter</a> <span class="az-other" lang="pt-BR">Altímetro sonoro</span></dt><dd>Device in the helmet that beeps at preset altitudes.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-b">B</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-b-license">B license</a> <span class="az-other" lang="pt-BR">Licença B</span></dt><dd>Second USPA license; requires 50 jumps and further skills and canopy training.</dd></div>
+<div class="az-entry"><dt><a href="#term-back-loop">Back loop</a> <span class="az-other" lang="pt-BR">Back looping</span></dt><dd>Backward somersault in freefall: arms forward, knees to chest, head back, then arch to recover.</dd></div>
+<div class="az-entry"><dt><a href="#term-back-slide">Back slide</a></dt><dd>Moving backward in freefall by extending the arms forward and/or bending the legs.</dd></div>
+<div class="az-entry"><dt><a href="#term-backfly">Backfly</a></dt><dd>Flying stable on your back, facing the sky.</dd></div>
+<div class="az-entry"><dt><a href="#term-bag-lock">Bag lock</a></dt><dd>Malfunction where the canopy stays inside the deployment bag; requires reserve procedures.</dd></div>
+<div class="az-entry"><dt><a href="#term-barrel-roll">Barrel roll</a> <span class="az-other" lang="pt-BR">Touneau</span></dt><dd>A 360° roll around the body's long axis, passing through the back and returning to the box.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-base">BASE</a> <span class="az-stands">Building, Antenna, Span, Earth</span></dt><dd>Parachuting from fixed objects; related to but separate from skydiving.</dd></div>
+<div class="az-entry"><dt><a href="#term-base">Base</a></dt><dd>Anchor person or group that others build a formation on.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bbf">BBF</a> <span class="az-stands">Basic Body Flight</span></dt><dd>CBPq program that prepares a new jumper to skydive with other people; part of the Category A requirements.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bcf">BCF</a> <span class="az-stands">Basic Canopy Flight</span></dt><dd>CBPq canopy survival and control course, required to move from Category A to B.</dd></div>
+<div class="az-entry"><dt><a href="#term-belly-flying">Belly flying</a> <span class="az-other" lang="pt-BR">Belly</span></dt><dd>Falling face-to-earth; the first orientation students learn.</dd></div>
+<div class="az-entry"><dt><a href="#term-biplane">Biplane</a> <span class="az-other" lang="pt-BR">Biplano</span></dt><dd>Two canopies out, one in front of the other. Release the front canopy's brakes, steer gently, do not flare, and prepare to PLF.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-boc">BOC</a> <span class="az-stands">Bottom of Container</span></dt><dd>Standard location of the hand-deploy pilot-chute pouch.</dd></div>
+<div class="az-entry"><dt><a href="#term-boogie">Boogie</a></dt><dd>Skydiving event or festival, often with special aircraft and organizers.</dd></div>
+<div class="az-entry"><dt><a href="#term-box-position">Box position</a> <span class="az-other" lang="pt-BR">Posição box</span></dt><dd>Neutral, symmetric belly position with arms and legs bent at about 90°.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bpa">BPA</a> <span class="az-stands">British Parachute Association</span></dt><dd>Former name of British Skydiving, the UK governing body.</dd></div>
+<div class="az-entry"><dt><a href="#term-brakes">Brakes</a> <span class="az-other" lang="pt-BR">Freios</span></dt><dd>Toggle position that slows the canopy; also the setting the toggles are stowed in before deployment.</dd></div>
+<div class="az-entry"><dt><a href="#term-breakoff">Breakoff</a></dt><dd>Planned altitude and signal at which a group separates and tracks apart before deploying.</dd></div>
+<div class="az-entry"><dt><a href="#term-bridle">Bridle</a></dt><dd>Line connecting the pilot chute to the deployment bag and canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-briefing">Briefing</a></dt><dd>Preparation before a jump: checklist, objectives, extra training and rehearsing the dive flow.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-bsr">BSR</a> <span class="az-stands">Basic Safety Requirements</span></dt><dd>USPA's mandatory safety rules, published in the SIM.</dd></div>
+<div class="az-entry"><dt><a href="#term-burble">Burble</a></dt><dd>Turbulent, low-pressure wake behind a falling body; can trap a pilot chute.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-c">C</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-c-license">C license</a> <span class="az-other" lang="pt-BR">Licença C</span></dt><dd>Third USPA license; requires 200 jumps.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-c-i">C/I</a> <span class="az-stands">Coach / Instructor</span></dt><dd>Initials box on USPA training records.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-c-p">C/P</a> <span class="az-stands">Clear and Pull</span></dt><dd>Student's first self-deployed jump without instructor contact.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-c1-c2">C1 / C2</a> <span class="az-stands">Coach rating course codes</span></dt><dd>Labels for USPA Coach rating material and evaluations.</dd></div>
+<div class="az-entry"><dt><a href="#term-camera-flyer">Camera flyer</a> <span class="az-other" lang="pt-BR">Cameraman</span></dt><dd>Skydiver who jumps with photo or video equipment.</dd></div>
+<div class="az-entry"><dt><a href="#term-canopy">Canopy</a> <span class="az-other" lang="pt-BR">Velame</span></dt><dd>The parachute wing. Main canopy is used normally; reserve for emergencies.</dd></div>
+<div class="az-entry"><dt><a href="#term-canopy-check">Canopy check</a> <span class="az-other" lang="pt-BR">Check visual</span></dt><dd>Look up after opening to confirm the canopy is square, stable and controllable.</dd></div>
+<div class="az-entry"><dt><a href="#term-canopy-collision">Canopy collision</a> <span class="az-other" lang="pt-BR">Colisão de velames</span></dt><dd>Two jumpers' canopies or bodies making contact under canopy; a serious hazard.</dd></div>
+<div class="az-entry"><dt><a href="#term-canopy-course">Canopy course</a> <span class="az-other" lang="pt-BR">Curso de velame</span></dt><dd>Formal canopy-piloting training beyond student level.</dd></div>
+<div class="az-entry"><dt><a href="#term-cascade">Cascade</a> <span class="az-other" lang="pt-BR">Cascata</span></dt><dd>Point where several suspension lines join into one before reaching the riser.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cat-cat-a-h">CAT (Cat-A…H)</a> <span class="az-stands">Category</span></dt><dd>One of the eight ISP student-progression stages, A through H.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cbpq">CBPq</a> <span class="az-stands">Confederação Brasileira de Paraquedismo (Brazilian Parachuting Confederation)</span></dt><dd>Brazil's governing body for sport skydiving; issues licenses and categories and publishes the Sporting Code.</dd></div>
+<div class="az-entry"><dt><a href="#term-cbpq-category">CBPq category</a> <span class="az-other" lang="pt-BR">Categoria</span></dt><dd>Brazilian skill level for skydivers: AI (student), then A, B, C and D, each with jump-count, freefall-time and landing-accuracy requirements.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cep">CEP</a> <span class="az-stands">Canopy-Flight Emergency Procedure</span></dt><dd>Planned responses to canopy problems such as collisions or obstacles.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cf">CF</a> <span class="az-stands">Canopy Formation</span></dt><dd>Discipline where jumpers dock their open canopies together.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cg">CG</a> <span class="az-stands">Center of Gravity</span></dt><dd>Aircraft balance point; affects loading order and movement in the plane.</dd></div>
+<div class="az-entry"><dt><a href="#term-checklist">Checklist</a> <span class="az-other" lang="pt-BR">Check list</span></dt><dd>Review before the day's first jump covering the jump, safety, emergency and canopy procedures; mandatory for students in Brazil.</dd></div>
+<div class="az-entry"><dt><a href="#term-chest-strap">Chest strap</a> <span class="az-other" lang="pt-BR">Tirante de peito</span></dt><dd>Harness strap across the chest; adjusts canopy handling and holds the harness in place.</dd></div>
+<div class="az-entry"><dt><a href="#term-chop">Chop</a></dt><dd>Slang for a cutaway.</dd></div>
+<div class="az-entry"><dt><a href="#term-cigar">Cigar</a> <span class="az-other" lang="pt-BR">Charuto</span></dt><dd>Brazilian name for a malfunction where the canopy leaves the bag but stays in an irregular, cigar-like shape with no lift.</dd></div>
+<div class="az-entry"><dt><a href="#term-circle-of-awareness">Circle of awareness</a> <span class="az-other" lang="pt-BR">Círculo de conscientização</span></dt><dd>Freefall check of heading, altitude and instructor signals (COA).</dd></div>
+<div class="az-entry"><dt><a href="#term-clear-and-pull">Clear and pull</a></dt><dd>First unassisted self-deployment for a student (C/P).</dd></div>
+<div class="az-entry"><dt><a href="#term-climbout">Climbout</a></dt><dd>Moving from the seat to the door or exit position before leaving the aircraft.</dd></div>
+<div class="az-entry"><dt><a href="#term-closing-loop">Closing loop</a> <span class="az-other" lang="pt-BR">Loop de fechamento</span></dt><dd>Small loop of cord that holds the container flaps closed around the closing pin.</dd></div>
+<div class="az-entry"><dt><a href="#term-closing-pin">Closing pin</a> <span class="az-other" lang="pt-BR">Pino de fechamento</span></dt><dd>Metal pin that passes through the closing loop to keep the container closed.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-coa">COA</a> <span class="az-stands">Circle of Awareness</span></dt><dd>Freefall check of heading, altitude and the instructor's signals.</dd></div>
+<div class="az-entry"><dt><a href="#term-coach">Coach</a></dt><dd>USPA rating allowing a jumper to teach and jump with students from Category E onward.</dd></div>
+<div class="az-entry"><dt><a href="#term-container">Container</a></dt><dd>Part of the rig that holds the packed main and reserve canopies.</dd></div>
+<div class="az-entry"><dt><a href="#term-controllability-check">Controllability check</a> <span class="az-other" lang="pt-BR">Check funcional</span></dt><dd>Test after opening: flare for about 5 seconds, then a 90° turn each way, looking before each turn.</dd></div>
+<div class="az-entry"><dt><a href="#term-crabbing">Crabbing</a></dt><dd>Flying a canopy at an angle to the wind to track over the ground.</dd></div>
+<div class="az-entry"><dt><a href="#term-crossbraced-wing">Crossbraced wing</a> <span class="az-other" lang="pt-BR">Velame crossbraced</span></dt><dd>High-performance canopy with diagonal internal ribs for a stiffer, faster wing.</dd></div>
+<div class="az-entry"><dt><a href="#term-crossover">Crossover</a> <span class="az-other" lang="pt-BR">Transição de método</span></dt><dd>Student switching from one training method (e.g., tandem) to another (e.g., AFF).</dd></div>
+<div class="az-entry"><dt><a href="#term-crosswind">Crosswind</a> <span class="az-other" lang="pt-BR">Vento de través</span></dt><dd>Wind coming from one side of the jumper.</dd></div>
+<div class="az-entry"><dt><a href="#term-crosswind-leg">Crosswind leg</a> <span class="az-other" lang="pt-BR">Perna base</span></dt><dd>Pattern segment flown perpendicular to the wind between downwind and final.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-crw">CRW</a> <span class="az-stands">Canopy Relative Work</span></dt><dd>Old name for canopy formation flying (CF).</dd></div>
+<div class="az-entry"><dt><a href="#term-currency">Currency</a> <span class="az-other" lang="pt-BR">Readaptação</span></dt><dd>Being recently active; jumpers who have not jumped for a while need currency training.</dd></div>
+<div class="az-entry"><dt><a href="#term-cutaway">Cutaway</a> <span class="az-other" lang="pt-BR">Desconexão</span></dt><dd>Releasing a malfunctioning main canopy, usually by pulling the cutaway handle.</dd></div>
+<div class="az-entry"><dt><a href="#term-cutaway-handle">Cutaway handle</a> <span class="az-other" lang="pt-BR">Punho de desconexão</span></dt><dd>Handle (often red, on the right) that releases the main canopy via the 3-ring system.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-cypres">CYPRES</a> <span class="az-stands">Cybernetic Parachute Release System</span></dt><dd>Widely used AAD brand by Airtec.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-d">D</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-d-license">D license</a> <span class="az-other" lang="pt-BR">Licença D</span></dt><dd>Highest USPA license; requires 500 jumps.</dd></div>
+<div class="az-entry"><dt><a href="#term-de-arch">De-arch</a> <span class="az-other" lang="pt-BR">Desselar</span></dt><dd>Pushing the hips up and the limbs down; the body becomes unstable and tends to flip onto its back.</dd></div>
+<div class="az-entry"><dt><a href="#term-dead-center">Dead center</a> <span class="az-other" lang="pt-BR">Centro do alvo</span></dt><dd>Exact center of an accuracy target.</dd></div>
+<div class="az-entry"><dt><a href="#term-debriefing">Debriefing</a></dt><dd>Review of a finished jump with the instructors, with video when possible, and notes in the logbook.</dd></div>
+<div class="az-entry"><dt><a href="#term-decision-altitude">Decision altitude</a> <span class="az-other" lang="pt-BR">Altitude de decisão</span></dt><dd>Altitude by which a jumper must decide to cut away or deploy the reserve.</dd></div>
+<div class="az-entry"><dt><a href="#term-deep-brakes">Deep brakes</a> <span class="az-other" lang="pt-BR">Freio profundo</span></dt><dd>Toggles pulled far down, slowing the canopy close to a stall.</dd></div>
+<div class="az-entry"><dt><a href="#term-delta">Delta</a></dt><dd>Head-low belly position with arms swept back, used to dive forward and gain speed.</dd></div>
+<div class="az-entry"><dt><a href="#term-demo-jump">Demo jump</a> <span class="az-other" lang="pt-BR">Salto de demonstração</span></dt><dd>Exhibition jump into a venue such as a stadium or event.</dd></div>
+<div class="az-entry"><dt><a href="#term-deployment">Deployment</a> <span class="az-other" lang="pt-BR">Comando</span></dt><dd>Sequence from pulling the pilot chute to the canopy opening.</dd></div>
+<div class="az-entry"><dt><a href="#term-deployment-bag-d-bag">Deployment bag (D-bag)</a> <span class="az-other" lang="pt-BR">Bolsa</span></dt><dd>Bag that holds the packed canopy and controls the opening sequence.</dd></div>
+<div class="az-entry"><dt><a href="#term-dirt-dive">Dirt dive</a></dt><dd>Walking through a planned group skydive on the ground before boarding.</dd></div>
+<div class="az-entry"><dt><a href="#term-discovery-flight">Discovery flight</a> <span class="az-other" lang="pt-BR">Salto duplo de experiência</span></dt><dd>Tandem jump that is purely an experience, not formal training.</dd></div>
+<div class="az-entry"><dt><a href="#term-dive-exit">Dive exit</a> <span class="az-other" lang="pt-BR">Saída de mergulho</span></dt><dd>Leaving the aircraft head-first into the relative wind; part of the last AFF level.</dd></div>
+<div class="az-entry"><dt><a href="#term-dive-flow">Dive flow</a></dt><dd>Planned sequence of actions for a jump, rehearsed on the ground.</dd></div>
+<div class="az-entry"><dt><a href="#term-diver">Diver</a></dt><dd>Following the floater logic, the diver is the jumper who exits the aircraft last and dives down to the formation.</dd></div>
+<div class="az-entry"><dt><a href="#term-dock">Dock</a></dt><dd>Taking a grip on another jumper to join a formation.</dd></div>
+<div class="az-entry"><dt><a href="#term-downplane">Downplane</a></dt><dd>Two canopies out pointing toward the ground; cut away the main immediately.</dd></div>
+<div class="az-entry"><dt><a href="#term-downwind-leg">Downwind leg</a> <span class="az-other" lang="pt-BR">Perna do vento</span></dt><dd>Pattern segment flown with the wind, parallel to the landing direction.</dd></div>
+<div class="az-entry"><dt><a href="#term-drift">Drift</a> <span class="az-other" lang="pt-BR">Deriva</span></dt><dd>Horizontal distance a jumper is carried by wind, in freefall or under canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-drogue">Drogue</a></dt><dd>Small parachute deployed on a tandem to slow freefall speed.</dd></div>
+<div class="az-entry"><dt><a href="#term-drop-zone">Drop zone</a> <span class="az-other" lang="pt-BR">Área de salto</span></dt><dd>The skydiving center; also the target landing area (DZ).</dd></div>
+<div class="az-entry"><dt><a href="#acronym-dz">DZ</a> <span class="az-stands">Drop Zone</span></dt><dd>The skydiving center or the landing area itself.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-dzm">DZM</a> <span class="az-stands">Drop Zone Manager</span></dt><dd>Day-to-day manager of DZ operations.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-dzo">DZO</a> <span class="az-stands">Drop Zone Owner / Operator</span></dt><dd>Person who runs the skydiving center.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-e">E</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-elliptical-canopy">Elliptical canopy</a> <span class="az-other" lang="pt-BR">Velame elíptico</span></dt><dd>Wing with a tapered planform; faster and more responsive than a rectangular canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-emergency-procedures">Emergency procedures</a> <span class="az-other" lang="pt-BR">Procedimento de emergência</span></dt><dd>Trained responses to malfunctions, aircraft emergencies and landing hazards (EPs).</dd></div>
+<div class="az-entry"><dt><a href="#term-end-cell-closure">End cell closure</a> <span class="az-other" lang="pt-BR">Células fechadas</span></dt><dd>Canopy end cells not inflating after opening; usually cleared by pumping brakes.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-erc">ERC</a> <span class="az-stands">Examiner Rating Course</span></dt><dd>USPA course that certifies examiners.</dd></div>
+<div class="az-entry"><dt><a href="#term-examiner">Examiner</a> <span class="az-other" lang="pt-BR">Examinador</span></dt><dd>Highest USPA instructional rating level; runs rating courses.</dd></div>
+<div class="az-entry"><dt><a href="#term-exit">Exit</a> <span class="az-other" lang="pt-BR">Saída</span></dt><dd>Leaving the aircraft; also the specific technique used (poised, dive, linked).</dd></div>
+<div class="az-entry"><dt><a href="#term-exit-order">Exit order</a> <span class="az-other" lang="pt-BR">Ordem de saída</span></dt><dd>Sequence in which groups leave the aircraft, based on fall rate and discipline.</dd></div>
+<div class="az-entry"><dt><a href="#term-exit-separation">Exit separation</a> <span class="az-other" lang="pt-BR">Separação de saída</span></dt><dd>Time or distance between groups exiting, so they open far apart.</dd></div>
+<div class="az-entry"><dt><a href="#term-exit-weight">Exit weight</a> <span class="az-other" lang="pt-BR">Peso de saída</span></dt><dd>Jumper's total weight including gear; used to calculate wing loading.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-f">F</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-faa">FAA</a> <span class="az-stands">Federal Aviation Administration</span></dt><dd>US aviation regulator; skydiving falls under FAR Part 105.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-fai">FAI</a> <span class="az-stands">Fédération Aéronautique Internationale</span></dt><dd>World air sports federation; sanctions records and world meets.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-far">FAR</a> <span class="az-stands">Federal Aviation Regulation</span></dt><dd>US aviation rules; Part 105 covers parachute operations.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-faz">FAZ</a> <span class="az-stands">Final-Approach Zone</span></dt><dd>Buffer zone near a target (e.g., a coach) used when practicing freefall approaches.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ff">FF</a> <span class="az-stands">Freefly</span></dt><dd>Freefall in head-up, head-down and other non-belly orientations.</dd></div>
+<div class="az-entry"><dt><a href="#term-final-approach">Final approach</a> <span class="az-other" lang="pt-BR">Reta de pouso</span></dt><dd>Last pattern leg, flown into the wind toward the landing target.</dd></div>
+<div class="az-entry"><dt><a href="#term-firing-altitude">Firing altitude</a> <span class="az-other" lang="pt-BR">Altitude de disparo</span></dt><dd>Altitude at which an AAD activates the reserve.</dd></div>
+<div class="az-entry"><dt><a href="#term-five-second-rule">Five-second rule</a> <span class="az-other" lang="pt-BR">Regra dos 5 segundos</span></dt><dd>From AFF Level III on, a solo jumper who is unstable has 5 seconds to regain stability in the X position; if not, pull immediately in whatever position.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-fjc">FJC</a> <span class="az-stands">First-Jump Course</span></dt><dd>Ground training that prepares a student for a first jump.</dd></div>
+<div class="az-entry"><dt><a href="#term-flare">Flare</a></dt><dd>Pulling both toggles (or risers) near the ground to slow descent and speed for landing.</dd></div>
+<div class="az-entry"><dt><a href="#term-floater">Floater</a></dt><dd>Jumper who exits before the base and flies up to the formation; also an outside exit position.</dd></div>
+<div class="az-entry"><dt><a href="#term-formation-skydiving">Formation skydiving</a> <span class="az-other" lang="pt-BR">Formação em queda livre</span></dt><dd>Belly-to-earth group flying to build shapes or sequences (FS).</dd></div>
+<div class="az-entry"><dt><a href="#term-forward-movement">Forward movement</a> <span class="az-other" lang="pt-BR">Movimento à frente</span></dt><dd>Controlled forward movement in freefall by extending the legs (and/or sweeping the arms back); used for short approaches.</dd></div>
+<div class="az-entry"><dt><a href="#term-freefall">Freefall</a> <span class="az-other" lang="pt-BR">Queda livre</span></dt><dd>Portion of the jump before the parachute opens.</dd></div>
+<div class="az-entry"><dt><a href="#term-freefly">Freefly</a></dt><dd>Flying in any orientation, including head-up, head-down and transitions (FF).</dd></div>
+<div class="az-entry"><dt><a href="#term-front-loop">Front loop</a> <span class="az-other" lang="pt-BR">Front looping</span></dt><dd>Forward somersault in freefall: legs straight, fold the torso forward with arms in, then arch to recover.</dd></div>
+<div class="az-entry"><dt><a href="#term-front-riser">Front riser</a> <span class="az-other" lang="pt-BR">Tirante dianteiro</span></dt><dd>Front straps connecting the canopy to the harness; pulling them dives the canopy.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-fs">FS</a> <span class="az-stands">Formation Skydiving</span></dt><dd>Belly-to-earth group formations; formerly RW.</dd></div>
+<div class="az-entry"><dt><a href="#term-full-flight">Full flight</a> <span class="az-other" lang="pt-BR">Voo pleno</span></dt><dd>Canopy flying with toggles all the way up; fastest steady speed.</dd></div>
+<div class="az-entry"><dt><a href="#term-funnel">Funnel</a> <span class="az-other" lang="pt-BR">Funil</span></dt><dd>Formation collapsing due to a poor dock or instability.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-g">G</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-gear-check">Gear check</a> <span class="az-other" lang="pt-BR">Checagem de equipamento</span></dt><dd>Inspection of a jumper's equipment before boarding and before exit.</dd></div>
+<div class="az-entry"><dt><a href="#term-glide-ratio">Glide ratio</a> <span class="az-other" lang="pt-BR">Razão de planeio</span></dt><dd>Horizontal distance traveled per unit of height lost under canopy.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-gps">GPS</a> <span class="az-stands">Global Positioning System</span></dt><dd>Satellite navigation used to find the spot and exit point.</dd></div>
+<div class="az-entry"><dt><a href="#term-grips">Grips</a></dt><dd>Handholds on jumpsuits used for docking in formation skydiving.</dd></div>
+<div class="az-entry"><dt><a href="#term-ground-school">Ground school</a> <span class="az-other" lang="pt-BR">Curso teórico</span></dt><dd>Classroom or online training for skydiving students.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-h">H</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-haalr">HAALR</a> <span class="az-stands">Heading, Altitude, Arch, Legs, Relax</span></dt><dd>Student freefall self-check sequence.</dd></div>
+<div class="az-entry"><dt><a href="#term-hand-deploy-pilot-chute">Hand-deploy pilot chute</a> <span class="az-other" lang="pt-BR">Hand deploy</span></dt><dd>Pilot chute thrown by hand from a pouch, usually at the BOC.</dd></div>
+<div class="az-entry"><dt><a href="#term-hard-deck">Hard deck</a></dt><dd>Minimum altitude for a planned action; the cutaway hard deck is the lowest altitude to cut away.</dd></div>
+<div class="az-entry"><dt><a href="#term-hard-opening">Hard opening</a> <span class="az-other" lang="pt-BR">Abertura forte</span></dt><dd>Unusually abrupt canopy opening that can injure the jumper.</dd></div>
+<div class="az-entry"><dt><a href="#term-hard-pull">Hard pull</a> <span class="az-other" lang="pt-BR">Punho duro</span></dt><dd>Stuck or hard-to-extract pilot chute or handle.</dd></div>
+<div class="az-entry"><dt><a href="#term-harness">Harness</a> <span class="az-other" lang="pt-BR">Arnês</span></dt><dd>Webbing that secures the jumper to the parachute system.</dd></div>
+<div class="az-entry"><dt><a href="#term-harness-hold">Harness-hold</a> <span class="az-other" lang="pt-BR">Pegada no arnês</span></dt><dd>AFF technique where instructors hold the student's harness during freefall.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-hd">HD</a> <span class="az-stands">Head Down</span></dt><dd>Freefly orientation, falling head-first toward the ground.</dd></div>
+<div class="az-entry"><dt><a href="#term-heading">Heading</a> <span class="az-other" lang="pt-BR">Proa</span></dt><dd>Direction a jumper faces or flies; maintaining heading is a core skill.</dd></div>
+<div class="az-entry"><dt><a href="#term-headwind">Headwind</a> <span class="az-other" lang="pt-BR">Vento de nariz</span></dt><dd>Wind coming from in front of the jumper; landings are made into a headwind.</dd></div>
+<div class="az-entry"><dt><a href="#term-high-speed-malfunction">High-speed malfunction</a> <span class="az-other" lang="pt-BR">Pane de alta velocidade</span></dt><dd>Malfunction where the canopy does not start to open or has no lift: nothing out, hard pull, pilot chute in tow, bag lock, streamer. Requires emergency procedures.</dd></div>
+<div class="az-entry"><dt><a href="#term-holding-area">Holding area</a> <span class="az-other" lang="pt-BR">Área de espera</span></dt><dd>Area upwind of the landing zone where a canopy pilot waits before entering the pattern.</dd></div>
+<div class="az-entry"><dt><a href="#term-hook-knife">Hook knife</a> <span class="az-other" lang="pt-BR">Faca de gancho</span></dt><dd>Small blade carried to cut lines in an entanglement.</dd></div>
+<div class="az-entry"><dt><a href="#term-hook-turn">Hook turn</a></dt><dd>Low, sharp canopy turn toward the ground; a leading cause of landing injuries.</dd></div>
+<div class="az-entry"><dt><a href="#term-hop-and-pop">Hop and pop</a></dt><dd>Exit followed by deployment within a few seconds, with little or no freefall.</dd></div>
+<div class="az-entry"><dt><a href="#term-horseshoe">Horseshoe</a> <span class="az-other" lang="pt-BR">Ferradura</span></dt><dd>Malfunction where part of the system is out but still attached to the jumper, forming a U.</dd></div>
+<div class="az-entry"><dt><a href="#term-hover">Hover</a></dt><dd>Falling straight down with no horizontal movement, as if inside a column of air.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-hp">HP</a> <span class="az-stands">High Performance</span></dt><dd>Canopy type or landing style focused on speed and swooping.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-hu">HU</a> <span class="az-stands">Head Up</span></dt><dd>Freefly orientation, sitting or standing in the airflow.</dd></div>
+<div class="az-entry"><dt><a href="#term-hybrid">Hybrid</a> <span class="az-other" lang="pt-BR">Híbrido</span></dt><dd>Formation mixing belly and freefly orientations.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-i">I</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-iad">IAD</a> <span class="az-stands">Instructor-Assisted Deployment</span></dt><dd>Student method where the instructor throws the pilot chute as the student exits.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-iaw">IAW</a> <span class="az-stands">In Accordance With</span></dt><dd>Common phrase in USPA regulation text.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-icc">ICC</a> <span class="az-stands">Instructor Certification Course</span></dt><dd>Historical USPA instructor course launched in 1970.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-im-safe">IM SAFE</a> <span class="az-stands">Illness, Medication, Stress, Alcohol, Fatigue, Emotion/Eating</span></dt><dd>Personal fitness-to-jump checklist borrowed from aviation.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-irm">IRM</a> <span class="az-stands">Instructional Rating Manual</span></dt><dd>USPA manual for instructors and rating candidates.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-isp">ISP</a> <span class="az-stands">Integrated Student Program</span></dt><dd>USPA's student syllabus leading to the A license.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-j">J</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-jcc">JCC</a> <span class="az-stands">Jumpmaster Certification Course</span></dt><dd>Historical USPA course launched in 1970.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-jm">JM</a> <span class="az-stands">Jumpmaster</span></dt><dd>Person in charge of jumpers in the aircraft; older rating title.</dd></div>
+<div class="az-entry"><dt><a href="#term-jump-run">Jump run</a></dt><dd>Straight aircraft flight path over the exit point during exits.</dd></div>
+<div class="az-entry"><dt><a href="#term-jumpmaster">Jumpmaster</a> <span class="az-other" lang="pt-BR">Mestre de salto</span></dt><dd>Person who supervises jumpers and spots from the aircraft.</dd></div>
+<div class="az-entry"><dt><a href="#term-jumpsuit">Jumpsuit</a> <span class="az-other" lang="pt-BR">Macacão</span></dt><dd>Suit worn for protection and to tune fall rate; also has grips for formation work.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-k">K</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-knife">Knife</a> <span class="az-other" lang="pt-BR">Faca</span></dt><dd>Short for hook knife.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-l">L</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-landing-arrow">Landing arrow</a> <span class="az-other" lang="pt-BR">Seta de pouso</span></dt><dd>Ground marker showing the day's landing direction; if it differs from the windsock, follow the arrow.</dd></div>
+<div class="az-entry"><dt><a href="#term-brace-position">Landing brace position</a> <span class="az-other" lang="pt-BR">Posição preparatória</span></dt><dd>Emergency-landing position: toggles at chest height, chin tucked, elbows in, knees and ankles together, legs slightly bent, ready for a PLF.</dd></div>
+<div class="az-entry"><dt><a href="#term-landing-pattern">Landing pattern</a> <span class="az-other" lang="pt-BR">Circuito de pouso</span></dt><dd>Planned flight path to land: downwind, base and final legs.</dd></div>
+<div class="az-entry"><dt><a href="#term-landing-priorities">Landing priorities</a> <span class="az-other" lang="pt-BR">Prioridades de pouso</span></dt><dd>Ordered rules for landing: land clear, flare properly, and perform a PLF.</dd></div>
+<div class="az-entry"><dt><a href="#term-leading-edge">Leading edge</a> <span class="az-other" lang="pt-BR">Bordo de ataque</span></dt><dd>Front edge of the canopy, where the cells open to the air.</dd></div>
+<div class="az-entry"><dt><a href="#term-leg-straps">Leg straps</a> <span class="az-other" lang="pt-BR">Tirantes de perna</span></dt><dd>Harness straps around the thighs.</dd></div>
+<div class="az-entry"><dt><a href="#term-line-over">Line over</a></dt><dd>Malfunction where a line passes over the top of the canopy, distorting it.</dd></div>
+<div class="az-entry"><dt><a href="#term-line-twists">Line twists</a> <span class="az-other" lang="pt-BR">Twist</span></dt><dd>Suspension lines twisted after opening; kick out if the canopy is flying straight.</dd></div>
+<div class="az-entry"><dt><a href="#term-linked-exit">Linked exit</a> <span class="az-other" lang="pt-BR">Saída em conjunto</span></dt><dd>Exit where jumpers hold grips on each other as they leave the aircraft.</dd></div>
+<div class="az-entry"><dt><a href="#term-load">Load</a> <span class="az-other" lang="pt-BR">Decolagem</span></dt><dd>One aircraft full of jumpers; also a group on the manifest.</dd></div>
+<div class="az-entry"><dt><a href="#term-lock-on">Lock on</a></dt><dd>Student looking at the instructor or target to confirm readiness.</dd></div>
+<div class="az-entry"><dt><a href="#term-logbook">Logbook</a> <span class="az-other" lang="pt-BR">Caderneta de saltos</span></dt><dd>Record of each jump, signed as proof for licenses and ratings.</dd></div>
+<div class="az-entry"><dt><a href="#term-low-pull">Low pull</a> <span class="az-other" lang="pt-BR">Comando baixo</span></dt><dd>Deploying below the planned altitude; a safety violation.</dd></div>
+<div class="az-entry"><dt><a href="#term-low-speed-malfunction">Low-speed malfunction</a> <span class="az-other" lang="pt-BR">Pane de baixa velocidade</span></dt><dd>Canopy is open but not safe to land: non-rectangular shape, more than two closed cells, broken line, tear, or line twists below the decision altitude.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-lpu">LPU</a> <span class="az-stands">Life Preserver Unit</span></dt><dd>Inflatable flotation device worn when jumping near the sea, rivers or lakes.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-lz">LZ</a> <span class="az-stands">Landing Zone</span></dt><dd>Area designated for landing.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-m">M</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-main-canopy">Main canopy</a> <span class="az-other" lang="pt-BR">Velame principal</span></dt><dd>The primary parachute used on normal jumps.</dd></div>
+<div class="az-entry"><dt><a href="#term-malfunction">Malfunction</a> <span class="az-other" lang="pt-BR">Pane</span></dt><dd>Any failure of the main to open or fly correctly (a "mal").</dd></div>
+<div class="az-entry"><dt><a href="#term-manifest">Manifest</a> <span class="az-other" lang="pt-BR">Manifesto</span></dt><dd>Office that books jumpers onto loads; also the load list itself.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-mard">MARD</a> <span class="az-stands">Main-Assisted Reserve Deployment</span></dt><dd>Device (e.g., Skyhook) that uses the cut-away main to extract the reserve.</dd></div>
+<div class="az-entry"><dt><a href="#term-mockup">Mockup</a></dt><dd>Aircraft or equipment replica used for ground training.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ms">MS</a> <span class="az-stands">Mestre de Salto (AFF jumpmaster)</span></dt><dd>CBPq name for the instructor who jumps with AFF students; MS1 is on the right and MS2 on the left.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-msl">MSL</a> <span class="az-stands">Mean Sea Level</span></dt><dd>Altitude measured from sea level; used by pilots and ATC.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-n">N</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-night-jump">Night jump</a> <span class="az-other" lang="pt-BR">Salto noturno</span></dt><dd>Jump made between sunset and sunrise; requires lights and extra training.</dd></div>
+<div class="az-entry"><dt><a href="#term-no-contact">No contact</a> <span class="az-other" lang="pt-BR">Voar slot</span></dt><dd>Flying close to another jumper in freefall without touching.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-notam">NOTAM</a> <span class="az-stands">Notice to Air Missions</span></dt><dd>FAA notice that announces active jump operations.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-npjra">NPJRA</a> <span class="az-stands">National Parachute Jumpers-Riggers Association</span></dt><dd>Early US parachuting body, predecessor of USPA.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-o">O</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-off-landing">Off-landing</a> <span class="az-other" lang="pt-BR">Pouso fora</span></dt><dd>Landing outside the planned landing area.</dd></div>
+<div class="az-entry"><dt><a href="#term-opening-altitude">Opening altitude</a> <span class="az-other" lang="pt-BR">Altitude de abertura</span></dt><dd>Planned altitude to deploy the main canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-opening-point">Opening point</a> <span class="az-other" lang="pt-BR">Ponto de abertura</span></dt><dd>Point over the ground where a jumper plans to open.</dd></div>
+<div class="az-entry"><dt><a href="#term-organizer">Organizer</a> <span class="az-other" lang="pt-BR">Load Organizer</span></dt><dd>Experienced jumper who plans and leads group jumps.</dd></div>
+<div class="az-entry"><dt><a href="#term-out-landing">Out landing</a> <span class="az-other" lang="pt-BR">Pouso fora da área</span></dt><dd>Same as off-landing.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-p">P</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-packer">Packer</a> <span class="az-other" lang="pt-BR">Dobrador</span></dt><dd>Person who packs main canopies; reserves need an FAA-certificated rigger.</dd></div>
+<div class="az-entry"><dt><a href="#term-packing-data-card">Packing data card</a> <span class="az-other" lang="pt-BR">Caderneta do reserva</span></dt><dd>Card in the reserve showing when and by whom it was last packed.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-pc">PC</a> <span class="az-stands">Pilot Chute</span></dt><dd>Small parachute that extracts the main or reserve.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-pca">PCA</a> <span class="az-stands">Parachute Club of America</span></dt><dd>Earlier name of the organization that became USPA.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-pic">PIC</a> <span class="az-stands">Parachutist in Command / Pilot in Command</span></dt><dd>Tandem rating holder responsible for the jump; or the aircraft pilot.</dd></div>
+<div class="az-entry"><dt><a href="#term-pilot-chute-hesitation">Pilot chute hesitation</a> <span class="az-other" lang="pt-BR">Pilotinho no vácuo</span></dt><dd>Pilot chute caught in the burble and failing to inflate or extract the bag.</dd></div>
+<div class="az-entry"><dt><a href="#term-pilot-chute-in-tow">Pilot chute in tow</a></dt><dd>Malfunction where the pilot chute is out but the container stays closed.</dd></div>
+<div class="az-entry"><dt><a href="#term-pin-check">Pin check</a> <span class="az-other" lang="pt-BR">Checagem de pinos</span></dt><dd>Verification that the closing pin is fully seated and the loop in good condition.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-plf">PLF</a> <span class="az-stands">Parachute Landing Fall</span></dt><dd>Roll technique that spreads landing impact across the body.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-plp">PLP</a> <span class="az-stands">Projected Landing Point</span></dt><dd>Spot on the ground where a canopy will land if nothing changes.</dd></div>
+<div class="az-entry"><dt><a href="#term-poised-exit">Poised exit</a> <span class="az-other" lang="pt-BR">Saída posicionada</span></dt><dd>Exit from a stable, set position in the door.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ppct">PPCT</a> <span class="az-stands">Practice Pilot-Chute Throw</span></dt><dd>Rehearsed reach to the hand-deploy pilot chute before exit or in freefall.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-prcp">PRCP</a> <span class="az-stands">Practice Ripcord Pull</span></dt><dd>Rehearsed reach to a ripcord-style handle.</dd></div>
+<div class="az-entry"><dt><a href="#term-premature-opening">Premature opening</a> <span class="az-other" lang="pt-BR">Abertura prematura</span></dt><dd>Container opening before the jumper intends it, often in the aircraft.</dd></div>
+<div class="az-entry"><dt><a href="#term-projected-landing-point">Projected landing point</a> <span class="az-other" lang="pt-BR">Ponto de pouso projetado</span></dt><dd>Where the canopy will land if flown straight (PLP).</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ps">PS</a> <span class="az-stands">Ponto de Saída (exit point)</span></dt><dd>Brazilian abbreviation for the exit point over the ground.</dd></div>
+<div class="az-entry"><dt><a href="#term-pull-up-cord">Pull-up cord</a> <span class="az-other" lang="pt-BR">Cordão de fechamento</span></dt><dd>Cord used to draw the closing loop through the grommets when packing.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-q">Q</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-ql">QL</a> <span class="az-stands">Queda Livre (freefall)</span></dt><dd>Brazilian abbreviation for freefall.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-r">R</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-radio">Radio</a></dt><dd>Handheld radio, like a walkie-talkie, that students carry in a pocket of their helmet, its antenna out. Through it, an instructor on the ground guides their canopy flight and landing. Mandatory for students.</dd></div>
+<div class="az-entry"><dt><a href="#term-rear-riser">Rear riser</a> <span class="az-other" lang="pt-BR">Tirante traseiro</span></dt><dd>Back straps of the canopy; can steer or flare when toggles fail.</dd></div>
+<div class="az-entry"><dt><a href="#term-relative-wind">Relative wind</a> <span class="az-other" lang="pt-BR">Vento relativo</span></dt><dd>Airflow a moving body meets, opposite to its direction of travel. Students exit facing the relative wind, not necessarily the ground.</dd></div>
+<div class="az-entry"><dt><a href="#term-relative-work">Relative work</a> <span class="az-other" lang="pt-BR">Trabalho relativo</span></dt><dd>Old name for formation skydiving (RW).</dd></div>
+<div class="az-entry"><dt><a href="#term-reserve">Reserve</a> <span class="az-other" lang="pt-BR">Reserva</span></dt><dd>Backup canopy packed by a rigger for emergencies.</dd></div>
+<div class="az-entry"><dt><a href="#term-reserve-handle">Reserve handle</a> <span class="az-other" lang="pt-BR">Punho de acionamento do reserva</span></dt><dd>Handle (often silver, on the left) that deploys the reserve.</dd></div>
+<div class="az-entry"><dt><a href="#term-rig">Rig</a> <span class="az-other" lang="pt-BR">Equipamento</span></dt><dd>Complete parachute system: harness, container, main, reserve and AAD.</dd></div>
+<div class="az-entry"><dt><a href="#term-rigger">Rigger</a></dt><dd>FAA-certificated person who packs reserves and repairs equipment.</dd></div>
+<div class="az-entry"><dt><a href="#term-ripcord">Ripcord</a> <span class="az-other" lang="pt-BR">Punho de abertura</span></dt><dd>Handle and cable that release a spring-loaded pilot chute.</dd></div>
+<div class="az-entry"><dt><a href="#term-risers">Risers</a> <span class="az-other" lang="pt-BR">Tirantes</span></dt><dd>Webbing straps connecting the suspension lines to the harness.</dd></div>
+<div class="az-entry"><dt><a href="#term-rookie">Rookie</a> <span class="az-other" lang="pt-BR">Novato</span></dt><dd>New or inexperienced jumper, especially at events.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-rsl">RSL</a> <span class="az-stands">Reserve Static Line</span></dt><dd>Lanyard that opens the reserve container automatically after a cutaway.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-rta">RTA</a> <span class="az-stands">Responsável Técnico da Atividade (DZ technical supervisor)</span></dt><dd>Brazilian role responsible for safety at the jump operation; can suspend jumping at any time.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-rw">RW</a> <span class="az-stands">Relative Work</span></dt><dd>Old name for formation skydiving (FS).</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-s">S</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-s-and-ta">S&amp;TA</a> <span class="az-stands">Safety &amp; Training Advisor</span></dt><dd>USPA-appointed safety representative at a drop zone.</dd></div>
+<div class="az-entry"><dt><a href="#term-safety-and-training-advisor">Safety &amp; Training Advisor</a> <span class="az-other" lang="pt-BR">Consultor de segurança e treinamento</span></dt><dd>USPA-appointed safety representative at a DZ (S&amp;TA).</dd></div>
+<div class="az-entry"><dt><a href="#acronym-scs">SCS</a> <span class="az-stands">Start-Coast-Stop</span></dt><dd>Technique to control freefall turns: start, let the turn coast, then stop.</dd></div>
+<div class="az-entry"><dt><a href="#term-separation">Separation</a> <span class="az-other" lang="pt-BR">Separação</span></dt><dd>Horizontal distance kept between jumpers or groups in freefall and under canopy.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-shagg">SHAGG</a> <span class="az-stands">Shoes, Helmet, Altimeter, Goggles, Gloves</span></dt><dd>Personal equipment check before boarding.</dd></div>
+<div class="az-entry"><dt><a href="#term-side-by-side">Side by side</a></dt><dd>Two canopies out next to each other: keep brakes stowed, hold where the canopies meet and fly them to landing; cut away if they go into a downplane.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-sim">SIM</a> <span class="az-stands">Skydiver's Information Manual</span></dt><dd>USPA's core manual containing the BSRs and ISP.</dd></div>
+<div class="az-entry"><dt><a href="#term-sit-flying">Sit flying</a> <span class="az-other" lang="pt-BR">Sit fly</span></dt><dd>Freefly orientation in a seated, head-up position.</dd></div>
+<div class="az-entry"><dt><a href="#term-skyhook">Skyhook</a></dt><dd>Brand of MARD system that uses the main to extract the reserve.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-sl">SL</a> <span class="az-stands">Static Line</span></dt><dd>Student method where a line attached to the aircraft deploys the parachute.</dd></div>
+<div class="az-entry"><dt><a href="#term-slider">Slider</a></dt><dd>Rectangular fabric panel on the lines that slows canopy inflation.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-sop">SOP</a> <span class="az-stands">Standard Operating Procedure</span></dt><dd>Written procedure, often used by military or DZ operations.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-space">SPACE</a> <span class="az-stands">Skydivers, Planes, Airport, Clouds, Exit light</span></dt><dd>Acronym for what to check when clearing airspace before exiting.</dd></div>
+<div class="az-entry"><dt><a href="#term-space-program">Space Program</a></dt><dd>CBPq post-graduation phase (Level VIII): solo jumps, BBF, packing course and canopy training until Category A.</dd></div>
+<div class="az-entry"><dt><a href="#term-spot">Spot</a></dt><dd>Choosing the exit point so jumpers can reach the landing area; also "spotting."</dd></div>
+<div class="az-entry"><dt><a href="#term-stability">Stability</a> <span class="az-other" lang="pt-BR">Estabilidade</span></dt><dd>Controlled, steady body position in freefall.</dd></div>
+<div class="az-entry"><dt><a href="#term-stall">Stall</a> <span class="az-other" lang="pt-BR">Estol</span></dt><dd>Loss of lift when a canopy is slowed too much; it collapses or backs up.</dd></div>
+<div class="az-entry"><dt><a href="#term-stall-point">Stall point</a> <span class="az-other" lang="pt-BR">Ponto de estol</span></dt><dd>Toggle position at which a canopy begins to stall; found at safe altitude.</dd></div>
+<div class="az-entry"><dt><a href="#term-static-line">Static line</a> <span class="az-other" lang="pt-BR">Linha estática</span></dt><dd>Line from aircraft to the parachute that deploys it on exit (SL).</dd></div>
+<div class="az-entry"><dt><a href="#term-steering-lines">Steering lines</a> <span class="az-other" lang="pt-BR">Linhas direcionais</span></dt><dd>Lines from the toggles to the trailing edge of the canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-streamer">Streamer</a></dt><dd>Malfunction where the canopy leaves the bag but does not inflate, with the slider stuck high near the canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-student">Student</a> <span class="az-other" lang="pt-BR">Aluno em instrução</span></dt><dd>Any jumper who has not earned an A license.</dd></div>
+<div class="az-entry"><dt><a href="#term-subterminal-velocity">Subterminal velocity</a> <span class="az-other" lang="pt-BR">Velocidade subterminal</span></dt><dd>The first seconds of freefall (about 12) while the jumper is still accelerating; the first 1,000 ft take about 15 seconds.</dd></div>
+<div class="az-entry"><dt><a href="#term-suspension-lines">Suspension lines</a> <span class="az-other" lang="pt-BR">Linhas de suspensão</span></dt><dd>Lines connecting the canopy to the risers.</dd></div>
+<div class="az-entry"><dt><a href="#term-sweet-spot">Sweet spot</a></dt><dd>Toggle position giving the best glide or lowest descent for that canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-swoop">Swoop</a></dt><dd>High-speed landing that turns dive energy into a long horizontal plane-out.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-t">T</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-tailwind">Tailwind</a> <span class="az-other" lang="pt-BR">Vento de cauda</span></dt><dd>Wind from behind the jumper, increasing speed over the ground.</dd></div>
+<div class="az-entry"><dt><a href="#term-tandem">Tandem</a> <span class="az-other" lang="pt-BR">Salto duplo</span></dt><dd>Jump where a student is harnessed to a tandem instructor under one large canopy.</dd></div>
+<div class="az-entry"><dt><a href="#term-tandem-student-passenger">Tandem student-passenger</a> <span class="az-other" lang="pt-BR">Passageiro de salto duplo</span></dt><dd>Unlicensed jumper on a tandem discovery flight.</dd></div>
+<div class="az-entry"><dt><a href="#term-tandem-student-skydiver">Tandem student-skydiver</a> <span class="az-other" lang="pt-BR">Aluno de salto duplo</span></dt><dd>Unlicensed jumper on a tandem training jump toward a license.</dd></div>
+<div class="az-entry"><dt><a href="#term-terminal-velocity">Terminal velocity</a> <span class="az-other" lang="pt-BR">Velocidade terminal</span></dt><dd>Steady top freefall speed, about 120 mph (190 km/h) belly-to-earth.</dd></div>
+<div class="az-entry"><dt><a href="#term-three-ring-release">Three-ring release</a> <span class="az-other" lang="pt-BR">Sistema 3 argolas</span></dt><dd>Riser release system of three interlocking rings used for cutaways.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ti-tm">TI / TM</a> <span class="az-stands">Tandem Instructor / Tandem Master</span></dt><dd>Rated jumper who flies the tandem system.</dd></div>
+<div class="az-entry"><dt><a href="#term-toggles">Toggles</a> <span class="az-other" lang="pt-BR">Batoques</span></dt><dd>Handles on the steering lines used to turn and flare.</dd></div>
+<div class="az-entry"><dt><a href="#term-tracking">Tracking</a></dt><dd>Body position that produces fast horizontal movement, used at breakoff.</dd></div>
+<div class="az-entry"><dt><a href="#term-trailing-edge">Trailing edge</a> <span class="az-other" lang="pt-BR">Bordo de fuga</span></dt><dd>Rear edge of the canopy, pulled down by the steering lines to turn and flare.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-tso">TSO</a> <span class="az-stands">Technical Standard Order</span></dt><dd>FAA certification standard for parachute components.</dd></div>
+<div class="az-entry"><dt><a href="#term-tumble">Tumble</a> <span class="az-other" lang="pt-BR">Capotar</span></dt><dd>Losing stability in freefall and flipping over.</dd></div>
+<div class="az-entry"><dt><a href="#term-tunnel">Tunnel</a> <span class="az-other" lang="pt-BR">Túnel</span></dt><dd>Vertical wind tunnel used for freefall training.</dd></div>
+<div class="az-entry"><dt><a href="#term-turbulence">Turbulence</a> <span class="az-other" lang="pt-BR">Turbulência</span></dt><dd>Irregular air that can collapse or disturb a canopy, especially near obstacles.</dd></div>
+<div class="az-entry"><dt><a href="#term-twin-canopies">Twin canopies</a> <span class="az-other" lang="pt-BR">Dois velames abertos</span></dt><dd>Two canopies out at once, such as a main and reserve ("two out").</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-u">U</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-upwind">Upwind</a> <span class="az-other" lang="pt-BR">Contra o vento</span></dt><dd>Direction the wind is coming from; landings are normally into the wind.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-uspa">USPA</a> <span class="az-stands">United States Parachute Association</span></dt><dd>US membership organization for skydiving.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-v">V</h3>
+<dl>
+<div class="az-entry"><dt><a href="#acronym-vfs">VFS</a> <span class="az-stands">Vertical Formation Skydiving</span></dt><dd>Competitive freefly formation discipline.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-vr">VR</a> <span class="az-stands">Virtual Reality</span></dt><dd>Canopy simulators used for training.</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-w">W</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-wave-off">Wave off</a> <span class="az-other" lang="pt-BR">Sinalizar</span></dt><dd>Arm signal given before deploying to warn others nearby.</dd></div>
+<div class="az-entry"><dt><a href="#term-wind-limits">Wind limits</a> <span class="az-other" lang="pt-BR">Limites de vento</span></dt><dd>Maximum ground winds allowed; USPA students are limited to 14 mph.</dd></div>
+<div class="az-entry"><dt><a href="#term-wind-tunnel">Wind tunnel</a> <span class="az-other" lang="pt-BR">Túnel de vento</span></dt><dd>Same as tunnel.</dd></div>
+<div class="az-entry"><dt><a href="#term-winds-aloft">Winds aloft</a> <span class="az-other" lang="pt-BR">Ventos em altitude</span></dt><dd>Wind speeds and directions at altitude, used to plan the spot.</dd></div>
+<div class="az-entry"><dt><a href="#term-windsock">Windsock</a> <span class="az-other" lang="pt-BR">Biruta</span></dt><dd>Cone-shaped fabric tube that shows wind direction and strength at the landing area.</dd></div>
+<div class="az-entry"><dt><a href="#term-wing-loading">Wing load</a> <span class="az-other" lang="pt-BR">Carga alar</span></dt><dd>The ratio of the jumper's total weight (body weight + equipment weight) to the total canopy area. Brazil's CBPq sets limits per category, shown in the table below. You can calculate it like this:</dd></div>
+<div class="az-entry"><dt><a href="#term-wingsuit">Wingsuit</a></dt><dd>Suit with fabric wings that produces lift for horizontal flight (WS).</dd></div>
+<div class="az-entry"><dt><a href="#acronym-woop">WOOP</a> <span class="az-stands">Wish, Outcome, Obstacle, Plan</span></dt><dd>Goal-setting framework used in instruction.</dd></div>
+<div class="az-entry"><dt><a href="#acronym-ws">WS</a> <span class="az-stands">Wingsuit</span></dt><dd>Suit with fabric wings for horizontal flight.</dd></div>
+<div class="az-entry"><dt><a href="#term-wuffo">Wuffo</a></dt><dd>Slang for a non-skydiver (from "What do you jump for?").</dd></div>
+</dl></section>
+<section class="az-group"><h3 id="az-z">Z</h3>
+<dl>
+<div class="az-entry"><dt><a href="#term-zone">Zone</a> <span class="az-other" lang="pt-BR">Zona</span></dt><dd>The landing area or DZ; also the sector a jumper stays in during a group jump.</dd></div>
+</dl></section>
+</div>
+    </section>
+
+    <p class="sr" id="status" aria-live="polite"></p>
+  </main>
+
+  <footer>
+    <p class="disclaimer" role="note" data-i18n="disclaimer">Remember, this glossary is only a complementary tool. Always take your questions to a certified instructor.</p>
+  </footer>
+
+  <aside class="feedback" hidden>
+    <!-- The whole box is the link, with a call to action like the welcome page's visitor cards. -->
+    <a id="feedback" class="feedback-link" href="#" target="_blank" rel="noopener noreferrer">
+      <span class="feedback-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span>
+      <span class="feedback-text">
+        <span class="feedback-hint" data-i18n="feedback.hint">Think a term is missing or found a mistake? Click the button and share your two cents.</span>
+        <span class="feedback-cta"><span data-i18n="feedback.button">Suggest an entry or correction</span>&#8288;<span class="feedback-arrow" aria-hidden="true">→</span></span>
+      </span>
+      <span class="sr" data-i18n="feedback.newTab">(opens in a new tab)</span>
+    </a>
+  </aside>
+
+  <noscript><p class="noscript">This glossary needs JavaScript to search. / Este glossário precisa de JavaScript para funcionar.</p></noscript>
+</body>
+</html>

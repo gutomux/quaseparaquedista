@@ -1,42 +1,47 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="pt-BR" data-page="index" data-alternate="en/">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-12-12.4"></script>
+  <script src="js/page-lang.js?v=2026-12-13.1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Skydiving tools for first-timers, students and experienced jumpers." data-i18n-attr="content: home.meta.description">
+  <meta name="description" content="Ferramentas de paraquedismo para quem nunca saltou, para alunos e para atletas experientes." data-i18n-attr="content: home.meta.description">
   <title>QuaseParaquedista</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
   <link rel="canonical" href="https://quaseparaquedista.com.br/">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-12.4">
-  <link rel="stylesheet" href="css/home.css?v=2026-12-12.4">
-  <script type="module" src="js/home.js?v=2026-12-12.4"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="css/home.css?v=2026-12-13.1">
+  <script type="module" src="js/home.js?v=2026-12-13.1"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body data-title-key="home.meta.title">
   <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
   <main class="home">
     <header class="page-top">
       <h1 class="page-title home-title sr"><span>Quase</span><span>Paraquedista</span></h1>
-      <nav class="site-nav" data-site-nav></nav>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Início</a></li><li><a href="glossary">Glossário de paraquedismo</a></li><li><a href="wingload">Carga alar</a></li><li><a href="freefall">Simulador de queda livre</a></li><li><a href="navigation">Simulador de navegação</a></li><li><a href="equipamento">Equipamento em 3D</a></li><li><a href="materiais-instrucao">Materiais de instrução</a></li><li><a href="traveling">Viajar com paraquedas</a></li><li><a href="tres-argolas">Sistemas de 3 argolas</a></li><li><a href="aad">DAA</a></li><li><a href="rsl-skyhook">RSL e Skyhook</a></li><li><a href="sobre">Sobre nós</a></li><li><a href="en/" lang="en-US" hreflang="en-US">English</a></li></ul></nav>
     </header>
 
-    <p class="home-lead" data-i18n="home.lead">Welcome!</p>
+    <p class="home-lead" data-i18n="home.lead">Muito bom te ter por aqui!
+
+Fizemos um trem maneiro (e gratuito) pra toda a comunidade revisar de um jeito bem fácil (quase) todos os conceitos do paraquedismo. Divirta-se! 😉</p>
 
     <!-- The tools, first thing below the welcome, so nobody depends on finding the ☰ menu. -->
-    <h2 class="sr" data-i18n="home.toolsHeading">Tools</h2>
+    <h2 class="sr" data-i18n="home.toolsHeading">Ferramentas</h2>
     <ul class="home-tools">
       <li>
         <a class="home-tool" href="glossary">
           <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></span>
           <span class="home-tool-text">
-            <span class="home-tool-name" data-i18n="nav.menu.glossary.name"></span>
-            <span class="home-tool-desc" data-i18n="nav.menu.glossary.text"></span>
+            <span class="home-tool-name" data-i18n="nav.menu.glossary.name">Glossário de paraquedismo</span>
+            <span class="home-tool-desc" data-i18n="nav.menu.glossary.text">Pra ter siglas e termos na ponta da língua.</span>
           </span>
           <span class="home-tool-arrow" aria-hidden="true">→</span>
         </a>
@@ -45,8 +50,8 @@
         <a class="home-tool" href="wingload">
           <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="2.5"/><path d="M7.5 9.5h9L19 20H5z"/></svg></span>
           <span class="home-tool-text">
-            <span class="home-tool-name" data-i18n="nav.menu.wingLoad.name"></span>
-            <span class="home-tool-desc" data-i18n="nav.menu.wingLoad.text"></span>
+            <span class="home-tool-name" data-i18n="nav.menu.wingLoad.name">Carga alar</span>
+            <span class="home-tool-desc" data-i18n="nav.menu.wingLoad.text">Calcule o tamanho de velame que é seguro pra você voar de acordo com os limites da CBPq.</span>
           </span>
           <span class="home-tool-arrow" aria-hidden="true">→</span>
         </a>
@@ -55,8 +60,8 @@
         <a class="home-tool" href="freefall">
           <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5a9 7 0 0 1 18 0"/><path d="M3 10.5 12 19l9-8.5M8.2 10l3.8 9 3.8-9"/><circle cx="12" cy="20.3" r="1.3"/></svg></span>
           <span class="home-tool-text">
-            <span class="home-tool-name" data-i18n="nav.menu.freefall.name"></span>
-            <span class="home-tool-desc" data-i18n="nav.menu.freefall.text"></span>
+            <span class="home-tool-name" data-i18n="nav.menu.freefall.name">Simulador de queda livre</span>
+            <span class="home-tool-desc" data-i18n="nav.menu.freefall.text">Pra ir do quase ao paraquedista, tem que saber cair direitinho.</span>
           </span>
           <span class="home-tool-arrow" aria-hidden="true">→</span>
         </a>
@@ -65,8 +70,8 @@
         <a class="home-tool" href="navigation">
           <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19h14"/><path d="M17 5v9H7"/><path d="m10 11-3 3 3 3"/><circle cx="17" cy="5" r="1.3"/></svg></span>
           <span class="home-tool-text">
-            <span class="home-tool-name" data-i18n="nav.menu.navigation.name"></span>
-            <span class="home-tool-desc" data-i18n="nav.menu.navigation.text"></span>
+            <span class="home-tool-name" data-i18n="nav.menu.navigation.name">Simulador de navegação</span>
+            <span class="home-tool-desc" data-i18n="nav.menu.navigation.text">Não sabe pilotar suas vida? Ok. Mas saiba pilotar seu paraquedas com segurança (pelo amor de Jah)!</span>
           </span>
           <span class="home-tool-arrow" aria-hidden="true">→</span>
         </a>
@@ -75,8 +80,8 @@
         <a class="home-tool" href="equipamento">
           <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M6 10.5h12M10 6.5h4"/><circle cx="12" cy="15.5" r="1.3"/></svg></span>
           <span class="home-tool-text">
-            <span class="home-tool-name" data-i18n="nav.menu.gear3d.name"></span>
-            <span class="home-tool-desc" data-i18n="nav.menu.gear3d.text"></span>
+            <span class="home-tool-name" data-i18n="nav.menu.gear3d.name">Equipamento em 3D</span>
+            <span class="home-tool-desc" data-i18n="nav.menu.gear3d.text">Gire o equipamento, abra as abas e descubra pra que serve cada parte.</span>
           </span>
           <span class="home-tool-arrow" aria-hidden="true">→</span>
         </a>
@@ -85,8 +90,8 @@
         <a class="home-tool" href="materiais-instrucao">
           <span class="icon-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.2 9.5 4.2 12 6c2.5-1.8 5.5-1.8 8-.5v13c-2.5-1.3-5.5-1.3-8 .5-2.5-1.8-5.5-1.8-8-.5z"/><path d="M12 6v13.5"/></svg></span>
           <span class="home-tool-text">
-            <span class="home-tool-name" data-i18n="nav.menu.materials.name"></span>
-            <span class="home-tool-desc" data-i18n="nav.menu.materials.text"></span>
+            <span class="home-tool-name" data-i18n="nav.menu.materials.name">Materiais de instrução</span>
+            <span class="home-tool-desc" data-i18n="nav.menu.materials.text">Nunca tire ideias do furico. Consulte os materiais oficiais da CBPq. Obrigada, de nada.</span>
           </span>
           <span class="home-tool-arrow" aria-hidden="true">→</span>
         </a>
@@ -97,35 +102,35 @@
       <ul class="home-audiences">
         <li>
           <a class="home-audience" href="freefall">
-            <strong data-i18n="home.audiences.firstTimer.title"></strong> <span data-i18n="home.audiences.firstTimer.text"></span>
-            <span class="home-audience-cta"><span data-i18n="home.audiences.firstTimer.cta"></span> <span aria-hidden="true">→</span></span>
+            <strong data-i18n="home.audiences.firstTimer.title">Nunca saltou?</strong> <span data-i18n="home.audiences.firstTimer.text">Tá esperando o que, pelamor de Jah! Vem conhecer o lado incrível da vida.</span>
+            <span class="home-audience-cta"><span data-i18n="home.audiences.firstTimer.cta">Experimente o simulador de queda livre</span> <span aria-hidden="true">→</span></span>
           </a>
         </li>
         <li>
           <a class="home-audience" href="materiais-instrucao">
-            <strong data-i18n="home.audiences.student.title"></strong> <span data-i18n="home.audiences.student.text"></span>
-            <span class="home-audience-cta"><span data-i18n="home.audiences.student.cta"></span> <span aria-hidden="true">→</span></span>
+            <strong data-i18n="home.audiences.student.title">Tá começando o curso?</strong> <span data-i18n="home.audiences.student.text">Seja nerd e acesse todos os materiais da CBPq (bora, bora!) — e lembra de sempre ouvir e confiar no seu instrutor(a).</span>
+            <span class="home-audience-cta"><span data-i18n="home.audiences.student.cta">Ver os materiais do curso</span> <span aria-hidden="true">→</span></span>
           </a>
         </li>
         <li>
           <a class="home-audience" href="#" id="audience-feedback" target="_blank" rel="noopener noreferrer">
-            <strong data-i18n="home.audiences.experienced.title"></strong> <span data-i18n="home.audiences.experienced.text"></span>
-            <span class="home-audience-cta"><span data-i18n="home.audiences.experienced.cta"></span> <span aria-hidden="true">→</span></span><span class="sr" data-i18n="feedback.newTab"></span>
+            <strong data-i18n="home.audiences.experienced.title">Já é paraquedista?</strong> <span data-i18n="home.audiences.experienced.text">Se divirta com as ferramentas e compartilhe com seus alunos e amigos quase paraquedistas (pode ser bem útil pra eles). Ah! E nos ajude a melhorar dando suas sugestões.</span>
+            <span class="home-audience-cta"><span data-i18n="home.audiences.experienced.cta">Enviar uma sugestão</span> <span aria-hidden="true">→</span></span><span class="sr" data-i18n="feedback.newTab">(abre em uma nova aba)</span>
           </a>
         </li>
       </ul>
 
       <!-- Photos from the Instagram post, in its order. Add a slide by adding an <img class="carousel-slide">. -->
-      <section class="carousel" aria-roledescription="carousel" data-i18n-attr="aria-label: home.carousel.label">
+      <section class="carousel" aria-roledescription="carousel" data-i18n-attr="aria-label: home.carousel.label" aria-label="Fotos do Instagram @quaseparaquedista">
         <a class="carousel-frame" href="https://www.instagram.com/p/DZfUSjYlnWS/" target="_blank" rel="noopener noreferrer">
-          <img class="carousel-slide is-active" src="images/carousel/1.jpg" width="1080" height="1350" alt="" data-i18n-attr="alt: home.carousel.slides.1">
-          <img class="carousel-slide" src="images/carousel/2.jpg" width="1080" height="1350" alt="" loading="lazy" data-i18n-attr="alt: home.carousel.slides.2">
-          <img class="carousel-slide" src="images/carousel/3.jpg" width="1080" height="1350" alt="" loading="lazy" data-i18n-attr="alt: home.carousel.slides.3">
-          <span class="sr" data-i18n="home.carousel.open">(opens the post on Instagram in a new tab)</span>
+          <img class="carousel-slide is-active" src="images/carousel/1.jpg" width="1080" height="1350" alt="Paraquedista sorrindo em queda livre, de barriga para baixo, sobre campos verdes. Texto na foto: “Existe um lado da vida”." data-i18n-attr="alt: home.carousel.slides.1">
+          <img class="carousel-slide" src="images/carousel/2.jpg" width="1080" height="1350" alt="Paraquedista descendo sob um velame amarelo e preto, contra o céu. Texto na foto: “que você só acessa”." loading="lazy" data-i18n-attr="alt: home.carousel.slides.2">
+          <img class="carousel-slide" src="images/carousel/3.jpg" width="1080" height="1350" alt="Paraquedista sorrindo no solo depois do pouso, com o velame amarelo nos braços e o capacete na mão. Texto na foto: “encarando o medo de frente”." loading="lazy" data-i18n-attr="alt: home.carousel.slides.3">
+          <span class="sr" data-i18n="home.carousel.open">(abre o post no Instagram em uma nova aba)</span>
         </a>
         <div class="carousel-controls">
           <div class="carousel-dots"></div>
-          <button class="carousel-toggle" type="button" aria-pressed="false" data-i18n="home.carousel.pause">Pause</button>
+          <button class="carousel-toggle" type="button" aria-pressed="false" data-i18n="home.carousel.pause">Pausar</button>
         </div>
       </section>
     </div>
@@ -133,7 +138,7 @@
   </main>
 
   <footer>
-    <p class="disclaimer" role="note" data-i18n="home.disclaimer"></p>
+    <p class="disclaimer" role="note" data-i18n="home.disclaimer">Essas ferramentas são complementares ao seu aprendizado. Sempre tire suas dúvidas com um instrutor certificado.</p>
   </footer>
 
 

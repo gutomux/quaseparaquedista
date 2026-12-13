@@ -129,7 +129,9 @@ test('RSL cutaways: every frame draws, and the two cutaways side by side have th
 test('RSL guide: the drawings in the page are the ones the script draws, numbered as the table says', async () => {
   const { drawings, render } = await import('../scripts/draw-rsl.mjs');
   for (const name of Object.keys(drawings())) assert.match(html, new RegExp(`<!-- drawing:${name} -->`), name);
-  assert.ok(html === render(html), 'run "node scripts/draw-rsl.mjs" to update the drawings in rsl-skyhook.html');
+  // The page holds the drawings with their Portuguese labels written in (scripts/build-pages.mjs).
+  const { fillSource } = await import('../scripts/build-pages.mjs');
+  assert.ok(html === fillSource(render(html), 'rsl-skyhook'), 'run "node scripts/draw-rsl.mjs" to update the drawings in rsl-skyhook.html');
   const labels = [...Object.values(drawings()).join('').matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(labels.length >= 10);
   for (const locale of LOCALES) for (const key of labels) assert.equal(typeof get(messages(locale), key), 'string', `${locale}: ${key}`);
@@ -183,7 +185,7 @@ test('RSL guide: the altimeter strips are drawn to the heights in their texts', 
 });
 
 test('RSL guide: every "On this page" link goes to its section, every source is listed, and the menu and the 3D gear link to it', () => {
-  const targets = [...html.matchAll(/<a href="#([\w-]+)"/g)].map((m) => m[1]);
+  const targets = [...html.matchAll(/<a href="#([\w-]+)" data-i18n="rsl\.toc\./g)].map((m) => m[1]);
   const sections = [...html.matchAll(/<section id="([\w-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(targets, ['o-que-e', 'evolucao', 'por-que', 'como-funciona', 'diferenca', 'desativar', 'limites', 'fontes']);
   assert.deepEqual(sections, targets, 'one link per section, in page order');

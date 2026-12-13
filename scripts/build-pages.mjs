@@ -1,0 +1,330 @@
+#!/usr/bin/env node
+/**
+ * Writes each page's texts into its HTML, in both languages, so a page is complete before any
+ * script runs: search engines, link previews and slow phones get the real text at once.
+ *
+ *   node scripts/build-pages.mjs          (or: npm run build)
+ *   node scripts/build-pages.mjs --check  (changes nothing; fails if a page is out of date)
+ *
+ * The pages at the root (glossary.html, sobre.html…) are the ones you edit, and they are the
+ * Portuguese site. For every element marked data-i18n, data-i18n-rich or data-i18n-attr, this
+ * script writes the text from i18n/pt_BR.json into the page itself, and writes an English copy
+ * of the page under en/, with its English name (js/routes.js), the texts of i18n/en_US.json,
+ * its links pointing at English pages and its styles, scripts and images found one folder up.
+ * It also writes, on every page: its language, its title and description, its own address
+ * (canonical), its twin in the other language (hreflang), a plain list of the site's pages for
+ * readers without scripts, and sitemap.xml. On the glossary page it also writes every entry,
+ * from A to Z, from data/glossary.json: run it after changing an entry too.
+ *
+ * Run it after changing a page or a text file. Running it twice changes nothing more, and a
+ * test (tests/build-pages.test.js) fails while a page is out of date. Never edit en/ by hand.
+ */
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { createTranslator } from '../js/i18n.js';
+import { parseRich } from '../js/view.js';
+import { QUANTITY, parseQuantity, formatQuantity, loadUnits } from '../js/units.js';
+import { MENU, LANGUAGES } from '../js/nav.js';
+import { LOCALES, DEFAULT_LOCALE, PAGES, localHref, pagePath, pageUrl, alternateHref, rootPrefix } from '../js/routes.js';
+import { validateGlossary, localizeEntry } from '../js/data.js';
+
+const ROOT = new URL('../', import.meta.url);
+/** The locale of the pages at the root: the ones this script reads. */
+const SOURCE_LOCALE = 'pt_BR';
+/** The units texts are written in (feet and km/h): what a visitor sees before choosing others. */
+const UNITS = loadUnits({ getItem: () => null });
+
+const escapeText = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escapeAttr = (text) => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+/** Elements that never have content or a closing tag. */
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const ATTR = /\s+([^\s"'<>/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+)))?/y;
+
+/**
+ * The tags of a page, in order: {name, close, attrs: [{name, value}], start, end}. Comments and
+ * what's inside <script> and <style> are skipped, so text that looks like a tag isn't one.
+ */
+export function tags(html) {
+  const found = [];
+  let at = 0;
+  while ((at = html.indexOf('<', at)) !== -1) {
+    if (html.startsWith('<!--', at)) {
+      const end = html.indexOf('-->', at + 4);
+      at = end === -1 ? html.length : end + 3;
+      continue;
+    }
+    const head = /<(\/?)([a-zA-Z][\w-]*)/y;
+    head.lastIndex = at;
+    const m = head.exec(html);
+    if (!m) { at += 1; continue; }
+    const name = m[2].toLowerCase();
+    let i = head.lastIndex;
+    const attrs = [];
+    for (;;) {
+      ATTR.lastIndex = i;
+      const a = ATTR.exec(html);
+      if (!a) break;
+      attrs.push({ name: a[1], value: a[2] ?? a[3] ?? a[4] ?? null });
+      i = ATTR.lastIndex;
+    }
+    const tail = /\s*\/?>/y;
+    tail.lastIndex = i;
+    if (!tail.exec(html)) { at += 1; continue; }
+    const tag = { name, close: m[1] === '/', attrs, start: at, end: tail.lastIndex };
+    found.push(tag);
+    at = tag.end;
+    if (!tag.close && (name === 'script' || name === 'style')) {
+      const end = html.toLowerCase().indexOf(`</${name}`, at);
+      at = end === -1 ? html.length : end;
+    }
+  }
+  return found;
+}
+
+const attrOf = (tag, name) => tag.attrs.find((a) => a.name === name)?.value;
+
+/** Sets an attribute to a text; the tag is only rewritten if something changed (see openTag). */
+function setAttr(tag, name, value) {
+  const attr = tag.attrs.find((a) => a.name === name);
+  if (attr && attr.value !== null && decode(attr.value) === value) return;
+  if (attr) attr.value = escapeAttr(value);
+  else tag.attrs.push({ name, value: escapeAttr(value) });
+  tag.changed = true;
+}
+
+/** A tag as the page had it, or written again when an attribute changed (keeping a closing "/>"). */
+function openTag(tag, html) {
+  const original = html.slice(tag.start, tag.end);
+  if (!tag.changed) return original;
+  return `<${tag.name}${tag.attrs.map((a) => (a.value === null ? ` ${a.name}` : ` ${a.name}="${a.value}"`)).join('')}${original.endsWith('/>') ? '/>' : '>'}`;
+}
+
+/** The few entities attribute values are written with, back to text (so writing them again changes nothing). */
+function decode(value) {
+  return value.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
+
+/** A text with its altitudes and speeds ({{750 ft|225 m}}) in feet and km/h, as js/view.js writes them. */
+function quantitiesHtml(text, t) {
+  let html = '';
+  let at = 0;
+  for (const m of text.matchAll(QUANTITY)) {
+    const quantity = parseQuantity(m[1]);
+    if (!quantity) continue;
+    html += `${escapeText(text.slice(at, m.index))}<span class="qty" data-qty="${escapeAttr(m[1])}">${escapeText(formatQuantity(quantity, UNITS, t))}</span>`;
+    at = m.index + m[0].length;
+  }
+  return html + escapeText(text.slice(at));
+}
+
+/** A formatted text (**bold**, *emphasis*, [links](page)) as HTML: what renderRich in js/view.js builds in the page. */
+export function richHtml(text, t) {
+  return parseRich(text).map(({ type, text: part, href }) => {
+    if (type === 'text') return quantitiesHtml(part, t);
+    if (type !== 'link') return `<${type}>${quantitiesHtml(part, t)}</${type}>`;
+    if (!href.startsWith('https://')) return `<a href="${escapeAttr(localHref(href, t.locale))}">${escapeText(part)}</a>`;
+    return `<a href="${escapeAttr(href)}" target="_blank" rel="noopener noreferrer">${escapeText(part)}<span class="sr"> ${escapeText(t('feedback.newTab'))}</span></a>`;
+  }).join('');
+}
+
+/** The site's pages as a plain list of links, which the menu script replaces (js/nav.js mountSiteMenu). */
+function menuHtml(page, t) {
+  const other = Object.keys(LOCALES).find((locale) => locale !== t.locale);
+  const items = MENU.map(({ key, href }) => `<li><a href="${escapeAttr(localHref(href, t.locale))}">${escapeText(t(`nav.menu.${key}.name`))}</a></li>`);
+  items.push(`<li><a href="${escapeAttr(alternateHref(page, t.locale, other))}" lang="${LANGUAGES[other].tag}" hreflang="${LANGUAGES[other].tag}">${escapeText(LANGUAGES[other].name)}</a></li>`);
+  return `<ul class="site-menu" id="site-menu" hidden>${items.join('')}</ul>`;
+}
+
+/** The letter an entry is listed under: its first letter without accents, or "#" for a digit or sign. */
+export function letterOf(term) {
+  const first = term.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().charAt(0).toUpperCase();
+  return /[A-Z]/.test(first) ? first : '#';
+}
+
+/**
+ * The glossary from A to Z in one language: links to each letter, then every entry under its
+ * letter with what it stands for, its name in the other language when it differs, and its
+ * definition. A term links to the entry's address (#term-canopy), which opens its card.
+ * @param {{entries: object[]}} glossary data/glossary.json
+ */
+export function glossaryIndexHtml(glossary, t) {
+  const others = Object.keys(LOCALES).filter((locale) => locale !== t.locale);
+  const collator = new Intl.Collator(LOCALES[t.locale].lang, { sensitivity: 'base', numeric: true });
+  const entries = glossary.entries.map((entry) => ({ entry, text: localizeEntry(entry, t.locale, DEFAULT_LOCALE) }))
+    .sort((a, b) => collator.compare(a.text.term, b.text.term));
+  const groups = new Map();
+  for (const item of entries) {
+    const letter = letterOf(item.text.term);
+    groups.set(letter, [...(groups.get(letter) || []), item]);
+  }
+  const letters = [...groups.keys()].sort((a, b) => (a === '#') - (b === '#') || a.localeCompare(b));
+  const anchor = (letter) => `az-${letter === '#' ? '0' : letter.toLowerCase()}`;
+  const nav = `<nav class="az-letters" aria-label="${escapeAttr(t('index.letters'))}">${letters.map((l) => `<a href="#${anchor(l)}">${l}</a>`).join('')}</nav>`;
+  const lists = letters.map((letter) => {
+    const items = groups.get(letter).map(({ entry, text }) => {
+      const names = others.map((locale) => [locale, entry.translations[locale]?.term]).filter(([, term]) => term && collator.compare(term, text.term) !== 0)
+        .map(([locale, term]) => ` <span class="az-other" lang="${LOCALES[locale].lang}">${escapeText(term)}</span>`).join('');
+      const stands = entry.type === 'acronym' && text.expansion ? ` <span class="az-stands">${escapeText(text.expansion)}</span>` : '';
+      return `<div class="az-entry"><dt><a href="#${escapeAttr(encodeURIComponent(entry.id))}">${escapeText(text.term)}</a>${stands}${names}</dt><dd>${escapeText(text.definition)}</dd></div>`;
+    }).join('\n');
+    return `<section class="az-group"><h3 id="${anchor(letter)}">${letter}</h3>\n<dl>\n${items}\n</dl></section>`;
+  }).join('\n');
+  return `\n${nav}\n${lists}\n`;
+}
+
+let glossaryData = null;
+/** data/glossary.json, read once and checked. */
+function glossary() {
+  glossaryData ??= validateGlossary(JSON.parse(readFileSync(new URL('data/glossary.json', ROOT), 'utf8')), Object.keys(LOCALES));
+  return glossaryData;
+}
+
+/** The address of a style, script, image or link, as a page of this language must write it. */
+function localAddress(tag, name, value, locale) {
+  if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(value)) return value;
+  if (tag.name === 'a' && name === 'href') {
+    const href = localHref(value, locale);
+    if (href !== value || value.split('#')[0] === './' || PAGES.includes(value.split('#')[0])) return href;
+  }
+  return rootPrefix(locale) + value;
+}
+
+/**
+ * One page in one language.
+ * @param {string} html The page at the root (Portuguese, or not yet filled in).
+ * @param {string} page Its name ("sobre", "index").
+ * @param {Function} t Translator for the language to write.
+ */
+export function renderPage(html, page, t) {
+  const locale = t.locale;
+  const all = tags(html);
+  const body = all.find((tag) => tag.name === 'body' && !tag.close);
+  const titleKey = attrOf(body, 'data-title-key');
+  if (!titleKey) throw new Error(`${page}.html: <body> needs data-title-key (the text key of the page's title).`);
+
+  let out = '';
+  let at = 0;
+  const write = (upTo, text) => { out += html.slice(at, upTo) + text; };
+  for (let i = 0; i < all.length; i += 1) {
+    const tag = all[i];
+    if (tag.close) continue;
+    // Addresses, for pages that live in a folder.
+    for (const name of ['href', 'src', 'data-pdf-latest']) {
+      const value = attrOf(tag, name);
+      if (value !== undefined && value !== null && !(tag.name === 'link' && /canonical|alternate/.test(attrOf(tag, 'rel') || ''))) setAttr(tag, name, localAddress(tag, name, decode(value), locale));
+    }
+    if (tag.name === 'html') {
+      setAttr(tag, 'lang', LOCALES[locale].lang);
+      setAttr(tag, 'data-page', page);
+      setAttr(tag, 'data-alternate', alternateHref(page, locale, Object.keys(LOCALES).find((l) => l !== locale)));
+    }
+    if (tag.name === 'link' && attrOf(tag, 'rel') === 'canonical') setAttr(tag, 'href', pageUrl(page, locale));
+    for (const pair of (attrOf(tag, 'data-i18n-attr') || '').split(';')) {
+      const [name, key] = pair.split(':').map((p) => p.trim());
+      if (name && key) setAttr(tag, name, t(key));
+    }
+
+    const plain = attrOf(tag, 'data-i18n');
+    const rich = attrOf(tag, 'data-i18n-rich');
+    const menu = attrOf(tag, 'data-site-nav') !== undefined;
+    const index = attrOf(tag, 'data-glossary-index') !== undefined;
+    // The page's own <title>, in its head (a drawing's <title> is a text like any other).
+    const title = tag.name === 'title' && tag.start < body.start;
+    if ((plain || rich || menu || index || title) && !VOID.has(tag.name)) {
+      // Everything up to this element's own closing tag is replaced.
+      let depth = 1;
+      let j = i;
+      while (depth > 0) {
+        j += 1;
+        if (j >= all.length) throw new Error(`${page}.html: <${tag.name}> opened at character ${tag.start} is never closed.`);
+        if (all[j].name === tag.name) depth += all[j].close ? -1 : 1;
+      }
+      const inner = plain ? escapeText(t(plain)) : rich ? richHtml(t(rich), t) : menu ? menuHtml(page, t) : index ? glossaryIndexHtml(glossary(), t) : escapeText(t(titleKey));
+      write(tag.start, openTag(tag, html) + inner);
+      at = all[j].start;
+      i = j;
+    } else {
+      write(tag.start, openTag(tag, html));
+      at = tag.end;
+    }
+  }
+  out += html.slice(at);
+
+  // The page's twins, right after its own address. Written afresh each time.
+  const twins = [...Object.keys(LOCALES).map((l) => [LOCALES[l].hreflang, pageUrl(page, l)]), ['x-default', pageUrl(page, DEFAULT_LOCALE)]]
+    .map(([lang, href]) => `  <link rel="alternate" hreflang="${lang}" href="${href}">\n`).join('');
+  out = out.replace(/^[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/gm, '');
+  if (!/<link rel="canonical" href="[^"]*">\n/.test(out)) throw new Error(`${page}.html: needs a <link rel="canonical"> on its own line.`);
+  return out.replace(/(<link rel="canonical" href="[^"]*">\n)/, `$1${twins}`);
+}
+
+/** sitemap.xml: every page in every language, each naming its twins. */
+export function sitemap() {
+  const urls = PAGES.flatMap((page) => Object.keys(LOCALES).map((locale) => {
+    const twins = [...Object.keys(LOCALES).map((l) => [LOCALES[l].hreflang, pageUrl(page, l)]), ['x-default', pageUrl(page, DEFAULT_LOCALE)]]
+      .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>\n`).join('');
+    return `  <url>\n    <loc>${pageUrl(page, locale)}</loc>\n${twins}  </url>\n`;
+  }));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('')}</urlset>\n`;
+}
+
+/** Every file this script writes: path from the site's root → content. */
+export function build(read = (path) => readFileSync(new URL(path, ROOT), 'utf8')) {
+  const files = new Map();
+  const translators = Object.fromEntries(Object.keys(LOCALES).map((locale) => [locale, createTranslator(JSON.parse(read(`i18n/${locale}.json`)), locale)]));
+  for (const page of PAGES) {
+    const source = read(`${page}.html`);
+    for (const locale of Object.keys(LOCALES)) {
+      files.set(`${pagePath(page, locale) || 'index'}${pagePath(page, locale).endsWith('/') ? 'index' : ''}.html`, renderPage(source, page, translators[locale]));
+    }
+  }
+  files.set('sitemap.xml', sitemap());
+  return files;
+}
+
+/** Pages under a language folder that this script no longer writes (a page renamed or removed). */
+export function strays(files) {
+  return Object.values(LOCALES).filter((l) => l.folder && existsSync(new URL(l.folder, ROOT)))
+    .flatMap((l) => readdirSync(new URL(l.folder, ROOT)).filter((f) => f.endsWith('.html')).map((f) => l.folder + f))
+    .filter((path) => !files.has(path));
+}
+
+/** The files that differ from what this script would write, and the pages it would remove. */
+export function outOfDate(files = build()) {
+  const stale = [...files].filter(([path, content]) => {
+    const url = new URL(path, ROOT);
+    return !existsSync(url) || readFileSync(url, 'utf8') !== content;
+  }).map(([path]) => path);
+  return { files, stale, extra: strays(files) };
+}
+
+/** Write what is out of date. The scripts that draw into a page (scripts/draw-*.mjs) call this too. */
+export function writeAll() {
+  const { files, stale, extra } = outOfDate();
+  for (const path of stale) {
+    mkdirSync(new URL('./', new URL(path, ROOT)), { recursive: true });
+    writeFileSync(new URL(path, ROOT), files.get(path));
+  }
+  for (const path of extra) rmSync(new URL(path, ROOT));
+  return { files, stale, extra };
+}
+
+/** A page at the root with its Portuguese texts written in: what the file itself must hold. */
+export function fillSource(html, page) {
+  return renderPage(html, page, createTranslator(JSON.parse(readFileSync(new URL(`i18n/${SOURCE_LOCALE}.json`, ROOT), 'utf8')), SOURCE_LOCALE));
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  if (process.argv.includes('--check')) {
+    const { files, stale, extra } = outOfDate();
+    if (stale.length || extra.length) {
+      console.error(`Out of date: ${[...stale, ...extra].join(', ')}\nRun: npm run build`);
+      process.exit(1);
+    }
+    console.log(`All ${files.size} files are up to date.`);
+  } else {
+    const { files, stale, extra } = writeAll();
+    console.log(stale.length || extra.length ? `Wrote ${stale.join(', ') || 'nothing'}${extra.length ? `; removed ${extra.join(', ')}` : ''}` : `Nothing to do: all ${files.size} files are up to date.`);
+  }
+}

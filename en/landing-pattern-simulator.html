@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-US" data-page="navigation" data-alternate="../navigation">
+<head>
+  <meta charset="utf-8">
+  <script src="../js/page-lang.js?v=2026-12-13.1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Plan and fly your landing pattern: holding area, downwind, base and final, and a landing on target." data-i18n-attr="content: navigation.meta.description">
+  <title>Landing pattern simulator</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="canonical" href="https://quaseparaquedista.com.br/en/landing-pattern-simulator">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/navigation">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/landing-pattern-simulator">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/landing-pattern-simulator">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Space+Mono&display=swap">
+  <link rel="stylesheet" href="../css/styles.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="../css/navigation.css?v=2026-12-13.1">
+  <script type="module" src="../js/navigation/main.js?v=2026-12-13.1"></script>
+  <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
+  <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body data-title-key="navigation.meta.title">
+  <!-- Text below is replaced from i18n/<locale>.json on load (see data-i18n attributes). -->
+  <main class="nav-main">
+    <header class="page-top">
+      <h1 class="page-title"><span data-i18n="navigation.heading.line1">Landing pattern</span><br><span data-i18n="navigation.heading.line2">simulator</span></h1>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Home</a></li><li><a href="glossary">Skydiving glossary</a></li><li><a href="wing-loading">Wing load</a></li><li><a href="freefall-simulator">Freefall simulator</a></li><li><a href="landing-pattern-simulator">Landing pattern simulator</a></li><li><a href="skydiving-gear-3d">3D gear</a></li><li><a href="training-materials">Training materials</a></li><li><a href="flying-with-a-parachute">Traveling with your rig</a></li><li><a href="3-ring-release-system">3-ring release system</a></li><li><a href="aad">AAD</a></li><li><a href="rsl-skyhook">RSL &amp; Skyhook</a></li><li><a href="about">About us</a></li><li><a href="../navigation" lang="pt-BR" hreflang="pt-BR">Português</a></li></ul></nav>
+    </header>
+    <p class="intro" data-i18n-rich="navigation.intro">Your canopy is open and your canopy check went well: it's there, it's square and it's steerable. Your altimeter reads 3,000 ft. Plan your landing pattern on the map, then fly it and land as close to the target as you can. The pattern follows the <a href="https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&amp;portalid=0#page=28" target="_blank" rel="noopener noreferrer">USPA Skydiver's Information Manual<span class="sr"> (opens in a new tab)</span></a>.</p>
+
+    <!-- 1. Plan: paused at 3000 ft, looking straight down. -->
+    <section id="plan" class="nav-step" aria-labelledby="plan-title">
+      <h2 id="plan-title" data-i18n="navigation.plan.title">1. Plan your pattern</h2>
+      <p id="plan-prompt" class="nav-prompt" aria-live="polite"></p>
+      <div id="plan-map" class="nav-map"></div>
+      <p id="plan-feedback" class="nav-feedback" aria-live="polite"></p>
+      <p class="nav-legend">
+        <span class="lg lg-you" data-i18n="navigation.plan.legend.you">You</span>
+        <span class="lg lg-windsock" data-i18n="navigation.plan.legend.windsock">Windsock</span>
+        <span class="lg lg-seta" data-i18n="navigation.plan.legend.seta">Landing direction</span>
+        <span class="lg lg-target" data-i18n="navigation.plan.legend.target">Target</span>
+        <span class="lg lg-holding" data-i18n="navigation.plan.legend.holding">Holding area</span>
+      </p>
+      <div id="plan-options" class="nav-options"></div>
+      <button id="start-flight" class="nav-primary" type="button" hidden data-i18n="navigation.plan.start">Start flying</button>
+    </section>
+
+    <!-- 2. Flight: looking forward and down, with a small map and the altimeter. -->
+    <section id="flight" class="nav-step" aria-labelledby="flight-title" hidden>
+      <h2 id="flight-title" data-i18n="navigation.flight.title">2. Fly your pattern</h2>
+      <div class="nav-stage">
+        <canvas id="nav-view" class="nav-view" role="img" data-i18n-attr="aria-label: navigation.flight.sceneLabel" aria-label="View from under the canopy, looking forward and down."></canvas>
+        <div id="nav-altimeter" class="nav-altimeter" role="img"></div>
+        <div id="nav-minimap" class="nav-minimap"></div>
+        <p id="nav-callout" class="nav-callout" hidden aria-live="assertive"></p>
+        <p id="nav-fast" class="nav-fast" hidden data-i18n="navigation.flight.fast">Time sped up (4×)</p>
+        <button id="nav-look-reset" class="nav-look-reset" type="button" hidden data-i18n="navigation.flight.lookAhead">Look ahead</button>
+      </div>
+      <div class="nav-controls" role="group" data-i18n-attr="aria-label: navigation.flight.controlsLabel" aria-label="Canopy controls">
+        <button id="nav-left" class="nav-control" type="button"><span aria-hidden="true">↶</span> <span data-i18n="navigation.flight.left">Left</span></button>
+        <button id="nav-flare" class="nav-control is-flare" type="button" data-i18n="navigation.flight.flare">Flare</button>
+        <button id="nav-right" class="nav-control" type="button"><span data-i18n="navigation.flight.right">Right</span> <span aria-hidden="true">↷</span></button>
+      </div>
+      <p class="nav-hold-hint" data-i18n="navigation.flight.holdHint">Hold Left or Right to turn; let go to fly straight. Hold Flare from about twice your height, when the tops of the flags around the target (12 ft) are level with your feet, until you touch down. Drag the view to look around.</p>
+      <div class="nav-flight-bar">
+        <button id="nav-pause" class="nav-secondary" type="button" aria-pressed="false" data-i18n="navigation.flight.pause">Pause</button>
+        <div class="nav-speed" role="group" aria-labelledby="nav-speed-label">
+          <span id="nav-speed-label" class="nav-speed-label" data-i18n="navigation.flight.speed">Speed</span>
+          <button class="nav-speed-option" type="button" data-speed="regular" aria-pressed="true" data-i18n="navigation.flight.speedRegular">Regular</button>
+          <button class="nav-speed-option" type="button" data-speed="fast" aria-pressed="false" data-i18n="navigation.flight.speedFast">Faster (4×)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Report after landing. -->
+    <section id="report" class="nav-step" aria-labelledby="report-title" hidden>
+      <h2 id="report-title" data-i18n="navigation.report.title">3. Landing report</h2>
+      <ul id="report-list" class="nav-report"></ul>
+      <div id="report-notes" class="nav-notes"></div>
+      <div class="nav-report-actions">
+        <button id="report-again" class="nav-primary" type="button" data-i18n="navigation.report.again">Fly again</button>
+        <button id="report-share" class="nav-secondary" type="button" data-i18n="navigation.story.button">Share on Instagram</button>
+      </div>
+    </section>
+
+    <!-- The report as an Instagram story: a preview, then share (phones) or download (js/navigation/story.js). -->
+    <dialog id="story" class="nav-story" aria-labelledby="story-title">
+      <h2 id="story-title" data-i18n="navigation.story.title">Your landing, as a story</h2>
+      <p class="nav-story-status" id="story-status" data-i18n="navigation.story.making">Making the image…</p>
+      <img id="story-image" alt="" hidden>
+      <div class="nav-story-actions">
+        <button id="story-share" class="nav-primary" type="button" data-i18n="navigation.story.share" hidden>Share</button>
+        <a id="story-download" class="nav-secondary" download="quaseparaquedista-pouso.jpg" data-i18n="navigation.story.download" hidden>Download image</a>
+        <button id="story-close" class="nav-secondary" type="button" data-i18n="navigation.story.close">Close</button>
+      </div>
+      <p class="nav-story-hint" data-i18n="navigation.story.hint">On a phone, tap Share and pick Instagram › Story. If it isn't there, download the image and add it to your story from your gallery.</p>
+    </dialog>
+
+    <details class="nav-settings">
+      <summary data-i18n="navigation.settings.title">Settings</summary>
+      <fieldset>
+        <legend data-i18n="navigation.settings.guides">Checkpoints A, B and C in flight</legend>
+        <label><input type="radio" name="nav-guides" value="visible"> <span data-i18n="navigation.settings.visible">Visible</span></label>
+        <label><input type="radio" name="nav-guides" value="hidden"> <span data-i18n="navigation.settings.hidden">Hidden</span></label>
+      </fieldset>
+    </details>
+  </main>
+
+  <footer>
+    <p class="disclaimer" role="note" data-i18n="navigation.disclaimer">This tool supports your canopy training, and it is quite simplified. Your instructor may adjust the shape of the pattern, the altitudes or the landmarks for the day's conditions and your drop zone: ALWAYS follow their briefing and guidance.</p>
+  </footer>
+
+  <noscript><p class="noscript">This simulator needs JavaScript. / Este simulador precisa de JavaScript para funcionar.</p></noscript>
+</body>
+</html>

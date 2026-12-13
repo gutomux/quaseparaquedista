@@ -1,21 +1,24 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="pt-BR" data-page="aad" data-alternate="en/aad">
 <head>
   <meta charset="utf-8">
-  <script src="js/page-lang.js?v=2026-12-12.4"></script>
+  <script src="js/page-lang.js?v=2026-12-13.1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="" data-i18n-attr="content: aad.meta.description">
+  <meta name="description" content="O que é o DAA (CYPRES, Vigil, M2), por que ele salva vidas, como ele decide abrir o reserva, os modos de cada marca e como ligar, conferir e desligar." data-i18n-attr="content: aad.meta.description">
   <title>DAA (Dispositivo de Abertura Automático)</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
   <link rel="canonical" href="https://quaseparaquedista.com.br/aad">
+  <link rel="alternate" hreflang="pt" href="https://quaseparaquedista.com.br/aad">
+  <link rel="alternate" hreflang="en" href="https://quaseparaquedista.com.br/en/aad">
+  <link rel="alternate" hreflang="x-default" href="https://quaseparaquedista.com.br/en/aad">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=2026-12-12.4">
-  <link rel="stylesheet" href="css/guide.css?v=2026-12-12.4">
-  <link rel="stylesheet" href="css/aad.css?v=2026-12-12.4">
-  <script type="module" src="js/page.js?v=2026-12-12.4"></script>
+  <link rel="stylesheet" href="css/styles.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="css/guide.css?v=2026-12-13.1">
+  <link rel="stylesheet" href="css/aad.css?v=2026-12-13.1">
+  <script type="module" src="js/page.js?v=2026-12-13.1"></script>
   <!-- Visitor counter (GoatCounter); async, so the page never waits for it. See js/analytics.js. -->
   <script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -25,58 +28,58 @@
        altitudes and speeds such as {{750 ft|225 m}} or {{35 m/s}}, shown in the units the reader picks (js/units.js). -->
   <main class="guide-main aad-main">
     <header class="page-top">
-      <h1 class="page-title" data-i18n="aad.heading"></h1>
-      <nav class="site-nav" data-site-nav></nav>
+      <h1 class="page-title" data-i18n="aad.heading">DAA (Dispositivo de Abertura Automático)</h1>
+      <nav class="site-nav" data-site-nav><ul class="site-menu" id="site-menu" hidden><li><a href="./">Início</a></li><li><a href="glossary">Glossário de paraquedismo</a></li><li><a href="wingload">Carga alar</a></li><li><a href="freefall">Simulador de queda livre</a></li><li><a href="navigation">Simulador de navegação</a></li><li><a href="equipamento">Equipamento em 3D</a></li><li><a href="materiais-instrucao">Materiais de instrução</a></li><li><a href="traveling">Viajar com paraquedas</a></li><li><a href="tres-argolas">Sistemas de 3 argolas</a></li><li><a href="aad">DAA</a></li><li><a href="rsl-skyhook">RSL e Skyhook</a></li><li><a href="sobre">Sobre nós</a></li><li><a href="en/aad" lang="en-US" hreflang="en-US">English</a></li></ul></nav>
     </header>
-    <p class="intro" data-i18n="aad.intro"></p>
+    <p class="intro" data-i18n="aad.intro">Um computadorzinho, um cortador e o loop do reserva. Se você ainda estiver em queda livre numa altitude baixa, por qualquer motivo, é isso que abre o seu reserva. Aqui você vê como ele decide, os modos, como ligar e desligar, e o que os números dizem sobre as vidas que ele salva.</p>
 
     <div class="guide-box guide-summary">
-      <p class="guide-box-title" data-i18n="aad.summary.title"></p>
+      <p class="guide-box-title" data-i18n="aad.summary.title">Resumo rápido</p>
       <ul>
-        <li data-i18n-rich="aad.summary.1"></li>
-        <li data-i18n-rich="aad.summary.2"></li>
-        <li data-i18n-rich="aad.summary.3"></li>
-        <li data-i18n-rich="aad.summary.4"></li>
+        <li data-i18n-rich="aad.summary.1">O DAA <strong>abre o reserva sozinho</strong> se você ainda estiver caindo rápido numa altitude baixa: ele corta o loop de fechamento do reserva.</li>
+        <li data-i18n-rich="aad.summary.2">No Brasil ele é <strong>obrigatório em todas as categorias</strong>, ligado e com a manutenção em dia (CBPq).</li>
+        <li data-i18n-rich="aad.summary.3"><strong>Ligue no solo</strong>, na área de salto e no dia do salto, nunca no avião. Na checagem, confira se ele está <strong>ligado e no modo certo</strong>.</li>
+        <li data-i18n-rich="aad.summary.4">É só uma segurança a mais: <strong>comandar na altitude certa é sempre trabalho seu</strong>.</li>
       </ul>
     </div>
 
-    <nav class="guide-box guide-toc" data-i18n-attr="aria-label: aad.toc.title">
-      <p class="guide-box-title" data-i18n="aad.toc.title" aria-hidden="true"></p>
+    <nav class="guide-box guide-toc" data-i18n-attr="aria-label: aad.toc.title" aria-label="Nesta página">
+      <p class="guide-box-title" data-i18n="aad.toc.title" aria-hidden="true">Nesta página</p>
       <ol>
-        <li><a href="#o-que-e" data-i18n="aad.toc.what"></a></li>
-        <li><a href="#por-que" data-i18n="aad.toc.why"></a></li>
-        <li><a href="#como-funciona" data-i18n="aad.toc.how"></a></li>
-        <li><a href="#modos" data-i18n="aad.toc.modes"></a></li>
-        <li><a href="#como-usar" data-i18n="aad.toc.use"></a></li>
-        <li><a href="#limites" data-i18n="aad.toc.limits"></a></li>
-        <li><a href="#fontes" data-i18n="aad.toc.sources"></a></li>
+        <li><a href="#o-que-e" data-i18n="aad.toc.what">O que é</a></li>
+        <li><a href="#por-que" data-i18n="aad.toc.why">Por que é importante</a></li>
+        <li><a href="#como-funciona" data-i18n="aad.toc.how">Como ele decide</a></li>
+        <li><a href="#modos" data-i18n="aad.toc.modes">Os modos</a></li>
+        <li><a href="#como-usar" data-i18n="aad.toc.use">Como usar</a></li>
+        <li><a href="#limites" data-i18n="aad.toc.limits">O que ele não faz</a></li>
+        <li><a href="#fontes" data-i18n="aad.toc.sources">Fontes</a></li>
       </ol>
     </nav>
 
     <!-- js/units.js: altitudes in feet or meters, speeds in km/h, mph or m/s, for the whole page (remembered on the device). -->
     <div class="guide-units-bar">
-      <p class="guide-units-title" data-i18n="units.switch.title"></p>
+      <p class="guide-units-title" data-i18n="units.switch.title">Unidades desta página</p>
       <div class="guide-units" data-units-switch="aad-units"></div>
     </div>
 
     <section id="o-que-e" aria-labelledby="o-que-e-title">
-      <h2 id="o-que-e-title" data-i18n="aad.what.title"></h2>
-      <p data-i18n-rich="aad.what.1"></p>
-      <p data-i18n-rich="aad.what.2"></p>
-      <p data-i18n="aad.what.parts.intro"></p>
+      <h2 id="o-que-e-title" data-i18n="aad.what.title">1. O que é</h2>
+      <p data-i18n-rich="aad.what.1">O <strong>DAA</strong> (Dispositivo de Abertura Automático; em inglês, <em>AAD</em>, de <em>automatic activation device</em>) é um pequeno computador instalado na parte do reserva do container. Ele mede a pressão do ar o tempo todo e, com ela, sabe a que altitude você está e a que velocidade está caindo.</p>
+      <p data-i18n-rich="aad.what.2">Se você ainda estiver caindo rápido numa altitude baixa, ele <strong>corta o loop de fechamento do reserva</strong>. As abas se soltam, o pilotinho de mola salta e puxa o reserva. É o mesmo caminho de quando você puxa o punho do reserva, só que, em vez de tirar o pino do loop, o DAA corta o loop.</p>
+      <p data-i18n="aad.what.parts.intro">Ele tem três partes:</p>
       <dl class="aad-parts">
-        <div><dt data-i18n="aad.what.parts.control.name"></dt><dd data-i18n-rich="aad.what.parts.control.text"></dd></div>
-        <div><dt data-i18n="aad.what.parts.processing.name"></dt><dd data-i18n-rich="aad.what.parts.processing.text"></dd></div>
-        <div><dt data-i18n="aad.what.parts.cutter.name"></dt><dd data-i18n-rich="aad.what.parts.cutter.text"></dd></div>
+        <div><dt data-i18n="aad.what.parts.control.name">Unidade de controle</dt><dd data-i18n-rich="aad.what.parts.control.text">O display e o botão, no alto do container, onde você liga, desliga e confere o DAA. <a href="equipamento#aad">Veja no equipamento em 3D</a>.</dd></div>
+        <div><dt data-i18n="aad.what.parts.processing.name">Unidade de processamento</dt><dd data-i18n-rich="aad.what.parts.processing.text">O computador, o sensor de pressão e a bateria, numa caixinha escondida dentro da parte do reserva.</dd></div>
+        <div><dt data-i18n="aad.what.parts.cutter.name">Cortador</dt><dd data-i18n-rich="aad.what.parts.cutter.text">Um cilindro pequeno por onde passa o loop de fechamento do reserva. Quando o DAA dispara, uma lâmina lá dentro corta o loop.</dd></div>
       </dl>
       <!-- Drawings generated by scripts/draw-aad.mjs (between the drawing:… markers). -->
       <ol class="aad-cut-steps">
         <li>
           <figure>
 <!-- drawing:cut-1 -->
-<svg class="aad-cut" viewBox="0 8 280 190" aria-hidden="true"><path class="a-tray" d="M23 66V191H117V66"/><rect class="a-bag" x="31" y="124" width="78" height="62" rx="6"/><path class="a-bag-fold" d="M37 140H103M37 154H103M37 168H103"/><circle class="a-grommet" cx="70" cy="124" r="3.2"/><path class="a-spring" d="M44 122L96 118.8L44 115.5L96 112.3L44 109L96 105.8L44 102.5L96 99.3L44 96"/><rect class="a-cap" x="36" y="88" width="68" height="8" rx="3"/><path class="a-loop-o" d="M70 188V76"/><path class="a-loop-b" d="M70 188V76"/><rect class="a-cutter" x="62" y="74" width="16" height="11" rx="2.5"/><path class="a-cutter-h" d="M65 76.5H75"/><path class="a-flap" d="M23 66C40 62 58 64 76 70"/><path class="a-flap" d="M117 66C100 62 82 64 64 70"/><circle class="a-grommet" cx="70" cy="68.5" r="3"/><path class="a-loop-o" d="M70 76V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-loop-b" d="M70 76V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-pin-o" d="M58 54H92"/><path class="a-pin" d="M58 54H92"/><circle class="a-pin-ring" cx="96.5" cy="54" r="4.5"/><path class="a-leader" d="M137 46L88 54"/><circle class="a-dot" cx="88" cy="54" r="2"/><text class="a-label" x="142" y="50" data-i18n="aad.what.cut.labels.pin"></text><path class="a-leader" d="M137 66L108 64.5"/><circle class="a-dot" cx="108" cy="64.5" r="2"/><text class="a-label" x="142" y="70" data-i18n="aad.what.cut.labels.flaps"></text><path class="a-leader" d="M137 84L78 80"/><circle class="a-dot" cx="78" cy="80" r="2"/><text class="a-label" x="142" y="88" data-i18n="aad.what.cut.labels.cutter"></text><path class="a-leader" d="M137 102L100 92"/><circle class="a-dot" cx="100" cy="92" r="2"/><text class="a-label" x="142" y="106" data-i18n="aad.what.cut.labels.pc"></text><path class="a-leader" d="M137 144L71.5 150"/><circle class="a-dot" cx="71.5" cy="150" r="2"/><text class="a-label" x="142" y="148" data-i18n="aad.what.cut.labels.loop"></text><path class="a-leader" d="M137 172L103 172"/><circle class="a-dot" cx="103" cy="172" r="2"/><text class="a-label" x="142" y="176" data-i18n="aad.what.cut.labels.reserve"></text></svg>
+<svg class="aad-cut" viewBox="0 8 280 190" aria-hidden="true"><path class="a-tray" d="M23 66V191H117V66"/><rect class="a-bag" x="31" y="124" width="78" height="62" rx="6"/><path class="a-bag-fold" d="M37 140H103M37 154H103M37 168H103"/><circle class="a-grommet" cx="70" cy="124" r="3.2"/><path class="a-spring" d="M44 122L96 118.8L44 115.5L96 112.3L44 109L96 105.8L44 102.5L96 99.3L44 96"/><rect class="a-cap" x="36" y="88" width="68" height="8" rx="3"/><path class="a-loop-o" d="M70 188V76"/><path class="a-loop-b" d="M70 188V76"/><rect class="a-cutter" x="62" y="74" width="16" height="11" rx="2.5"/><path class="a-cutter-h" d="M65 76.5H75"/><path class="a-flap" d="M23 66C40 62 58 64 76 70"/><path class="a-flap" d="M117 66C100 62 82 64 64 70"/><circle class="a-grommet" cx="70" cy="68.5" r="3"/><path class="a-loop-o" d="M70 76V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-loop-b" d="M70 76V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-pin-o" d="M58 54H92"/><path class="a-pin" d="M58 54H92"/><circle class="a-pin-ring" cx="96.5" cy="54" r="4.5"/><path class="a-leader" d="M137 46L88 54"/><circle class="a-dot" cx="88" cy="54" r="2"/><text class="a-label" x="142" y="50" data-i18n="aad.what.cut.labels.pin">pino</text><path class="a-leader" d="M137 66L108 64.5"/><circle class="a-dot" cx="108" cy="64.5" r="2"/><text class="a-label" x="142" y="70" data-i18n="aad.what.cut.labels.flaps">abas</text><path class="a-leader" d="M137 84L78 80"/><circle class="a-dot" cx="78" cy="80" r="2"/><text class="a-label" x="142" y="88" data-i18n="aad.what.cut.labels.cutter">cortador</text><path class="a-leader" d="M137 102L100 92"/><circle class="a-dot" cx="100" cy="92" r="2"/><text class="a-label" x="142" y="106" data-i18n="aad.what.cut.labels.pc">pilotinho de mola</text><path class="a-leader" d="M137 144L71.5 150"/><circle class="a-dot" cx="71.5" cy="150" r="2"/><text class="a-label" x="142" y="148" data-i18n="aad.what.cut.labels.loop">loop</text><path class="a-leader" d="M137 172L103 172"/><circle class="a-dot" cx="103" cy="172" r="2"/><text class="a-label" x="142" y="176" data-i18n="aad.what.cut.labels.reserve">reserva (no bag)</text></svg>
 <!-- /drawing:cut-1 -->
-            <figcaption data-i18n-rich="aad.what.cut.1"></figcaption>
+            <figcaption data-i18n-rich="aad.what.cut.1"><strong>Fechado:</strong> o pino passa pelo loop, e o loop segura as abas.</figcaption>
           </figure>
         </li>
         <li>
@@ -84,7 +87,7 @@
 <!-- drawing:cut-2 -->
 <svg class="aad-cut" viewBox="0 8 140 190" aria-hidden="true"><path class="a-tray" d="M23 66V191H117V66"/><rect class="a-bag" x="31" y="124" width="78" height="62" rx="6"/><path class="a-bag-fold" d="M37 140H103M37 154H103M37 168H103"/><circle class="a-grommet" cx="70" cy="124" r="3.2"/><path class="a-spring" d="M44 122L96 118.8L44 115.5L96 112.3L44 109L96 105.8L44 102.5L96 99.3L44 96"/><rect class="a-cap" x="36" y="88" width="68" height="8" rx="3"/><path class="a-loop-o" d="M70 188V88"/><path class="a-loop-b" d="M70 188V88"/><rect class="a-cutter" x="62" y="74" width="16" height="11" rx="2.5"/><path class="a-cutter-h" d="M65 76.5H75"/><path class="a-flap" d="M23 66C40 62 58 64 76 70"/><path class="a-flap" d="M117 66C100 62 82 64 64 70"/><circle class="a-grommet" cx="70" cy="68.5" r="3"/><path class="a-loop-o" d="M70 71V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-loop-b" d="M70 71V58.5M70 59a3.6 5 0 1 1 0.01 0"/><path class="a-pin-o" d="M58 54H92"/><path class="a-pin" d="M58 54H92"/><circle class="a-pin-ring" cx="96.5" cy="54" r="4.5"/><path class="a-burst" d="M70 66.5L71.9 74.9L79.2 70.3L74.6 77.6L83 79.5L74.6 81.4L79.2 88.7L71.9 84.1L70 92.5L68.1 84.1L60.8 88.7L65.4 81.4L57 79.5L65.4 77.6L60.8 70.3L68.1 74.9Z"/></svg>
 <!-- /drawing:cut-2 -->
-            <figcaption data-i18n-rich="aad.what.cut.2"></figcaption>
+            <figcaption data-i18n-rich="aad.what.cut.2"><strong>O DAA dispara:</strong> o cortador corta o loop.</figcaption>
           </figure>
         </li>
         <li>
@@ -92,199 +95,199 @@
 <!-- drawing:cut-3 -->
 <svg class="aad-cut" viewBox="0 8 140 190" aria-hidden="true"><path class="a-tray" d="M23 66V191H117V66"/><rect class="a-bag" x="31" y="124" width="78" height="62" rx="6"/><path class="a-bag-fold" d="M37 140H103M37 154H103M37 168H103"/><circle class="a-grommet" cx="70" cy="124" r="3.2"/><path class="a-loop-o" d="M70 188V116"/><path class="a-loop-b" d="M70 188V116"/><path class="a-bridle" d="M70 48C68 72 73 96 70 121"/><path class="a-spring" d="M56 48L84 45L56 42L84 39L56 36"/><path class="a-pc" d="M42 40C44 12 96 12 98 40C90 36 80 35 70 35C60 35 50 36 42 40Z"/><path class="a-pc-mesh" d="M48 37L70 48M58 35.5L70 48M70 35L70 48M82 35.5L70 48M92 37L70 48"/><path class="a-flap" d="M23 66C18 50 13 38 6 27"/><path class="a-flap" d="M117 66C122 50 127 38 134 27"/><path class="a-arrow" d="M112 58C116 44 114 30 106 20"/><path class="a-arrow-head" d="M106 20L106.6 30.3L114.4 26.1Z"/></svg>
 <!-- /drawing:cut-3 -->
-            <figcaption data-i18n-rich="aad.what.cut.3"></figcaption>
+            <figcaption data-i18n-rich="aad.what.cut.3"><strong>As abas se soltam</strong> e o pilotinho de mola sai, puxando o reserva.</figcaption>
           </figure>
         </li>
       </ol>
-      <p class="guide-note aad-drawing-note" data-i18n="aad.what.cut.note"></p>
-      <p data-i18n-rich="aad.what.brands"></p>
+      <p class="guide-note aad-drawing-note" data-i18n="aad.what.cut.note">Desenhos esquemáticos do container do reserva em corte, visto de trás. Onde fica o cortador muda de um container para outro.</p>
+      <p data-i18n-rich="aad.what.brands">As marcas mais usadas são o <strong>CYPRES</strong>, da Airtec (Alemanha), que existe desde 1991, e o <strong>Vigil</strong>, da A.A.D. (Bélgica). Há também o <strong>M2</strong>, da MarS (República Tcheca). Os números desta página são os dos modelos atuais: CYPRES 2, Vigil Cuatro e M2 Multi.</p>
       <div class="guide-box guide-warn">
-        <p data-i18n-rich="aad.what.backup"></p>
+        <p data-i18n-rich="aad.what.backup"><strong>É só uma segurança a mais.</strong> Ele existe para quando algo dá muito errado: você perde a noção da altitude, perde a estabilidade e não consegue comandar, ou desmaia numa colisão. Comandar na altitude certa e fazer os procedimentos de emergência é sempre trabalho seu.</p>
       </div>
     </section>
 
     <section id="por-que" aria-labelledby="por-que-title">
-      <h2 id="por-que-title" data-i18n="aad.why.title"></h2>
-      <p data-i18n-rich="aad.why.1"></p>
+      <h2 id="por-que-title" data-i18n="aad.why.title">2. Por que é importante</h2>
+      <p data-i18n-rich="aad.why.1">Não abrir o paraquedas, ou abrir tarde demais, já foi uma das maiores causas de morte no paraquedismo. Os números abaixo são da <strong>USPA</strong>, a associação de paraquedismo dos Estados Unidos, que publica todo ano um resumo dos acidentes do país.</p>
       <!-- Shares of all US skydiving deaths (USPA); a test checks the bars match the numbers in the texts. -->
       <figure class="guide-box aad-then-now">
-        <figcaption class="guide-box-title" data-i18n="aad.why.chart.title"></figcaption>
+        <figcaption class="guide-box-title" data-i18n="aad.why.chart.title">Parte das mortes no paraquedismo nos EUA causada por não abrir o paraquedas</figcaption>
         <div class="aad-bar" data-share="40">
-          <span class="aad-bar-years" data-i18n="aad.why.chart.then.years"></span>
+          <span class="aad-bar-years" data-i18n="aad.why.chart.then.years">1983 a 1987</span>
           <span class="aad-bar-track" aria-hidden="true"><i style="width:40%"></i></span>
-          <span class="aad-bar-value" data-i18n="aad.why.chart.then.value"></span>
-          <span class="aad-bar-what" data-i18n="aad.why.chart.then.what"></span>
+          <span class="aad-bar-value" data-i18n="aad.why.chart.then.value">40%</span>
+          <span class="aad-bar-what" data-i18n="aad.why.chart.then.what">não abriram, ou abriram tarde demais</span>
         </div>
         <div class="aad-bar" data-share="4.9">
-          <span class="aad-bar-years" data-i18n="aad.why.chart.now.years"></span>
+          <span class="aad-bar-years" data-i18n="aad.why.chart.now.years">2006 a 2025</span>
           <span class="aad-bar-track" aria-hidden="true"><i style="width:4.9%"></i></span>
-          <span class="aad-bar-value" data-i18n="aad.why.chart.now.value"></span>
-          <span class="aad-bar-what" data-i18n="aad.why.chart.now.what"></span>
+          <span class="aad-bar-value" data-i18n="aad.why.chart.now.value">4,9%</span>
+          <span class="aad-bar-what" data-i18n="aad.why.chart.now.what">não abriram nenhum paraquedas</span>
         </div>
-        <p class="guide-note" data-i18n="aad.why.chart.note"></p>
+        <p class="guide-note" data-i18n="aad.why.chart.note">Fonte: USPA, resumos de acidentes fatais de 2017 (1983 a 1987) e de 2025 (2006 a 2025). O número antigo também conta quem abriu tarde demais.</p>
       </figure>
-      <p data-i18n-rich="aad.why.2"></p>
+      <p data-i18n-rich="aad.why.2">Para a USPA, o que derrubou esse número foram os <strong>DAAs confiáveis</strong> e as <strong>aberturas mais altas</strong>. Antes de 2025, a última morte por não abrir o paraquedas nos EUA tinha sido em 2015.</p>
       <div class="guide-box guide-ok">
-        <p data-i18n-rich="aad.why.saves"></p>
+        <p data-i18n-rich="aad.why.saves"><strong>Quem ele salva.</strong> Em 2022, a USPA recebeu 26 relatos de disparo de DAA e conta que, em 14, ele provavelmente salvou a vida do paraquedista. A maioria (79%) eram alunos ou paraquedistas com licença A que perderam a estabilidade e não abriram. Dois eram paraquedistas experientes (licença D) que desmaiaram: um bateu no avião, o outro numa colisão em queda livre. Em 2021, segundo a USPA, foram pelo menos 10 vidas salvas.</p>
       </div>
       <div class="guide-box guide-warn">
-        <p data-i18n-rich="aad.why.y2025"></p>
+        <p data-i18n-rich="aad.why.y2025"><strong>2025, o alerta.</strong> Em 2025, 3 das 16 mortes no paraquedismo nos EUA foram de paraquedistas que não abriram nenhum paraquedas. Um não tinha DAA. Outro tinha, mas o display mostrava só um quadrado preto: ou o DAA quebrou no impacto, ou nunca foi ligado. No terceiro, o DAA disparou, mas o pilotinho do reserva só saiu no impacto. Para a USPA, três mortes do ano poderiam ter tido outro desfecho com um DAA funcionando direito.</p>
       </div>
       <div class="guide-box">
-        <p data-i18n-rich="aad.why.brazil"></p>
+        <p data-i18n-rich="aad.why.brazil"><strong>No Brasil, é obrigatório.</strong> O Código Esportivo da CBPq exige o DAA ligado e com as manutenções em dia, como manda o manual do fabricante, em todas as categorias (Art. 76). A única exceção são os treinos de <em>swoop</em> com velames de alta performance, saindo de no máximo <span class="qty" data-qty="5000 ft|1524 m">5.000 pés</span>. Equipamentos de aluno precisam de um DAA feito para esse uso (Art. 104), e os de salto duplo, de um DAA instalado como manda o manual do fabricante e dentro da validade (Art. 218). E se o DAA disparar por negligência, imperícia ou imprudência, o atleta fica suspenso por 30 dias e refaz os procedimentos com um instrutor designado pela CBPq (Art. 76-A).</p>
       </div>
-      <p class="guide-note" data-i18n-rich="aad.why.makers"></p>
+      <p class="guide-note" data-i18n-rich="aad.why.makers">Os fabricantes também contam as vidas salvas no mundo todo: mais de 5.400 com o CYPRES desde 1991, segundo a Airtec, e 625 com o Vigil, segundo a A.A.D.</p>
     </section>
 
     <section id="como-funciona" aria-labelledby="como-funciona-title">
-      <h2 id="como-funciona-title" data-i18n="aad.how.title"></h2>
-      <p data-i18n-rich="aad.how.1"></p>
-      <p data-i18n-rich="aad.how.2"></p>
-      <p data-i18n-rich="aad.how.3"></p>
-      <p data-i18n-rich="aad.how.4"></p>
-      <p data-i18n-rich="aad.how.5"></p>
+      <h2 id="como-funciona-title" data-i18n="aad.how.title">3. Como ele decide</h2>
+      <p data-i18n-rich="aad.how.1">Ligado no solo, o DAA toma a pressão do ar daquele lugar como o <strong>zero</strong>. Pela pressão, ele sabe a sua <strong>altitude</strong> acima desse zero; pela rapidez com que a pressão muda, a sua <strong>velocidade de queda</strong>. Em voo, o Vigil e o M2 fazem essa conta 8 vezes por segundo.</p>
+      <p data-i18n-rich="aad.how.2">Ele dispara quando <strong>duas coisas acontecem ao mesmo tempo</strong>: você está <strong>abaixo da altitude de disparo</strong> e caindo <strong>mais rápido que a velocidade de disparo</strong>. No modo Expert do CYPRES, isso é abaixo de <span class="qty" data-qty="750 ft|225 m">750 pés</span>, a mais de <span class="qty" data-qty="35 m/s">126 km/h</span>. Em queda livre, de barriga para baixo, você cai a uns <span class="qty" data-qty="50 m/s">180 km/h</span>; sob um velame bom, bem mais devagar, e ele não dispara.</p>
+      <p data-i18n-rich="aad.how.3">Perto do chão ele para de funcionar, porque abrir o reserva ali já não daria tempo: o CYPRES abaixo de uns <span class="qty" data-qty="130 ft|40 m">130 pés</span>, o Vigil abaixo de <span class="qty" data-qty="150 ft|46 m">150 pés</span> e o M2 abaixo de <span class="qty" data-qty="195 ft|60 m">195 pés</span> a <span class="qty" data-qty="330 ft|100 m">330 pés</span>, conforme o modo (nos modos de pilotagem de alta performance, mais alto).</p>
+      <p data-i18n-rich="aad.how.4">De barriga para baixo, o DAA fica na zona de baixa pressão atrás do seu corpo e pode ler uma altitude maior que a real: até <span class="qty" data-qty="260 ft|79 m">260 pés</span>, segundo o fabricante do Vigil. O Vigil compensa isso: no modo Pro, dispara entre <span class="qty" data-qty="840 ft|256 m">840 pés</span> e <span class="qty" data-qty="1100 ft|335 m">1.100 pés</span>, conforme a posição do corpo. Já o M2 avisa que, fora de uma posição estável, pode disparar acima da altitude prevista.</p>
+      <p data-i18n-rich="aad.how.5"><strong>Ele só fica pronto depois que o avião sobe.</strong> O CYPRES só funciona se você sair do avião acima de <span class="qty" data-qty="1500 ft|450 m">1.500 pés</span> (<span class="qty" data-qty="3000 ft|900 m">3.000 pés</span> no Tandem); o Vigil fica pronto a <span class="qty" data-qty="1000 ft|305 m">1.000 pés</span>, e o M2 a <span class="qty" data-qty="1475 ft|450 m">1.475 pés</span> (<span class="qty" data-qty="2950 ft|900 m">2.950 pés</span> no Tandem), sempre contados de onde ele foi ligado. Numa saída de emergência logo depois da decolagem, abaixo disso, o DAA não dispara.</p>
 
       <!-- js/aad.js: the activation zone of the chosen brand and mode, and a jump flown across it. -->
       <div class="guide-box aad-lab">
-        <h3 data-i18n="aad.chart.title"></h3>
-        <p class="guide-note" data-i18n-rich="aad.chart.intro"></p>
+        <h3 data-i18n="aad.chart.title">Experimente: ele dispara ou não?</h3>
+        <p class="guide-note" data-i18n-rich="aad.chart.intro">Escolha a marca, o modo e um salto. O salto anda da esquerda (<span class="qty" data-qty="3000 ft|914 m">3.000 pés</span>) para a direita (o chão), e a linha fica mais alta quanto mais rápido você cai. A caixa vermelha é onde o DAA dispara: baixo e rápido ao mesmo tempo.</p>
         <div class="aad-chart" data-aad-chart></div>
         <div class="guide-units aad-units-chart" data-units-switch="aad-chart-units"></div>
-        <p class="guide-note" data-i18n-rich="aad.chart.model"></p>
+        <p class="guide-note" data-i18n-rich="aad.chart.model">Um modelo simplificado: queda livre de barriga para baixo a uns <span class="qty" data-qty="50 m/s">180 km/h</span> (manual do CYPRES), comando a <span class="qty" data-qty="5500 ft|1676 m">5.500 pés</span> como no curso AFF e velocidades típicas para o resto. O manual do CYPRES não diz a partir de que velocidade o modo Student conta como queda livre; no gráfico, essa passagem é gradual.</p>
       </div>
     </section>
 
     <section id="modos" aria-labelledby="modos-title">
-      <h2 id="modos-title" data-i18n="aad.modes.title"></h2>
-      <p data-i18n-rich="aad.modes.intro"></p>
+      <h2 id="modos-title" data-i18n="aad.modes.title">4. Os modos</h2>
+      <p data-i18n-rich="aad.modes.intro">Cada modo é um par de números, altitude e velocidade de disparo, pensado para um tipo de salto. O CYPRES vem com um modo fixo, que você reconhece pela cor do botão: vermelho (Expert), amarelo (Student), azul (Tandem) ou vermelho escrito "Speed". O CYPRES de botão magenta (<em>changeable MODE</em>), todo Vigil Cuatro e todo M2 Multi deixam você escolher o modo (no M2, chamado de <em>perfil</em>).</p>
       <!-- The numbers in these texts are checked against BRANDS in js/aad.js (tests/aad.test.js). -->
-      <div class="guide-table aad-modes" tabindex="0" role="region" data-i18n-attr="aria-label: aad.modes.table.label">
+      <div class="guide-table aad-modes" tabindex="0" role="region" data-i18n-attr="aria-label: aad.modes.table.label" aria-label="Os modos do CYPRES 2, do Vigil Cuatro e do M2 Multi">
         <table role="table">
           <thead role="rowgroup">
-            <tr role="row"><th role="columnheader" scope="col" data-i18n="aad.modes.table.for"></th><th role="columnheader" scope="col">CYPRES 2</th><th role="columnheader" scope="col">Vigil Cuatro</th><th role="columnheader" scope="col">M2 Multi</th></tr>
+            <tr role="row"><th role="columnheader" scope="col" data-i18n="aad.modes.table.for">Para quem</th><th role="columnheader" scope="col">CYPRES 2</th><th role="columnheader" scope="col">Vigil Cuatro</th><th role="columnheader" scope="col">M2 Multi</th></tr>
           </thead>
           <tbody role="rowgroup">
-            <tr role="row" data-modes="expert pro professional"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.licensed.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.licensed.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.licensed.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.licensed.m2"></td></tr>
-            <tr role="row" data-modes="student student student"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.student.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.student.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.student.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.student.m2"></td></tr>
-            <tr role="row" data-modes="- - intermediate"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.intermediate.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.intermediate.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.intermediate.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.intermediate.m2"></td></tr>
-            <tr role="row" data-modes="tandem tandem tandem"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.tandem.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.tandem.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.tandem.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.tandem.m2"></td></tr>
-            <tr role="row" data-modes="speed xtreme canopy"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.canopy.for"></th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.canopy.cypres"></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.canopy.vigil"></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.canopy.m2"></td></tr>
+            <tr role="row" data-modes="expert pro professional"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.licensed.for">Paraquedistas licenciados</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.licensed.cypres"><strong>Expert:</strong> abaixo de <span class="qty" data-qty="750 ft|225 m">750 pés</span>, a mais de <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.licensed.vigil"><strong>Pro:</strong> abaixo de <span class="qty" data-qty="840-1100 ft|256-335 m">840⁠–⁠1.100 pés</span>, a mais de <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.licensed.m2"><strong>Professional:</strong> abaixo de <span class="qty" data-qty="885 ft|270 m">885 pés</span>, a mais de <span class="qty" data-qty="35 m/s">126 km/h</span>; não dispara abaixo de <span class="qty" data-qty="330 ft|100 m">330 pés</span></td></tr>
+            <tr role="row" data-modes="student student student"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.student.for">Alunos</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.student.cypres"><strong>Student:</strong> a mais de <span class="qty" data-qty="13 m/s">47 km/h</span>: abaixo de <span class="qty" data-qty="750 ft|225 m">750 pés</span> em queda livre, ou de <span class="qty" data-qty="1000 ft|300 m">1.000 pés</span> mais devagar (um principal mal aberto, uma desconexão). Sob um velame bom, passa a <span class="qty" data-qty="20 m/s">72 km/h</span>.</td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.student.vigil"><strong>Student:</strong> abaixo de <span class="qty" data-qty="1040-1300 ft|317-396 m">1.040⁠–⁠1.300 pés</span>, a mais de <span class="qty" data-qty="20 m/s">72 km/h</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.student.m2"><strong>Student:</strong> abaixo de <span class="qty" data-qty="1100 ft|330 m">1.100 pés</span>, a mais de <span class="qty" data-qty="13 m/s">47 km/h</span>; não dispara abaixo de <span class="qty" data-qty="195 ft|60 m">195 pés</span></td></tr>
+            <tr role="row" data-modes="- - intermediate"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.intermediate.for">Alunos depois dos 10 primeiros saltos, se o instrutor decidir</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.intermediate.cypres">—</td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.intermediate.vigil">—</td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.intermediate.m2"><strong>Intermediate:</strong> abaixo de <span class="qty" data-qty="1100 ft|330 m">1.100 pés</span>, a mais de <span class="qty" data-qty="20 m/s">72 km/h</span>; não dispara abaixo de <span class="qty" data-qty="195 ft|60 m">195 pés</span></td></tr>
+            <tr role="row" data-modes="tandem tandem tandem"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.tandem.for">Salto duplo</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.tandem.cypres"><strong>Tandem:</strong> abaixo de <span class="qty" data-qty="1900 ft|580 m">1.900 pés</span>, a mais de <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.tandem.vigil"><strong>Tandem:</strong> abaixo de <span class="qty" data-qty="2040-2300 ft|622-701 m">2.040⁠–⁠2.300 pés</span>, a mais de <span class="qty" data-qty="35 m/s">126 km/h</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.tandem.m2"><strong>Tandem:</strong> abaixo de <span class="qty" data-qty="2000 ft|610 m">2.000 pés</span>, a mais de <span class="qty" data-qty="35 m/s">126 km/h</span>; não dispara abaixo de <span class="qty" data-qty="330 ft|100 m">330 pés</span></td></tr>
+            <tr role="row" data-modes="speed xtreme canopy"><th role="rowheader" scope="row" data-i18n-rich="aad.modes.table.canopy.for">Pilotagem de alta performance (<em>swoop</em>)</th><td role="cell" data-label="CYPRES 2" data-i18n-rich="aad.modes.table.canopy.cypres"><strong>Speed:</strong> abaixo de <span class="qty" data-qty="750 ft|225 m">750 pés</span>, a mais de <span class="qty" data-qty="46 m/s|102 mph">166 km/h</span>; não dispara abaixo de <span class="qty" data-qty="330 ft|100 m">330 pés</span></td><td role="cell" data-label="Vigil Cuatro" data-i18n-rich="aad.modes.table.canopy.vigil"><strong>Xtreme:</strong> abaixo de <span class="qty" data-qty="840-1100 ft|256-335 m">840⁠–⁠1.100 pés</span>, a mais de <span class="qty" data-qty="43 m/s">155 km/h</span>; não dispara abaixo de <span class="qty" data-qty="300 ft|91 m">300 pés</span></td><td role="cell" data-label="M2 Multi" data-i18n-rich="aad.modes.table.canopy.m2"><strong>Canopy Piloting:</strong> abaixo de <span class="qty" data-qty="885 ft|270 m">885 pés</span>, a mais de <span class="qty" data-qty="45 m/s">162 km/h</span>; não dispara abaixo de <span class="qty" data-qty="490 ft|150 m">490 pés</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="guide-note" data-i18n-rich="aad.modes.stops"></p>
+      <p class="guide-note" data-i18n-rich="aad.modes.stops">Onde a tabela não diz, o CYPRES para de funcionar abaixo de <span class="qty" data-qty="130 ft|40 m">130 pés</span> e o Vigil abaixo de <span class="qty" data-qty="150 ft|46 m">150 pés</span>. As faixas do Vigil dependem da posição do corpo (seção 3).</p>
       <div class="aad-boxes">
-        <div class="guide-box"><p data-i18n-rich="aad.modes.student"></p></div>
-        <div class="guide-box"><p data-i18n-rich="aad.modes.speed"></p></div>
+        <div class="guide-box"><p data-i18n-rich="aad.modes.student"><strong>O Student dispara mais fácil.</strong> Com uma velocidade de disparo baixa, ele também dispara se você cair rápido demais para estar sob um velame bom, como com um principal mal aberto. No CYPRES, nesse caso, ele dispara mais alto, a <span class="qty" data-qty="1000 ft|300 m">1.000 pés</span>, para dar mais tempo. E, depois de 10 segundos sob um velame bom, entre <span class="qty" data-qty="2700 ft|800 m">2.700 pés</span> e <span class="qty" data-qty="1000 ft|300 m">1.000 pés</span>, a velocidade de disparo sobe para <span class="qty" data-qty="20 m/s">72 km/h</span>, para não disparar numa curva. No M2 Multi, o modo Intermediate, a mais de <span class="qty" data-qty="20 m/s">72 km/h</span>, é o recomendado para alunos depois dos 10 primeiros saltos, se o instrutor decidir.</p></div>
+        <div class="guide-box"><p data-i18n-rich="aad.modes.speed"><strong>Speed, Xtreme e Canopy Piloting</strong> são para a pilotagem de alta performance (<em>swoop</em>): disparam só mais rápido e não disparam perto do chão. Em compensação, numa emergência de verdade, como uma desconexão baixa, podem demorar mais para disparar (manual do Vigil).</p></div>
       </div>
       <div class="guide-box guide-warn">
-        <p data-i18n-rich="aad.modes.check"></p>
+        <p data-i18n-rich="aad.modes.check"><strong>Confira o modo a cada checagem.</strong> O manual do CYPRES avisa que usar o modo errado pode ferir ou matar. Em 2021, a USPA registrou o caso de um paraquedista com 150 saltos que alugou um equipamento sem perceber que o DAA estava no modo Student: ele disparou numa espiral.</p>
       </div>
     </section>
 
     <section id="como-usar" aria-labelledby="como-usar-title">
-      <h2 id="como-usar-title" data-i18n="aad.use.title"></h2>
+      <h2 id="como-usar-title" data-i18n="aad.use.title">5. Como usar</h2>
 
-      <h3 data-i18n="aad.use.when.title"></h3>
-      <p data-i18n-rich="aad.use.when.text"></p>
+      <h3 data-i18n="aad.use.when.title">Quando ligar</h3>
+      <p data-i18n-rich="aad.use.when.text"><strong>No solo, no lugar de onde o avião decola, no dia do salto.</strong> O melhor momento é logo antes de vestir o equipamento. <strong>Nunca ligue dentro do avião</strong>: ele toma como zero a pressão do lugar onde foi ligado. Ligado, funciona por 14 horas, o bastante para um dia de saltos.</p>
 
-      <h3 data-i18n="aad.use.on.title"></h3>
-      <p data-i18n="aad.use.on.intro"></p>
+      <h3 data-i18n="aad.use.on.title">Como ligar: quatro cliques</h3>
+      <p data-i18n="aad.use.on.intro">O CYPRES 2, o Vigil Cuatro e o M2 Multi ligam de um jeito parecido, feito para não acontecer sem querer:</p>
       <ol class="aad-clicks">
-        <li><span data-i18n-rich="aad.use.on.steps.1"></span></li>
-        <li><span data-i18n-rich="aad.use.on.steps.2"></span></li>
-        <li><span data-i18n-rich="aad.use.on.steps.3"></span></li>
-        <li><span data-i18n-rich="aad.use.on.steps.4"></span></li>
-        <li><span data-i18n-rich="aad.use.on.steps.5"></span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.1">Clique uma vez no botão.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.2">Aparece o sinal (a <strong>luz vermelha</strong>; no M2, «GO-ON»): clique de novo, na hora.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.3">O sinal voltou: clique de novo, na hora.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.4">Voltou mais uma vez (no M2, aparece o perfil): clique de novo, na hora. São <strong>quatro cliques</strong>.</span></li>
+        <li><span data-i18n-rich="aad.use.on.steps.5">Ele faz um <strong>autoteste</strong> e mostra no display que está ligado.</span></li>
       </ol>
       <div class="aad-brands">
-        <div class="guide-box"><p class="guide-box-title">CYPRES 2</p><p data-i18n-rich="aad.use.on.cypres"></p></div>
-        <div class="guide-box"><p class="guide-box-title">Vigil Cuatro</p><p data-i18n-rich="aad.use.on.vigil"></p></div>
-        <div class="guide-box"><p class="guide-box-title">M2 Multi</p><p data-i18n-rich="aad.use.on.m2"></p></div>
+        <div class="guide-box"><p class="guide-box-title">CYPRES 2</p><p data-i18n-rich="aad.use.on.cypres">O primeiro clique é curto; a luz acende mais ou menos 1 segundo depois. O autoteste leva uns 10 segundos, com uma contagem no display, e termina mostrando <strong>0</strong>: pronto por 14 horas.</p></div>
+        <div class="guide-box"><p class="guide-box-title">Vigil Cuatro</p><p data-i18n-rich="aad.use.on.vigil">O primeiro toque no botão laranja é mais longo (1 ou 2 segundos), até aparecer «Cuatro» e depois «Vigil». O autoteste mostra «BAT OK», «Cut OK» e «Ctrl OK» e termina mostrando o <strong>modo</strong> (PRO, STUDENT…): pronto por 14 horas.</p></div>
+        <div class="guide-box"><p class="guide-box-title">M2 Multi</p><p data-i18n-rich="aad.use.on.m2">O botão é amarelo, e o toque é sempre curto. Depois do primeiro clique aparece «GO-ON»: clique enquanto ele aparece, duas vezes; aí aparece o perfil (Stu, Int, Pro, CPi ou TAn): clique para confirmar. Ele calibra e fica mostrando o <strong>perfil</strong>: pronto por 14 horas.</p></div>
       </div>
-      <p data-i18n-rich="aad.use.on.missed"></p>
+      <p data-i18n-rich="aad.use.on.missed">Clicou cedo ou tarde demais? Ele ignora e continua desligado: é só começar de novo.</p>
 
-      <h3 data-i18n="aad.use.check.title"></h3>
+      <h3 data-i18n="aad.use.check.title">Na checagem: ligado e no modo certo</h3>
       <div class="aad-display-states">
         <figure>
 <!-- drawing:unit-on -->
-<svg class="aad-unit" viewBox="0 0 214 84" aria-hidden="true"><rect class="u-body" x="10" y="14" width="124" height="56" rx="10"/><rect class="u-lcd-on" x="22" y="26" width="62" height="32" rx="3"/><text class="u-digit" x="53" y="50" text-anchor="middle">0</text><circle class="u-led" cx="97" cy="24" r="3"/><circle class="u-button" cx="112" cy="44" r="13"/><path class="u-button-h" d="M104 38A10 10 0 0 1 118 35"/><path class="a-leader" d="M145 18L97 24"/><circle class="a-dot" cx="97" cy="24" r="2"/><text class="a-label" x="150" y="22" data-i18n="aad.use.check.labels.light"></text><path class="a-leader" d="M145 42L118 50"/><circle class="a-dot" cx="118" cy="50" r="2"/><text class="a-label" x="150" y="46" data-i18n="aad.use.check.labels.button"></text><path class="a-leader" d="M145 66L80 56"/><circle class="a-dot" cx="80" cy="56" r="2"/><text class="a-label" x="150" y="70" data-i18n="aad.use.check.labels.display"></text></svg>
+<svg class="aad-unit" viewBox="0 0 214 84" aria-hidden="true"><rect class="u-body" x="10" y="14" width="124" height="56" rx="10"/><rect class="u-lcd-on" x="22" y="26" width="62" height="32" rx="3"/><text class="u-digit" x="53" y="50" text-anchor="middle">0</text><circle class="u-led" cx="97" cy="24" r="3"/><circle class="u-button" cx="112" cy="44" r="13"/><path class="u-button-h" d="M104 38A10 10 0 0 1 118 35"/><path class="a-leader" d="M145 18L97 24"/><circle class="a-dot" cx="97" cy="24" r="2"/><text class="a-label" x="150" y="22" data-i18n="aad.use.check.labels.light">luz</text><path class="a-leader" d="M145 42L118 50"/><circle class="a-dot" cx="118" cy="50" r="2"/><text class="a-label" x="150" y="46" data-i18n="aad.use.check.labels.button">botão</text><path class="a-leader" d="M145 66L80 56"/><circle class="a-dot" cx="80" cy="56" r="2"/><text class="a-label" x="150" y="70" data-i18n="aad.use.check.labels.display">display</text></svg>
 <!-- /drawing:unit-on -->
-          <figcaption data-i18n="aad.use.check.on"></figcaption>
+          <figcaption data-i18n="aad.use.check.on">Ligado: o display mostra um número (CYPRES) ou o modo (Vigil e M2).</figcaption>
         </figure>
         <figure>
 <!-- drawing:unit-off -->
 <svg class="aad-unit" viewBox="0 0 144 84" aria-hidden="true"><rect class="u-body" x="10" y="14" width="124" height="56" rx="10"/><rect class="u-lcd-off" x="22" y="26" width="62" height="32" rx="3"/><circle class="u-led" cx="97" cy="24" r="3"/><circle class="u-button" cx="112" cy="44" r="13"/><path class="u-button-h" d="M104 38A10 10 0 0 1 118 35"/></svg>
 <!-- /drawing:unit-off -->
-          <figcaption data-i18n="aad.use.check.off"></figcaption>
+          <figcaption data-i18n="aad.use.check.off">Desligado: o display fica vazio, sem nada escrito.</figcaption>
         </figure>
       </div>
-      <p data-i18n-rich="aad.use.check.text"></p>
+      <p data-i18n-rich="aad.use.check.text">Na checagem das costas, de cima para baixo, o primeiro item é <strong>"DAA ligado e no modo certo"</strong> (USPA). <strong>Display vazio, sem número nem modo, é DAA desligado: não salte assim.</strong> Num DAA de modo variável, confira também o modo: no CYPRES, o número que aparece embaixo do modo gravado no display; no Vigil e no M2, o nome do modo.</p>
 
-      <h3 data-i18n="aad.use.reset.title"></h3>
-      <p data-i18n="aad.use.reset.intro"></p>
+      <h3 data-i18n="aad.use.reset.title">Quando desligar e ligar de novo</h3>
+      <p data-i18n="aad.use.reset.intro">Desligar e ligar de novo faz o DAA tomar o zero outra vez. Faça isso antes do próximo salto se:</p>
       <ul>
-        <li data-i18n-rich="aad.use.reset.1"></li>
-        <li data-i18n-rich="aad.use.reset.2"></li>
-        <li data-i18n-rich="aad.use.reset.3"></li>
-        <li data-i18n-rich="aad.use.reset.4"></li>
-        <li data-i18n-rich="aad.use.reset.5"></li>
+        <li data-i18n-rich="aad.use.reset.1">você pousou fora, num terreno mais alto ou mais baixo que a área de salto: mais de <span class="qty" data-qty="30 ft|10 m">30 pés</span> de diferença no CYPRES, de <span class="qty" data-qty="90 ft|27.5 m">90 pés</span> no Vigil;</li>
+        <li data-i18n-rich="aad.use.reset.2">o equipamento saiu da área de salto, de carro ou a pé, e voltou. No Vigil, desligue <strong>antes</strong> de viajar num veículo fechado;</li>
+        <li data-i18n-rich="aad.use.reset.3">o voo, da decolagem ao pouso, passou de uma hora e meia (CYPRES);</li>
+        <li data-i18n-rich="aad.use.reset.4">você vai fazer um salto noturno, para as 14 horas cobrirem o salto (USPA);</li>
+        <li data-i18n-rich="aad.use.reset.5">você está em dúvida.</li>
       </ul>
 
-      <h3 data-i18n="aad.use.offset.title"></h3>
-      <p data-i18n-rich="aad.use.offset.text"></p>
+      <h3 data-i18n="aad.use.offset.title">Pousar em outra altitude: o offset</h3>
+      <p data-i18n-rich="aad.use.offset.text">Se o avião decola de um lugar e você vai pousar em outro, mais alto ou mais baixo, o DAA precisa saber a diferença: é o <em>offset</em>, ajustado ao ligar. No CYPRES vai até <span class="qty" data-qty="3000 ft|1000 m">3.000 pés</span>, para cima ou para baixo, e vale só para o próximo salto. No Vigil vai até <span class="qty" data-qty="6000 ft|2000 m">6.000 pés</span>, em passos de <span class="qty" data-qty="150 ft|50 m">150 pés</span>, e fica gravado até você mudar. No M2, até <span class="qty" data-qty="2990 ft|999 m">2.990 pés</span>, só para o próximo salto. Peça ajuda ao seu instrutor ou a um rigger na primeira vez.</p>
 
-      <h3 data-i18n="aad.use.plane.title"></h3>
-      <p data-i18n-rich="aad.use.plane.text"></p>
+      <h3 data-i18n="aad.use.plane.title">Pousar com o avião</h3>
+      <p data-i18n-rich="aad.use.plane.text">Se o salto for cancelado e você descer no avião, <strong>desligue o DAA</strong> (<a href="apostila-aff">apostila do curso AFF</a> da CBPq). No modo Student isso é ainda mais importante: um avião descendo rápido pode passar da velocidade de disparo. O manual do CYPRES pede para desligar o Student acima de <span class="qty" data-qty="1500 ft|450 m">1.500 pés</span>, ou que o avião desça devagar abaixo disso; o do M2 pede para desligar sempre o Student e o Intermediate.</p>
 
-      <h3 data-i18n="aad.use.off.title"></h3>
-      <p data-i18n-rich="aad.use.off.text"></p>
+      <h3 data-i18n="aad.use.off.title">Como desligar</h3>
+      <p data-i18n-rich="aad.use.off.text">No CYPRES e no Vigil, do mesmo jeito que para ligar: quatro cliques, cada um logo depois da luz vermelha (o Vigil se despede com «Goodbye»). No M2, um clique e espere aparecer «GO-OFF»; clique enquanto ele aparece. Se você não desligar, os três se desligam sozinhos 14 horas depois de ligados; o fabricante do Vigil pede para desligar à mão no fim do dia, antes de sair da área de salto.</p>
 
-      <h3 data-i18n="aad.use.service.title"></h3>
+      <h3 data-i18n="aad.use.service.title">Manutenção e vida útil</h3>
       <ul>
-        <li data-i18n-rich="aad.use.service.1"></li>
-        <li data-i18n-rich="aad.use.service.2"></li>
-        <li data-i18n-rich="aad.use.service.3"></li>
-        <li data-i18n-rich="aad.use.service.4"></li>
-        <li data-i18n-rich="aad.use.service.5"></li>
+        <li data-i18n-rich="aad.use.service.1">No Brasil, as manutenções do manual do fabricante são obrigatórias (CBPq, Art. 76).</li>
+        <li data-i18n-rich="aad.use.service.2"><strong>CYPRES 2</strong> fabricado a partir de 2017: manutenção opcional aos 5 e aos 10 anos, e vida útil de 15 anos e meio; o cortador, 16 anos e meio.</li>
+        <li data-i18n-rich="aad.use.service.3"><strong>Vigil Cuatro</strong>: troca obrigatória da bateria entre 8 e 12 anos depois da fabricação (nas instaladas a partir de outubro de 2018; nas mais antigas, no máximo 10 anos), e vida útil de 20 anos, a mesma do cortador.</li>
+        <li data-i18n-rich="aad.use.service.4"><strong>M2 Multi</strong>: uma inspeção pelo menos a cada 12 meses, em geral feita pelo rigger na dobragem do reserva (a responsabilidade é sua). A bateria dura a vida toda (se falhar, só o fabricante troca). Vida útil de 15 anos e meio, ou umas 5.000 horas de voo (uns 15.000 saltos); o cortador, 16 anos.</li>
+        <li data-i18n-rich="aad.use.service.5">Depois de um disparo, o cortador é trocado e um rigger dobra o reserva de novo.</li>
       </ul>
     </section>
 
     <section id="limites" aria-labelledby="limites-title">
-      <h2 id="limites-title" data-i18n="aad.limits.title"></h2>
+      <h2 id="limites-title" data-i18n="aad.limits.title">6. O que ele não faz</h2>
       <div class="aad-boxes">
-        <div class="guide-box"><h3 data-i18n="aad.limits.low.title"></h3><p data-i18n-rich="aad.limits.low.text"></p></div>
-        <div class="guide-box"><h3 data-i18n="aad.limits.canopy.title"></h3><p data-i18n-rich="aad.limits.canopy.text"></p></div>
-        <div class="guide-box"><h3 data-i18n="aad.limits.slow.title"></h3><p data-i18n-rich="aad.limits.slow.text"></p></div>
-        <div class="guide-box"><h3 data-i18n="aad.limits.late.title"></h3><p data-i18n-rich="aad.limits.late.text"></p></div>
+        <div class="guide-box"><h3 data-i18n="aad.limits.low.title">Não é licença para abrir baixo</h3><p data-i18n-rich="aad.limits.low.text">Planeje o principal <strong>todo aberto uns <span class="qty" data-qty="1000 ft|300 m">1.000 pés</span> acima da altitude de disparo</strong> (Airtec e Vigil). Com um comando baixo, o DAA pode disparar com o principal ainda abrindo, e aí são dois velames, perto do chão (USPA).</p></div>
+        <div class="guide-box"><h3 data-i18n="aad.limits.canopy.title">Pode disparar sob o principal aberto</h3><p data-i18n-rich="aad.limits.canopy.text">Numa curva forte perto do chão, dá para passar de <span class="qty" data-qty="35 m/s">126 km/h</span>, e os modos Expert, Pro e Professional disparam. Em 2021, a USPA recebeu 8 relatos assim, todos de espirais abaixo da altitude de disparo. Quem faz pilotagem de alta performance usa Speed, Xtreme ou Canopy Piloting.</p></div>
+        <div class="guide-box"><h3 data-i18n="aad.limits.slow.title">Às vezes ele não dispara</h3><p data-i18n-rich="aad.limits.slow.text">Caindo devagar demais, como num giro chapado (<em>flat spin</em>) ou de wingsuit, você pode ficar abaixo da velocidade de disparo. E ele não faz nada se estiver desligado, ou se você sair do avião antes de ele ficar pronto (seção 3).</p></div>
+        <div class="guide-box"><h3 data-i18n="aad.limits.late.title">Às vezes dispara tarde demais</h3><p data-i18n-rich="aad.limits.late.text">A USPA conta pelo menos nove acidentes fatais em que o DAA disparou na altitude prevista, mas o reserva não abriu a tempo. Por isso alguns paraquedistas sobem a altitude de disparo: o CYPRES 2 e o M2 Multi sobem até <span class="qty" data-qty="900 ft|270 m">900 pés</span> a mais, em passos de <span class="qty" data-qty="100 ft|30 m">100 pés</span>, e o Vigil sobe com uma correção de altitude. Quem sobe também precisa abrir o principal mais alto.</p></div>
       </div>
       <div class="guide-box guide-warn">
-        <p data-i18n-rich="aad.limits.last"></p>
+        <p data-i18n-rich="aad.limits.last"><strong>É a última linha de defesa, não a primeira.</strong> A primeira é você: noção de altitude, comando na altitude certa e os procedimentos de emergência treinados. Revise os seus na <a href="revisao-emergencias-aff">revisão de emergências do curso AFF</a> e com o seu instrutor.</p>
       </div>
     </section>
 
     <section id="fontes" aria-labelledby="fontes-title">
-      <h2 id="fontes-title" data-i18n="aad.sources.title"></h2>
+      <h2 id="fontes-title" data-i18n="aad.sources.title">Fontes</h2>
       <ul class="guide-sources">
-        <li data-i18n-rich="aad.sources.1"></li>
-        <li data-i18n-rich="aad.sources.2"></li>
-        <li data-i18n-rich="aad.sources.3"></li>
-        <li data-i18n-rich="aad.sources.4"></li>
-        <li data-i18n-rich="aad.sources.5"></li>
-        <li data-i18n-rich="aad.sources.6"></li>
-        <li data-i18n-rich="aad.sources.7"></li>
-        <li data-i18n-rich="aad.sources.8"></li>
-        <li data-i18n-rich="aad.sources.9"></li>
-        <li data-i18n-rich="aad.sources.10"></li>
-        <li data-i18n-rich="aad.sources.11"></li>
-        <li data-i18n-rich="aad.sources.12"></li>
-        <li data-i18n-rich="aad.sources.13"></li>
+        <li data-i18n-rich="aad.sources.1">CBPq: <a href="https://old.cbpq.org.br/site/download/i/ged/documentos/2025/09/369.pdf" target="_blank" rel="noopener noreferrer">Código Esportivo 2025<span class="sr"> (abre em uma nova aba)</span></a>, artigos 53, 76, 76-A, 104 e 218</li>
+        <li data-i18n-rich="aad.sources.2">CBPq: <a href="apostila-aff">Apostila do curso AFF</a>, páginas 18 e 39</li>
+        <li data-i18n-rich="aad.sources.3">Airtec: <a href="https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf" target="_blank" rel="noopener noreferrer">CYPRES 2 User's Guide (2025, em inglês)<span class="sr"> (abre em uma nova aba)</span></a>, seções 1, 2, 4, 6, 8 e 14</li>
+        <li data-i18n-rich="aad.sources.4">A.A.D.: <a href="https://www.vigil.aero/_files/ugd/ac507a_8280b8209b27422ba54730e8efa91960.pdf" target="_blank" rel="noopener noreferrer">Vigil Cuatro User's Manual (US v2022.01, em inglês)<span class="sr"> (abre em uma nova aba)</span></a>, seções 1, 3, 4 e 5</li>
+        <li data-i18n-rich="aad.sources.5">MarS: <a href="https://www.m2aad.com/wp-content/uploads/2018/12/manual_m2_multi_en_10_17_09_web-1.pdf" target="_blank" rel="noopener noreferrer">M2 Multi User Manual (2017, em inglês)<span class="sr"> (abre em uma nova aba)</span></a>, seções 1, 3, 5, 9 e 10</li>
+        <li data-i18n-rich="aad.sources.6">USPA: <a href="https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&amp;portalid=0" target="_blank" rel="noopener noreferrer">Skydiver's Information Manual 2026 (em inglês)<span class="sr"> (abre em uma nova aba)</span></a>, seção 4-3 G, categoria D do ISP e saltos noturnos</li>
+        <li data-i18n-rich="aad.sources.7">USPA: <a href="https://www.uspa.org/malfunction-malfunction-malfunctionthe-2017-fatality-summary" target="_blank" rel="noopener noreferrer">resumo dos acidentes fatais de 2017 (em inglês)<span class="sr"> (abre em uma nova aba)</span></a></li>
+        <li data-i18n-rich="aad.sources.8">USPA: <a href="https://www.uspa.org/uspa-news/a-need-for-vigilance-the-2025-fatality-summary" target="_blank" rel="noopener noreferrer">resumo dos acidentes fatais de 2025 (em inglês)<span class="sr"> (abre em uma nova aba)</span></a></li>
+        <li data-i18n-rich="aad.sources.9">USPA: <a href="https://www.uspa.org/about-uspa/uspa-news/the-2021-non-fatal-incident-summary" target="_blank" rel="noopener noreferrer">resumo dos incidentes não fatais de 2021 (em inglês)<span class="sr"> (abre em uma nova aba)</span></a></li>
+        <li data-i18n-rich="aad.sources.10">USPA: <a href="https://www.uspa.org/the-2022-non-fatal-incident-summarypart-two-non-landing-incidents" target="_blank" rel="noopener noreferrer">resumo dos incidentes não fatais de 2022, parte 2 (em inglês)<span class="sr"> (abre em uma nova aba)</span></a></li>
+        <li data-i18n-rich="aad.sources.11">USPA: <a href="https://www.uspa.org/Information/News/should-i-consider-adjusting-the-activation-altitude-of-my-automatic-activation-device" target="_blank" rel="noopener noreferrer">Should I consider adjusting the activation altitude of my AAD? (2018, em inglês)<span class="sr"> (abre em uma nova aba)</span></a></li>
+        <li data-i18n-rich="aad.sources.12">Airtec: <a href="https://www.cypres.aero/blog/saves" target="_blank" rel="noopener noreferrer">CYPRES saves (em inglês)<span class="sr"> (abre em uma nova aba)</span></a></li>
+        <li data-i18n-rich="aad.sources.13">A.A.D.: <a href="https://www.vigil.aero/submit-life-saving-report" target="_blank" rel="noopener noreferrer">Vigil, relatos de vidas salvas (em inglês)<span class="sr"> (abre em uma nova aba)</span></a></li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <p class="disclaimer" role="note" data-i18n="aad.disclaimer"></p>
+    <p class="disclaimer" role="note" data-i18n="aad.disclaimer">Este guia é educativo e não substitui o manual do fabricante do seu DAA, o seu instrutor nem um rigger habilitado.</p>
   </footer>
 </body>
 </html>

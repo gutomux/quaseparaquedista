@@ -8,7 +8,8 @@
  */
 
 import { CONFIG } from './config.js';
-import { switchLocale } from './locale.js';
+import { currentLocale, savedLocale, localeToOffer, rememberLocale } from './locale.js';
+import { localHref, alternateHref, pageOfSlug } from './routes.js';
 import { isFeedbackFormUrl } from './feedback.js';
 
 /**
@@ -16,14 +17,15 @@ import { isFeedbackFormUrl } from './feedback.js';
  * so a speaker of that language can find it whatever language the page is in).
  */
 export const LANGUAGES = Object.freeze({
-  pt_BR: { short: 'PT', name: 'Português', tag: 'pt-BR' },
-  en_US: { short: 'EN', name: 'English', tag: 'en-US' },
+  pt_BR: { short: 'PT', name: 'Português', tag: 'pt-BR', offer: 'Ler esta página em português', dismiss: 'Fechar' },
+  en_US: { short: 'EN', name: 'English', tag: 'en-US', offer: 'Read this page in English', dismiss: 'Close' },
 });
 
 /**
  * Pages in the menu, in order. Pages under a section (e.g. the PDFs) mark that section.
  * Items with a `group` are listed under that group's title (nav.menu.groups.*); Home has none.
  * Links have no ".html": GitHub Pages serves "/glossary" from glossary.html, and "./" is Home.
+ * They name the Portuguese pages; the menu writes each for the page's language (see js/routes.js).
  */
 export const MENU = Object.freeze([
   { key: 'home', href: './' },
@@ -103,7 +105,31 @@ export function menuMaxHeight(screenHeight, menuTop, gap = 12) {
   return Math.floor(screenHeight - menuTop - gap);
 }
 
-/** "Idioma: PT | EN" at the end of the menu; the current language is pressed. */
+/**
+ * The page being shown, by its Portuguese name ("sobre" on en/about too): the page says it in
+ * <html data-page>; without that, its address does.
+ */
+export function currentPage(doc = document, path = location.pathname) {
+  return doc.documentElement.dataset.page || pageOfSlug(pageName(path), currentLocale(CONFIG, doc)) || pageName(path);
+}
+
+/**
+ * A link to this page in another language, at the place the address points at (#term-canopy).
+ * Following it is choosing that language, so it's remembered for the next pages.
+ */
+function languageLink(locale, t, className, text) {
+  const link = el('a', className, text);
+  link.setAttribute('href', alternateHref(currentPage(), t.locale, locale));
+  link.lang = LANGUAGES[locale].tag;
+  link.hreflang = LANGUAGES[locale].tag;
+  link.addEventListener('click', () => {
+    rememberLocale(locale);
+    link.setAttribute('href', alternateHref(currentPage(), t.locale, locale) + location.hash);
+  });
+  return link;
+}
+
+/** "Idioma: PT | EN" at the end of the menu; the current language is marked, the other is a link to this page in it. */
 function languageSwitch(t) {
   const li = el('li', 'site-lang');
   const group = el('div', 'site-lang-group');
@@ -114,15 +140,14 @@ function languageSwitch(t) {
   group.append(label);
   // In LANGUAGES order (Portuguese first), limited to the languages the site has.
   for (const locale of Object.keys(LANGUAGES).filter((l) => CONFIG.supportedLocales.includes(l))) {
-    const { short, name, tag } = LANGUAGES[locale];
-    const option = el('button', 'site-lang-option', short);
-    option.type = 'button';
-    option.lang = tag;
+    const { short, name } = LANGUAGES[locale];
+    const option = languageLink(locale, t, 'site-lang-option', short);
     option.setAttribute('aria-label', name);
-    option.setAttribute('aria-pressed', String(t.locale === locale));
-    option.addEventListener('click', () => {
-      if (t.locale !== locale) switchLocale(locale);
-    });
+    if (t.locale === locale) {
+      option.setAttribute('aria-current', 'true');
+      // Already here: choosing it only remembers the choice.
+      option.addEventListener('click', (e) => e.preventDefault());
+    }
     group.append(option);
   }
   li.append(group);
@@ -143,7 +168,7 @@ function el(tag, className, text) {
  * @param {Function} t Translator from createTranslator().
  * @param {string} [currentFile] Defaults to the page being shown.
  */
-export function mountSiteMenu(nav, t, currentFile = pageName(location.pathname)) {
+export function mountSiteMenu(nav, t, currentFile = currentPage()) {
   if (!nav) return;
   nav.setAttribute('aria-label', t('nav.menu.label'));
 
@@ -165,7 +190,7 @@ export function mountSiteMenu(nav, t, currentFile = pageName(location.pathname))
   let groupName = null;
   for (const item of menuItems(currentFile)) {
     const link = el('a');
-    link.href = item.href;
+    link.setAttribute('href', localHref(item.href, t.locale));
     if (item.current) link.setAttribute('aria-current', item.current);
     // Names only: the menu is for finding your way, so it stays short (the home tiles describe each tool).
     link.append(menuIcon(item.key), el('span', 'site-menu-name', t(`nav.menu.${item.key}.name`)));
@@ -255,6 +280,7 @@ export function mountSiteMenu(nav, t, currentFile = pageName(location.pathname))
     if (e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false);
   });
   mountSiteBar(t, currentFile);
+  offerLanguage(t);
 }
 
 /**
@@ -277,7 +303,7 @@ function mountSiteBar(t, currentFile) {
   const inner = el('div', 'site-bar-inner');
   const home = items.find((i) => i.key === 'home');
   const brand = el('a', 'site-bar-brand', 'QuaseParaquedista');
-  brand.href = home.href;
+  brand.setAttribute('href', localHref(home.href, t.locale));
   if (home.current) brand.setAttribute('aria-current', home.current);
   const nav = el('nav', 'site-bar-nav');
   nav.setAttribute('aria-label', t('nav.menu.label'));
@@ -290,7 +316,7 @@ function mountSiteBar(t, currentFile) {
     const current = group.items.find((i) => i.current);
     if (group.items.length === 1) {
       const link = el('a', 'site-bar-link', title);
-      link.href = group.items[0].href;
+      link.setAttribute('href', localHref(group.items[0].href, t.locale));
       if (current) link.setAttribute('aria-current', current.current);
       li.append(link);
     } else {
@@ -307,7 +333,7 @@ function mountSiteBar(t, currentFile) {
       menu.setAttribute('aria-labelledby', button.id);
       for (const item of group.items) {
         const link = el('a');
-        link.href = item.href;
+        link.setAttribute('href', localHref(item.href, t.locale));
         if (item.current) link.setAttribute('aria-current', item.current);
         link.append(menuIcon(item.key), el('span', 'site-menu-name', t(`nav.menu.${item.key}.name`)));
         const entry = el('li');
@@ -349,6 +375,39 @@ function mountSiteBar(t, currentFile) {
   });
 }
 
+/**
+ * A small note at the bottom of the screen, for a visitor whose browser is in the site's other
+ * language and who never chose one: "Read this page in English", in that language, with a
+ * button to close it. Nobody is moved automatically (see js/page-lang.js). Following the link or
+ * closing the note is a choice, remembered, so it shows once. It floats over the page, so
+ * nothing on the page moves when it appears.
+ */
+function offerLanguage(t) {
+  if (document.querySelector('.lang-offer')) return;
+  const locale = localeToOffer({
+    page: t.locale,
+    saved: savedLocale(),
+    browser: navigator.languages || [navigator.language],
+    supported: CONFIG.supportedLocales,
+  });
+  if (!locale) return;
+  const { tag, offer, dismiss } = LANGUAGES[locale];
+  const note = el('aside', 'lang-offer');
+  note.lang = tag;
+  note.setAttribute('aria-label', LANGUAGES[locale].name);
+  const link = languageLink(locale, t, 'lang-offer-link', offer);
+  const close = el('button', 'lang-offer-close', '×');
+  close.type = 'button';
+  close.setAttribute('aria-label', dismiss);
+  close.title = dismiss;
+  close.addEventListener('click', () => {
+    rememberLocale(t.locale);
+    note.remove();
+  });
+  note.append(link, close);
+  document.body.append(note);
+}
+
 /** The project's Instagram, linked from the site footer. */
 export const INSTAGRAM_URL = 'https://www.instagram.com/quaseparaquedista/';
 
@@ -388,7 +447,7 @@ export function mountSiteFooter(t) {
 
   const links = el('nav', 'sf-links');
   links.setAttribute('aria-label', t('footer.label'));
-  links.append(pill('sobre', t('nav.menu.about.name')));
+  links.append(pill(localHref('sobre', t.locale), t('nav.menu.about.name')));
   // The suggestion form, only when one is configured (as on the welcome page).
   if (isFeedbackFormUrl(CONFIG.feedbackFormUrl)) links.append(newTab(pill(CONFIG.feedbackFormUrl.trim(), t('footer.feedback'))));
   const instagram = newTab(pill(INSTAGRAM_URL, t('footer.instagram')));
