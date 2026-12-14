@@ -374,3 +374,15 @@ footer:has(+ .feedback:not([hidden])){padding-bottom:1.5rem}
 .site-menu-group{margin-top:.35rem;padding-top:.35rem;border-top:1px solid var(--line)}
 .site-menu-group > ul{list-style:none;margin:0;padding:0}
 .site-menu-heading{display:block;padding:.45rem .9rem .15rem;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* Explanations under a tool or a document: how it works, what it holds, where it comes from. */
+.more{margin-top:3rem;max-width:40rem}
+.more h2{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.45rem;line-height:1.15;margin:0 0 .75rem;text-wrap:balance}
+.more h3{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:1.1rem;margin:1.5rem 0 .5rem}
+.more p{margin:0 0 .9rem}
+.more ul{margin:0 0 .9rem;padding-left:1.2rem;display:grid;gap:.4rem}
+.more a,.byline a,.mat-about a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.more a:focus-visible,.byline a:focus-visible,.mat-about a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:.2rem}
+.more-formula{padding:.75rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:.75rem}
+/* A guide's author and date, under its opening paragraph. */
+.byline{margin:-1.25rem 0 2rem;font-size:.92rem;color:var(--ink-soft)}

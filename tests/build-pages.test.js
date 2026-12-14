@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf, modules, pageTitle, shareImage, GUIDES } from '../scripts/build-pages.mjs';
+import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf, modules, pageTitle, shareImage, GUIDES, GUIDE_DATES, AUTHOR } from '../scripts/build-pages.mjs';
 import { createTranslator } from '../js/i18n.js';
 import { SITE, LOCALES, PAGES, ENGLISH_NAMES, localHref, pagePath, pageUrl, pageOfSlug, alternateHref, localeOfLang } from '../js/routes.js';
 import { MENU } from '../js/nav.js';
@@ -264,7 +264,18 @@ test('structured data: every page says what it is and where it sits in the site,
       if (section) assert.equal(items[1].item, pageUrl(section.href, locale), where);
     }
     assert.equal(of('Article').length, GUIDES.includes(page) ? 1 : 0, where);
-    for (const article of of('Article')) assert.ok(article.headline.length <= 110 && article.image.length && article.author, where);
+    for (const article of of('Article')) {
+      assert.ok(article.headline.length <= 110 && article.image.length, where);
+      // Who wrote it and when: what the guide itself says, under its opening paragraph.
+      const { published, updated } = GUIDE_DATES[page];
+      const day = (iso) => new Intl.DateTimeFormat(LOCALES[locale].lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+      const line = html.match(/<p class="byline"[^>]*>(.*)<\/p>/)[1].replace(/<[^>]+>/g, '');
+      assert.deepEqual([article.author.name, article.author.url], [AUTHOR, pageUrl('sobre', locale)], where);
+      assert.ok(line.includes(AUTHOR) && line.includes(day(published)), `${where}: "${line}" names the author and ${day(published)}`);
+      assert.equal(article.datePublished, published, where);
+      assert.equal(article.dateModified, updated ?? published, where);
+      if (updated) assert.ok(line.includes(day(updated)), `${where}: "${line}" says it was updated on ${day(updated)}`);
+    }
     assert.doesNotMatch(blocks[0][1], /</, `${where}: nothing in it can end the script early`);
   }
 });

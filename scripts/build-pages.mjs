@@ -303,14 +303,27 @@ export function previewTags(page, t) {
   return list.map(([kind, name, content]) => `  <meta ${kind}="${name}" content="${escapeAttr(content)}">\n`).join('');
 }
 
-/** The guides: pages that are an article to read (the others are tools, lists or documents). */
-export const GUIDES = Object.freeze(['traveling', 'tres-argolas', 'aad', 'rsl-skyhook']);
+/**
+ * The guides: pages that are an article to read (the others are tools, lists or documents),
+ * with the day each was published and, once it changes, the day it was last updated.
+ * The same days are written in the guide's own line under its opening paragraph (the texts
+ * "byline.<page>" in i18n/): change both together. A test compares them.
+ */
+export const GUIDE_DATES = Object.freeze({
+  traveling: { published: '2026-11-04' },
+  'tres-argolas': { published: '2026-12-06' },
+  aad: { published: '2026-12-11' },
+  'rsl-skyhook': { published: '2026-12-12' },
+});
+export const GUIDES = Object.freeze(Object.keys(GUIDE_DATES));
+/** Who writes and reviews the site's content, as the guides say. */
+export const AUTHOR = 'Augusto Ferreira';
 
 /**
  * What the page is, said in the vocabulary search engines read (schema.org, as JSON-LD):
  * the site and who publishes it, the page, where it sits in the site (breadcrumbs: what Google
  * shows in place of the address), and for a guide, the article.
- * Only what the page itself shows: no ratings, dates or prices that a reader cannot see.
+ * Only what the page itself shows: a guide's author and dates are the ones in its own line.
  */
 export function structuredData(page, t) {
   const locale = t.locale;
@@ -331,7 +344,7 @@ export function structuredData(page, t) {
     graph.push({ '@type': 'BreadcrumbList', '@id': `${url}#trail`, itemListElement: trail.map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: pageUrl(p, locale) })) });
   }
   if (GUIDES.includes(page)) {
-    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: title, description, image: [image.url], inLanguage: LOCALES[locale].lang, mainEntityOfPage: { '@id': url }, author: { '@id': `${SITE}#us` }, publisher: { '@id': `${SITE}#us` } });
+    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: title, description, image: [image.url], inLanguage: LOCALES[locale].lang, mainEntityOfPage: { '@id': url }, datePublished: GUIDE_DATES[page].published, dateModified: GUIDE_DATES[page].updated ?? GUIDE_DATES[page].published, author: { '@type': 'Person', name: AUTHOR, url: pageUrl('sobre', locale) }, publisher: { '@id': `${SITE}#us` } });
   }
   return { '@context': 'https://schema.org', '@graph': graph };
 }

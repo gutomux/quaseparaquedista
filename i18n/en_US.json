@@ -175,6 +175,18 @@
       "text": "tap “{button}” and watch what happens to the skydiver.",
       "try": "Try it",
       "close": "Close tip"
+    },
+    "how": {
+      "title": "How body position changes freefall",
+      "p1": "In freefall the air flows past you from below: that is the relative wind. In the box position, hips down and arms and legs symmetrical, it pushes on your body evenly and you fall stable, without moving across the sky. When the position changes, the balance breaks and some movement starts.",
+      "items": {
+        "1": "**Forward**: extend your legs or bring your arms back.",
+        "2": "**Backward**: tuck your legs or reach your arms forward.",
+        "3": "**Faster or slower**: arching more makes you fall faster; arching less puts more area against the air and you fall slower, with less stability.",
+        "4": "**Turns**: dipping a shoulder turns your body that way."
+      },
+      "p2": "The simulator shows each movement on its own and the combinations too. Legs extended with arms forward, for example, cancel out across the sky and slow your fall rate.",
+      "ref": "CBPq: [AFF Handbook](apostila-aff#page=22), PDF pages 22 to 25 (relative wind, box position, back slide and front slide), in Portuguese"
     }
   },
   "nav": {
@@ -298,13 +310,45 @@
       "name": "AFF Handbook – CBPq",
       "title": "AFF Handbook – CBPq",
       "text": "The CBPq AFF course student handbook (in Portuguese).",
-      "source": "Apostila do Aluno – Curso AFF, CBPq (2023)"
+      "source": "Apostila do Aluno – Curso AFF, CBPq (2023)",
+      "about": {
+        "title": "What's in the handbook",
+        "p1": "The student handbook is the CBPq (Brazilian skydiving confederation) material for the AFF (Accelerated Free Fall) course, one of the courses that train skydivers in Brazil. It is in Portuguese, has 78 pages and follows the student from ground school to graduation: students move through seven levels as they learn, not by a fixed number of jumps.",
+        "listTitle": "The subjects, in the order they appear:",
+        "items": {
+          "1": "**Rules**: the license categories (AI, A, B, C and D) and what each one requires, minimum deployment altitudes, maximum wind and wing loading limits.",
+          "2": "**Gear**: the parts of the rig and of the canopy, and the 3-ring release.",
+          "3": "**Freefall**: relative wind, the box position, moving forward and backward, and the hand signals jumpmasters give in freefall.",
+          "4": "**The level I jump**, step by step: aircraft, exit, circle of awareness, practice pulls, wave-off and pull.",
+          "5": "**Canopy**: the canopy check, canopy flight, radio commands and the standard landing pattern.",
+          "6": "**Malfunctions and emergencies**: in the aircraft, in freefall, at pull time, under canopy and on landing, and the emergency procedure.",
+          "7": "**Levels II to VII**: the goals and the sequence of each jump, the 5-second rule and graduation.",
+          "8": "**After graduation**: level VIII (Space Program), freefall maneuvers and the requirements for the A category.",
+          "9": "**Written test**: the questions of the course exam, at the end of the handbook."
+        },
+        "links": "On this site you can see [the parts of a rig in 3D](equipamento), practice the pattern in the [landing pattern simulator](navigation) and body position in the [freefall simulator](freefall), and work out your [wing loading](wingload)."
+      }
     },
     "emergencies": {
       "name": "AFF Emergency Review (2023)",
       "title": "AFF Emergency Review – CBPq",
       "text": "The CBPq AFF course emergency procedures (in Portuguese).",
-      "source": "Emergências – Curso AFF, CBPq (2023)"
+      "source": "Emergências – Curso AFF, CBPq (2023)",
+      "about": {
+        "title": "What's in this review",
+        "p1": "It is the emergencies class of the CBPq AFF course, in 67 slides, in Portuguese, in the order the stages of a jump happen. For each situation it says what the student should do, with photos of each malfunction.",
+        "listTitle": "The stages and the situations in each:",
+        "items": {
+          "1": "**Terms**: emergency, malfunction, nuisance (\"anormalidade\"), functional canopy and IDA (identify, decide, act).",
+          "2": "**Aircraft**: emergency landing, emergency exit and early exit, depending on the altitude, and a premature opening on board.",
+          "3": "**Exit and freefall**: unstable exit, the 5-second rule, losing the jumpmasters, a failed altimeter and an out-of-sequence opening (horseshoe).",
+          "4": "**Pull**: a handle you cannot find or that is hard to pull, and high-speed malfunctions such as a pilot chute in tow.",
+          "5": "**Opening**: bag lock and streamer; the problems you can fix or live with and the malfunctions that call for the emergency procedure; and two canopies out (biplane, side by side and downplane).",
+          "6": "**Under canopy**: collision course, collisions and entanglements.",
+          "7": "**Landing**: landing off the drop zone, a failed radio, and obstacles such as trees and power lines."
+        },
+        "links": "Use this review to remember what your instructor taught you, not to learn on your own. These are CBPq procedures: if you train under USPA, follow your instructor and the SIM, on the [training materials](materiais-instrucao#uspa) page."
+      }
     },
     "videos": {
       "name": "Videos of every AFF level",
@@ -321,7 +365,18 @@
         "7": "AFF Level VII"
       },
       "watch": "Watch on YouTube",
-      "jumpTo": "Jump to level:"
+      "jumpTo": "Jump to level:",
+      "about": "These are the seven AFF course videos published by CBPq, the Brazilian skydiving confederation, one per level, in Portuguese with subtitles. For each level we sum up what the [CBPq AFF handbook](apostila-aff#page=51) asks for on that jump.",
+      "source": "CBPq's YouTube channel",
+      "notes": {
+        "1": "Exit with two jumpmasters. Attention, heading and altitude awareness, three practice pulls, and the pull at 5,500 ft (most schools in Boituva, Brazil, set the pull altitude for AFF students at 6,000 ft).",
+        "2": "Exit with two jumpmasters. A relaxed arch, leg awareness, 90° turns and forward movement.",
+        "3": "Exit with two jumpmasters, who release the student if the body position is right. Holding a heading with no contact and pulling solo. The 5-second rule applies from here on.",
+        "4": "First jump with a single jumpmaster. Starting and stopping 90° turns, using the jumpmaster as a reference.",
+        "5": "360° turns both ways and forward movement to redock on the jumpmaster.",
+        "6": "Solo exit, with no grips. Body control, a back loop and a 3-second delta in a straight line.",
+        "7": "Diving exit. Checking your own gear, a back loop, a 360° turn and a straight separation track."
+      }
     },
     "sim": {
       "name": "Skydiver's Information Manual (SIM) – USPA",
@@ -335,7 +390,13 @@
       "latest": "Latest issue:",
       "open": "Open this issue on the USPA site",
       "all": "See all issues",
-      "hintLink": "Open it on the USPA site."
+      "hintLink": "Open it on the USPA site.",
+      "about": {
+        "title": "What the Skydiver Update is",
+        "p1": "The Skydiver Update is the e-newsletter of USPA (United States Parachute Association). It is short: association notices, safety and training initiatives, events, webinars, and news from competitions and the U.S. Parachute Team.",
+        "p2": "This page always shows the latest issue, checked every day on the USPA site. Past issues are in the USPA archive, under \"See all issues\".",
+        "links": "USPA's full manual, the SIM, is on the [training materials](materiais-instrucao#uspa) page."
+      }
     },
     "downloads": {
       "name": "USPA Downloads",
@@ -506,7 +567,20 @@
       },
       "site": "quaseparaquedista.com.br"
     },
-    "disclaimer": "This tool supports your canopy training, and it is quite simplified. Your instructor may adjust the shape of the pattern, the altitudes or the landmarks for the day's conditions and your drop zone: ALWAYS follow their briefing and guidance."
+    "disclaimer": "This tool supports your canopy training, and it is quite simplified. Your instructor may adjust the shape of the pattern, the altitudes or the landmarks for the day's conditions and your drop zone: ALWAYS follow their briefing and guidance.",
+    "how": {
+      "title": "How the landing pattern works",
+      "p1": "The landing pattern is the path everyone flies so that all canopies land in the same direction without crossing. You read the wind from the windsock and land into it.",
+      "items": {
+        "1": "**Holding area**: where you lose altitude after opening, upwind of the landing area, beyond the target.",
+        "2": "**A (900 ft)**: your pattern-entry point. From A to B you fly the downwind leg, with the wind at your back.",
+        "3": "**B (600 ft)**: a left turn onto the base leg, across the wind, toward C.",
+        "4": "**C (300 ft)**: the last left turn, onto final approach into the wind to the target.",
+        "5": "**Flare**: from about twice your height, held until you touch down."
+      },
+      "p2": "Below 300 ft, make only small corrections: a sharp turn close to the ground makes the canopy dive and speed up. At the end, the simulator gives you a debrief of your flight: the checkpoints, the turns, the flare and the distance from the target.",
+      "ref": "USPA: [Skydiver's Information Manual](https://www.uspa.org/LinkClick.aspx?fileticket=KMkbZSbEhtQ%3d&portalid=0#page=28), PDF page 28"
+    }
   },
   "about": {
     "meta": {
@@ -530,6 +604,15 @@
     "meta": {
       "title": "Wing load",
       "description": "Work out your wing load and see the CBPq limits per category."
+    },
+    "how": {
+      "title": "How wing loading is calculated",
+      "p1": "Wing loading is the weight each square foot of canopy carries: your weight with everything you jump with, in pounds, divided by the size of the canopy, in square feet.",
+      "formula": "**Wing loading = (body weight + gear weight, in kg) × 2.2 ÷ canopy size, in sq ft**",
+      "example": "Example: with a body weight of 80 kg, 12 kg of gear and a 190 sq ft canopy, that is (80 + 12) × 2.2 ÷ 190 = 1.07.",
+      "p2": "Gear weight is everything that jumps with you: the complete rig, with main and reserve canopies, jumpsuit, helmet and anything else you carry.",
+      "p3": "The higher the wing loading, the faster the canopy flies and descends, and the faster it answers your inputs. That is why CBPq, the Brazilian skydiving confederation, limits wing loading for each license category, and asks that every downsize stay within those limits. The limits on this page are CBPq's; other countries have their own.",
+      "ref": "CBPq: [AFF Handbook](apostila-aff#page=17), PDF page 17, \"Wing load/carga alar permitido\" (in Portuguese)"
     }
   },
   "travel": {
@@ -1998,5 +2081,14 @@
       "title": "About us",
       "description": "Who makes QuaseParaquedista: Augusto Ferreira and Kethlyn Karla."
     }
+  },
+  "byline": {
+    "traveling": "By [Augusto Ferreira](sobre) · Published November 4, 2026",
+    "tres-argolas": "By [Augusto Ferreira](sobre) · Published December 6, 2026",
+    "aad": "By [Augusto Ferreira](sobre) · Published December 11, 2026",
+    "rsl-skyhook": "By [Augusto Ferreira](sobre) · Published December 12, 2026"
+  },
+  "more": {
+    "references": "References"
   }
 }

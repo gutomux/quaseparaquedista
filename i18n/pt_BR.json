@@ -175,6 +175,18 @@
       "text": "toque em “{button}” e veja o que acontece com o paraquedista.",
       "try": "Experimentar",
       "close": "Fechar dica"
+    },
+    "how": {
+      "title": "Como a posição do corpo muda a queda livre",
+      "p1": "Em queda livre, o ar passa por você de baixo para cima: é o vento relativo. Na posição box, com o quadril para baixo e braços e pernas simétricos, ele empurra o corpo por igual e você cai estável, sem sair do lugar. Quando a posição muda, o equilíbrio se quebra e algum movimento começa.",
+      "items": {
+        "1": "**Para frente**: esticar as pernas ou levar os braços para trás.",
+        "2": "**Para trás**: dobrar as pernas ou levar os braços à frente.",
+        "3": "**Mais rápido ou mais devagar**: selar mais faz você cair mais rápido; selar menos deixa mais área contra o ar e você cai mais devagar, com menos estabilidade.",
+        "4": "**Curvas**: abaixar um ombro faz o corpo girar para aquele lado."
+      },
+      "p2": "O simulador mostra cada movimento sozinho e também as combinações. Pernas esticadas com braços à frente, por exemplo, se anulam no deslocamento e diminuem a razão de queda.",
+      "ref": "CBPq: [Apostila AFF](apostila-aff#page=22), páginas 22 a 25 do PDF (vento relativo, posição box, back slide e front slide)"
     }
   },
   "nav": {
@@ -298,13 +310,45 @@
       "name": "Apostila AFF – CBPq",
       "title": "Apostila AFF – CBPq",
       "text": "A apostila do aluno do curso AFF, da CBPq.",
-      "source": "Apostila do Aluno – Curso AFF, CBPq (2023)"
+      "source": "Apostila do Aluno – Curso AFF, CBPq (2023)",
+      "about": {
+        "title": "O que tem na apostila",
+        "p1": "A Apostila do Aluno é o material da CBPq para o curso AFF (Accelerated Free Fall), um dos cursos de formação de paraquedistas no Brasil. Ela tem 78 páginas e acompanha o aluno do curso teórico até a graduação: o aluno progride por sete níveis, de acordo com o aprendizado, e não por um número fixo de saltos.",
+        "listTitle": "Os assuntos, na ordem em que aparecem:",
+        "items": {
+          "1": "**Normas**: as categorias (AI, A, B, C e D) e o que é preciso para chegar a cada uma, alturas mínimas de comando, vento máximo permitido e limites de carga alar.",
+          "2": "**Equipamento**: as partes do equipamento e do velame, e o sistema de 3 argolas.",
+          "3": "**Queda livre**: vento relativo, a posição box, deslocamentos para frente e para trás e os sinais que os mestres de salto fazem em queda livre.",
+          "4": "**O salto do nível I**, passo a passo: aeronave, saída, círculo de conscientização, simulações de comando, sinalização e comando.",
+          "5": "**Velame**: check visual e funcional, voo do velame, comandos de rádio e o tráfego padrão para pouso.",
+          "6": "**Panes, anormalidades e emergências**: na aeronave, em queda livre, no comando, na navegação e no pouso, e o procedimento de emergência.",
+          "7": "**Níveis II a VII**: os objetivos e a sequência de cada salto, a regra dos 5 segundos e a graduação.",
+          "8": "**Depois de formado**: o nível VIII (Space Program), manobras em queda livre e os requisitos para a categoria A.",
+          "9": "**Avaliação escrita**: as perguntas da prova do curso, no fim da apostila."
+        },
+        "links": "Aqui no site você pode ver [as partes do equipamento em 3D](equipamento), treinar o circuito no [simulador de navegação](navigation), a posição do corpo no [simulador de queda livre](freefall) e calcular a sua [carga alar](wingload)."
+      }
     },
     "emergencies": {
       "name": "Revisão de Emergências AFF (2023)",
       "title": "Revisão de Emergências AFF – CBPq",
       "text": "Os procedimentos de emergência do curso AFF, da CBPq.",
-      "source": "Emergências – Curso AFF, CBPq (2023)"
+      "source": "Emergências – Curso AFF, CBPq (2023)",
+      "about": {
+        "title": "O que tem nesta revisão",
+        "p1": "É a aula de emergências do curso AFF da CBPq, em 67 slides, na ordem em que as etapas de um salto acontecem. Para cada situação, ela diz o que o aluno deve fazer, com fotos de cada pane.",
+        "listTitle": "As etapas e as situações de cada uma:",
+        "items": {
+          "1": "**Termos**: emergência, pane, anormalidade, velame funcional e IDA (identificar, decidir, agir).",
+          "2": "**Aeronave**: pouso de emergência, saída de emergência e saída antecipada, conforme a altura, e abertura prematura a bordo.",
+          "3": "**Saída e queda livre**: saída instável, a regra dos 5 segundos, perda dos mestres de salto, altímetro em pane e abertura fora de sequência (ferradura).",
+          "4": "**Comando**: punho que você não acha ou que está duro, e as panes de alta velocidade, como o pilot chute in tow.",
+          "5": "**Abertura**: bag lock, charuto e streamer; as anormalidades que dá para resolver ou conviver e as panes que exigem o procedimento de emergência; e dois velames abertos (biplano, side by side e down plane).",
+          "6": "**Navegação**: rota de colisão, colisão e entrelaçamento.",
+          "7": "**Pouso**: pouso fora da área, rádio em pane e obstáculos, como árvores e fios elétricos."
+        },
+        "links": "Use esta revisão para lembrar o que o seu instrutor ensinou, não para aprender sozinho. O texto completo de cada procedimento está na [Apostila AFF](apostila-aff#page=39), a partir da página 39 do PDF."
+      }
     },
     "videos": {
       "name": "Vídeos de todos os níveis do curso AFF",
@@ -321,7 +365,18 @@
         "7": "AFF Nível VII"
       },
       "watch": "Assistir no YouTube",
-      "jumpTo": "Ir para o nível:"
+      "jumpTo": "Ir para o nível:",
+      "about": "São os sete vídeos do curso AFF publicados pela CBPq, legendados, um para cada nível. Em cada nível, resumimos o que a [Apostila AFF](apostila-aff#page=51) pede naquele salto.",
+      "source": "Canal da CBPq no YouTube",
+      "notes": {
+        "1": "Saída com dois mestres de salto. Atenção, consciência de referência e de altura, três simulações de comando e o comando a 5.500 pés (a maioria das escolas de Boituva usa 6.000 pés como altura de comando para alunos do AFF).",
+        "2": "Saída com dois mestres de salto. Posição selada e relaxada, consciência das pernas, curvas de 90° e movimento à frente.",
+        "3": "Saída com dois mestres de salto, que soltam o aluno se a posição estiver correta. Manter a referência sem contato e comandar sozinho. A partir daqui vale a regra dos 5 segundos.",
+        "4": "Primeiro salto com um só mestre de salto. Iniciar e parar curvas de 90°, usando o mestre de salto como referência.",
+        "5": "Curvas de 360° para os dois lados e movimento de aproximação até o regripe do mestre de salto.",
+        "6": "Saída solo, sem gripes. Controle do corpo, back looping e um delta de 3 segundos em linha reta.",
+        "7": "Saída de mergulho. Checar o próprio equipamento, back looping, curva de 360° e track de separação em linha reta."
+      }
     },
     "sim": {
       "name": "Skydiver's Information Manual (SIM) – USPA",
@@ -335,7 +390,13 @@
       "latest": "Edição mais recente:",
       "open": "Abrir esta edição no site da USPA",
       "all": "Ver todas as edições",
-      "hintLink": "Abra no site da USPA."
+      "hintLink": "Abra no site da USPA.",
+      "about": {
+        "title": "O que é o Skydiver Update",
+        "p1": "O Skydiver Update é o informativo por e-mail da USPA (United States Parachute Association). É curto e em inglês: traz avisos da associação, iniciativas de segurança e treinamento, eventos, webinars e notícias das competições e da seleção americana.",
+        "p2": "Esta página mostra sempre a edição mais recente, conferida todos os dias no site da USPA. As edições anteriores ficam no arquivo da USPA, no botão \"Ver todas as edições\".",
+        "links": "O manual completo da USPA, o SIM, está na página de [materiais de instrução](materiais-instrucao#uspa)."
+      }
     },
     "downloads": {
       "name": "Downloads da USPA",
@@ -506,7 +567,20 @@
       },
       "site": "quaseparaquedista.com.br"
     },
-    "disclaimer": "Essa ferramenta é um apoio ao seu curso de navegação, bastante simplificada. Siga SEMPRE o briefing e as orientações do seu instrutor de área de salto."
+    "disclaimer": "Essa ferramenta é um apoio ao seu curso de navegação, bastante simplificada. Siga SEMPRE o briefing e as orientações do seu instrutor de área de salto.",
+    "how": {
+      "title": "Como é o circuito de pouso",
+      "p1": "O circuito de pouso é o caminho que todos fazem para pousar no mesmo sentido, sem se cruzar. A seta no chão mostra a direção do pouso; se ela e a biruta discordarem, siga a seta.",
+      "items": {
+        "1": "**Área de espera**: onde você perde altura depois da abertura, na direção para onde a seta aponta, depois do alvo.",
+        "2": "**Ponto A (1.000 pés)**: o começo do circuito. Do A ao B você voa com vento de cauda.",
+        "3": "**Ponto B (600 pés)**: curva à esquerda e voo com vento de través até o C.",
+        "4": "**Ponto C (300 pés)**: a última curva à esquerda, para a reta final contra o vento até o alvo.",
+        "5": "**Flare**: perto de 6 a 7 pés, mantido até tocar o chão."
+      },
+      "p2": "Abaixo de 300 pés, só pequenas correções: uma curva forte perto do chão faz o velame mergulhar e acelerar. No fim, o simulador mostra um relatório do seu voo, com os pontos, as curvas, o flare e a distância do alvo.",
+      "ref": "CBPq: [Apostila AFF](apostila-aff#page=36), páginas 36 e 37 do PDF, \"Tráfego padrão para pouso\""
+    }
   },
   "about": {
     "meta": {
@@ -530,6 +604,15 @@
     "meta": {
       "title": "Carga alar",
       "description": "Calcule a sua carga alar e veja os limites da CBPq por categoria."
+    },
+    "how": {
+      "title": "Como a carga alar é calculada",
+      "p1": "Carga alar (wing load) é o peso que cada pé quadrado do velame carrega: o seu peso com tudo o que você leva no salto, em libras, dividido pelo tamanho do velame, em pés quadrados.",
+      "formula": "**Carga alar = (peso corporal + peso do equipamento, em kg) × 2,2 ÷ tamanho do velame, em pés²**",
+      "example": "Exemplo: com 80 kg de peso corporal, 12 kg de equipamento e um velame de 190 pés², a conta é (80 + 12) × 2,2 ÷ 190 = 1,07.",
+      "p2": "No peso do equipamento entra tudo o que salta com você: o equipamento completo, com os velames principal e reserva, o macacão, o capacete e o que mais você levar.",
+      "p3": "Quanto maior a carga alar, mais rápido o velame voa e desce, e mais rápido ele responde aos comandos. Por isso a CBPq limita a carga alar em cada categoria, e pede que toda redução de velame fique dentro desses limites.",
+      "ref": "CBPq: [Apostila AFF](apostila-aff#page=17), página 17 do PDF, \"Wing load/carga alar permitido\""
     }
   },
   "travel": {
@@ -1998,5 +2081,14 @@
       "title": "Sobre nós",
       "description": "Quem faz o QuaseParaquedista: Augusto Ferreira e Kethlyn Karla."
     }
+  },
+  "byline": {
+    "traveling": "Por [Augusto Ferreira](sobre) · Publicado em 4 de novembro de 2026",
+    "tres-argolas": "Por [Augusto Ferreira](sobre) · Publicado em 6 de dezembro de 2026",
+    "aad": "Por [Augusto Ferreira](sobre) · Publicado em 11 de dezembro de 2026",
+    "rsl-skyhook": "Por [Augusto Ferreira](sobre) · Publicado em 12 de dezembro de 2026"
+  },
+  "more": {
+    "references": "Referências"
   }
 }

@@ -124,6 +124,7 @@
   .ff-layout{order:1}
   .ff-caption{display:none}
   .ff-main > .intro{order:2;margin:1.25rem 0 0}
+  .ff-main > .more{order:3}
 }
 @media (max-width:899px) and (orientation:portrait) and (min-height:560px){
   .ff-stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:4;box-shadow:0 10px 24px -18px rgba(10,37,64,.6)}
