@@ -1975,7 +1975,7 @@
       },
       "reservePin": {
         "name": "Pino do reserva",
-        "text": "Um pino reto, com uma argola em cima, na ponta do cabo do punho do reserva. Mantém fechada a parte do reserva, em cima no container. Sai quando você puxa o punho do reserva, ou quando o RSL puxa."
+        "text": "Um pino reto, com uma argola em cima, na ponta do cabo do punho do reserva (de metal). Mantém fechada a parte do reserva, em cima no container. Sai quando você puxa o punho do reserva (de metal), ou quando o RSL puxa."
       },
       "reserveLoop": {
         "name": "Loop do reserva",
