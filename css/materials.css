@@ -74,12 +74,3 @@
 /* What the videos are, and what each level's jump asks for. */
 .mat-about{margin:-1rem 0 1.5rem;max-width:40rem}
 .mat-note{margin:-.25rem 0 .75rem;color:var(--ink-soft);max-width:40rem}
-
-/* A video before it is played: its picture, with a play button over it. */
-.mat-video-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
-.mat-video-play img{display:block;width:100%;height:100%;object-fit:cover}
-.mat-video-icon{position:absolute;left:50%;top:50%;width:4.5rem;height:4.5rem;transform:translate(-50%,-50%);border-radius:50%;background:var(--accent);box-shadow:0 8px 24px -8px rgba(0,0,0,.8)}
-.mat-video-icon::before{content:"";position:absolute;left:54%;top:50%;width:1.5rem;height:1.7rem;transform:translate(-50%,-50%);background:var(--on-accent);clip-path:polygon(0 0,100% 50%,0 100%)}
-.mat-video-play:hover .mat-video-icon{transform:translate(-50%,-50%) scale(1.08)}
-.mat-video-play:focus-visible{outline:4px solid var(--focus);outline-offset:-4px}
-@media (prefers-reduced-motion:no-preference){.mat-video-icon{transition:transform .15s}}

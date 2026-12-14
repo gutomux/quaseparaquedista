@@ -955,7 +955,8 @@
       "video": {
         "title": "Veja em câmera lenta",
         "text": "Uma desconexão em velocidade normal e depois 20 vezes mais lenta. Repare como as argolas se soltam uma depois da outra.",
-        "frame": "Vídeo: demonstração de um sistema de 3 argolas se soltando, em câmera lenta (Armadillo Aerospace)"
+        "frame": "Vídeo: demonstração de um sistema de 3 argolas se soltando, em câmera lenta (Armadillo Aerospace)",
+        "play": "Dê play para ver o sistema de 3 argolas em camera lenta"
       },
       "diagram": {
         "legend": "Nos desenhos, o sistema visto de lado, com a frente à direita: cada argola vira uma barrinha, e as argolas média e pequena ficam apoiadas na argola de baixo, como gangorras em pé. Os números são de um paraquedista de 90 kg voando, com 45 kgf em cada tirante. Em azul, a força que chega; em vermelho, quem segura.",
@@ -1330,13 +1331,13 @@
       "description": "O que são o RSL, o Collins e o Skyhook (MARD), como surgiram, a diferença entre RSL sozinho e RSL com Skyhook, como reconhecer cada um no equipamento e quando desativar o RSL."
     },
     "heading": "RSL, Collins e Skyhook",
-    "intro": "Quando você desconecta um principal com pane, quem abre o reserva? Você, puxando o punho de metal. E, se o seu equipamento tiver, uma fita que liga o principal ao pino do reserva: o RSL. O Collins e o Skyhook vieram depois, para resolver o que o RSL sozinho não resolvia. Aqui você vê o que cada um faz, como surgiram, como reconhecer cada um no equipamento e quando desativar o RSL.",
+    "intro": "Quando você desconecta um principal com pane, quem abre o reserva? Você, puxando o punho do reserva (de metal). E, se o seu equipamento tiver, uma fita que liga o principal ao pino do reserva: o RSL. O Collins e o Skyhook vieram depois, para resolver o que o RSL sozinho não resolvia. Aqui você vê o que cada um faz, como surgiram, como reconhecer cada um no equipamento e quando desativar o RSL.",
     "summary": {
       "title": "Resumo rápido",
       "1": "O **RSL** liga um tirante do principal ao pino do reserva: quando o principal vai embora, ele **puxa o pino**, e o reserva começa a abrir.",
       "2": "O **Collins** solta o outro tirante se só o tirante do RSL sair, para o reserva **nunca abrir com o principal preso**. O **Skyhook** usa o principal que vai embora para **tirar o reserva da bolsa em meio segundo**.",
       "3": "No Brasil, o RSL é **obrigatório para alunos e no salto duplo** e recomendado para todos (CBPq).",
-      "4": "São só seguranças a mais: depois de desconectar, **puxe sempre o punho do reserva**."
+      "4": "São só seguranças a mais: depois de desconectar, **puxe sempre o punho do reserva (de metal)**."
     },
     "toc": {
       "title": "Nesta página",
@@ -1368,7 +1369,7 @@
       },
       "where": "**Onde fica.** O RSL vai preso num tirante do principal por um mosquetão, junto do sistema de 3 argolas: no tirante direito no Vector e no Infinity, no esquerdo em alguns outros equipamentos (CBPq). O mosquetão tem um desconector, que solta o RSL do tirante: no Vector, uma alça amarela. Do tirante, a fita corre por dentro do equipamento, por cima do ombro, e aparece na borda de cima do container, onde a ponta dela vem amarrada na argola do pino do reserva. Veja no [Equipamento em 3D](equipamento#rsl) e, mais abaixo, [como reconhecer cada peça](#diferenca).",
       "mard": "**MARD é o tipo; Skyhook é a marca.** O Skyhook, da UPT (fabricante do Vector), foi o primeiro MARD, e o nome virou sinônimo. O Javelin, da Sun Path, usa o próprio Skyhook, licenciado, e o Icon, da Aerodyne, o oferece como opção. Outros fabricantes têm os seus: Ace (Peregrine, Glide), Air Anchor (Strong), Boost (Sunrise, Wings), Mojo (Rigging Innovations, Curv), Trap (Mirage), AeroMARD (Aerodyne, Icon V) e o MARD da Velocity (Infinity). Cada um funciona de um jeito um pouco diferente: confira o manual do seu equipamento. Nesta página, o exemplo é o Skyhook.",
-      "backup": "**São só seguranças a mais.** Depois de desconectar, puxe sempre o punho do reserva, como no procedimento de emergência da CBPq: punho vermelho, depois punho de metal. O RSL e o DAA existem para filtrar possíveis falhas do paraquedista e, nas palavras da CBPq, \"não devem substituir os procedimentos corretos\"."
+      "backup": "**São só seguranças a mais.** Depois de desconectar, puxe sempre o punho do reserva (de metal), como no procedimento de emergência da CBPq: punho vermelho, depois punho do reserva (de metal). O RSL e o DAA existem para filtrar possíveis falhas do paraquedista e, nas palavras da CBPq, \"não devem substituir os procedimentos corretos\"."
     },
     "history": {
       "title": "Como surgiram",
@@ -1407,7 +1408,7 @@
         "tweaks": {
           "year": "2009 a 2014",
           "title": "Ajustes",
-          "text": "A UPT redesenha a alça do Collins no Vector 3, que vira uma peça separada, e a Sun Path faz o mesmo no Javelin. Em 2011, as instruções da UPT já falam do Skyhook II: azul, com tampas transparentes e lacrado com linha vermelha."
+          "text": "A UPT redesenha o loop do Collins no Vector 3, que vira uma peça separada, e a Sun Path faz o mesmo no Javelin. Em 2011, as instruções da UPT já falam do Skyhook II: azul, com tampas transparentes e lacrado com linha vermelha."
         },
         "others": {
           "year": "2018",
@@ -1449,7 +1450,7 @@
       "fast": "**Quanto tempo se ganha.** Com o Skyhook, a bolsa do reserva (freebag) sai em 0,2 s, as linhas esticam em 0,4 s e o reserva está fora da bolsa em 0,5 s: 3 a 4 vezes mais rápido que o pilotinho sozinho, segundo a UPT. Comparado a um RSL comum, um MARD economiza uns {{50-100 ft|15-30 m}} (USPA). Sem RSL, quem tenta se estabilizar antes de puxar o reserva cai uns {{400-500 ft|120-150 m}} nisso (UPT), e depois de uma desconexão você pode levar até {{1000 ft|300 m}} para parar de girar (USPA).",
       "aad": "**E o DAA?** Um completa o outro. Depois de uma desconexão baixa, o DAA pode demorar a disparar, porque precisa que você esteja caindo rápido; o RSL age na hora em que o principal sai (FAA). Veja o [guia do DAA](aad).",
       "brazil": "**No Brasil.** O Código Esportivo da CBPq exige o RSL (Stevens) nos equipamentos de salto duplo e para alunos em instrução, e o recomenda para todas as outras categorias (Art. 75). Equipamentos de aluno precisam de um (Arts. 104 e 126), os de salto duplo também (Art. 218), e quem salta de *wingsuit* precisa de RSL e de conduítes rígidos (*hard housing*) no desconector (Art. 316).",
-      "usa": "**Nos EUA.** A USPA exige o RSL para alunos até a licença A e recomenda a todos um RSL, de preferência com MARD; a possível exceção é quem faz TRV (trabalho relativo de velames). Para freefly, câmera, *wingsuit*, saltos de movimento e de demonstração, recomenda RSL com MARD."
+      "usa": "**Nos EUA.** A USPA exige o RSL para alunos até a licença A e recomenda a todos um RSL, de preferência com MARD; a possível exceção é quem faz TRV (trabalho relativo de velames). Para freefly, câmera, *wingsuit*, saltos de deslocamento e de demonstração, recomenda RSL com MARD."
     },
     "how": {
       "title": "Como funciona",
@@ -1459,7 +1460,7 @@
         "2": "**O principal vai embora**, e o tirante do RSL puxa a fita.",
         "3": "**A fita puxa o pino do reserva**, e as abas se abrem.",
         "4": "**O reserva sai.** Só com RSL, quem tira o reserva é o pilotinho de mola, que precisa pegar ar. Com Skyhook, o principal que vai embora puxa a bolsa do reserva (freebag) para fora (veja [a diferença](#diferenca)).",
-        "5": "**Você puxa o punho de metal mesmo assim.** Se o RSL já abriu o reserva, não atrapalha; se não abriu, é o que abre."
+        "5": "**Você puxa o punho do reserva (de metal) mesmo assim.** Se o RSL já abriu o reserva, não atrapalha; se não abriu, é o que abre."
       },
       "collins": {
         "title": "E se só um tirante soltar?",
@@ -1467,7 +1468,7 @@
       },
       "total": {
         "title": "E numa pane total?",
-        "text": "Se nada saiu, o principal continua no container, e os tirantes não têm para onde ir: o RSL não puxa nada. Só o punho de metal abre o reserva. Com Skyhook, o pilotinho do reserva sai normalmente e, depois de andar uns {{5 ft|1.5 m}}, a bridle se solta sozinha da fita do Skyhook. \"É como uma corrida\", diz a UPT: quem se afasta mais rápido, o principal ou o pilotinho, comanda a abertura."
+        "text": "Se nada saiu, o principal continua no container, e os tirantes não têm para onde ir: o RSL não puxa nada. Só o punho do reserva (de metal) abre o reserva. Com Skyhook, o pilotinho do reserva sai normalmente e, depois de andar uns {{5 ft|1.5 m}}, a bridle se solta sozinha da fita do Skyhook. \"É como uma corrida\", diz a UPT: quem se afasta mais rápido, o principal ou o pilotinho, comanda a abertura."
       },
       "horseshoe": {
         "title": "E se o principal ficar preso em você?",
@@ -1504,58 +1505,58 @@
       "steps": {
         "malfunction": "Principal com pane. Você puxa o punho vermelho.",
         "leftFirst": "O tirante esquerdo solta primeiro. O do RSL sai um instante depois, porque o cabo dele é mais comprido.",
-        "leftFirstCollins": "O tirante esquerdo solta primeiro, e o cabo dele sai da alça do Collins, que fica vazia. O tirante do RSL sai um instante depois, porque o cabo dele é mais comprido.",
+        "leftFirstCollins": "O tirante esquerdo solta primeiro, e o cabo dele sai do loop do Collins, que fica vazio. O tirante do RSL sai um instante depois, porque o cabo dele é mais comprido.",
         "noRslGone": "Os dois tirantes soltam, e o principal vai embora. Sem RSL, nada liga o principal ao reserva: o reserva continua fechado.",
-        "freefallPull": "Você cai em queda livre até puxar o punho de metal. Quem tenta se estabilizar antes de puxar cai uns {{400-500 ft|120-150 m}} nisso (UPT).",
-        "pinByHandle": "O punho de metal tira o pino, e o pilotinho de mola salta.",
+        "freefallPull": "Você cai em queda livre até puxar o punho do reserva (de metal). Quem tenta se estabilizar antes de puxar cai uns {{400-500 ft|120-150 m}} nisso (UPT).",
+        "pinByHandle": "O punho do reserva (de metal) tira o pino, e o pilotinho de mola salta.",
         "rslPin": "O principal vai embora e puxa o RSL: o pino do reserva sai, e as abas se abrem.",
         "pcJumps": "O pilotinho de mola salta. Ele precisa pegar ar, fora do vácuo das suas costas.",
         "pcLines": "O pilotinho puxa a bolsa, e as linhas esticam: 3 a 4 vezes mais devagar que com o Skyhook (UPT).",
         "pcLinesPlain": "O pilotinho puxa a bolsa, e as linhas esticam.",
-        "openPull": "O reserva abre. E você puxa o punho de metal mesmo assim.",
+        "openPull": "O reserva abre. E você puxa o punho do reserva (de metal) mesmo assim.",
         "open": "O reserva abre.",
         "skyhookPin": "O principal vai embora e puxa o RSL: o pino sai e, pela fita vermelha, o gancho puxa a bridle do reserva.",
-        "skyhookBag": "O principal que vai embora arranca a bolsa do reserva (freebag): 0,2 s (UPT).",
+        "skyhookBag": "O principal que vai embora puxa a bolsa do reserva (freebag): 0,2 s (UPT).",
         "skyhookLines": "As linhas esticam: 0,4 s (UPT).",
         "skyhookOut": "O reserva sai da bolsa: 0,5 s (UPT). E não abre mais forte por isso: você não estava na velocidade de queda livre.",
-        "skyhookOpen": "O reserva abre, e o principal vai embora levando a bolsa vazia e o pilotinho. E você puxa o punho de metal mesmo assim.",
+        "skyhookOpen": "O reserva abre, e o principal vai embora levando a bolsa vazia e o pilotinho. E você puxa o punho do reserva (de metal) mesmo assim.",
         "oneRiser": "O tirante do RSL (aqui, o direito) solta antes do outro: o principal fica preso só pelo tirante esquerdo.",
         "oneRiserNone": "Sem RSL, o reserva continua fechado. É uma pane: você puxa o punho vermelho, o tirante esquerdo solta e o principal vai embora.",
         "oneRiserRslPin": "O tirante que saiu puxa o RSL, e o pino do reserva sai, com o principal ainda preso pelo tirante esquerdo.",
         "oneRiserTangle": "O pilotinho do reserva salta perto do principal, que continua preso a você: os dois podem se enrolar (FAA).",
-        "collinsPulls": "O tirante que saiu puxa o RSL. A outra ponta dele, a alça do Collins, puxa o cabo do tirante esquerdo para fora.",
+        "collinsPulls": "O tirante que saiu puxa o RSL. A outra ponta dele, o loop do Collins, puxa o cabo do tirante esquerdo para fora.",
         "collinsReleases": "O tirante esquerdo solta, e o principal vai embora inteiro, puxando o RSL.",
         "collinsPin": "Só então o pino do reserva sai, e o pilotinho de mola salta, longe do principal.",
-        "collinsSkyhook": "Só então o pino sai, e o principal arranca a bolsa do reserva (freebag), como numa desconexão normal com Skyhook.",
+        "collinsSkyhook": "Só então o pino sai, e o principal puxa a bolsa do reserva (freebag), como numa desconexão normal com Skyhook.",
         "collinsSkyhookLines": "As linhas esticam, puxadas pelo principal.",
         "totalNothing": "Você comandou, mas nada saiu: o principal continua no container, e você continua em queda livre.",
         "totalCutaway": "Você faz o procedimento de emergência: punho vermelho primeiro. Os tirantes soltam, mas o principal continua guardado: não há nada indo embora para puxar o RSL.",
         "totalCutawayNone": "Você faz o procedimento de emergência: punho vermelho primeiro. Os tirantes soltam, mas o principal continua guardado.",
-        "totalPin": "Depois, o punho de metal: o pino sai, e o pilotinho de mola salta.",
-        "totalHooked": "Depois, o punho de metal: o pino sai, e o pilotinho salta e puxa a bridle, ainda presa à fita do Skyhook.",
+        "totalPin": "Depois, o punho do reserva (de metal): o pino sai, e o pilotinho de mola salta.",
+        "totalHooked": "Depois, o punho do reserva (de metal): o pino sai, e o pilotinho salta e puxa a bridle, ainda presa à fita do Skyhook.",
         "totalRelease": "Depois de uns {{5 ft|1.5 m}}, a bridle se solta da fita do Skyhook. Como o principal não foi a lugar nenhum, o pilotinho \"ganhou a corrida\" (UPT).",
-        "totalOpen": "O reserva abre, pelo punho de metal."
+        "totalOpen": "O reserva abre, pelo punho do reserva (de metal)."
       },
       "verdict": {
         "none": {
           "normal": "O reserva dependeu só de você.",
           "oneRiser": "Nada abriu sozinho: o procedimento todo foi com você.",
-          "total": "Só o punho de metal abriu o reserva."
+          "total": "Só o punho do reserva (de metal) abriu o reserva."
         },
         "rsl": {
           "normal": "O reserva abriu sozinho, logo que o principal saiu.",
           "oneRiser": "Perigo: o reserva abriu com o principal ainda preso por um tirante. É para isso que existe o Collins.",
-          "total": "O RSL não fez nada: numa pane total, só o punho de metal abre o reserva."
+          "total": "O RSL não fez nada: numa pane total, só o punho do reserva (de metal) abre o reserva."
         },
         "collins": {
           "normal": "O reserva abriu sozinho, logo que o principal saiu. O Collins não precisou agir.",
           "oneRiser": "O Collins soltou o outro tirante antes: o reserva abriu longe do principal.",
-          "total": "O RSL e o Collins não fizeram nada: numa pane total, só o punho de metal abre o reserva."
+          "total": "O RSL e o Collins não fizeram nada: numa pane total, só o punho do reserva (de metal) abre o reserva."
         },
         "skyhook": {
           "normal": "O reserva saiu da bolsa em 0,5 s, puxado pelo próprio principal.",
           "oneRiser": "O Collins soltou o outro tirante, e o principal tirou o reserva da bolsa: rápido, e sem o principal preso a você.",
-          "total": "O Skyhook se soltou sozinho e não atrapalhou: só o punho de metal abre o reserva."
+          "total": "O Skyhook se soltou sozinho e não atrapalhou: só o punho do reserva (de metal) abre o reserva."
         }
       },
       "note": "Desenhos esquemáticos, vistos de trás: o seu lado direito fica à direita. Os tempos são os da UPT para o Skyhook; os outros passos não têm tempo medido."
@@ -1596,8 +1597,8 @@
             "1": "**①** O **mosquetão do RSL** no tirante, com o desconector (no Vector, a alça amarela)",
             "2": "**②** A **fita do RSL**, que vem do tirante por dentro do equipamento e aparece na borda de cima do container",
             "3": "**③** A **ponta do RSL** na argola do pino do reserva",
-            "4": "**④** O **cabo do punho de metal**, chegando ao pino pelo ombro esquerdo (não confunda com o RSL)",
-            "5": "**⑤** A **alça amarela do Collins**, junto do ombro esquerdo, com o cabo de desconexão do tirante esquerdo passando por dentro",
+            "4": "**④** O **cabo do punho do reserva (de metal)**, chegando ao pino pelo ombro esquerdo (não confunda com o RSL)",
+            "5": "**⑤** O **loop amarelo do Collins**, junto do ombro esquerdo, com o cabo de desconexão do tirante esquerdo passando por dentro",
             "6": "**⑥** A **fita vermelha do Skyhook**, saindo do RSL junto do pino e entrando no reserva",
             "7": "**⑦** Por dentro, só o rigger vê: o **gancho do Skyhook** na bridle"
           }
@@ -1614,7 +1615,7 @@
           "pin": "pino do reserva",
           "pc": "pilotinho de mola",
           "bridle": "bridle",
-          "bag": "bolsa do reserva",
+          "bag": "bolsa (freebag)",
           "bagNote": "(freebag)",
           "lanyard": "fita vermelha",
           "hook": "gancho (Skyhook)"
@@ -1645,7 +1646,7 @@
         "skyhook": {
           "1": "Principal com pane: punho vermelho.",
           "2": "O principal puxa o pino e, pela fita vermelha, a bridle.",
-          "3": "O principal arranca a bolsa: 0,2 s.",
+          "3": "O principal puxa a bolsa: 0,2 s.",
           "4": "As linhas esticam: 0,4 s.",
           "5": "O reserva sai da bolsa: 0,5 s (UPT)."
         }
@@ -1696,7 +1697,7 @@
           },
           "total": {
             "what": "Numa pane total",
-            "rsl": "Não faz nada: puxe o punho de metal",
+            "rsl": "Não faz nada: puxe o punho do reserva (de metal)",
             "skyhook": "Não faz nada: o gancho solta a bridle depois de uns {{5 ft|1.5 m}} (UPT)"
           },
           "disconnect": {
@@ -1705,7 +1706,7 @@
             "skyhook": "O mesmo desconector desativa o RSL, o Collins e o Skyhook (UPT)"
           },
           "handle": {
-            "what": "Puxar o punho de metal?",
+            "what": "Puxar o punho do reserva (de metal)?",
             "rsl": "**Sempre**",
             "skyhook": "**Sempre**"
           }
@@ -1763,7 +1764,7 @@
         "title": "Na checagem",
         "1": "RSL **conectado e com o caminho certo** (USPA), do mosquetão até o pino do reserva, sem passar por dentro de nada. Um paraquedista fez 75 saltos com o RSL passando por dentro da argola grande das 3 argolas: numa desconexão, ele podia segurar o principal e, com MARD, até impedir o reserva de sair (USPA, 2020).",
         "2": "A fita **no lugar**, nunca enfiada entre o ombro e o harness, onde pode enroscar e abrir o reserva sem querer (USPA, 2019).",
-        "3": "No *pin check*, a ponta do RSL no pino do reserva (veja [como reconhecer](#diferenca))."
+        "3": "Na checagem dos pinos, a ponta do RSL no pino do reserva (veja [como reconhecer](#diferenca))."
       },
       "care": {
         "title": "Cuidados",
@@ -1774,7 +1775,7 @@
         "title": "O que ele não faz",
         "total": {
           "title": "Pane total",
-          "text": "Se o principal não saiu, o RSL não tem o que puxar: só o punho de metal abre o reserva."
+          "text": "Se o principal não saiu, o RSL não tem o que puxar: só o punho do reserva (de metal) abre o reserva."
         },
         "noCutaway": {
           "title": "Reserva sem desconectar",
@@ -1793,10 +1794,10 @@
         "title": "Mitos",
         "1": "**\"RSL é coisa de aluno.\"** Errado: todo ano, os números mostram paraquedistas experientes que poderiam ter evitado a morte com um RSL ou MARD (USPA, 2018).",
         "2": "**\"Com MARD, o reserva abre mais forte.\"** Não: o principal ainda estava freando você, e você não está na velocidade de queda livre (UPT; USPA).",
-        "3": "**\"Numa pane girando, melhor se estabilizar antes de abrir o reserva.\"** O enrosco que isso tenta evitar é raro, e os números mostram muitas vidas salvas pelo RSL (FAA). A USPA conhece um só caso fatal, fora dos EUA, de um reserva aberto por MARD que saiu com linhas torcidas; em geral, eles saem limpos, mesmo de giros violentos.",
+        "3": "**\"Numa pane girando, melhor se estabilizar antes de abrir o reserva.\"** O enrosco que isso tenta evitar é raro, e os números mostram muitas vidas salvas pelo RSL (FAA). A USPA conhece um só caso fatal, fora dos EUA, de um reserva aberto por MARD que saiu com twist; em geral, eles saem limpos, mesmo de giros violentos.",
         "4": "**\"Câmera e RSL não combinam.\"** \"Não há dados reais que sustentem isso\" (USPA, 2017)."
       },
-      "last": "**É a segunda linha de defesa.** A primeira é você: comandar na altitude certa, decidir cedo e fazer o procedimento de emergência inteiro, punho vermelho e punho de metal."
+      "last": "**É a segunda linha de defesa.** A primeira é você: comandar na altitude certa, decidir cedo e fazer o procedimento de emergência inteiro, punho vermelho e punho do reserva (de metal)."
     },
     "sources": {
       "title": "Fontes",

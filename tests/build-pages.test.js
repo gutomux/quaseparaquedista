@@ -358,3 +358,19 @@ test('fonts: no page waits for the list of fonts before showing its text', () =>
     assert.ok(html.includes(`<noscript>${links[1]}</noscript>`), `${path}: and still loaded without scripts`);
   }
 });
+
+test('freefall simulator: the first screen\'s texts are in the page, and the script keeps them instead of drawing them again', () => {
+  for (const [file, neutral, still] of [['freefall.html', 'Posição neutra (box)', 'Neutro'], ['en/freefall-simulator.html', t('en_US')('freefall.explain.neutral').slice(0, 16), t('en_US')('freefall.status.move.still')]]) {
+    const html = read(file);
+    assert.ok(html.includes(`<div id="ff-strip" class="ff-strip" aria-live="polite"><p data-i18n="freefall.explain.neutral">${neutral}`), `${file}: the strip`);
+    assert.ok(html.includes(`<div class="ff-caption" id="caption" aria-live="polite"><p data-i18n="freefall.explain.neutral">${neutral}`), `${file}: the caption`);
+    assert.ok(html.includes(`<strong id="movement" data-i18n="freefall.status.move.still">${still}</strong>`), `${file}: the readout`);
+  }
+  const view = read('js/freefall/view.js');
+  assert.match(view, /if \(!same\) this\.caption\.replaceChildren/);
+  assert.match(view, /if \(line\.textContent === text\) return;/);
+  // The text the page arrives with is not faded in (a text that starts invisible counts as arriving late).
+  assert.match(read('css/freefall.css'), /\.ff-strip p\.is-new\{animation:ff-strip-in/);
+  assert.doesNotMatch(read('css/freefall.css'), /\.ff-strip p\{animation/);
+  assert.match(view, /if \(this\.status\.textContent !== status\) this\.status\.textContent = status/);
+});

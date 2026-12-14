@@ -42,7 +42,8 @@
 .ff-strip p{margin:0}
 /* A combination's result: highlighted like the caption's note, its text kept regular so it fits. */
 .ff-strip.is-combo{background:var(--mark)}
-@media (prefers-reduced-motion:no-preference){.ff-strip p{animation:ff-strip-in .3s ease-out}}
+/* Only a text the script has just written comes in softly: the one the page arrives with is there from the first moment. */
+@media (prefers-reduced-motion:no-preference){.ff-strip p.is-new{animation:ff-strip-in .3s ease-out}}
 @keyframes ff-strip-in{from{opacity:0;transform:translateY(4px)}}
 @media (max-width:400px){.ff-strip{font-size:.86rem}}
 @media (max-width:340px){.ff-strip{min-height:calc(5 * 1.35em + 1.2rem + 1px)}}

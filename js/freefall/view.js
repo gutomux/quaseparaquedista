@@ -133,14 +133,19 @@ export class FreefallView {
       : [this.t('freefall.explain.neutral')];
     const paragraphs = lines.map((text) => el('p', '', text));
     if (combo) paragraphs.push(el('p', 'ff-combo', this.t(`freefall.combos.${combo}`)));
-    this.caption.replaceChildren(...paragraphs);
+    // Nothing is redrawn while the text is the one already there: the page comes with the
+    // neutral position's text written in, so the first screen doesn't wait for this script.
+    const shown = [...this.caption.children];
+    const same = shown.length === paragraphs.length && shown.every((p, i) => p.textContent === paragraphs[i].textContent && p.className === paragraphs[i].className);
+    if (!same) this.caption.replaceChildren(...paragraphs);
 
     // e.g. "Neutro, com maior razão de queda, curva para a direita"
-    this.status.textContent = [
+    const status = [
       this.t(`freefall.status.move.${description.move}`),
       description.fall && this.t(`freefall.status.fall.${description.fall}`),
       description.turn && this.t(`freefall.status.turn.${description.turn}`),
-    ].filter(Boolean).join(', ');
+    ].filter(Boolean).join(', ')
+    if (this.status.textContent !== status) this.status.textContent = status;
   }
 
   /** Show or hide the notice that the animation waits because the system asks for reduced motion. */
@@ -160,7 +165,14 @@ export class FreefallView {
    */
   explain(text, combo = false) {
     this.strip.classList.toggle('is-combo', combo);
-    this.strip.replaceChildren(el('p', '', text));
+    // The paragraph the page came with is kept (see renderPose).
+    const line = this.strip.querySelector('p') ?? this.strip.appendChild(el('p'));
+    if (line.textContent === text) return;
+    line.textContent = text;
+    // A new text comes in softly (freefall.css): the class is taken off and put back to play it again.
+    line.classList.remove('is-new');
+    void line.offsetWidth;
+    line.classList.add('is-new');
   }
 
   setPaused(paused) {

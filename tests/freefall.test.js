@@ -225,7 +225,7 @@ test('after a control is turned off, the strip explains what is left: a combinat
 test('the page: on phones and tablets the strip, stuck with the scene, explains each change; wide screens keep the caption', () => {
   const html = readFileSync(new URL('../freefall.html', import.meta.url), 'utf8');
   const stage = html.slice(html.indexOf('class="ff-stage"'), html.indexOf('class="ff-panel"'));
-  assert.match(stage, /<div id="ff-strip" class="ff-strip" aria-live="polite"><\/div>/, 'the strip is in the stage, so it stays on screen with the scene');
+  assert.match(stage, /<div id="ff-strip" class="ff-strip" aria-live="polite"><p data-i18n="freefall\.explain\.neutral">[^<]+<\/p><\/div>/, 'the strip is in the stage, so it stays on screen with the scene');
   assert.ok(!html.includes('ff-flash'), 'no more notes over the scene');
   const css = readFileSync(new URL('../css/freefall.css', import.meta.url), 'utf8');
   assert.match(css, /@media \(min-width:900px\)\{\.ff-strip\{display:none\}\}/);

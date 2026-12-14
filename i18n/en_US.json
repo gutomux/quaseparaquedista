@@ -955,7 +955,8 @@
       "video": {
         "title": "See it in slow motion",
         "text": "A cutaway at normal speed and then 20 times slower. Watch the rings let go one after the other.",
-        "frame": "Video: a 3-ring release letting go, in slow motion (Armadillo Aerospace)"
+        "frame": "Video: a 3-ring release letting go, in slow motion (Armadillo Aerospace)",
+        "play": "Play the slow-motion video of a 3-ring release"
       },
       "diagram": {
         "legend": "The drawings show the release from the side, front to the right: each ring becomes a short bar, and the middle and small rings rest on the ring below, like seesaws standing on end. The numbers are for a 90 kg (200 lb) jumper in flight, with 45 kgf on each riser. In blue, the force coming in; in red, what holds it.",

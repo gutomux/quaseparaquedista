@@ -47,7 +47,8 @@ test('3-ring guide: the animation is on the site and credited with its license',
 });
 
 test('3-ring guide: the slow-motion video, and every "On this page" link goes to its section', () => {
-  const videos = [...html.matchAll(/youtube-nocookie\.com\/embed\/([\w-]+)/g)].map((m) => m[1]);
+  const videos = [...html.matchAll(/<button class="mat-video-play" type="button" data-video="([\w-]+)" data-i18n-attr="aria-label: threeRing\.how\.video\.play"/g)].map((m) => m[1]);
+  assert.doesNotMatch(html, /<iframe/, 'the player is only fetched when play is pressed');
   assert.deepEqual(videos, ['AItz8GcYx60']);
   const targets = [...html.matchAll(/<a href="#([\w-]+)"/g)].map((m) => m[1]);
   const sections = [...html.matchAll(/<section id="([\w-]+)"/g)].map((m) => m[1]);
