@@ -24,8 +24,8 @@ import { fileURLToPath } from 'node:url';
 import { createTranslator } from '../js/i18n.js';
 import { parseRich } from '../js/view.js';
 import { QUANTITY, parseQuantity, formatQuantity, loadUnits } from '../js/units.js';
-import { MENU, LANGUAGES } from '../js/nav.js';
-import { LOCALES, DEFAULT_LOCALE, PAGES, localHref, pagePath, pageUrl, alternateHref, rootPrefix } from '../js/routes.js';
+import { MENU, LANGUAGES, INSTAGRAM_URL } from '../js/nav.js';
+import { SITE, LOCALES, DEFAULT_LOCALE, PAGES, localHref, pagePath, pageUrl, alternateHref, rootPrefix } from '../js/routes.js';
 import { validateGlossary, localizeEntry } from '../js/data.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -240,7 +240,7 @@ export function renderPage(html, page, t) {
         if (j >= all.length) throw new Error(`${page}.html: <${tag.name}> opened at character ${tag.start} is never closed.`);
         if (all[j].name === tag.name) depth += all[j].close ? -1 : 1;
       }
-      const inner = plain ? escapeText(t(plain)) : rich ? richHtml(t(rich), t) : menu ? menuHtml(page, t) : index ? glossaryIndexHtml(glossary(), t) : escapeText(t(titleKey));
+      const inner = plain ? escapeText(t(plain)) : rich ? richHtml(t(rich), t) : menu ? menuHtml(page, t) : index ? glossaryIndexHtml(glossary(), t) : escapeText(pageTitle(page, t));
       write(tag.start, openTag(tag, html) + inner);
       at = all[j].start;
       i = j;
@@ -256,13 +256,84 @@ export function renderPage(html, page, t) {
     .map(([lang, href]) => `  <link rel="alternate" hreflang="${lang}" href="${href}">\n`).join('');
   out = out.replace(/^[ \t]*<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n/gm, '');
   if (!/<link rel="canonical" href="[^"]*">\n/.test(out)) throw new Error(`${page}.html: needs a <link rel="canonical"> on its own line.`);
-  out = out.replace(/(<link rel="canonical" href="[^"]*">\n)/, `$1${twins}`);
+  // Then what link previews (WhatsApp, Instagram…) and search engines read. Written afresh each time.
+  out = out.replace(/^[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>\n/gm, '').replace(/^[ \t]*<script type="application\/ld\+json">.*<\/script>\n/gm, '');
+  out = out.replace(/(<link rel="canonical" href="[^"]*">\n)/, `$1${twins}${previewTags(page, t)}  <script type="application/ld+json">${JSON.stringify(structuredData(page, t)).replace(/</g, '\\u003c')}</script>\n`);
 
   // The import map, right before the page's main script (it must come before any module). Written afresh each time.
   out = out.replace(/^[ \t]*<script type="importmap">.*<\/script>\n/gm, '');
   const main = out.match(/^([ \t]*)<script type="module" src="[^"]*\?v=([^"]+)"><\/script>\n/m);
   if (!main) throw new Error(`${page}.html: its main script needs a version, on its own line: <script type="module" src="js/….js?v=…"></script>`);
   return out.replace(main[0], `${main[1]}${importMap(main[2], locale)}\n${main[0]}`);
+}
+
+/** The title in the browser tab and in search results: the page's own, then the site's name (the welcome page already has it). */
+export function pageTitle(page, t) {
+  return t(`seo.${page}.title`) + (page === 'index' ? '' : t('seo.suffix'));
+}
+
+/** The picture of a page in link previews (drawn by scripts/draw-share.mjs): its address and size. */
+export function shareImage(page, locale) {
+  return { url: `${SITE}images/share/${page}-${LOCALES[locale].hreflang}.jpg`, width: 1200, height: 630 };
+}
+
+/**
+ * The tags link previews are made from (Open Graph, read by WhatsApp, Instagram, Facebook,
+ * LinkedIn, iMessage…; X reads its own "twitter:card" and falls back to these for the rest).
+ */
+export function previewTags(page, t) {
+  const locale = t.locale;
+  const image = shareImage(page, locale);
+  const title = t(`seo.${page}.title`);
+  const list = [
+    ['property', 'og:type', GUIDES.includes(page) ? 'article' : 'website'],
+    ['property', 'og:site_name', t('seo.siteName')],
+    ['property', 'og:title', title],
+    ['property', 'og:description', t(`seo.${page}.description`)],
+    ['property', 'og:url', pageUrl(page, locale)],
+    ['property', 'og:locale', locale],
+    ...Object.keys(LOCALES).filter((l) => l !== locale).map((l) => ['property', 'og:locale:alternate', l]),
+    ['property', 'og:image', image.url],
+    ['property', 'og:image:type', 'image/jpeg'],
+    ['property', 'og:image:width', String(image.width)],
+    ['property', 'og:image:height', String(image.height)],
+    ['property', 'og:image:alt', pageTitle(page, t)],
+    ['name', 'twitter:card', 'summary_large_image'],
+  ];
+  return list.map(([kind, name, content]) => `  <meta ${kind}="${name}" content="${escapeAttr(content)}">\n`).join('');
+}
+
+/** The guides: pages that are an article to read (the others are tools, lists or documents). */
+export const GUIDES = Object.freeze(['traveling', 'tres-argolas', 'aad', 'rsl-skyhook']);
+
+/**
+ * What the page is, said in the vocabulary search engines read (schema.org, as JSON-LD):
+ * the site and who publishes it, the page, where it sits in the site (breadcrumbs: what Google
+ * shows in place of the address), and for a guide, the article.
+ * Only what the page itself shows: no ratings, dates or prices that a reader cannot see.
+ */
+export function structuredData(page, t) {
+  const locale = t.locale;
+  const url = pageUrl(page, locale);
+  const title = t(`seo.${page}.title`);
+  const description = t(`seo.${page}.description`);
+  const image = shareImage(page, locale);
+  const langs = Object.values(LOCALES).map((l) => l.lang);
+  const site = { '@type': 'WebSite', '@id': `${SITE}#site`, url: SITE, name: t('seo.siteName'), alternateName: 'Quase Paraquedista', inLanguage: langs, publisher: { '@id': `${SITE}#us` } };
+  const us = { '@type': 'Organization', '@id': `${SITE}#us`, name: t('seo.siteName'), url: SITE, logo: `${SITE}favicon-192.png`, sameAs: [INSTAGRAM_URL] };
+  const type = page === 'sobre' ? 'AboutPage' : page === 'materiais-instrucao' ? 'CollectionPage' : 'WebPage';
+  const webPage = { '@type': type, '@id': url, url, name: title, description, inLanguage: LOCALES[locale].lang, isPartOf: { '@id': `${SITE}#site` }, primaryImageOfPage: { '@type': 'ImageObject', url: image.url, width: image.width, height: image.height } };
+  const graph = [site, us, webPage];
+  if (page !== 'index') {
+    const section = MENU.find((item) => item.pages?.includes(page));
+    const trail = [['index', t('nav.menu.home.name')], ...(section ? [[section.href, t(`nav.menu.${section.key}.name`)]] : []), [page, title]];
+    webPage.breadcrumb = { '@id': `${url}#trail` };
+    graph.push({ '@type': 'BreadcrumbList', '@id': `${url}#trail`, itemListElement: trail.map(([p, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: pageUrl(p, locale) })) });
+  }
+  if (GUIDES.includes(page)) {
+    graph.push({ '@type': 'Article', '@id': `${url}#article`, headline: title, description, image: [image.url], inLanguage: LOCALES[locale].lang, mainEntityOfPage: { '@id': url }, author: { '@id': `${SITE}#us` }, publisher: { '@id': `${SITE}#us` } });
+  }
+  return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 let moduleList = null;

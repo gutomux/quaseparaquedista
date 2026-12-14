@@ -99,12 +99,12 @@ export function renderRich(node, text, t) {
 /**
  * Fill every element marked with data-i18n (text), data-i18n-rich (formatted text, see parseRich)
  * or data-i18n-attr ("attribute:key; attribute:key") with the current locale's text.
- * Shared with the freefall page, which passes its own title key.
+ * The page's title is not touched: the one written in the file (scripts/build-pages.mjs) is the
+ * right one. The third argument, a title key, is still accepted from scripts written before that.
  */
-export function applyTranslations(root, t, titleKey = 'meta.title') {
+export function applyTranslations(root, t) {
   const doc = root.ownerDocument || root;
   doc.documentElement.lang = t('meta.lang');
-  doc.title = t(titleKey);
   root.querySelectorAll('[data-i18n]').forEach((node) => {
     node.textContent = t(node.dataset.i18n);
   });

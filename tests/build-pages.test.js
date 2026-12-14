@@ -1,9 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf, modules } from '../scripts/build-pages.mjs';
+import { readFileSync, existsSync } from 'node:fs';
+import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf, modules, pageTitle, shareImage, GUIDES } from '../scripts/build-pages.mjs';
 import { createTranslator } from '../js/i18n.js';
-import { LOCALES, PAGES, ENGLISH_NAMES, localHref, pagePath, pageOfSlug, alternateHref, localeOfLang } from '../js/routes.js';
+import { SITE, LOCALES, PAGES, ENGLISH_NAMES, localHref, pagePath, pageUrl, pageOfSlug, alternateHref, localeOfLang } from '../js/routes.js';
 import { MENU } from '../js/nav.js';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
@@ -65,7 +65,7 @@ test('page builder: reads tags, skipping comments and scripts', () => {
 test('page builder: the Portuguese page gets its texts, language, title, address and twins', () => {
   const pt = renderPage(SAMPLE, 'sobre', t('pt_BR'));
   assert.match(pt, /<html lang="pt-BR" data-page="sobre" data-alternate="en\/about">/);
-  assert.match(pt, /<title>Sobre nós<\/title>/);
+  assert.match(pt, /<title>Sobre nós \| QuaseParaquedista<\/title>/);
   assert.match(pt, /<meta name="description" content="Quem faz o QuaseParaquedista[^"]+" data-i18n-attr=/);
   assert.match(pt, /<h1 data-i18n="about\.heading">Sobre nós<\/h1>/, 'old text is replaced');
   assert.match(pt, /<title data-i18n="about\.heading">Sobre nós<\/title><path d="M0 0"\/>/, 'a drawing\'s title is a text; untouched tags keep their "/>"');
@@ -80,7 +80,7 @@ test('page builder: the Portuguese page gets its texts, language, title, address
 test('page builder: the English page gets English texts, English links and its files one folder up', () => {
   const en = renderPage(renderPage(SAMPLE, 'sobre', t('pt_BR')), 'sobre', t('en_US'));
   assert.match(en, /<html lang="en-US" data-page="sobre" data-alternate="\.\.\/sobre">/);
-  assert.match(en, /<title>About us<\/title>/);
+  assert.match(en, /<title>About us \| QuaseParaquedista<\/title>/);
   assert.match(en, /<h1 data-i18n="about\.heading">About us<\/h1>/);
   assert.match(en, /<link rel="canonical" href="https:\/\/quaseparaquedista\.com\.br\/en\/about">/);
   assert.match(en, /<link rel="icon" href="\.\.\/favicon\.svg">/);
@@ -167,4 +167,104 @@ test('every page loads all of its scripts at its own version (the import map), s
     versions.add(main[1]);
   }
   assert.equal(versions.size, 1, 'every page is at the same version');
+});
+
+/** Every built page: [page, locale, html]. */
+function builtPages() {
+  const files = build();
+  return PAGES.flatMap((page) => Object.keys(LOCALES).map((locale) => {
+    const path = pagePath(page, locale);
+    return [page, locale, files.get(`${path || 'index'}${path.endsWith('/') ? 'index' : ''}.html`)];
+  }));
+}
+const unescape = (text) => text.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+const metaOf = (html, kind, name) => { const m = html.match(new RegExp(`<meta ${kind}="${name}" content="([^"]*)"`)); return m ? unescape(m[1]) : null; };
+
+test('search results: every page has its own title and description, short enough to be shown whole', () => {
+  for (const locale of Object.keys(LOCALES)) {
+    const titles = new Map();
+    const descriptions = new Map();
+    for (const [page, l, html] of builtPages().filter(([, l]) => l === locale)) {
+      const where = `${page} (${l})`;
+      const title = unescape(html.match(/<title>([^<]*)<\/title>/)[1]);
+      const description = metaOf(html, 'name', 'description');
+      assert.equal(title, pageTitle(page, t(locale)), where);
+      // Google cuts titles at about 60 characters and descriptions at about 160.
+      assert.ok(title.length <= 62, `${where}: the title has ${title.length} characters: ${title}`);
+      assert.ok(page === 'index' ? title.startsWith('QuaseParaquedista') : title.endsWith(' | QuaseParaquedista'), `${where}: the title names the site`);
+      assert.ok(description.length >= 50 && description.length <= 160, `${where}: the description has ${description.length} characters`);
+      assert.ok(!titles.has(title), `${where} has the same title as ${titles.get(title)}`);
+      assert.ok(!descriptions.has(description), `${where} has the same description as ${descriptions.get(description)}`);
+      titles.set(title, page);
+      descriptions.set(description, page);
+    }
+  }
+  assert.doesNotMatch(read('js/view.js'), /\.title\s*=\s*t\(/, 'the scripts leave the title written in the page alone');
+});
+
+test('link previews: every page says its title, description, address and picture, and the picture exists', () => {
+  for (const [page, locale, html] of builtPages()) {
+    const where = `${page} (${locale})`;
+    const image = shareImage(page, locale);
+    assert.equal(metaOf(html, 'property', 'og:title'), t(locale)(`seo.${page}.title`), where);
+    assert.equal(metaOf(html, 'property', 'og:description'), metaOf(html, 'name', 'description'), where);
+    assert.equal(metaOf(html, 'property', 'og:url'), pageUrl(page, locale), where);
+    assert.equal(metaOf(html, 'property', 'og:url'), html.match(/<link rel="canonical" href="([^"]*)"/)[1], where);
+    assert.equal(metaOf(html, 'property', 'og:locale'), locale, where);
+    assert.equal(metaOf(html, 'property', 'og:site_name'), 'QuaseParaquedista', where);
+    assert.equal(metaOf(html, 'property', 'og:type'), GUIDES.includes(page) ? 'article' : 'website', where);
+    assert.equal(metaOf(html, 'property', 'og:image'), image.url, where);
+    assert.ok(metaOf(html, 'property', 'og:image:alt'), where);
+    assert.equal(metaOf(html, 'name', 'twitter:card'), 'summary_large_image', where);
+    assert.equal(html.match(/<meta property="og:title"/g).length, 1, `${where}: written once`);
+
+    // The picture: a JPEG of the size the page says, light enough for WhatsApp (which skips heavy ones).
+    assert.ok(image.url.startsWith(SITE), where);
+    const file = new URL(`../${image.url.slice(SITE.length)}`, import.meta.url);
+    assert.ok(existsSync(file), `${where}: ${image.url.slice(SITE.length)} is missing. Run: node scripts/draw-share.mjs ${page}`);
+    const bytes = readFileSync(file);
+    assert.ok(bytes.length < 300 * 1024, `${where}: the picture has ${Math.round(bytes.length / 1024)} kB`);
+    let at = 2;
+    while (at < bytes.length && !(bytes[at] === 0xFF && bytes[at + 1] >= 0xC0 && bytes[at + 1] <= 0xC2)) at += 2 + bytes.readUInt16BE(at + 2);
+    assert.deepEqual([bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)], [image.width, image.height], `${where}: the picture's size`);
+    assert.equal(Number(metaOf(html, 'property', 'og:image:width')), image.width, where);
+    assert.equal(Number(metaOf(html, 'property', 'og:image:height')), image.height, where);
+  }
+});
+
+test('structured data: every page says what it is and where it sits in the site, and a guide is an article', () => {
+  const addresses = new Set(PAGES.flatMap((page) => Object.keys(LOCALES).map((locale) => pageUrl(page, locale))));
+  for (const [page, locale, html] of builtPages()) {
+    const where = `${page} (${locale})`;
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*)<\/script>/g)];
+    assert.equal(blocks.length, 1, where);
+    const data = JSON.parse(blocks[0][1]);
+    assert.equal(data['@context'], 'https://schema.org');
+    const ids = new Set(data['@graph'].map((node) => node['@id']));
+    const of = (type) => data['@graph'].filter((node) => node['@type'] === type);
+    const refs = (value) => (Array.isArray(value) ? value.flatMap(refs) : value && typeof value === 'object' ? [...(Object.keys(value).length === 1 && value['@id'] ? [value['@id']] : []), ...Object.values(value).flatMap(refs)] : []);
+    for (const id of refs(data['@graph'])) assert.ok(ids.has(id), `${where}: "${id}" is pointed at but not described`);
+
+    assert.equal(of('WebSite')[0].name, 'QuaseParaquedista', where);
+    assert.equal(of('WebSite')[0].url, SITE, where);
+    const webPage = data['@graph'].find((node) => node['@id'] === pageUrl(page, locale));
+    assert.ok(webPage, where);
+    assert.equal(webPage.inLanguage, LOCALES[locale].lang, where);
+    assert.equal(webPage.description, metaOf(html, 'name', 'description'), where);
+
+    const trail = of('BreadcrumbList')[0];
+    if (page === 'index') { assert.equal(trail, undefined, where); } else {
+      const items = trail.itemListElement;
+      assert.deepEqual(items.map((item) => item.position), items.map((_, i) => i + 1), where);
+      assert.equal(items[0].item, pageUrl('index', locale), `${where}: starts at the welcome page`);
+      assert.equal(items.at(-1).item, pageUrl(page, locale), `${where}: ends at the page`);
+      for (const item of items) assert.ok(addresses.has(item.item) && item.name, `${where}: ${item.item}`);
+      const section = MENU.find((entry) => entry.pages?.includes(page));
+      assert.equal(items.length, section ? 3 : 2, where);
+      if (section) assert.equal(items[1].item, pageUrl(section.href, locale), where);
+    }
+    assert.equal(of('Article').length, GUIDES.includes(page) ? 1 : 0, where);
+    for (const article of of('Article')) assert.ok(article.headline.length <= 110 && article.image.length && article.author, where);
+    assert.doesNotMatch(blocks[0][1], /</, `${where}: nothing in it can end the script early`);
+  }
 });

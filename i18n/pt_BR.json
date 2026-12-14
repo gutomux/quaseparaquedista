@@ -1930,5 +1930,73 @@
       "upt": "UPT: [configurador 3D do Vector SE](https://uptvector-store.mmstudio.si/en/configurator/vectorse/), o equipamento de aluno usado como referência para a forma do modelo (em inglês)"
     },
     "disclaimer": "Modelo simplificado de um equipamento de aluno: os detalhes mudam de um fabricante para outro. Este guia é educativo e não substitui o manual do fabricante do seu equipamento, o seu instrutor nem um rigger habilitado."
+  },
+  "seo": {
+    "suffix": " | QuaseParaquedista",
+    "siteName": "QuaseParaquedista",
+    "index": {
+      "title": "QuaseParaquedista: ferramentas e guias de paraquedismo",
+      "description": "Ferramentas gratuitas de paraquedismo para alunos e atletas: glossário, carga alar, simuladores de queda livre e de navegação, equipamento em 3D e guias."
+    },
+    "glossary": {
+      "title": "Glossário de paraquedismo: siglas e termos",
+      "description": "Mais de 280 siglas e termos de paraquedismo explicados em português e inglês, de AAD a carga alar. Pesquise ou veja a lista de A a Z."
+    },
+    "wingload": {
+      "title": "Calculadora de carga alar (wing load)",
+      "description": "Calcule a sua carga alar com o seu peso, o do equipamento e o tamanho do velame, e veja os limites da CBPq para cada categoria."
+    },
+    "freefall": {
+      "title": "Simulador de queda livre: posição do corpo",
+      "description": "Mexa braços, pernas e arqueio e veja como cada posição do corpo muda a queda livre: avançar, recuar, girar e cair mais rápido ou mais devagar."
+    },
+    "navigation": {
+      "title": "Simulador de navegação e circuito de pouso",
+      "description": "Planeje e voe o circuito de pouso como a CBPq ensina: área de espera, pontos A, B e C, flare e pouso no alvo, com um relatório do seu voo no final."
+    },
+    "equipamento": {
+      "title": "Equipamento de paraquedismo em 3D",
+      "description": "Gire um equipamento de paraquedismo completo em 3D, veja o nome de cada parte e abra as abas para conferir os pinos, como na checagem antes do salto."
+    },
+    "materiais-instrucao": {
+      "title": "Materiais de instrução AFF: CBPq e USPA",
+      "description": "Materiais da CBPq e da USPA: apostila, revisão de emergências e vídeos do curso AFF, o SIM e o Skydiver Update."
+    },
+    "apostila-aff": {
+      "title": "Apostila AFF da CBPq",
+      "description": "A apostila do aluno do curso AFF, da CBPq, para ler aqui mesmo, no celular ou no computador."
+    },
+    "revisao-emergencias-aff": {
+      "title": "Revisão de emergências AFF da CBPq",
+      "description": "Os procedimentos de emergência do curso AFF, da CBPq, para ler e revisar aqui mesmo, no celular ou no computador."
+    },
+    "aff-videos": {
+      "title": "Vídeos do curso AFF: níveis I ao VII",
+      "description": "Um vídeo para cada nível do curso AFF, do nível I ao VII, reunidos em uma página."
+    },
+    "uspa-update": {
+      "title": "Skydiver Update, o informativo da USPA",
+      "description": "A edição mais recente do Skydiver Update, o informativo da USPA, para ler aqui, e o caminho para todas as anteriores no site da USPA."
+    },
+    "traveling": {
+      "title": "Viajar de avião com seu paraquedas",
+      "description": "Como levar seu paraquedas no avião: bagagem de mão ou despachada, DAA (CYPRES, Vigil, M2) no raio-X, documentos para imprimir e o que dizer na segurança."
+    },
+    "tres-argolas": {
+      "title": "Sistema de 3 argolas: como funciona",
+      "description": "Como funciona o sistema de 3 argolas que prende o velame principal ao harness: as peças, como as argolas reduzem a força e como ele é montado."
+    },
+    "aad": {
+      "title": "DAA (CYPRES, Vigil, M2): como funciona",
+      "description": "O que é o DAA (CYPRES, Vigil, M2), por que ele salva vidas, como ele decide abrir o reserva, os modos de cada marca e como ligar, conferir e desligar."
+    },
+    "rsl-skyhook": {
+      "title": "RSL, Collins e Skyhook: as diferenças",
+      "description": "O que são o RSL, o Collins e o Skyhook (MARD), a diferença entre RSL sozinho e RSL com Skyhook, como reconhecer cada um e quando desativar o RSL."
+    },
+    "sobre": {
+      "title": "Sobre nós",
+      "description": "Quem faz o QuaseParaquedista: Augusto Ferreira e Kethlyn Karla."
+    }
   }
 }

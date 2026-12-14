@@ -1930,5 +1930,73 @@
       "upt": "UPT: [Vector SE 3D configurator](https://uptvector-store.mmstudio.si/en/configurator/vectorse/), the student rig the model's shape is based on"
     },
     "disclaimer": "A simplified model of a student rig: details change from one manufacturer to another. This guide is educational and does not replace your rig manufacturer's manual, your instructor or a certified rigger."
+  },
+  "seo": {
+    "suffix": " | QuaseParaquedista",
+    "siteName": "QuaseParaquedista",
+    "index": {
+      "title": "QuaseParaquedista: skydiving tools and guides",
+      "description": "Free skydiving tools for students and licensed jumpers: a glossary, wing loading, freefall and landing pattern simulators, a 3D rig and gear guides."
+    },
+    "glossary": {
+      "title": "Skydiving glossary: acronyms and terms",
+      "description": "More than 280 skydiving acronyms and terms explained in English and Portuguese, from AAD to wing loading. Search, or browse the A to Z list."
+    },
+    "wingload": {
+      "title": "Wing loading calculator",
+      "description": "Work out your wing loading from your weight, your gear and your canopy size, and see the limits CBPq (Brazil) sets for each license category."
+    },
+    "freefall": {
+      "title": "Freefall simulator: body position",
+      "description": "Move arms, legs and arch and see how each body position changes freefall: forward, backward, turns, and falling faster or slower."
+    },
+    "navigation": {
+      "title": "Landing pattern simulator",
+      "description": "Plan and fly your landing pattern the way USPA teaches it: holding area, downwind, base and final, flare and a landing on target, with a debrief at the end."
+    },
+    "equipamento": {
+      "title": "Skydiving gear in 3D",
+      "description": "Turn a complete skydiving rig in 3D, see the name of every part, and open the flaps to check the pins, like in the gear check before a jump."
+    },
+    "materiais-instrucao": {
+      "title": "AFF training materials: CBPq and USPA",
+      "description": "CBPq and USPA materials: the AFF handbook, emergency review and videos, the SIM and the Skydiver Update."
+    },
+    "apostila-aff": {
+      "title": "CBPq AFF handbook (in Portuguese)",
+      "description": "The student handbook of the AFF course by CBPq, the Brazilian skydiving confederation, to read right here. In Portuguese."
+    },
+    "revisao-emergencias-aff": {
+      "title": "CBPq AFF emergency review (in Portuguese)",
+      "description": "The emergency procedures of the AFF course by CBPq, the Brazilian skydiving confederation, to read and review right here. In Portuguese."
+    },
+    "aff-videos": {
+      "title": "AFF course videos: levels I to VII",
+      "description": "One video for each AFF level, from level I to VII, all on one page."
+    },
+    "uspa-update": {
+      "title": "Skydiver Update, the USPA newsletter",
+      "description": "The latest issue of the Skydiver Update, the USPA e-newsletter, to read here, and the way to every past issue on the USPA site."
+    },
+    "traveling": {
+      "title": "Flying with your parachute",
+      "description": "How to take your skydiving rig on a plane: carry-on or checked, the AAD (CYPRES, Vigil, M2) in the X-ray, documents to print and what to say at security."
+    },
+    "tres-argolas": {
+      "title": "3-ring release system: how it works",
+      "description": "How the 3-ring release that holds the main canopy to the harness works: its parts, how the rings cut the force down, and how it is assembled."
+    },
+    "aad": {
+      "title": "AAD (CYPRES, Vigil, M2): how it works",
+      "description": "What an AAD (CYPRES, Vigil, M2) is, why it saves lives, how it decides to open the reserve, each brand's modes, and how to switch it on and check it."
+    },
+    "rsl-skyhook": {
+      "title": "RSL, Collins lanyard and Skyhook compared",
+      "description": "What the RSL, the Collins lanyard and the Skyhook (MARD) are, how an RSL alone differs from an RSL with a Skyhook, how to spot each, and when to disconnect."
+    },
+    "sobre": {
+      "title": "About us",
+      "description": "Who makes QuaseParaquedista: Augusto Ferreira and Kethlyn Karla."
+    }
   }
 }
