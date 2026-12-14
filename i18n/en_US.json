@@ -28,7 +28,13 @@
   },
   "index": {
     "title": "All terms, A to Z",
-    "letters": "Jump to a letter"
+    "letters": "Jump to a letter",
+    "sources": {
+      "title": "Sources",
+      "uspa": "USPA: Instructional Rating Manual (2026)",
+      "cbpq": "CBPq: [Apostila do Aluno, Curso AFF (2023)](apostila-aff), the AFF student handbook, in Portuguese",
+      "general": "General skydiving knowledge"
+    }
   },
   "examples": {
     "label": "Try",
@@ -376,6 +382,15 @@
         "5": "360° turns both ways and forward movement to redock on the jumpmaster.",
         "6": "Solo exit, with no grips. Body control, a back loop and a 3-second delta in a straight line.",
         "7": "Diving exit. Checking your own gear, a back loop, a 360° turn and a straight separation track."
+      },
+      "play": {
+        "1": "Play the AFF Level I video",
+        "2": "Play the AFF Level II video",
+        "3": "Play the AFF Level III video",
+        "4": "Play the AFF Level IV video",
+        "5": "Play the AFF Level V video",
+        "6": "Play the AFF Level VI video",
+        "7": "Play the AFF Level VII video"
       }
     },
     "sim": {
@@ -2090,5 +2105,9 @@
   },
   "more": {
     "references": "References"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address you opened doesn't exist or has moved. Try one of these pages:"
   }
 }

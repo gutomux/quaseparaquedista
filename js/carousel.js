@@ -43,6 +43,16 @@ export function setupCarousel(root, t, { interval = 6000, autoplay = true } = {}
   });
   dotsBox.replaceChildren(...dots);
 
+  // Only the first photo comes with the page; the others, waiting in data-src, are fetched once
+  // the page has loaded, so they don't compete with what the visitor sees first.
+  const fetchWaiting = () => slides.forEach((slide) => {
+    if (!slide.dataset.src) return;
+    slide.src = slide.dataset.src;
+    delete slide.dataset.src;
+  });
+  if (document.readyState === 'complete') fetchWaiting();
+  else window.addEventListener('load', fetchWaiting, { once: true });
+
   function show(index) {
     current = index;
     slides.forEach((slide, i) => {

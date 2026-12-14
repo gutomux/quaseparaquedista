@@ -12,14 +12,14 @@ import { embedUrl } from '../js/pdf-embed.js';
 import { parseRich } from '../js/view.js';
 
 const ROOT = new URL('../', import.meta.url);
-const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html');
 const html = pages.map((f) => readFileSync(new URL(f, ROOT), 'utf8')).join('\n');
 
 const unique = (list) => [...new Set(list)];
 // The USPA newsletter page learns its PDF (the latest issue) from a data file.
 const latestIssue = JSON.parse(readFileSync(new URL('data/uspa-update.json', ROOT), 'utf8'));
 const pdfs = unique([...[...html.matchAll(/data-pdf="([^"]+)"/g)].map((m) => m[1]), latestIssue.pdf]);
-const videos = unique([...html.matchAll(/youtube-nocookie\.com\/embed\/([\w-]+)/g)].map((m) => m[1]));
+const videos = unique([...html.matchAll(/(?:data-video="|youtube-nocookie\.com\/embed\/)([\w-]+)/g)].map((m) => m[1]));
 
 /**
  * Sites whose linked PDFs are not checked. paraorg.dfv.aero, the German association's 3-ring PDF

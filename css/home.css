@@ -13,11 +13,13 @@
 /* The poster, faded at its sides and top into the paper color so no seam shows. */
 .home .page-top::before{
   content:"";position:absolute;z-index:-1;top:.75rem;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:769/1000;max-width:100%;
-  background:url("../images/hero/quaseParaquedista-web.jpg") 50% 100%/contain no-repeat;
+  background:url("../images/hero/quaseParaquedista-phone.jpg") 50% 100%/contain no-repeat;
   --fade-sides:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);--fade-top:linear-gradient(transparent,#000 3%);
   -webkit-mask-image:var(--fade-sides),var(--fade-top);-webkit-mask-composite:source-in;
   mask-image:var(--fade-sides),var(--fade-top);mask-composite:intersect;
 }
+/* Phones get a lighter copy of the poster (760 px tall); wider screens the full one. index.html asks for the same one early. */
+@media (min-width:40rem){.home .page-top::before{background-image:url("../images/hero/quaseParaquedista-web.jpg")}}
 @media (min-width:52rem){.home .page-top{margin-top:1rem;border-radius:1.5rem}}
 /* The title sits off screen (the poster shows it), so the menu keeps to the right. */
 .home .site-nav{margin:0 0 0 auto}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Página não encontrada / Page not found | QuaseParaquedista</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- The fonts' list is fetched without holding up the page: text shows at once in a system font, then in ours. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/styles.css?v=2026-12-14.4">
+</head>
+<body>
+  <!-- Written by scripts/build-pages.mjs (notFoundPage): don't edit by hand. -->
+  <main class="not-found">
+    <p class="not-found-site"><a href="/">QuaseParaquedista</a></p>
+    <section lang="pt-BR" data-lang="">
+      <h1 class="page-title">Página não encontrada</h1>
+      <p class="intro">O endereço que você abriu não existe ou mudou de lugar. Tente uma destas páginas:</p>
+      <ul class="more-links"><li><a href="/">Início</a></li><li><a href="/glossary">Glossário de paraquedismo</a></li><li><a href="/wingload">Carga alar</a></li><li><a href="/freefall">Simulador de queda livre</a></li><li><a href="/navigation">Simulador de navegação</a></li><li><a href="/equipamento">Equipamento em 3D</a></li><li><a href="/materiais-instrucao">Materiais de instrução</a></li><li><a href="/traveling">Viajar com paraquedas</a></li><li><a href="/tres-argolas">Sistemas de 3 argolas</a></li><li><a href="/aad">DAA</a></li><li><a href="/rsl-skyhook">RSL e Skyhook</a></li><li><a href="/sobre">Sobre nós</a></li></ul>
+    </section>
+    <section lang="en-US" data-lang="en/">
+      <h1 class="page-title">Page not found</h1>
+      <p class="intro">The address you opened doesn't exist or has moved. Try one of these pages:</p>
+      <ul class="more-links"><li><a href="/en/">Home</a></li><li><a href="/en/glossary">Skydiving glossary</a></li><li><a href="/en/wing-loading">Wing load</a></li><li><a href="/en/freefall-simulator">Freefall simulator</a></li><li><a href="/en/landing-pattern-simulator">Landing pattern simulator</a></li><li><a href="/en/skydiving-gear-3d">3D gear</a></li><li><a href="/en/training-materials">Training materials</a></li><li><a href="/en/flying-with-a-parachute">Traveling with your rig</a></li><li><a href="/en/3-ring-release-system">3-ring release system</a></li><li><a href="/en/aad">AAD</a></li><li><a href="/en/rsl-skyhook">RSL &amp; Skyhook</a></li><li><a href="/en/about">About us</a></li></ul>
+    </section>
+  </main>
+  <script>
+    // An address under a language's folder: that language first, and alone in the tab's title.
+    for (const section of document.querySelectorAll('section[data-lang]')) {
+      if (section.dataset.lang && location.pathname.startsWith('/' + section.dataset.lang)) {
+        section.parentNode.insertBefore(section, section.parentNode.querySelector('section'));
+        document.documentElement.lang = section.lang;
+      }
+    }
+  </script>
+</body>
+</html>

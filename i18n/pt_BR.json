@@ -28,7 +28,13 @@
   },
   "index": {
     "title": "Todos os termos, de A a Z",
-    "letters": "Ir para a letra"
+    "letters": "Ir para a letra",
+    "sources": {
+      "title": "Fontes",
+      "uspa": "USPA: Instructional Rating Manual (2026)",
+      "cbpq": "CBPq: [Apostila do Aluno, Curso AFF (2023)](apostila-aff)",
+      "general": "Conhecimento geral de paraquedismo"
+    }
   },
   "examples": {
     "label": "Experimente",
@@ -376,6 +382,15 @@
         "5": "Curvas de 360° para os dois lados e movimento de aproximação até o regripe do mestre de salto.",
         "6": "Saída solo, sem gripes. Controle do corpo, back looping e um delta de 3 segundos em linha reta.",
         "7": "Saída de mergulho. Checar o próprio equipamento, back looping, curva de 360° e track de separação em linha reta."
+      },
+      "play": {
+        "1": "Tocar o vídeo do AFF Nível I",
+        "2": "Tocar o vídeo do AFF Nível II",
+        "3": "Tocar o vídeo do AFF Nível III",
+        "4": "Tocar o vídeo do AFF Nível IV",
+        "5": "Tocar o vídeo do AFF Nível V",
+        "6": "Tocar o vídeo do AFF Nível VI",
+        "7": "Tocar o vídeo do AFF Nível VII"
       }
     },
     "sim": {
@@ -2090,5 +2105,9 @@
   },
   "more": {
     "references": "Referências"
+  },
+  "notFound": {
+    "title": "Página não encontrada",
+    "text": "O endereço que você abriu não existe ou mudou de lugar. Tente uma destas páginas:"
   }
 }

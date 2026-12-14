@@ -24,6 +24,12 @@ async function init() {
     mountTabs(tabs, locale);
   }
 
+  // Videos that load their player when play is pressed (the AFF videos).
+  if (document.querySelector('button[data-video]')) {
+    const { mountVideos } = await import('./video-embed.js');
+    mountVideos(document);
+  }
+
   // Boxes to tick (the travel guide), remembered on the device.
   if (document.querySelector('[data-checklist]')) {
     const { mountChecklists } = await import('./checklist.js');

@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { MENU, menuItems, pageName, menuMaxHeight } from '../js/nav.js';
 
 const ROOT = new URL('../', import.meta.url);
-const files = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const files = readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html');
 const pages = files.map((f) => f.replace(/\.html$/, ''));
 
 test('menu: Home comes first, then the tools', () => {

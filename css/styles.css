@@ -386,3 +386,14 @@ footer:has(+ .feedback:not([hidden])){padding-bottom:1.5rem}
 .more-formula{padding:.75rem 1rem;background:var(--panel);border:1px solid var(--line);border-radius:.75rem}
 /* A guide's author and date, under its opening paragraph. */
 .byline{margin:-1.25rem 0 2rem;font-size:.92rem;color:var(--ink-soft)}
+
+/* The page for an address that doesn't exist (404.html): both languages, one after the other. */
+.not-found{max-width:40rem}
+.not-found-site{margin:0 0 2rem;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.25rem}
+.not-found-site a{color:var(--ink);text-decoration:none}
+.not-found section + section{margin-top:3rem;padding-top:2rem;border-top:2px solid var(--line)}
+.not-found .page-title{font-size:clamp(1.75rem,6vw,2.75rem)}
+.not-found .intro{margin-bottom:1rem}
+.more-links{margin:0;padding-left:1.2rem;display:grid;gap:.4rem}
+.more-links a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+.more-links a:focus-visible,.not-found-site a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:.2rem}

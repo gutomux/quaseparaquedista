@@ -1,0 +1,9 @@
+# GitHub Pages publishes this folder as the site. These are for working on the site, not for
+# visitors, so they are left out of what is published.
+exclude:
+  - README.md
+  - package.json
+  - tests
+  - scripts
+  - docs
+  - .githooks

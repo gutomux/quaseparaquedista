@@ -5,7 +5,7 @@ import { track, navPlayEvents, NAV_RESULTS, NAV_PLAY_MILESTONES } from '../js/an
 import { RANKS } from '../js/navigation/story.js';
 
 const ROOT = new URL('../', import.meta.url);
-const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html');
 const COUNTER = '<script data-goatcounter="https://quaseparaquedista.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
 
 test('visitor counter: every page loads it once, async, inside <head>', () => {

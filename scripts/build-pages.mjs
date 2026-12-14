@@ -21,6 +21,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { createTranslator } from '../js/i18n.js';
 import { parseRich } from '../js/view.js';
 import { QUANTITY, parseQuantity, formatQuantity, loadUnits } from '../js/units.js';
@@ -210,7 +211,7 @@ export function renderPage(html, page, t) {
     const tag = all[i];
     if (tag.close) continue;
     // Addresses, for pages that live in a folder.
-    for (const name of ['href', 'src', 'data-pdf-latest']) {
+    for (const name of ['href', 'src', 'data-src', 'data-pdf-latest']) {
       const value = attrOf(tag, name);
       if (value !== undefined && value !== null && !(tag.name === 'link' && /canonical|alternate/.test(attrOf(tag, 'rel') || ''))) setAttr(tag, name, localAddress(tag, name, decode(value), locale));
     }
@@ -373,26 +374,100 @@ export function importMap(version, locale) {
 }
 
 /** sitemap.xml: every page in every language, each naming its twins. */
-export function sitemap() {
+/** Where the day each page last changed is kept (see pageDates). */
+const DATES_FILE = 'data/page-dates.json';
+
+/**
+ * The day each page last changed, for the sitemap, so search engines know what to read again.
+ * A page's mark is made from what it shows in every language (not its version numbers); while the
+ * mark is the one kept in data/page-dates.json, so is the day. When it differs, the day becomes
+ * `today`; with no `today` (when only checking), the old day stays and the new mark alone shows
+ * that the file is out of date.
+ * @param {Map<string, string[]>} shown Page → its HTML in each language.
+ */
+export function pageDates(shown, kept, today = null) {
+  return Object.fromEntries([...shown].map(([page, htmls]) => {
+    const mark = createHash('sha256').update(htmls.join('\n').replace(/\?v=[\w.-]+/g, '')).digest('hex').slice(0, 16);
+    return [page, kept[page]?.mark === mark ? kept[page] : { mark, changed: today ?? kept[page]?.changed ?? null }];
+  }));
+}
+
+/**
+ * The page for an address that doesn't exist (GitHub Pages serves 404.html for those, whatever
+ * the folder: so every address in it starts at the site's root). Both languages on one page,
+ * the one of the address first.
+ */
+export function notFoundPage(translators, version) {
+  const block = (locale) => {
+    const t = translators[locale];
+    const links = MENU.map(({ key, href }) => `<li><a href="/${pagePath(href === './' ? 'index' : href, locale)}">${escapeText(t(`nav.menu.${key}.name`))}</a></li>`).join('');
+    return `    <section lang="${LOCALES[locale].lang}" data-lang="${LOCALES[locale].folder}">\n      <h1 class="page-title">${escapeText(t('notFound.title'))}</h1>\n      <p class="intro">${escapeText(t('notFound.text'))}</p>\n      <ul class="more-links">${links}</ul>\n    </section>\n`;
+  };
+  const first = translators[SOURCE_LOCALE];
+  return `<!DOCTYPE html>
+<html lang="${LOCALES[SOURCE_LOCALE].lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>${escapeText(first('notFound.title'))} / ${escapeText(translators[DEFAULT_LOCALE]('notFound.title'))} | ${escapeText(first('seo.siteName'))}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- The fonts' list is fetched without holding up the page: text shows at once in a system font, then in ours. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,700..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap"></noscript>
+  <link rel="stylesheet" href="/css/styles.css?v=${version}">
+</head>
+<body>
+  <!-- Written by scripts/build-pages.mjs (notFoundPage): don't edit by hand. -->
+  <main class="not-found">
+    <p class="not-found-site"><a href="/">${escapeText(first('seo.siteName'))}</a></p>
+${Object.keys(LOCALES).map(block).join('')}  </main>
+  <script>
+    // An address under a language's folder: that language first, and alone in the tab's title.
+    for (const section of document.querySelectorAll('section[data-lang]')) {
+      if (section.dataset.lang && location.pathname.startsWith('/' + section.dataset.lang)) {
+        section.parentNode.insertBefore(section, section.parentNode.querySelector('section'));
+        document.documentElement.lang = section.lang;
+      }
+    }
+  </script>
+</body>
+</html>
+`;
+}
+
+export function sitemap(dates = {}) {
   const urls = PAGES.flatMap((page) => Object.keys(LOCALES).map((locale) => {
     const twins = [...Object.keys(LOCALES).map((l) => [LOCALES[l].hreflang, pageUrl(page, l)]), ['x-default', pageUrl(page, DEFAULT_LOCALE)]]
       .map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>\n`).join('');
-    return `  <url>\n    <loc>${pageUrl(page, locale)}</loc>\n${twins}  </url>\n`;
+    const changed = dates[page]?.changed ? `    <lastmod>${dates[page].changed}</lastmod>\n` : '';
+    return `  <url>\n    <loc>${pageUrl(page, locale)}</loc>\n${changed}${twins}  </url>\n`;
   }));
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('')}</urlset>\n`;
 }
 
 /** Every file this script writes: path from the site's root → content. */
-export function build(read = (path) => readFileSync(new URL(path, ROOT), 'utf8')) {
+export function build(read = (path) => readFileSync(new URL(path, ROOT), 'utf8'), today = null) {
   const files = new Map();
+  const shown = new Map();
   const translators = Object.fromEntries(Object.keys(LOCALES).map((locale) => [locale, createTranslator(JSON.parse(read(`i18n/${locale}.json`)), locale)]));
   for (const page of PAGES) {
     const source = read(`${page}.html`);
     for (const locale of Object.keys(LOCALES)) {
-      files.set(`${pagePath(page, locale) || 'index'}${pagePath(page, locale).endsWith('/') ? 'index' : ''}.html`, renderPage(source, page, translators[locale]));
+      const html = renderPage(source, page, translators[locale]);
+      files.set(`${pagePath(page, locale) || 'index'}${pagePath(page, locale).endsWith('/') ? 'index' : ''}.html`, html);
+      shown.set(page, [...(shown.get(page) ?? []), html]);
     }
   }
-  files.set('sitemap.xml', sitemap());
+  let kept = {};
+  try { kept = JSON.parse(read(DATES_FILE)); } catch { /* no days kept yet */ }
+  const dates = pageDates(shown, kept, today);
+  files.set(DATES_FILE, `${JSON.stringify(dates, null, 2)}\n`);
+  files.set('sitemap.xml', sitemap(dates));
+  files.set('404.html', notFoundPage(translators, files.get('index.html').match(/css\/styles\.css\?v=([^"]+)"/)[1]));
   return files;
 }
 
@@ -414,7 +489,9 @@ export function outOfDate(files = build()) {
 
 /** Write what is out of date. The scripts that draw into a page (scripts/draw-*.mjs) call this too. */
 export function writeAll() {
-  const { files, stale, extra } = outOfDate();
+  const now = new Date();
+  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  const { files, stale, extra } = outOfDate(build(undefined, today));
   for (const path of stale) {
     mkdirSync(new URL('./', new URL(path, ROOT)), { recursive: true });
     writeFileSync(new URL(path, ROOT), files.get(path));

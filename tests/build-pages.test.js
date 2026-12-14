@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf, modules, pageTitle, shareImage, GUIDES, GUIDE_DATES, AUTHOR } from '../scripts/build-pages.mjs';
+import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letterOf, modules, pageTitle, shareImage, GUIDES, GUIDE_DATES, AUTHOR, pageDates, sitemap, notFoundPage } from '../scripts/build-pages.mjs';
 import { createTranslator } from '../js/i18n.js';
 import { SITE, LOCALES, PAGES, ENGLISH_NAMES, localHref, pagePath, pageUrl, pageOfSlug, alternateHref, localeOfLang } from '../js/routes.js';
 import { MENU } from '../js/nav.js';
@@ -107,7 +107,7 @@ test('pages are up to date: each holds its texts, and has its English copy (run 
 
 test('built pages: no text is left empty, and no English page points at a Portuguese one', () => {
   for (const [path, html] of build()) {
-    if (!path.endsWith('.html')) continue;
+    if (!path.endsWith('.html') || path === '404.html') continue;
     const all = tags(html);
     all.forEach((tag, i) => {
       const key = tag.attrs.find((a) => a.name === 'data-i18n' || a.name === 'data-i18n-rich');
@@ -155,7 +155,7 @@ test('every page loads all of its scripts at its own version (the import map), s
   assert.ok(!modules().some((f) => f.startsWith('vendor/') || f === 'page-lang.js'), 'not the pinned libraries, nor the plain early script');
   const versions = new Set();
   for (const [file, html] of build()) {
-    if (!file.endsWith('.html')) continue;
+    if (!file.endsWith('.html') || file === '404.html') continue;
     const root = file.startsWith('en/') ? '../' : './';
     const main = html.match(/<script type="module" src="[^"]*\?v=([^"]+)"><\/script>/);
     const map = html.match(/<script type="importmap">(.*)<\/script>/);
@@ -277,5 +277,84 @@ test('structured data: every page says what it is and where it sits in the site,
       if (updated) assert.ok(line.includes(day(updated)), `${where}: "${line}" says it was updated on ${day(updated)}`);
     }
     assert.doesNotMatch(blocks[0][1], /</, `${where}: nothing in it can end the script early`);
+  }
+});
+
+test('sitemap dates: a page keeps its day until what it shows changes; a new version number alone changes nothing', () => {
+  const before = pageDates(new Map([['aad', ['<a href="x.css?v=1">DAA</a>', '<a href="x.css?v=1">AAD</a>']]]), {}, '2026-12-01');
+  assert.equal(before.aad.changed, '2026-12-01');
+  const bumped = pageDates(new Map([['aad', ['<a href="x.css?v=2">DAA</a>', '<a href="x.css?v=2">AAD</a>']]]), before, '2026-12-20');
+  assert.deepEqual(bumped, before, 'only the version changed');
+  const edited = pageDates(new Map([['aad', ['<a href="x.css?v=2">DAA!</a>', '<a href="x.css?v=2">AAD</a>']]]), before, '2026-12-20');
+  assert.equal(edited.aad.changed, '2026-12-20');
+  // Checking (no day given) never invents a day: the new mark alone says the file is out of date.
+  const checked = pageDates(new Map([['aad', ['<a>DAA?</a>', '<a>AAD</a>']]]), before);
+  assert.equal(checked.aad.changed, '2026-12-01');
+  assert.notEqual(checked.aad.mark, before.aad.mark);
+  assert.match(sitemap(before), /<loc>https:\/\/quaseparaquedista\.com\.br\/aad<\/loc>\n {4}<lastmod>2026-12-01<\/lastmod>/);
+  // The sitemap on the site: every page with a real day.
+  for (const entry of read('sitemap.xml').split('<url>').slice(1)) assert.match(entry, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+});
+
+test('page not found: both languages, kept out of search, with addresses that work from any folder', () => {
+  const html = build().get('404.html');
+  assert.equal(html, notFoundPage({ pt_BR: t('pt_BR'), en_US: t('en_US') }, html.match(/styles\.css\?v=([^"]+)"/)[1]));
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.match(html, /<h1 class="page-title">Página não encontrada<\/h1>/);
+  assert.match(html, /<h1 class="page-title">Page not found<\/h1>/);
+  const addresses = new Set(PAGES.flatMap((page) => Object.keys(LOCALES).map((locale) => `/${pagePath(page, locale)}`)));
+  const links = [...html.matchAll(/<li><a href="([^"]*)"/g)].map((m) => m[1]);
+  assert.equal(links.length, MENU.length * 2);
+  for (const link of links) assert.ok(addresses.has(link), `${link} is a page of the site`);
+  // Nothing relative: the page is served for addresses in any folder.
+  for (const [, address] of html.matchAll(/(?:href|src)="([^"]*)"/g)) assert.match(address, /^(\/|https:\/\/)/, address);
+  assert.ok(!PAGES.includes('404'), 'not in the menu, the sitemap or the language folders');
+});
+
+test('files for working on the site are not published', () => {
+  const config = read('_config.yml');
+  for (const path of ['README.md', 'package.json', 'tests', 'scripts', 'docs']) assert.match(config, new RegExp(`^  - ${path.replace('.', '\\.')}$`, 'm'), path);
+  // Nothing a page loads is left out.
+  for (const path of ['js', 'css', 'i18n', 'data', 'images', 'en']) assert.doesNotMatch(config, new RegExp(`^  - ${path}$`, 'm'), path);
+});
+
+test('videos: each shows its picture and a play button; the player is only fetched when asked for', async () => {
+  const { playerUrl } = await import('../js/video-embed.js');
+  const html = read('aff-videos.html');
+  assert.doesNotMatch(html, /<iframe/, 'no player in the page itself');
+  const buttons = [...html.matchAll(/<button class="mat-video-play" type="button" data-video="([\w-]+)" data-i18n-attr="aria-label: materials\.videos\.play\.(\d)" aria-label="([^"]+)">\s*<img src="https:\/\/i\.ytimg\.com\/vi\/([\w-]+)\/hq720\.jpg" width="1280" height="720"( loading="lazy")? alt="">/g)];
+  assert.deepEqual(buttons.map((m) => m[2]), ['1', '2', '3', '4', '5', '6', '7']);
+  for (const [, id, , label, picture] of buttons) {
+    assert.equal(picture, id, 'the picture is the video\'s own');
+    assert.ok(label.length > 5, 'the button says what it plays');
+    assert.ok(html.includes(`https://www.youtube.com/watch?v=${id}`), 'and the link to YouTube stays, for when the player can\'t load');
+  }
+  assert.equal(playerUrl('abc'), 'https://www.youtube-nocookie.com/embed/abc?autoplay=1');
+  assert.match(read('js/page.js'), /button\[data-video\][\s\S]*video-embed\.js/);
+});
+
+test('welcome page: the poster is asked for early in the size the screen needs, and only the first carousel photo comes with the page', () => {
+  for (const [file, root] of [['index.html', ''], ['en/index.html', '../']]) {
+    const html = read(file);
+    const preloads = [...html.matchAll(/<link rel="preload" as="image" href="([^"]+)" media="([^"]+)" fetchpriority="high">/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(preloads, [[`${root}images/hero/quaseParaquedista-phone.jpg`, '(max-width:39.99rem)'], [`${root}images/hero/quaseParaquedista-web.jpg`, '(min-width:40rem)']], file);
+    const slides = [...html.matchAll(/<img class="carousel-slide[^"]*" (src|data-src)="([^"]+)"/g)].map((m) => [m[1], m[2]]);
+    assert.deepEqual(slides.map(([kind]) => kind), ['src', 'data-src', 'data-src'], file);
+    for (const address of [...preloads.map(([href]) => href), ...slides.map(([, src]) => src)]) assert.ok(existsSync(new URL(`../${address.replace(/^\.\.\//, '')}`, import.meta.url)), `${file}: ${address}`);
+  }
+  // The same pictures, at the same widths, in the styles.
+  const css = read('css/home.css');
+  assert.match(css, /background:url\("\.\.\/images\/hero\/quaseParaquedista-phone\.jpg"\)/);
+  assert.match(css, /@media \(min-width:40rem\)\{\.home \.page-top::before\{background-image:url\("\.\.\/images\/hero\/quaseParaquedista-web\.jpg"\)\}\}/);
+  assert.match(read('js/carousel.js'), /slide\.src = slide\.dataset\.src/);
+});
+
+test('fonts: no page waits for the list of fonts before showing its text', () => {
+  for (const [path, html] of build()) {
+    if (!path.endsWith('.html')) continue;
+    const links = [...html.matchAll(/<link rel="stylesheet" href="https:\/\/fonts\.googleapis\.com[^>]*>/g)].map((m) => m[0]);
+    assert.equal(links.length, 2, path);
+    assert.match(links[0], /media="print" onload="this\.media='all'">$/, `${path}: fetched without holding up the page`);
+    assert.ok(html.includes(`<noscript>${links[1]}</noscript>`), `${path}: and still loaded without scripts`);
   }
 });

@@ -14,7 +14,7 @@ const pages = PAGES.flatMap((page) => locales.map((locale) => {
 
 test('the site address in js/routes.js is the one in CNAME, and every page file is a known page', () => {
   assert.equal(SITE, `https://${read('CNAME').trim()}/`);
-  const files = [...readdirSync(ROOT).filter((f) => f.endsWith('.html')), ...readdirSync(new URL('en/', ROOT)).filter((f) => f.endsWith('.html')).map((f) => `en/${f}`)];
+  const files = [...readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html'), ...readdirSync(new URL('en/', ROOT)).filter((f) => f.endsWith('.html')).map((f) => `en/${f}`)];
   assert.deepEqual(files.sort(), pages.map(([file]) => file).sort(), 'add a new page to ENGLISH_NAMES in js/routes.js, then run "npm run build"');
 });
 

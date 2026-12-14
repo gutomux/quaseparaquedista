@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
 const ROOT = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, ROOT), 'utf8');
-const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html'));
+const pages = readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '404.html');
 const ICONS = ['<link rel="icon" href="favicon.svg" type="image/svg+xml">', '<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">'];
 
 test('site icon: every page links the same icon files, never an icon written into the page (Google can only show files)', () => {

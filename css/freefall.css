@@ -5,6 +5,14 @@
 .ff-stage{position:relative;background:var(--panel);border-radius:1.25rem;overflow:hidden;border:1px solid var(--line)}
 .ff-scene{background:linear-gradient(180deg,var(--scene-top),var(--scene-low))}
 .ff-scene svg{display:block;width:100%;height:auto;aspect-ratio:400/260}
+/* The script draws the scene and builds the buttons: until then their room is kept, so nothing
+   below jumps down when they arrive. The heights are the buttons' own at each width. */
+.ff-scene{aspect-ratio:400/260}
+.ff-controls{min-height:15.8rem}
+@media (max-width:380px){.ff-controls{min-height:16.3rem}}
+@media (max-width:340px){.ff-controls{min-height:17.75rem}}
+@media (min-width:641px){.ff-controls{min-height:13.25rem}}
+@media (min-width:900px){.ff-controls{min-height:26rem}}
 .ff-scene-box{position:relative}
 .ff-motion-note{
   position:absolute;left:50%;bottom:.85rem;transform:translateX(-50%);width:min(30rem,calc(100% - 1.5rem));
