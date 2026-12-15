@@ -4182,7 +4182,8 @@
           "term": "Hook turn",
           "definition": "Low, sharp canopy turn toward the ground; a leading cause of landing injuries.",
           "aliases": [
-            "Hook turn"
+            "Hook turn",
+            "Low turn"
           ]
         },
         "pt_BR": {
@@ -5276,7 +5277,8 @@
           "term": "Risers",
           "definition": "Webbing straps connecting the suspension lines to the harness.",
           "aliases": [
-            "Risers"
+            "Risers",
+            "Riser"
           ]
         },
         "pt_BR": {
@@ -5284,7 +5286,9 @@
           "definition": "Fitas que ligam as linhas de suspensão ao arnês.",
           "aliases": [
             "Tirantes",
-            "Risers"
+            "Risers",
+            "Tirante",
+            "Riser"
           ]
         }
       }
@@ -6185,6 +6189,314 @@
           "aliases": [
             "Zona",
             "Área"
+          ]
+        }
+      }
+    },
+    {
+      "id": "acronym-anac",
+      "type": "acronym",
+      "translations": {
+        "en_US": {
+          "term": "ANAC",
+          "expansion": "Agência Nacional de Aviação Civil (National Civil Aviation Agency)",
+          "definition": "Brazil's civil aviation regulator. For skydiving, it issues RBAC 105 (Parachute jumps), which says where and when jumps can be made: it requires a NOTAM for the operation and air traffic control clearance in controlled airspace, and covers jumps over aerodromes and populated areas, distance from clouds, night jumps, and alcohol and drugs. It also regulates the aircraft and the jump pilot. For travel, ANAC sets what can go through airport security, parachutes included.",
+          "aliases": [
+            "ANAC",
+            "RBAC 105"
+          ]
+        },
+        "pt_BR": {
+          "term": "ANAC",
+          "expansion": "Agência Nacional de Aviação Civil",
+          "definition": "Autoridade de aviação civil do Brasil. No paraquedismo, é dela o RBAC nº 105 (Saltos de paraquedas), que diz onde e quando se pode saltar: exige NOTAM para a operação e autorização do controle de tráfego aéreo em espaço aéreo controlado, e trata de saltos sobre aeródromos e áreas povoadas, distância de nuvens, saltos noturnos e álcool e drogas. Também regula a aeronave e o piloto lançador de paraquedistas. Em viagens, é da ANAC a regra do que pode passar pela segurança do aeroporto, inclusive o paraquedas.",
+          "aliases": [
+            "ANAC",
+            "RBAC 105"
+          ]
+        }
+      }
+    },
+    {
+      "id": "acronym-upt",
+      "type": "acronym",
+      "translations": {
+        "en_US": {
+          "term": "UPT",
+          "expansion": "United Parachute Technologies",
+          "definition": "US maker of the Vector container and the Sigma tandem system, formerly called Relative Workshop. Bill Booth, its founder, invented the 3-ring release, and the company created the Collins lanyard and the Skyhook.",
+          "aliases": [
+            "UPT",
+            "United Parachute Technologies",
+            "Relative Workshop"
+          ]
+        },
+        "pt_BR": {
+          "term": "UPT",
+          "expansion": "United Parachute Technologies",
+          "definition": "Fabricante americana do container Vector e do sistema de salto duplo Sigma, antes chamada Relative Workshop. Bill Booth, seu fundador, inventou o sistema de 3 argolas, e a empresa criou o Collins e o Skyhook.",
+          "aliases": [
+            "UPT",
+            "United Parachute Technologies",
+            "Relative Workshop"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-vigil",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Vigil",
+          "definition": "AAD brand made by A.A.D. in Belgium. The current model is the Vigil Cuatro.",
+          "aliases": [
+            "Vigil",
+            "Vigil Cuatro"
+          ]
+        },
+        "pt_BR": {
+          "term": "Vigil",
+          "definition": "Marca de DAA fabricada pela A.A.D., da Bélgica. O modelo atual é o Vigil Cuatro.",
+          "aliases": [
+            "Vigil",
+            "Vigil Cuatro"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-m2",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "M2",
+          "definition": "AAD made by MarS in the Czech Republic. The current model is the M2 Multi.",
+          "aliases": [
+            "M2",
+            "MarS M2",
+            "M2 Multi",
+            "MarS"
+          ]
+        },
+        "pt_BR": {
+          "term": "M2",
+          "definition": "DAA fabricado pela MarS, da República Tcheca. O modelo atual é o M2 Multi.",
+          "aliases": [
+            "M2",
+            "MarS M2",
+            "M2 Multi",
+            "MarS"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-collins-lanyard",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Collins lanyard",
+          "definition": "An extra loop on the RSL, around the cutaway cable of the other riser. If the riser with the RSL breaks or releases first, it pulls that cable and frees the other riser too, so the reserve never opens with the main still attached by one riser.",
+          "aliases": [
+            "Collins lanyard",
+            "Collins"
+          ]
+        },
+        "pt_BR": {
+          "term": "Collins",
+          "definition": "Um loop a mais no RSL, em volta do cabo de desconexão do outro tirante. Se o tirante do RSL quebrar ou soltar primeiro, ele puxa esse cabo e solta o outro tirante também: assim o reserva nunca abre com o principal ainda preso por um tirante.",
+          "aliases": [
+            "Collins",
+            "Loop do Collins",
+            "Collins lanyard"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-cutter",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Cutter",
+          "definition": "The part of the AAD that cuts the reserve closing loop. The loop runs through it; when the AAD fires, a small blade cuts the loop, the flaps come free and the spring-loaded pilot chute jumps out.",
+          "aliases": [
+            "Cutter",
+            "AAD cutter"
+          ]
+        },
+        "pt_BR": {
+          "term": "Cutter",
+          "definition": "A peça do DAA que corta o loop de fechamento do reserva. O loop passa por dentro dela; quando o DAA dispara, uma pequena lâmina corta o loop, as abas se soltam e o pilotinho de mola salta.",
+          "aliases": [
+            "Cutter",
+            "Cortador"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-flap",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Flap",
+          "definition": "Each fabric panel that closes the container over the main or the reserve, held shut by the closing loop and the pin. Smaller cover flaps protect the pins and the risers.",
+          "aliases": [
+            "Flap",
+            "Flaps",
+            "Pin cover flap",
+            "Riser cover"
+          ]
+        },
+        "pt_BR": {
+          "term": "Aba",
+          "definition": "Cada parte de tecido que fecha o container sobre o principal ou o reserva, presa pelo loop de fechamento e pelo pino. Abas menores, de proteção, cobrem os pinos e os tirantes.",
+          "aliases": [
+            "Aba",
+            "Abas",
+            "Flap",
+            "Aba de proteção do pino"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-reserve-pin",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Reserve pin",
+          "definition": "Straight pin at the end of the reserve handle's cable. It goes through the reserve closing loop and keeps the reserve container shut. It comes out when you pull the reserve handle or when the RSL pulls it; the AAD cuts the loop instead.",
+          "aliases": [
+            "Reserve pin",
+            "Reserve closing pin"
+          ]
+        },
+        "pt_BR": {
+          "term": "Pino do reserva",
+          "definition": "Pino reto na ponta do cabo do punho do reserva (de metal). Passa pelo loop de fechamento do reserva e mantém o reserva fechado no container. Sai quando você puxa o punho do reserva ou quando o RSL puxa; já o DAA corta o loop.",
+          "aliases": [
+            "Pino do reserva",
+            "Pino de fechamento do reserva"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-spring-loaded-pilot-chute",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Spring-loaded pilot chute",
+          "definition": "The reserve pilot chute. It has a spring inside and sits compressed under the reserve flaps; when the pin comes out, or the loop is cut, it jumps into the air and pulls the reserve out.",
+          "aliases": [
+            "Spring-loaded pilot chute",
+            "Spring pilot chute",
+            "Reserve pilot chute"
+          ]
+        },
+        "pt_BR": {
+          "term": "Pilotinho de mola",
+          "definition": "O pilotinho do reserva. Tem uma mola dentro e fica comprimido embaixo das abas do reserva; quando o pino sai, ou o loop é cortado, ele salta para o ar e puxa o reserva.",
+          "aliases": [
+            "Pilotinho de mola",
+            "Pilotinho do reserva"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-grommet",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Grommet",
+          "definition": "Metal eyelet that reinforces a hole in fabric or webbing. The closing loop goes through the grommets of the container flaps, and the locking loop of the 3-ring system goes through the one on the riser.",
+          "aliases": [
+            "Grommet",
+            "Grommets",
+            "Eyelet"
+          ]
+        },
+        "pt_BR": {
+          "term": "Ilhós",
+          "definition": "Anel de metal que reforça um furo no tecido ou na fita. O loop de fechamento passa pelos ilhoses das abas do container, e o loop do sistema de 3 argolas passa pelo ilhós do tirante.",
+          "aliases": [
+            "Ilhós",
+            "Ilhoses",
+            "Grommet"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-freebag",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Freebag",
+          "definition": "The reserve's deployment bag. It is not attached to the reserve canopy: once the reserve is out, the bag leaves with the pilot chute and the bridle.",
+          "aliases": [
+            "Freebag",
+            "Free bag",
+            "Reserve bag"
+          ]
+        },
+        "pt_BR": {
+          "term": "Freebag",
+          "definition": "A bolsa do reserva. Não fica presa ao velame reserva: depois que o reserva sai, ela vai embora junto com o pilotinho e a bridle.",
+          "aliases": [
+            "Freebag",
+            "Bolsa do reserva"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-cutaway-cable",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Cutaway cable",
+          "definition": "Each of the two coated cables, usually yellow, that run from the cutaway handle to the risers. Each one goes through the locking loop of a 3-ring system and keeps it closed; pulling the handle takes both out and releases the main.",
+          "aliases": [
+            "Cutaway cable",
+            "Cutaway cables",
+            "Yellow cable",
+            "Release cable"
+          ]
+        },
+        "pt_BR": {
+          "term": "Cabo de desconexão",
+          "definition": "Cada um dos dois cabos revestidos, geralmente amarelos, que vão do punho de desconexão até os tirantes. Cada um passa pelo loop de um sistema de 3 argolas e o mantém fechado; puxar o punho tira os dois e solta o principal.",
+          "aliases": [
+            "Cabo de desconexão",
+            "Cabos de desconexão",
+            "Cabo amarelo"
+          ]
+        }
+      }
+    },
+    {
+      "id": "term-main-lift-web",
+      "type": "term",
+      "translations": {
+        "en_US": {
+          "term": "Main lift web",
+          "definition": "The main webbing of the harness on each side of the body, from the large ring of the 3-ring system at the shoulder down to the hip. The cutaway and reserve handles sit on it, and the chest strap joins the two sides. On student gear the main lift web is adjustable: a buckle on each side changes the size of the harness, and the instructor always adjusts it to fit the student before the jump.",
+          "aliases": [
+            "Main lift web",
+            "MLW"
+          ]
+        },
+        "pt_BR": {
+          "term": "Main lift web",
+          "definition": "A fita principal do harness de cada lado do corpo, da argola grande do sistema de 3 argolas, no ombro, até o quadril. Nela ficam o punho de desconexão e o punho do reserva, e o tirante de peito liga os dois lados. Em equipamentos de aluno, o main lift web é ajustável: uma fivela de cada lado muda o tamanho do harness, e o instrutor sempre ajusta ao tamanho do aluno antes do salto.",
+          "aliases": [
+            "Main lift web",
+            "MLW"
           ]
         }
       }
