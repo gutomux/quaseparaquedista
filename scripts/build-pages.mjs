@@ -14,7 +14,8 @@
  * It also writes, on every page: its language, its title and description, its own address
  * (canonical), its twin in the other language (hreflang), a plain list of the site's pages for
  * readers without scripts, the page's scripts at its version (see importMap), and sitemap.xml. On the glossary page it also writes every entry,
- * from A to Z, from data/glossary.json: run it after changing an entry too.
+ * from A to Z, from data/glossary.json: run it after changing an entry too. On the freefall simulator's page it writes the
+ * scene's first picture (the jumper in the box position, data-freefall-scene): run it after changing how the jumper is drawn too.
  *
  * Run it after changing a page or a text file. Running it twice changes nothing more, and a
  * test (tests/build-pages.test.js) fails while a page is out of date. Never edit en/ by hand.
@@ -28,6 +29,7 @@ import { QUANTITY, parseQuantity, formatQuantity, loadUnits } from '../js/units.
 import { MENU, LANGUAGES, INSTAGRAM_URL } from '../js/nav.js';
 import { SITE, LOCALES, DEFAULT_LOCALE, PAGES, localHref, pagePath, pageUrl, alternateHref, rootPrefix } from '../js/routes.js';
 import { validateGlossary, localizeEntry } from '../js/data.js';
+import { sceneMarkup } from '../js/freefall/view.js';
 
 const ROOT = new URL('../', import.meta.url);
 /** The locale of the pages at the root: the ones this script reads. */
@@ -230,9 +232,11 @@ export function renderPage(html, page, t) {
     const rich = attrOf(tag, 'data-i18n-rich');
     const menu = attrOf(tag, 'data-site-nav') !== undefined;
     const index = attrOf(tag, 'data-glossary-index') !== undefined;
+    // The freefall simulator's scene as it is before anything moves, which its script then replaces (js/freefall/view.js).
+    const scene = attrOf(tag, 'data-freefall-scene') !== undefined;
     // The page's own <title>, in its head (a drawing's <title> is a text like any other).
     const title = tag.name === 'title' && tag.start < body.start;
-    if ((plain || rich || menu || index || title) && !VOID.has(tag.name)) {
+    if ((plain || rich || menu || index || scene || title) && !VOID.has(tag.name)) {
       // Everything up to this element's own closing tag is replaced.
       let depth = 1;
       let j = i;
@@ -241,7 +245,7 @@ export function renderPage(html, page, t) {
         if (j >= all.length) throw new Error(`${page}.html: <${tag.name}> opened at character ${tag.start} is never closed.`);
         if (all[j].name === tag.name) depth += all[j].close ? -1 : 1;
       }
-      const inner = plain ? escapeText(t(plain)) : rich ? richHtml(t(rich), t) : menu ? menuHtml(page, t) : index ? glossaryIndexHtml(glossary(), t) : escapeText(pageTitle(page, t));
+      const inner = plain ? escapeText(t(plain)) : rich ? richHtml(t(rich), t) : menu ? menuHtml(page, t) : index ? glossaryIndexHtml(glossary(), t) : scene ? sceneMarkup(t) : escapeText(pageTitle(page, t));
       write(tag.start, openTag(tag, html) + inner);
       at = all[j].start;
       i = j;
@@ -379,15 +383,17 @@ const DATES_FILE = 'data/page-dates.json';
 
 /**
  * The day each page last changed, for the sitemap, so search engines know what to read again.
- * A page's mark is made from what it shows in every language (not its version numbers); while the
- * mark is the one kept in data/page-dates.json, so is the day. When it differs, the day becomes
- * `today`; with no `today` (when only checking), the old day stays and the new mark alone shows
- * that the file is out of date.
+ * A page's mark is made from what it shows in every language: not its version numbers, and not its
+ * list of the site's scripts (the import map is the same on every page and grows whenever any page
+ * gets a new script, which is no change to the others). While the mark is the one kept in
+ * data/page-dates.json, so is the day. When it differs, the day becomes `today`; with no `today`
+ * (when only checking), the old day stays and the new mark alone shows that the file is out of date.
  * @param {Map<string, string[]>} shown Page → its HTML in each language.
  */
 export function pageDates(shown, kept, today = null) {
+  const shownOnly = (html) => html.replace(/<script type="importmap">.*?<\/script>/gs, '').replace(/\?v=[\w.-]+/g, '');
   return Object.fromEntries([...shown].map(([page, htmls]) => {
-    const mark = createHash('sha256').update(htmls.join('\n').replace(/\?v=[\w.-]+/g, '')).digest('hex').slice(0, 16);
+    const mark = createHash('sha256').update(shownOnly(htmls.join('\n'))).digest('hex').slice(0, 16);
     return [page, kept[page]?.mark === mark ? kept[page] : { mark, changed: today ?? kept[page]?.changed ?? null }];
   }));
 }

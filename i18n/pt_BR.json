@@ -164,8 +164,8 @@
       "armsBack": "Braços para trás: a parte da frente do corpo pega menos ar, a cabeça desce e você se desloca para frente.",
       "archMore": "Mais arco: o corpo fica mais estável e oferece menos resistência ao ar, então você cai mais rápido.",
       "archFlat": "Sem arco: mais área contra o ar, então você cai mais devagar, mas fica menos estável e pode balançar.",
-      "dipLeft": "Ombro esquerdo abaixo: o ar escapa pelo lado esquerdo e você gira para a esquerda.",
-      "dipRight": "Ombro direito abaixo: o ar escapa pelo lado direito e você gira para a direita."
+      "dipLeft": "Olhe para a esquerda, depois abaixe o braço esquerdo e levante o direito, sem torcer o tronco: você gira para a esquerda.",
+      "dipRight": "Olhe para a direita, depois abaixe o braço direito e levante o esquerdo, sem torcer o tronco: você gira para a direita."
     },
     "disclaimer": "Esta animação é uma ferramenta auxiliar para te ajudar a entender como a queda livre funciona. Confie no seu instrutor e sempre tire suas dúvidas com ele.",
     "combos": {
@@ -189,10 +189,11 @@
         "1": "**Para frente**: esticar as pernas ou levar os braços para trás.",
         "2": "**Para trás**: dobrar as pernas ou levar os braços à frente.",
         "3": "**Mais rápido ou mais devagar**: selar mais faz você cair mais rápido; selar menos deixa mais área contra o ar e você cai mais devagar, com menos estabilidade.",
-        "4": "**Curvas**: abaixar um ombro faz o corpo girar para aquele lado."
+        "4": "**Curvas**: olhar para o lado da curva, abaixar o braço desse lado e levantar o outro faz o corpo girar para aquele lado."
       },
       "p2": "O simulador mostra cada movimento sozinho e também as combinações. Pernas esticadas com braços à frente, por exemplo, se anulam no deslocamento e diminuem a razão de queda.",
-      "ref": "CBPq: [Apostila AFF](apostila-aff#page=22), páginas 22 a 25 do PDF (vento relativo, posição box, back slide e front slide)"
+      "ref": "CBPq: [Apostila AFF](apostila-aff#page=22), páginas 22 a 25 do PDF (vento relativo, posição box, back slide e front slide)",
+      "credit": "Paraquedista em 3D: corpo, rosto e tênis do projeto MakeHuman (domínio público, CC0); macacão de Elvaerwyn, do pacote [suits03](https://static.makehumancommunity.org/assets/assetpacks/suits03.html) da comunidade MakeHuman (licença CC BY), adaptado para este simulador; equipamento da página [Equipamento em 3D](equipamento)."
     }
   },
   "nav": {

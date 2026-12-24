@@ -8,6 +8,26 @@
 /* The script draws the scene and builds the buttons: until then their room is kept, so nothing
    below jumps down when they arrive. The heights are the buttons' own at each width. */
 .ff-scene{aspect-ratio:400/260}
+/* The realistic 3D jumper (js/freefall/3d/scene.js) is drawn on a canvas over the scene, in the drawing's
+   place: the drawn jumper is hidden once it shows, and the compass's too while the canvas draws that one. */
+.ff-scene{position:relative}
+.ff-3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;visibility:hidden}
+.ff-scene.is-3d .ff-3d{visibility:visible}
+.ff-scene.is-3d .ff-jumper-side,.ff-scene.is-3d-compass .ff-jumper-top{visibility:hidden}
+/* The 3D jumper comes in softly over the drawing, and the drawing leaves once it is there. */
+@media (prefers-reduced-motion:no-preference){
+  .ff-scene.is-3d .ff-3d{animation:ff-3d-in .3s ease-out}
+  .ff-scene.is-3d .ff-jumper-side,.ff-scene.is-3d-compass .ff-jumper-top{transition:visibility 0s .3s}
+}
+@keyframes ff-3d-in{from{opacity:0}}
+/* The compass's ring line and label once more, on a layer above that canvas (view.js buildScene): the 3D
+   jumper passes behind them, as the drawn one does. Only while the 3D jumper shows; the scene's own
+   label and ring line are hidden then, so nothing is drawn twice. */
+.ff-scene .ff-over{position:absolute;inset:0;height:100%;pointer-events:none;visibility:hidden}
+.ff-scene.is-3d .ff-over{visibility:visible}
+.ff-over .ff-compass-ring{fill:none}
+.ff-scene.is-3d svg:not(.ff-over) .ff-compass-label{visibility:hidden}
+.ff-scene.is-3d svg:not(.ff-over) .ff-compass-ring{stroke:none}
 .ff-controls{min-height:15.8rem}
 @media (max-width:380px){.ff-controls{min-height:16.3rem}}
 @media (max-width:340px){.ff-controls{min-height:17.75rem}}
@@ -53,14 +73,17 @@
 .ff-motion-note .ff-action{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .ff-air circle{fill:var(--ink)}
 /* Air the body has just turned aside: the flow that pushes the jumper around.
-   Blue, to stand apart from the orange suit and yellow boots on both skies. */
+   Blue, to stand apart from the green suit and the orange helmet on both skies. */
 .ff-scene{--flow:#1D5FD6;--scene-top:#9CCBF0;--scene-low:#EAF4FB}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ff-scene{--flow:#6FD8FF;--scene-top:#08162A;--scene-low:#12294A}}
 :root[data-theme="dark"] .ff-scene{--flow:#6FD8FF;--scene-top:#08162A;--scene-low:#12294A}
 .ff-air circle.is-deflected{fill:var(--flow);opacity:1}
 
-/* Jumper: fixed colors, so the suit, boots and gloves read the same on light and dark skies */
-.ff-jumper{--suit:#FF6A1A;--suit-far:#C24A0B;--boot:#FFD23F;--boot-far:#C9A200;--glove:#F4CFA6;--glove-far:#C9A27C;--gear:#33415A;--visor:#7FC8F2}
+/* Jumper: fixed colors, the same on light and dark skies, and the 3D jumper's own (js/freefall/3d/body.js
+   DEFAULT_COLORS and the gear page's helmet and fabric), so the change from this drawing to 3D is not a jump:
+   green suit (the green the lit 3D suit shows on screen, measured: its own colour is #2e7d4f), grey shoes,
+   bare hands and face, white container, orange open-face helmet. */
+.ff-jumper{--suit:#318A5B;--suit-far:#1F6B45;--boot:#8F9296;--boot-far:#6B6F75;--glove:#F4CFA6;--glove-far:#C9A27C;--rig:#ECEBE5;--helmet:#EF6A22;--visor:#F4CFA6}
 /* Line widths are set by figure.js, which also uses them for the air dots. */
 .ff-suit,.ff-boot{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ff-suit{stroke:var(--suit)}
@@ -69,8 +92,8 @@
 .ff-boot.is-far{stroke:var(--boot-far)}
 .ff-glove{fill:var(--glove)}
 .ff-glove.is-far{fill:var(--glove-far)}
-.ff-container{fill:var(--gear);stroke:var(--gear);stroke-linejoin:round}
-.ff-helmet{fill:var(--gear)}
+.ff-container{fill:var(--rig);stroke:var(--rig);stroke-linejoin:round}
+.ff-helmet{fill:var(--helmet)}
 .ff-visor{fill:var(--visor)}
 
 /* Top-down compass */

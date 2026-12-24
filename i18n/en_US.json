@@ -164,8 +164,8 @@
       "armsBack": "Arms pulled back: the front of your body catches less air, your head drops and you move forward.",
       "archMore": "More arch: your body is more stable and has less drag, so you fall faster.",
       "archFlat": "No arch: more area against the air, so you fall slower, but you are less stable and may rock.",
-      "dipLeft": "Left shoulder down: air spills off your left side and you turn left.",
-      "dipRight": "Right shoulder down: air spills off your right side and you turn right."
+      "dipLeft": "Look left, then lower your left arm and raise your right, without twisting your torso: you turn left.",
+      "dipRight": "Look right, then lower your right arm and raise your left, without twisting your torso: you turn right."
     },
     "disclaimer": "This animation is a learning aid to help you understand how freefall works. Trust your instructor, and always take your questions to them.",
     "combos": {
@@ -189,10 +189,11 @@
         "1": "**Forward**: extend your legs or bring your arms back.",
         "2": "**Backward**: tuck your legs or reach your arms forward.",
         "3": "**Faster or slower**: arching more makes you fall faster; arching less puts more area against the air and you fall slower, with less stability.",
-        "4": "**Turns**: dipping a shoulder turns your body that way."
+        "4": "**Turns**: looking that way, then lowering the arm on that side and raising the other, turns your body that way."
       },
       "p2": "The simulator shows each movement on its own and the combinations too. Legs extended with arms forward, for example, cancel out across the sky and slow your fall rate.",
-      "ref": "CBPq: [AFF Handbook](apostila-aff#page=22), PDF pages 22 to 25 (relative wind, box position, back slide and front slide), in Portuguese"
+      "ref": "CBPq: [AFF Handbook](apostila-aff#page=22), PDF pages 22 to 25 (relative wind, box position, back slide and front slide), in Portuguese",
+      "credit": "3D skydiver: body, face and shoes from the MakeHuman project (public domain, CC0); jumpsuit by Elvaerwyn, from the MakeHuman community pack [suits03](https://static.makehumancommunity.org/assets/assetpacks/suits03.html) (CC BY licence), adapted for this simulator; gear from the [3D gear](equipamento) page."
     }
   },
   "nav": {

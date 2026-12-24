@@ -1,0 +1,11 @@
+# What this jumper is made from
+
+- Body, skeleton, skin, eyes, eyebrows and shoe shapes: the MakeHuman project (base mesh hm08, targets, "game engine"
+  rig and weights from MPFB2; skin "young_caucasian_male", eyes, "eyebrow001" and "shoes05" from the MakeHuman system assets), all
+  released as CC0 1.0 (public domain). Nothing is required; a credit is given anyway.
+  https://static.makehumancommunity.org/
+- Suit: "Male coveralls 1" by Elvaerwyn, from the MakeHuman community asset pack "suits03", licence CC-BY.
+  https://static.makehumancommunity.org/assets/assetpacks/suits03.html
+  The shape is used with a plain colour of our own (its texture is not used), and it is pressed in under the harness.
+  CC-BY needs a visible credit: the author's name, the licence, and that it was changed.
+- Rig, helmet, goggles, radio and altimeter: this site's own 3D gear page (js/gear3d/model.js), not stored here.

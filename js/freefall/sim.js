@@ -11,7 +11,7 @@
  * Every toggle button. Buttons in the same group are opposites, so only one
  * of them can be on at a time. value is the direction within the group.
  * legs: +1 stretched, -1 tucked. arms: +1 swept back, -1 reaching forward.
- * arch: +1 more arch, -1 flat. turn: +1 right shoulder down, -1 left.
+ * arch: +1 more arch, -1 flat. turn: +1 right (right arm down, left arm up), -1 left.
  */
 export const CONTROLS = Object.freeze([
   { id: 'legsStretch', group: 'legs', value: 1 },
@@ -40,7 +40,7 @@ export const EFFECT = Object.freeze({
    */
   fallFaster: 0.3,
   fallSlower: 0.25,
-  /** Heading change in degrees per second with a shoulder down. */
+  /** Heading change in degrees per second in a turn. */
   turnDegPerSecond: 90,
   /** How long the flight takes to settle into a new pose, in seconds. */
   settleSeconds: 0.6,
@@ -160,9 +160,76 @@ function approach(a, b, dt, seconds) {
   return b + (a - b) * Math.exp(-dt / Math.max(seconds / 3, 1e-6));
 }
 
+/** The time a frame may cover, in seconds (see frameSeconds). */
+export const FRAME = Object.freeze({
+  /** Longest step, so a hidden tab doesn't make the jumper jump when it comes back. */
+  longest: 0.05,
+  /** A settle frame: long enough to move the body all the way into its pose. */
+  settle: 1,
+});
+
+/**
+ * The time one frame of the page covers: the time since the last frame, but never less than
+ * none (a frame's time can be a little before the time noted on the last one, as on the first
+ * frame after the page loads) and never more than FRAME.longest. A settle frame (on load, or a
+ * change while paused) is one long step instead.
+ * @param {number|null} last When the last frame was, in milliseconds; null if there was none.
+ * @param {number} now This frame's time, in milliseconds.
+ * @param {boolean} [settle=false]
+ * @returns {number} Seconds.
+ */
+export function frameSeconds(last, now, settle = false) {
+  if (settle) return FRAME.settle;
+  return Math.max(0, Math.min(last === null ? 0 : (now - last) / 1000, FRAME.longest));
+}
+
+/** How the drawn body follows the buttons (see follow). */
+export const FOLLOW = Object.freeze({
+  /** The limbs take about this many seconds to settle into a new pose. */
+  poseSeconds: 0.3,
+  /** The head takes this many seconds to turn from straight ahead to looking into the turn. */
+  lookSeconds: 0.3,
+  /** The arms move once the head is this close to where it is going (1 is a full look to one side). */
+  lookDone: 0.1,
+});
+
+/**
+ * Move the drawn pose toward the buttons' pose. Legs, arms and arch ease in about `seconds`.
+ * A turn is taught in this order: look where you want to go, then move the arms. So the head
+ * (look) turns first, at a steady speed, and the arms (turn) follow only once it is looking that
+ * way; until then the jumper keeps flying straight. Ending a turn needs no look first: the arms
+ * level at once, and the head comes back.
+ * @param {object} shown The pose as drawn: a pose, plus look (-1 left to 1 right).
+ * @param {object} pose The buttons' pose.
+ * @param {number} dt Seconds. Less than none counts as none: nothing moves backward.
+ * @param {number} [seconds] How long the limbs take to settle into a new pose.
+ * @returns {{shown: object, flown: object}} The pose to draw now, and the pose being flown (for
+ *   step()): the buttons' pose, its turn held back until the head has looked.
+ */
+export function follow(shown, pose, dt, seconds = FOLLOW.poseSeconds) {
+  const time = Math.max(dt, 0);
+  const from = shown.look ?? shown.turn;
+  const reach = time / FOLLOW.lookSeconds;
+  const look = from + Math.max(-reach, Math.min(reach, pose.turn - from));
+  const flown = { ...pose, turn: Math.abs(pose.turn - look) <= FOLLOW.lookDone ? pose.turn : 0 };
+  const k = 1 - Math.exp(-time / Math.max(seconds / 3, 1e-6));
+  const next = { look };
+  for (const key of Object.keys(NEUTRAL)) next[key] = shown[key] + (flown[key] - shown[key]) * k;
+  return { shown: next, flown };
+}
+
 /** Starting state: centered, heading screen-right, flying neutral. */
 export function createState() {
   return { x: 0, y: 0, heading: 0, time: 0, flight: effects(NEUTRAL) };
+}
+
+/**
+ * Back to the start, for the neutral-position button: centered, heading screen-right, and flying
+ * neutral at once, so a turn in progress doesn't carry the jumper off its heading afterwards.
+ * The clock keeps running, so the air doesn't jump.
+ */
+export function resetState(state) {
+  return { ...createState(), time: state.time };
 }
 
 /**
@@ -191,4 +258,21 @@ export function step(state, pose, dt, speed = 1, fallSpeed = 0) {
     time: state.time + dt,
     flight,
   };
+}
+
+/**
+ * One frame of the page: the drawn body follows the buttons (follow), and the jumper flies what
+ * the body has reached (step), at the scene's speeds. So a turn begins only once the head has
+ * looked and the arms move.
+ * @param {{shown: object, state: object}} now The pose as drawn, and the jumper's state.
+ * @param {object} pose The buttons' pose.
+ * @param {number} dt Seconds (see frameSeconds). Less than none counts as none.
+ * @param {boolean} [moving=true] False while the scene is paused: the body still takes the pose,
+ *   but the jumper stays where it is.
+ * @returns {{shown: object, state: object}}
+ */
+export function advance({ shown, state }, pose, dt, moving = true) {
+  const time = Math.max(dt, 0); // nothing moves backward, the clock included
+  const next = follow(shown, pose, time);
+  return { shown: next.shown, state: moving ? step(state, next.flown, time, SPEED.drift, SPEED.fall) : state };
 }

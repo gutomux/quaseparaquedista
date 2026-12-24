@@ -5,6 +5,7 @@ import { tags, richHtml, renderPage, build, outOfDate, glossaryIndexHtml, letter
 import { createTranslator } from '../js/i18n.js';
 import { SITE, LOCALES, PAGES, ENGLISH_NAMES, localHref, pagePath, pageUrl, pageOfSlug, alternateHref, localeOfLang } from '../js/routes.js';
 import { MENU } from '../js/nav.js';
+import { sceneMarkup } from '../js/freefall/view.js';
 
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const t = (locale) => createTranslator(JSON.parse(read(`i18n/${locale}.json`)), locale);
@@ -287,6 +288,12 @@ test('sitemap dates: a page keeps its day until what it shows changes; a new ver
   assert.deepEqual(bumped, before, 'only the version changed');
   const edited = pageDates(new Map([['aad', ['<a href="x.css?v=2">DAA!</a>', '<a href="x.css?v=2">AAD</a>']]]), before, '2026-12-20');
   assert.equal(edited.aad.changed, '2026-12-20');
+  // Nor does a new script somewhere on the site: every page lists all of them, and shows none.
+  const listing = (scripts) => `<script type="importmap">{"imports":{${scripts.map((s) => `"./js/${s}":"./js/${s}?v=1"`).join(',')}}}</script>`;
+  const listed = pageDates(new Map([['aad', [`${listing(['aad.js'])}<a>DAA</a>`, `${listing(['aad.js'])}<a>AAD</a>`]]]), {}, '2026-12-01');
+  const grown = pageDates(new Map([['aad', [`${listing(['aad.js', 'new.js'])}<a>DAA</a>`, `${listing(['aad.js', 'new.js'])}<a>AAD</a>`]]]), listed, '2026-12-20');
+  assert.deepEqual(grown, listed, 'only the list of scripts grew');
+  assert.equal(listed.aad.mark, pageDates(new Map([['aad', ['<a>DAA</a>', '<a>AAD</a>']]]), {}, '2026-12-01').aad.mark, 'the list is no part of the mark');
   // Checking (no day given) never invents a day: the new mark alone says the file is out of date.
   const checked = pageDates(new Map([['aad', ['<a>DAA?</a>', '<a>AAD</a>']]]), before);
   assert.equal(checked.aad.changed, '2026-12-01');
@@ -357,6 +364,16 @@ test('fonts: no page waits for the list of fonts before showing its text', () =>
     assert.match(links[0], /media="print" onload="this\.media='all'">$/, `${path}: fetched without holding up the page`);
     assert.ok(html.includes(`<noscript>${links[1]}</noscript>`), `${path}: and still loaded without scripts`);
   }
+});
+
+test('freefall simulator: the jumper is in the page before any script runs, in both languages', () => {
+  for (const [file, locale] of [['freefall.html', 'pt_BR'], ['en/freefall-simulator.html', 'en_US']]) {
+    const html = read(file);
+    assert.ok(html.includes(`<div id="scene" class="ff-scene" data-freefall-scene>${sceneMarkup(t(locale))}</div>`), `${file}: run "npm run build" after changing how the jumper is drawn`);
+    assert.ok(sceneMarkup(t(locale)).includes(`>${t(locale)('freefall.topView')}</text>`), `${file}: the compass's label is in the page's language`);
+  }
+  // Its room is kept from the first moment (the scene's shape), so nothing below moves.
+  assert.match(read('css/freefall.css'), /\.ff-scene\{aspect-ratio:400\/260\}/);
 });
 
 test('freefall simulator: the first screen\'s texts are in the page, and the script keeps them instead of drawing them again', () => {

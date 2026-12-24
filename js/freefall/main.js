@@ -7,8 +7,8 @@ import { CONFIG } from '../config.js';
 import { loadMessages, createTranslator } from '../i18n.js';
 import { currentLocale } from '../locale.js';
 import { applyTranslations } from '../view.js';
-import { CONTROLS, GROUPS, NEUTRAL, SPEED, toggle, activeControls, comboNote, latestChange, describe, createState, step } from './sim.js';
-import { FreefallView } from './view.js';
+import { CONTROLS, GROUPS, NEUTRAL, toggle, activeControls, comboNote, latestChange, describe, createState, resetState, frameSeconds, advance } from './sim.js';
+import { FreefallView, load3dLater, frameAsker } from './view.js';
 import { mountSiteMenu, mountSiteFooter } from '../nav.js';
 
 /** The button the first-visit tip suggests, and where its dismissal is remembered. */
@@ -31,11 +31,6 @@ function markTipDone() {
   }
 }
 
-/** How quickly the drawn limbs follow a new pose, in seconds. */
-const POSE_SECONDS = 0.3;
-/** Longest frame step, so a hidden tab doesn't make the jumper jump. */
-const MAX_DT = 0.05;
-
 async function init() {
   const locale = currentLocale(CONFIG);
   const t = createTranslator(await loadMessages(CONFIG.i18nPath, locale), locale);
@@ -45,13 +40,16 @@ async function init() {
 
   const view = new FreefallView(document, t, CONTROLS, GROUPS);
   let pose = { ...NEUTRAL };
-  let shown = { ...NEUTRAL };
+  let shown = { ...NEUTRAL, look: 0 };
   let state = createState();
   // With reduced motion requested (on Windows: Animation effects turned off), start paused,
   // say so in the scene, and start on the first position button. A visitor's own Pause wins.
   let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let waitingForStart = paused;
   let last = null;
+  // The next frame is asked of the browser through this, so that there is never more than one on its way
+  // (view.js frameAsker: Pause and Play between two frames must not start a second loop).
+  const nextFrame = frameAsker((now) => frame(now));
 
   const render = () => view.renderPose(activeControls(pose), describe(pose), comboNote(pose));
   const setPose = (next) => {
@@ -61,15 +59,15 @@ async function init() {
   };
 
   function frame(now, settle = false) {
-    const dt = settle ? 1 : Math.min(last === null ? 0 : (now - last) / 1000, MAX_DT);
+    const dt = frameSeconds(last, now, settle);
     last = now;
-    const k = 1 - Math.exp(-dt / (POSE_SECONDS / 3));
-    for (const key of Object.keys(shown)) shown[key] += (pose[key] - shown[key]) * k;
     // A settle frame (on load, or a change while paused) only moves the figure into the pose.
     const moving = !paused && !settle;
-    if (moving) state = step(state, pose, dt, SPEED.drift, SPEED.fall);
-    view.draw({ pose: shown, state, dt: moving ? dt : 0 });
-    if (moving) requestAnimationFrame(frame);
+    // The drawn body follows the buttons, and the jumper flies what the body has reached. In a
+    // turn the head looks first: until it has, the arms stay level and the jumper flies straight.
+    ({ shown, state } = advance({ shown, state }, pose, dt, moving));
+    view.draw({ pose: shown, state, dt: moving ? dt : 0, now });
+    if (moving) nextFrame();
   }
 
   const setPaused = (next) => {
@@ -79,7 +77,7 @@ async function init() {
     view.setMotionNote(false);
     updateTip();
     last = null;
-    if (!paused) requestAnimationFrame(frame);
+    if (!paused) nextFrame();
   };
 
   // First visit: suggest a button to start with (after the reduced-motion notice, if any).
@@ -110,7 +108,7 @@ async function init() {
     onTipTry: () => pressControl(TIP_CONTROL),
     onTipClose: finishTip,
     onReset: () => {
-      state = { ...state, x: 0, y: 0, heading: 0 };
+      state = resetState(state);
       setPose({ ...NEUTRAL });
       order = [];
       view.explain(t('freefall.explain.neutral'));
@@ -125,7 +123,12 @@ async function init() {
   view.setMotionNote(waitingForStart);
   updateTip();
   frame(performance.now(), true);
-  if (!paused) requestAnimationFrame(frame);
+  if (!paused) nextFrame();
+
+  // The realistic 3D jumper comes once the page is in use: it is a large download. The drawing shows
+  // until it is ready, and stays where 3D cannot run, the visitor's browser asks to save data, or the
+  // device proved too slow for it (view.js load3dLater).
+  load3dLater(view, new URL(import.meta.url).search);
 }
 
 init().catch((error) => {
