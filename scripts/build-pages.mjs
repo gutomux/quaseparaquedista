@@ -28,7 +28,7 @@ import { parseRich } from '../js/view.js';
 import { QUANTITY, parseQuantity, formatQuantity, loadUnits } from '../js/units.js';
 import { MENU, LANGUAGES, INSTAGRAM_URL } from '../js/nav.js';
 import { SITE, LOCALES, DEFAULT_LOCALE, PAGES, localHref, pagePath, pageUrl, alternateHref, rootPrefix } from '../js/routes.js';
-import { validateGlossary, localizeEntry } from '../js/data.js';
+import { validateGlossary, localizeEntry, definitionBlocks } from '../js/data.js';
 import { sceneMarkup } from '../js/freefall/view.js';
 
 const ROOT = new URL('../', import.meta.url);
@@ -151,6 +151,13 @@ export function letterOf(term) {
  * definition. A term links to the entry's address (#term-canopy), which opens its card.
  * @param {{entries: object[]}} glossary data/glossary.json
  */
+/** A definition for the A to Z list: plain text, or paragraphs and a numbered list (see definitionBlocks). */
+const definitionHtml = (definition) => {
+  const blocks = definitionBlocks(definition);
+  if (blocks.length === 1 && blocks[0].type === 'p') return escapeText(blocks[0].text);
+  return blocks.map((b) => (b.type === 'p' ? `<p>${escapeText(b.text)}</p>` : `<ol>${b.items.map((i) => `<li>${escapeText(i)}</li>`).join('')}</ol>`)).join('');
+};
+
 export function glossaryIndexHtml(glossary, t) {
   const others = Object.keys(LOCALES).filter((locale) => locale !== t.locale);
   const collator = new Intl.Collator(LOCALES[t.locale].lang, { sensitivity: 'base', numeric: true });
@@ -169,7 +176,7 @@ export function glossaryIndexHtml(glossary, t) {
       const names = others.map((locale) => [locale, entry.translations[locale]?.term]).filter(([, term]) => term && collator.compare(term, text.term) !== 0)
         .map(([locale, term]) => ` <span class="az-other" lang="${LOCALES[locale].lang}">${escapeText(term)}</span>`).join('');
       const stands = entry.type === 'acronym' && text.expansion ? ` <span class="az-stands">${escapeText(text.expansion)}</span>` : '';
-      return `<div class="az-entry"><dt><a href="#${escapeAttr(encodeURIComponent(entry.id))}">${escapeText(text.term)}</a>${stands}${names}</dt><dd>${escapeText(text.definition)}</dd></div>`;
+      return `<div class="az-entry"><dt><a href="#${escapeAttr(encodeURIComponent(entry.id))}">${escapeText(text.term)}</a>${stands}${names}</dt><dd>${definitionHtml(text.definition)}</dd></div>`;
     }).join('\n');
     return `<section class="az-group"><h3 id="${anchor(letter)}">${letter}</h3>\n<dl>\n${items}\n</dl></section>`;
   }).join('\n');

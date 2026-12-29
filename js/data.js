@@ -88,6 +88,24 @@ export function localizeEntry(entry, locale, fallbackLocale) {
 }
 
 /**
+ * A definition as blocks to show: paragraphs, and numbered steps. A line that starts with a number and
+ * a full stop ("1. Level: …") is a step; steps in a row make one numbered list. Lines are split by "\n".
+ * @param {string} definition
+ * @returns {Array<{type: 'p', text: string} | {type: 'ol', items: string[]}>}
+ */
+export function definitionBlocks(definition) {
+  const blocks = [];
+  for (const line of String(definition).split('\n').map((l) => l.trim()).filter(Boolean)) {
+    const step = /^\d+\.\s+(.*)$/.exec(line);
+    const last = blocks[blocks.length - 1];
+    if (step && last?.type === 'ol') last.items.push(step[1]);
+    else if (step) blocks.push({ type: 'ol', items: [step[1]] });
+    else blocks.push({ type: 'p', text: line });
+  }
+  return blocks;
+}
+
+/**
  * Fetch and validate the glossary.
  * @param {string} url
  * @param {string[]} locales

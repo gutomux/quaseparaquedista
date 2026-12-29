@@ -122,6 +122,8 @@ mark{background:var(--mark);color:inherit;border-radius:.2rem;padding:0 .05em}
 .az-other{font-weight:400;font-style:italic;color:var(--ink-soft)}
 .az-other::before{content:"· ";font-style:normal}
 .az dd{margin:.2rem 0 0;color:var(--ink-soft);max-width:40rem}
+.az dd p{margin:0}
+.az dd ol{margin:.3rem 0 0;padding-left:1.5rem}
 #result{margin-top:1.25rem;scroll-margin-top:5rem}
 #result:empty{display:none}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:1.25rem;padding:1.6rem 1.6rem 1.4rem;box-shadow:var(--shadow)}
@@ -129,6 +131,9 @@ mark{background:var(--mark);color:inherit;border-radius:.2rem;padding:0 .05em}
 .card h2{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(1.75rem,6vw,2.6rem);line-height:1.05;margin:0 0 .35rem;overflow-wrap:anywhere}
 .stands{font-size:1.2rem;font-weight:700;margin:0 0 .75rem}
 .def{margin:0;font-size:1.125rem;max-width:36rem}
+.def + .def{margin-top:.6rem}
+.def-steps{padding-left:1.6rem}
+.def-steps li + li{margin-top:.35rem}
 .card-actions{margin-top:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
 .share-btn{
   font:inherit;font-size:.95rem;font-weight:700;color:var(--on-accent);background:var(--accent);cursor:pointer;

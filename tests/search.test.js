@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import {
   normalize, compact, createIndex, search, highlightSegments, findRelated,
 } from '../js/search.js';
-import { validateGlossary, validateEntry, localizeEntry } from '../js/data.js';
+import { validateGlossary, validateEntry, localizeEntry, definitionBlocks } from '../js/data.js';
 
 const LOCALES = ['en_US', 'pt_BR'];
 const data = JSON.parse(readFileSync(new URL('../data/glossary.json', import.meta.url), 'utf8'));
@@ -117,4 +117,13 @@ test('validation rejects an unknown calculator', () => {
   const entry = { id: 'x', type: 'term', calculator: 'nope', translations: {
     en_US: { term: 'X', definition: 'd', aliases: ['X'] }, pt_BR: { term: 'X', definition: 'd', aliases: ['X'] } } };
   assert.match(validateEntry(entry, LOCALES).join(), /unknown "calculator"/);
+});
+
+test('definitionBlocks: lines that start with "1.", "2." … become one numbered list; other lines are paragraphs', () => {
+  assert.deepEqual(definitionBlocks('Just one line.'), [{ type: 'p', text: 'Just one line.' }]);
+  assert.deepEqual(definitionBlocks('Steps:\n1. Level: match.\n2. Slot: stop.\n3. Dock: grip.'), [
+    { type: 'p', text: 'Steps:' },
+    { type: 'ol', items: ['Level: match.', 'Slot: stop.', 'Dock: grip.'] },
+  ]);
+  assert.deepEqual(definitionBlocks('Open at 1.5 km.'), [{ type: 'p', text: 'Open at 1.5 km.' }], 'a number inside a line is no step');
 });

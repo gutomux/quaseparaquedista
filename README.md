@@ -185,6 +185,7 @@ Edit `data/glossary.json`. Every entry needs a block for each locale:
 - `type` is `"acronym"` or `"term"`.
 - Acronyms also need an `expansion` in every locale (in pt_BR, the English expansion with the Portuguese meaning in parentheses).
 - `aliases` lists every spelling people might search for in that language, including local jargon.
+- A `definition` is one paragraph. For numbered steps, put each step on its own line (`\n`) starting with its number and a full stop: `"Intro:\n1. Level: …\n2. Slot: …"`. The card and the A to Z list show those lines as a numbered list (`definitionBlocks` in `js/data.js`). See *LSD*.
 
 ## Calculators on entries
 

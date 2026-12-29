@@ -10,6 +10,7 @@
 import { shareLink } from './share.js';
 import { QUANTITY, parseQuantity, formatQuantity, currentUnits } from './units.js';
 import { localHref } from './routes.js';
+import { definitionBlocks } from './data.js';
 
 /** Small helper to create an element with a class and optional text. */
 function el(tag, className, text) {
@@ -355,7 +356,12 @@ export class GlossaryView {
     for (const { language, term } of otherNames) {
       card.append(el('p', 'other-lang', this.t('entry.inLanguage', { language, term })));
     }
-    card.append(el('p', 'def', entry.definition));
+    for (const block of definitionBlocks(entry.definition)) {
+      if (block.type === 'p') { card.append(el('p', 'def', block.text)); continue; }
+      const list = el('ol', 'def def-steps');
+      for (const item of block.items) list.append(el('li', '', item));
+      card.append(list);
+    }
     if (entry.calculator === 'wing-loading') card.append(this.buildWingLoadingCalculator());
     if (extras.limits) card.append(this.buildLimitsTable(extras.limits));
 

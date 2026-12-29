@@ -1150,6 +1150,30 @@
       }
     },
     {
+      "id": "acronym-lsd",
+      "type": "acronym",
+      "translations": {
+        "en_US": {
+          "term": "LSD",
+          "expansion": "Level, Slot and Dock",
+          "definition": "Fundamental three-step sequence for safely approaching and joining a freefall formation:\n1. Level: Match your fall rate and altitude with the target formation before moving closer.\n2. Slot: Fly horizontally into your designated position outside the formation and stop.\n3. Dock: Gently take grips only after you are stable and completely stopped on level and in your slot.",
+          "aliases": [
+            "LSD",
+            "Level, Slot and Dock"
+          ]
+        },
+        "pt_BR": {
+          "term": "LSD",
+          "expansion": "Level, Slot and Dock",
+          "definition": "Fundamental three-step sequence for safely approaching and joining a freefall formation:\n1. Level: Match your fall rate and altitude with the target formation before moving closer.\n2. Slot: Fly horizontally into your designated position outside the formation and stop.\n3. Dock: Gently take grips only after you are stable and completely stopped on level and in your slot.",
+          "aliases": [
+            "LSD",
+            "Level, Slot and Dock"
+          ]
+        }
+      }
+    },
+    {
       "id": "acronym-lz",
       "type": "acronym",
       "translations": {
